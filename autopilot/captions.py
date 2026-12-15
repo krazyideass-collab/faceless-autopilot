@@ -40,7 +40,7 @@ def _end_card(total: float, theme: dict, w: int, h: int, size: int) -> list[str]
     y = int(h * 0.47)
     colors = [_ass_color(theme["accent"]), _ass_color("#FFFFFF"), _ass_color(theme["primary"])]
     labels = ["LIKE", "SHARE", "COMMENT"]
-    xs = [int(w * 0.21), int(w * 0.5), int(w * 0.79)]
+    xs = [int(w * 0.21), int(w * 0.5), int(w * 0.79)] if h > w else [int(w * 0.35), int(w * 0.5), int(w * 0.65)]
     out = []
     for i, (lab, x, col) in enumerate(zip(labels, xs, colors)):
         t0 = start + i * 0.22
@@ -57,7 +57,7 @@ def build_ass(timings: list[list[tuple[str, float, float]]], scene_durs: list[fl
     """Karaoke-style captions: 1-3 word groups, the spoken word highlighted + enlarged."""
     primary = _ass_color(theme["primary"])
     accent = _ass_color(theme["accent"])
-    size = int(w * 0.088)
+    size = int(min(w, h) * 0.088) if h > w else int(min(w, h) * 0.075)
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {w}
@@ -79,7 +79,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         hook_end = min(2.8, scene_durs[0])
         lines.append(f"Dialogue: 1,{_ts(0.05)},{_ts(hook_end)},Hook,,0,0,0,,"
                      f"{{\\fad(100,220)\\fscx70\\fscy70\\t(0,140,\\fscx100\\fscy100)}}{_esc(hook.upper())}")
-    cy = int(h * 0.64)
+    cy = int(h * 0.64) if h > w else int(h * 0.83)
     scene_end, t_acc = [], 0.0
     for d in scene_durs:
         t_acc += d

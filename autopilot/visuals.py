@@ -171,30 +171,30 @@ def build_scenes(scenes: list[dict], lengths: list[float], cfg, theme: dict,
     from . import matcher
 
     w, h, fps = cfg.render.short_width, cfg.render.short_height, cfg.render.fps
-    vision_model = cfg.llm.get("gemini_model", "gemini-flash-latest")
-    used: set = set()
+    models = [cfg.llm.get("gemini_model", "gemini-flash-latest")] + list(
+        cfg.llm.get("gemini_fallback_models") or ["gemini-flash-lite-latest"])
+    picks = (matcher.choose_all(scenes, topic, visual_topic, source, lengths, gemini_key, models,
+                                  "portrait" if h > w else "landscape")
+             if source else [None] * len(scenes))
     clips, credits, got = [], [], []   # got: (path, is_photo) of matched footage for reuse
-    for i, (sc, d) in enumerate(zip(scenes, lengths)):
+    for i, (sc, d, pick) in enumerate(zip(scenes, lengths, picks)):
         src, is_photo, offset = None, False, 0.0
-        if source:
-            pick = matcher.choose(sc, topic, visual_topic, source, d, used, gemini_key, vision_model)
-            if pick:
-                ext = ".mp4" if pick["kind"] == "video" else ".jpg"
-                try:
-                    src = _download(pick["url"], workdir / f"src_{i:02d}{ext}")
-                    is_photo = pick["kind"] == "photo"
-                    credits.append(pick)
-                    got.append((src, is_photo))
-                    log.info("scene %d: %s %s [%s] ← %r", i + 1, pick["kind"], pick["id"],
-                             pick["tags"][:50], sc["visual_query"])
-                except Exception as e:  # noqa: BLE001
-                    log.warning("download failed: %s", e)
-                    src = None
-            if src is None and got:
-                # nothing relevant for this line → reuse an earlier on-topic shot (new section)
-                src, is_photo = got[i % len(got)]
-                offset = 0.0 if is_photo else 3.0
-                log.info("scene %d: reusing on-topic footage", i + 1)
+        if pick:
+            ext = ".mp4" if pick["kind"] == "video" else ".jpg"
+            try:
+                src = _download(pick["url"], workdir / f"src_{i:02d}{ext}")
+                is_photo = pick["kind"] == "photo"
+                credits.append(pick)
+                got.append((src, is_photo))
+                log.info("scene %d: %s %s [%s] ← %r", i + 1, pick["kind"], pick["id"],
+                         pick["tags"][:50], sc.get("visual_query"))
+            except Exception as e:  # noqa: BLE001
+                log.warning("download failed: %s", e)
+                src = None
+        if src is None and got:
+            src, is_photo = got[i % len(got)]
+            offset = 0.0 if is_photo else 3.0
+            log.info("scene %d: reusing on-topic footage", i + 1)
         out = workdir / f"scene_{i:02d}.mp4"
         scene_clip(out, d, w, h, fps, theme, src, cfg.render.crf, i, is_photo, offset)
         clips.append(out)

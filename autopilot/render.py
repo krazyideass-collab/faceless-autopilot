@@ -307,3 +307,79 @@ def render_long_mix(tracks: list[dict], minutes: int, title: str, subtitle: str,
     return {"tracklist": tracklist, "tracks_used": order[:len(tracklist)], "teaser": teaser,
             "thumbnail": thumb, "visual_credit": credit,
             "duration": round(duration(str(out_path)), 1)}
+
+
+# ───────────────────────── long-form deep dive (landscape) ─────────────────────────
+
+def render_long_video(script: dict, cfg, theme: dict, provider: str, voice_name: str,
+                      workdir: Path, out_path: Path, music_track: dict | None,
+                      stock: str | None, eleven_key: str | None = None,
+                      gemini_key: str | None = None, logo: Path | None = None) -> dict:
+    """Renders each chapter with the Shorts pipeline in 16:9, then joins them.
+    Returns chapter timestamps for the description and a thumbnail."""
+    from .config import Config, _merge
+
+    workdir.mkdir(parents=True, exist_ok=True)
+    chapters = script["chapters"]
+    segs, stamps, t, stock_all = [], [], 0.0, []
+    for i, ch in enumerate(chapters):
+        last = i == len(chapters) - 1
+        ccfg = Config(_merge(dict(cfg), {"render": {
+            "short_width": cfg.render.long_width, "short_height": cfg.render.long_height,
+            "max_short_seconds": 100000, "end_card": last, "preset": "medium"}}))
+        part = {"scenes": ch["scenes"], "topic": script["topic"],
+                "visual_topic": script.get("visual_topic", ""),
+                "hook_text": script.get("thumbnail_text") if i == 0 else ch["title"]}
+        seg = workdir / f"chapter_{i:02d}.mp4"
+        meta = render_short(part, ccfg, theme, provider, voice_name, workdir / f"ch{i:02d}", seg,
+                            music_track, stock, eleven_key, gemini_key, logo)
+        stamps.append((t, ch["title"]))
+        stock_all += meta["stock"]
+        t += meta["duration"]
+        segs.append(seg)
+        log.info("chapter %d/%d rendered (%.0fs)", i + 1, len(chapters), meta["duration"])
+    listfile = workdir / "chapters.txt"
+    listfile.write_text("".join(f"file '{p.name}'\n" for p in segs))
+    ffmpeg("-f", "concat", "-safe", "0", "-i", str(listfile), "-c", "copy",
+           "-movflags", "+faststart", str(out_path))
+
+    # thumbnail: clean footage from the cold open + big bold text (no captions)
+    w, h = cfg.render.long_width, cfg.render.long_height
+    thumb = out_path.with_name(out_path.stem + "_thumb.jpg")
+    src = next(iter(sorted((workdir / "ch00").glob("src_*"))), None) if (workdir / "ch00").exists() else None
+    text = (script.get("thumbnail_text") or script["title"]).upper()
+    size = int(h * 0.15)
+    hi = captions._ass_color(theme["primary"])
+    words = text.split()
+    half = (len(words) + 1) // 2
+    line = captions._esc(" ".join(words[:half])) + "\\N" + "{\\c" + hi + "&}" + captions._esc(" ".join(words[half:]))
+    (workdir / "thumb.ass").write_text(f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {w}
+PlayResY: {h}
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: T,{cfg.render.font},{size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,1,0,1,{size//9},{size//14},4,{int(w*0.05)},{int(w*0.05)},0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:10.00,T,,0,0,0,,{line}
+""", encoding="utf-8")
+    base = (f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},"
+            f"eq=contrast=1.15:saturation=1.3:brightness=-0.08,vignette=PI/4,ass={workdir / 'thumb.ass'}")
+    if src is not None and src.suffix == ".mp4":
+        ffmpeg("-ss", "2", "-i", str(src), "-frames:v", "1", "-vf", base, "-q:v", "2", str(thumb))
+    elif src is not None:
+        ffmpeg("-i", str(src), "-frames:v", "1", "-vf", base, "-q:v", "2", str(thumb))
+    else:
+        ffmpeg("-f", "lavfi", "-i", f"gradients=s={w}x{h}:c0={visuals._hex(theme['bg1'])}:"
+               f"c1={visuals._hex(theme['bg2'])}:d=1", "-frames:v", "1", "-vf", base, "-q:v", "2", str(thumb))
+
+    def stamp(s: float) -> str:
+        s = int(s)
+        return f"{s//3600}:{(s%3600)//60:02d}:{s%60:02d}" if s >= 3600 else f"{s//60}:{s%60:02d}"
+
+    return {"duration": round(duration(str(out_path)), 1), "thumbnail": thumb, "stock": stock_all,
+            "chapters": [f"{stamp(s)} {title}" for s, title in stamps]}

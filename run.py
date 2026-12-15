@@ -247,7 +247,49 @@ def make_mix(ctx: Ctx) -> None:
         log.error("mix failed: %s\n%s", e, traceback.format_exc())
 
 
-def cmd_daily(ctx: Ctx, force_mix: bool = False, shorts: int | None = None) -> None:
+def make_long(ctx: Ctx, todays_trends: list[dict]) -> None:
+    """Weekly 8-10 minute landscape deep dive: builds watch hours for the Partner Program."""
+    cfg, tr = ctx.cfg, ctx.tracker
+    n = tr.count("long")
+    theme = _rotate(cfg.visuals.themes, n + 2)
+    provider = "tone" if ctx.demo else resolve_provider(cfg, ctx.keys["ELEVENLABS_API_KEY"],
+                                                         ctx.keys["GEMINI_API_KEY"])
+    voices = {"elevenlabs": cfg.voice.elevenlabs_voice_ids,
+              "gemini": cfg.voice.gemini_voices}.get(provider) or cfg.voice.voices
+    voice_name = voices[0]
+    post_id = tr.new_post(kind="long", format="deep_dive", voice=voice_name, theme=theme["name"])
+    try:
+        script = writer.write_longform(cfg, ctx.llm(), todays_trends, tr.recent_topics())
+        tr.update(post_id, topic=script["topic"], title=script["title"], script_json=script)
+        log.info("long-form: %s (%d chapters)", script["title"], len(script["chapters"]))
+        bed = music.pick_bed(cfg, tr.recent_music(), script.get("music_mood", ""))
+        video = ctx.out / f"long_{post_id:04d}.mp4"
+        meta = render.render_long_video(script, cfg, theme, provider, voice_name,
+                                        ctx.out / f"_work_long_{post_id}", video, bed, ctx.stock(),
+                                        ctx.keys["ELEVENLABS_API_KEY"], ctx.keys["GEMINI_API_KEY"],
+                                        ctx.logo())
+        tr.update(post_id, duration=meta["duration"], video_file=str(video),
+                  music=bed["path"].name if bed else None, status="rendered")
+        credits = music.attribution_block([bed] if bed else [])
+        if meta["stock"]:
+            credits += "\nStock footage: " + ", ".join(sorted({c.get("source", "") for c in meta["stock"]}))
+        engage = "\n".join(cfg.channel.get("engagement_lines", []))
+        desc = "\n".join([script["description"].strip(), "", "Chapters:", *meta["chapters"], "",
+                          engage, "", cfg.channel.call_to_action,
+                          " ".join(cfg.channel.hashtags[:3]), credits]).strip()
+        (ctx.out / f"long_{post_id:04d}.json").write_text(json.dumps(
+            {"script": script, "description": desc}, ensure_ascii=False, indent=2, default=str))
+        _publish(ctx, post_id, video, script["title"], desc, script["tags"], None,
+                 cfg.publish.youtube_category_id, meta["thumbnail"],
+                 first_comment=script.get("pinned_comment"))
+        shutil.rmtree(ctx.out / f"_work_long_{post_id}", ignore_errors=True)
+    except Exception as e:  # noqa: BLE001
+        tr.update(post_id, status="failed", error=str(e)[:900])
+        log.error("long-form failed: %s\n%s", e, traceback.format_exc())
+
+
+def cmd_daily(ctx: Ctx, force_mix: bool = False, shorts: int | None = None,
+              force_long: bool = False) -> None:
     cfg = ctx.cfg
     todays = []
     if not ctx.demo:
@@ -264,6 +306,9 @@ def cmd_daily(ctx: Ctx, force_mix: bool = False, shorts: int | None = None) -> N
     count = cfg.schedule.shorts_per_day if shorts is None else shorts
     for slot in range(count):
         make_short(ctx, todays, slot)
+    lv = cfg.get("long_video") or {}
+    if force_long or (lv.get("enabled") and ctx.today.strftime("%a") in (lv.get("weekdays") or [])):
+        make_long(ctx, todays)
     mix_day = cfg.schedule.get("long_music_mix_weekday")
     if force_mix or (mix_day and ctx.today.strftime("%a") == mix_day):
         make_mix(ctx)
@@ -301,7 +346,7 @@ def cmd_dashboard(ctx: Ctx) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["daily", "demo", "mix", "stats", "dashboard"])
+    ap.add_argument("command", choices=["daily", "demo", "mix", "long", "stats", "dashboard"])
     ap.add_argument("--dry-run", action="store_true", help="render but do not post")
     ap.add_argument("--shorts", type=int, help="override shorts_per_day for this run")
     ap.add_argument("--platform", choices=["youtube", "instagram", "both"],
@@ -319,12 +364,14 @@ def main() -> int:
             cmd_daily(ctx, shorts=a.shorts)
         elif a.command == "mix":
             make_mix(ctx)
+        elif a.command == "long":
+            cmd_daily(ctx, shorts=0, force_long=True)
         elif a.command == "stats":
             cmd_stats(ctx)
     cmd_dashboard(ctx)
     failed = [p for p in ctx.tracker.posts(20) if p["status"] == "failed"
               and p["created_at"][:10] == datetime.now(ZoneInfo("UTC")).strftime("%Y-%m-%d")]
-    return 1 if failed and a.command in ("daily", "mix") else 0
+    return 1 if failed and a.command in ("daily", "mix", "long") else 0
 
 
 if __name__ == "__main__":

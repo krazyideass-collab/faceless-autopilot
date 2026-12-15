@@ -145,7 +145,7 @@ def call_gemini(api_key: str, model: str, system: str, prompt: str,
                                  "maxOutputTokens": max(max_tokens, 8192),
                                  "responseMimeType": "application/json"}}
     import time
-    for attempt in range(4):   # free tier: ride out 429 (rate) / 503 (busy) responses
+    for attempt in range(2):   # free tier: ride out short 429 (rate) / 503 (busy) bursts
         r = requests.post(f"{base}/models/{model}:generateContent", params={"key": api_key},
                           json=body, timeout=180)
         if r.status_code not in (429, 500, 503):
@@ -178,19 +178,31 @@ class LLM:
         elif want in ("auto", "gemini") and gemini_key:
             self.provider, self.key = "gemini", gemini_key
             self.model = cfg.llm.get("gemini_model", "gemini-flash-latest")
+            self.fallbacks = list(cfg.llm.get("gemini_fallback_models") or [])
         else:
             raise RuntimeError("No script-writing key: set GEMINI_API_KEY (free) or ANTHROPIC_API_KEY")
 
     def complete(self, system: str, prompt: str, max_tokens: int = 3000,
                  temperature: float = 0.9) -> str:
-        fn = call_anthropic if self.provider == "anthropic" else call_gemini
-        return fn(self.key, self.model, system, prompt, max_tokens, temperature)
+        if self.provider == "anthropic":
+            return call_anthropic(self.key, self.model, system, prompt, max_tokens, temperature)
+        # each Gemini model has its own free-tier quota: fall through them on quota errors
+        last = None
+        for m in [self.model] + [x for x in self.fallbacks if x != self.model]:
+            try:
+                return call_gemini(self.key, m, system, prompt, max_tokens, temperature)
+            except RuntimeError as e:
+                last = e
+                if " 429" not in str(e) and " 503" not in str(e):
+                    raise
+                log.warning("Gemini %s busy/out of quota — trying next model", m)
+        raise last
 
 
 def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
                  recent_topics: list[str]) -> dict:
     ch = cfg.channel
-    seconds = int(cfg.render.get("target_short_seconds", 50))
+    seconds = int(fmt.get("seconds") or cfg.render.get("target_short_seconds", 50))
     trend_lines = "\n".join(
         f"- {t['title']} ({t['source']}, {t.get('traffic','')}) — {'; '.join(c for c in t.get('context', []) if c)[:160]}"
         for t in trends[:30]) or "- (no trend data today)"
@@ -315,3 +327,75 @@ def mix_meta(cfg, llm: "LLM | None", minutes: int, recent: list[str]) -> dict:
     fb["description"] = "A calm, hand-picked mix for focus, study and relaxing."
     fb["tags"] = ["lofi", "study music", "chill beats", "focus music", "relaxing music"]
     return fb
+
+
+LONG_PROMPT = """CHANNEL: {name}
+NICHE: {niche}
+AUDIENCE: {audience}
+LANGUAGE: {language_rule}
+
+Write a {minutes}-minute YouTube deep-dive video (landscape, watched on phones AND TVs),
+{min_words}-{max_words} spoken words in total, on ONE irresistible topic in the niche.
+Trends you may use if one leads to a great evergreen story: {trends}
+Avoid these recent topics: {recent}
+NEVER cover: {avoid}
+
+Structure for maximum average view duration:
+- Cold open (chapter 1, ~30 seconds): the most intriguing moment of the story first, then a
+  promise of what the viewer will understand by the end. No greetings, no "in this video".
+- 5-6 more chapters, each 70-110 seconds, each with its own mini-hook, escalation and a
+  cliffhanger line that pulls into the next chapter. Open loops early, close them late.
+- One mid-video engagement line asking viewers to comment a specific answer.
+- Final chapter: the biggest payoff, then a one-line teaser for a related topic and an
+  invitation to subscribe for more stories, in the storyteller's own words.
+Same voice as our Shorts: witty, vivid, specific, conversational, accurate. Every fact must be
+something you are highly confident is true.
+
+Each chapter is split into 5-9 scenes of 1-3 sentences. visual_query = 1-3 plain English words
+naming what is literally on screen (concrete nouns a stock library would tag, always on this
+video's subject); alt_query = a different 1-2 word concrete noun.
+
+Return JSON only:
+{{
+  "topic": "short topic label",
+  "visual_topic": "1-2 word main subject",
+  "title": "max 70 characters: searchable (names the subject) + curiosity",
+  "thumbnail_text": "max 4 punchy words for the thumbnail",
+  "description": "3-4 sentence SEO description",
+  "tags": ["10-15 lowercase tags"],
+  "pinned_comment": "a question that sparks debate",
+  "music_mood": "one of: upbeat, curious, epic, calm, mysterious, playful",
+  "chapters": [{{"title": "2-5 word chapter title", "scenes": [{{"narration": "...", "visual_query": "...", "alt_query": "..."}}]}}]
+}}"""
+
+
+def write_longform(cfg, llm: "LLM", trends: list[dict], recent_topics: list[str]) -> dict:
+    ch = cfg.channel
+    minutes = int(cfg.get("long_video", {}).get("minutes", 9))
+    prompt = LONG_PROMPT.format(
+        name=ch.name, niche=ch.niche.strip(), audience=ch.audience,
+        language_rule=ch.get("language_rule") or LANG_RULES.get(ch.language, LANG_RULES["en"]),
+        minutes=minutes, min_words=int(minutes * 60 * 2.2), max_words=int(minutes * 60 * 2.5),
+        trends="; ".join(t["title"] for t in trends[:15]) or "none",
+        recent="; ".join(recent_topics[:30]) or "none",
+        avoid="; ".join(cfg.safety.avoid_topics))
+    last = None
+    for attempt in range(3):
+        try:
+            data = _extract_json(llm.complete(SYSTEM, prompt, 16000, 0.85))
+            chapters = [c for c in data.get("chapters", []) if c.get("scenes")]
+            if len(chapters) < 4:
+                raise ValueError("too few chapters")
+            for c in chapters:
+                c["scenes"] = [sc for sc in c["scenes"] if sc.get("narration", "").strip()]
+                for sc in c["scenes"]:
+                    sc["visual_query"] = (sc.get("visual_query") or data.get("visual_topic", "")).strip()[:60]
+            data["chapters"] = chapters
+            data["title"] = data["title"].strip()[:100]
+            data["tags"] = [t.strip("#").strip() for t in data.get("tags", [])][:20]
+            data.setdefault("music_mood", "curious")
+            return data
+        except Exception as e:  # noqa: BLE001
+            last = e
+            log.warning("long-form writer attempt %d failed: %s", attempt + 1, e)
+    raise RuntimeError(f"Long-form script failed: {last}")

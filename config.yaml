@@ -60,6 +60,8 @@ llm:
   provider: "auto"                        # auto | anthropic | gemini
   model: "claude-sonnet-5-5"              # used when provider is Anthropic
   gemini_model: "gemini-flash-latest"     # auto-falls back to the newest Flash model if retired
+  # each model has its own free daily quota; used in order when the previous one is exhausted
+  gemini_fallback_models: ["gemini-flash-lite-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite"]
   max_tokens: 3000
   temperature: 0.9
   polish_pass: true                       # 2nd pass: an "editor" tightens hook, pacing and visuals
@@ -135,7 +137,18 @@ platforms:
     trend_sources: ["google_trends", "youtube_popular"]
     publish: { youtube: true, instagram: false }
     schedule: { shorts_per_day: 1, long_music_mix_weekday: "Sun" }
-    render: { target_short_seconds: 50, max_short_seconds: 59 }
+    # Shorts: 45-58s for story/explainer content (data: 50-60s Shorts earn the most views),
+    # kept under 60s so loops stay tight; quick formats run ~35-40s for variety.
+    render: { target_short_seconds: 52, max_short_seconds: 59 }
+    formats:
+      - { id: facts_list,   seconds: 40, brief: "3-4 surprising, verifiable facts about one subject, building to the most surprising one." }
+      - { id: myth_vs_fact, seconds: 38, brief: "Open with a common myth, debunk it clearly, explain what is actually true and why." }
+      - { id: how_it_works, seconds: 55, brief: "Explain how something works in simple steps with a vivid analogy." }
+      - { id: what_if,      seconds: 55, brief: "A science-grounded 'what if...' scenario, clearly framed as a thought experiment." }
+      - { id: mini_story,   seconds: 58, brief: "A true, little-known historical or science story told with a hook, a twist and a payoff." }
+    # Weekly long-form deep dive (16:9). Long-form watch hours are what unlock YouTube ad revenue
+    # (Shorts-feed views don't count toward the watch-hour route).
+    long_video: { enabled: true, minutes: 9, weekdays: ["Wed"] }
     platform_brief: >
       YouTube Shorts. Viewers arrive from the Shorts feed AND from search, so the title must be
       searchable (contain the subject's name) as well as intriguing. 45-55 seconds, a story arc

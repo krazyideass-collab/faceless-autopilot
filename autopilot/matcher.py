@@ -229,3 +229,117 @@ def choose(scene: dict, topic: str, visual_topic: str, source: str, min_secs: fl
     if pick:
         used.add(pick["id"])
     return pick
+
+
+# ───────────── batched mode: ONE AI call per video instead of one per scene ─────────────
+
+def shortlist(scene: dict, topic: str, visual_topic: str, source: str, min_secs: float,
+              used: set, orientation: str = "portrait") -> list[dict]:
+    q1 = scene.get("visual_query") or visual_topic
+    q2 = scene.get("alt_query") or ""
+    q3 = visual_topic or topic
+    must = _words(q1) | _words(q2)
+    nice = _words(q3) | _words(topic)
+    pool, seen = [], set()
+    for q, kinds in ((q1, ("video", "photo")), (q2, ("video",)), (q3, ("video", "photo"))):
+        if not q:
+            continue
+        for kind in kinds:
+            for c in search(q, source, kind, orientation):
+                if c["id"] in used or c["id"] in seen:
+                    continue
+                seen.add(c["id"])
+                c["score"] = _score(c, must, nice, min_secs)
+                pool.append(c)
+    rel = sorted([c for c in pool if c["scene_hit"]], key=lambda c: -c["score"])
+    if not rel:
+        rel = sorted([c for c in pool if c["topic_hit"]], key=lambda c: -c["score"])
+    return rel[:4]
+
+
+def ai_pick_all(scenes: list[dict], topic: str, lists: list[list[dict]], gemini_key: str,
+                models: list[str]) -> list[int | None] | None:
+    """One Gemini vision request that picks the best shot for every scene."""
+    parts = [{"text": (
+        "You are the picture editor for a short educational video.\n"
+        f"VIDEO TOPIC: {topic}\n"
+        "For each numbered scene below you get the narration line and up to 4 candidate stock "
+        "shots (A, B, C, D). For every scene choose the shot a viewer would instantly connect with "
+        "that exact line (literal subject first, then a strong visual metaphor). Answer -1 for a "
+        "scene if no shot fits; reject off-topic, generic or text-covered shots.\n"
+        "Reply with JSON only: {\"picks\": [\"A\" | \"B\" | \"C\" | \"D\" | -1, ...]} "
+        "with exactly one entry per scene, in order.")}]
+    letters = "ABCD"
+    index_map = []
+    for i, (sc, cands) in enumerate(zip(scenes, lists)):
+        parts.append({"text": f"\nSCENE {i + 1}: \"{sc.get('narration', '')}\""})
+        shown = []
+        for c in cands:
+            b64 = _thumb_b64(c["thumb"]) if c.get("thumb") else None
+            if not b64:
+                continue
+            parts.append({"text": f"Shot {letters[len(shown)]}:"})
+            parts.append({"inline_data": {"mime_type": "image/jpeg", "data": b64}})
+            shown.append(lists[i].index(c))
+        index_map.append(shown)
+    base = "https://generativelanguage.googleapis.com/v1beta"
+    body = {"contents": [{"role": "user", "parts": parts}],
+            "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json",
+                                 "maxOutputTokens": 2048}}
+    last = None
+    for attempt, m in enumerate(models * 2):
+        try:
+            r = requests.post(f"{base}/models/{m}:generateContent", params={"key": gemini_key},
+                              json=body, timeout=120)
+            if r.status_code in (429, 500, 503, 404):
+                last = r.status_code
+                time.sleep(10 if r.status_code != 404 else 0)
+                continue
+            r.raise_for_status()
+            txt = "".join(p.get("text", "") for p in
+                          (r.json().get("candidates") or [{}])[0].get("content", {}).get("parts", []))
+            picks = json.loads(txt[txt.find("{"): txt.rfind("}") + 1]).get("picks", [])
+            out = []
+            for i, shown in enumerate(index_map):
+                p = picks[i] if i < len(picks) else None
+                if isinstance(p, str) and p.strip().upper()[:1] in letters:
+                    k = letters.index(p.strip().upper()[:1])
+                    out.append(shown[k] if k < len(shown) else None)
+                elif p in (-1, "-1"):
+                    out.append(-1)
+                else:
+                    out.append(None)
+            return out
+        except Exception as e:  # noqa: BLE001
+            last = str(e)[:100]
+    log.warning("AI picture editor unavailable (%s) — using tag matching", last)
+    return None
+
+
+def choose_all(scenes: list[dict], topic: str, visual_topic: str, source: str,
+               lengths: list[float], gemini_key: str | None, models: list[str],
+               orientation: str = "portrait") -> list[dict | None]:
+    used: set = set()
+    lists = []
+    for sc, d in zip(scenes, lengths):
+        sl = shortlist(sc, topic, visual_topic, source, d, used, orientation)
+        lists.append(sl)
+        if sl:
+            used.add(sl[0]["id"])  # keep later scenes from all grabbing the same top hit
+    ai = ai_pick_all(scenes, topic, lists, gemini_key, models) if gemini_key and any(lists) else None
+    picks, taken = [], set()
+    for i, sl in enumerate(lists):
+        choice = None
+        if ai is not None and ai[i] is not None:
+            if ai[i] >= 0:
+                choice = sl[ai[i]]
+            else:
+                choice = next((c for c in sl if c["scene_hit"] and c["score"] >= 6), None)
+        elif sl:
+            choice = sl[0]
+        if choice and choice["id"] in taken:
+            choice = next((c for c in sl if c["id"] not in taken), None)
+        if choice:
+            taken.add(choice["id"])
+        picks.append(choice)
+    return picks
