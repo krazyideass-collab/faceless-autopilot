@@ -1,5 +1,7 @@
 # Faceless Autopilot: YouTube Shorts + Instagram Reels, every day, hands-free
 
+> **Also in this repo:** a second YouTube channel for US/UK viewers, a Telegram deals channel, Pinterest affiliate pins, X posts, a weekly AI newsletter and AI stock images, all on autopilot. Setup: [SETUP-VENTURES.md](SETUP-VENTURES.md).
+
 Each day this program:
 
 1. **Finds what's trending** in your region from Google Trends and YouTube's Most Popular chart.

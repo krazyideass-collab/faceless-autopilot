@@ -1,0 +1,76 @@
+# ─────────────────────────────────────────────────────────────
+#  Faceless ventures: settings for the Telegram deals bot, Pinterest pins, X posts,
+#  the weekly newsletter and AI stock images. Secrets go in GitHub Secrets, never here.
+#  Setup steps: SETUP-VENTURES.md
+# ─────────────────────────────────────────────────────────────
+
+# When things run (IST hours). GitHub runs the scheduler every 2 hours; each task runs once
+# per listed slot, even if GitHub's timer is late. The deals bot checks on every run.
+schedule:
+  pinterest:  { hours_ist: [6, 10, 20] }   # ≈ US evening / UK lunch / US morning
+  x:          { hours_ist: [7, 18, 22] }   # ≈ US evening / UK evening / US lunch
+  newsletter: { hours_ist: [9], days: ["Fri"] }
+  stock:      { hours_ist: [11], days: ["Mon", "Thu"] }
+  report:     { hours_ist: [10], days: ["Sun"] }
+
+telegram_deals:                       # India, earns in ₹ (Amazon.in + Flipkart)
+  enabled: true
+  niche: "gadgets, home and kitchen deals for Indian shoppers"
+  niche_keywords: []                  # e.g. ["earbuds", "watch", "kitchen"] — empty = all deals
+  block_keywords: ["condom", "lingerie", "tobacco", "liquor", "gun"]
+  max_posts_per_run: 3
+  max_posts_per_day: 24
+  quiet_hours_ist: [0, 7]             # nothing posted 00:00–06:59 IST
+  rss_feeds: []                       # optional deal feeds whose items link to Amazon.in/Flipkart
+  ai_picks:                           # when no fresh store deals: AI "smart pick" → live Amazon search
+    enabled: true
+    per_day: 6
+  disclosure: "Affiliate link: we may earn a commission at no extra cost to you."
+
+pinterest:                            # US audience, earns in $ (Amazon.com Associates)
+  enabled: true
+  amazon_domain: "www.amazon.com"
+  brand: "@cozyfinds"                 # small footer text on every pin: change to your handle
+  max_pins_per_day: 5
+  accents: ["#FFD23F", "#FFB4A2", "#B9FBC0", "#A0C4FF"]
+  season_hint: "use the current season and the next US holiday or shopping event"
+  boards:                             # created automatically on your Pinterest account
+    - { name: "Cozy Home Decor Ideas", description: "Affordable cozy home, bedroom and living room finds." }
+    - { name: "Kitchen Gadgets Worth Buying", description: "Clever kitchen tools and organizers that actually help." }
+    - { name: "Desk Setup & Work From Home", description: "Desk setups, WFH gear and productivity finds." }
+    - { name: "Gift Ideas For Everyone", description: "Thoughtful gift ideas for every budget and person." }
+    - { name: "Small Space Organization", description: "Storage and organization ideas for small apartments." }
+
+x:                                    # global audience; revenue sharing needs X Premium
+  enabled: true
+  niche: "practical AI tools and tech tips that save time, explained simply"
+  audience: "global English-speaking professionals, creators and students"
+  formats: ["one concrete tip", "mini how-to in 3-4 short lines", "surprising tech fact with a takeaway",
+            "tool recommendation with a specific use case", "question that sparks replies"]
+  max_chars: 270
+  max_posts_per_day: 4
+
+newsletter:                           # global; earns from sponsors / the platform's ad network
+  enabled: true
+  name: "The 5-Minute AI Brief"
+  tagline: "The week's most useful AI news and tools, in five minutes."
+  audience: "busy professionals and small business owners worldwide"
+  stories: 6
+  days: 7
+  feeds:
+    - "https://techcrunch.com/category/artificial-intelligence/feed/"
+    - "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+    - "https://hnrss.org/frontpage?points=250"
+    - "https://huggingface.co/blog/feed.xml"
+    - "https://feeds.arstechnica.com/arstechnica/technology-lab"
+
+stock_images:                         # global; Adobe Stock pays in $. OFF: Gemini image API is billed.
+  enabled: false
+  images_per_batch: 8
+  models: ["gemini-2.5-flash-image"]
+  themes: >
+    Indian small business owners and offices (fictional people), Indian festivals (Diwali, Holi, Eid,
+    Pongal, Onam) backgrounds with copy space, Indian food flat lays, modern Indian homes and families,
+    rural India agriculture and technology, Indian students and online learning, UPI and digital
+    payments lifestyle, monsoon and travel scenes, abstract business backgrounds with copy space
+  season_hint: "infer the festivals and seasons 1-3 months ahead"

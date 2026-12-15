@@ -1,0 +1,135 @@
+# ─────────────────────────────────────────────────────────────
+#  Faceless Autopilot — SECOND channel (US/UK/AU audience, higher ad rates)
+#  Same code as config.yaml; selected with AUTOPILOT_CONFIG=config_us.yaml
+#  Edit this file to change niche, language, schedule and style.
+#  Secrets (API keys, tokens) go in environment variables / GitHub Secrets,
+#  never in this file. See .env.example.
+# ─────────────────────────────────────────────────────────────
+
+channel:
+  name: "How Tech Works"                  # CHANGE to your second channel's name
+  niche: >
+    Fast, surprising explainers on how technology, gadgets, the internet, AI and
+    everyday engineering actually work, plus clever tech tips. Smart, upbeat, family-friendly.
+  audience: "US, UK, Canadian and Australian viewers aged 18-44"
+  language: "en"
+  region: "US"                            # trend region (ISO country code)
+  timezone: "America/New_York"
+  hashtags: ["#tech", "#shorts", "#howitworks", "#technology", "#techtips"]
+  call_to_action: "Follow for a new tech explainer every day."
+  topic_ideas: >-
+    how everyday tech really works, hidden features in phones and apps, internet infrastructure,
+    AI explained simply, engineering marvels, the strange origins of gadgets, space tech, smart tips
+  comparison_example: "\"that's like stacking 40 Statues of Liberty\""
+  language_rule: "Simple, clear American English for a US/UK/Canada/Australia audience."
+  engagement_lines:                       # added to every YouTube description and Instagram caption
+    - "👍 Like if this surprised you"
+    - "🔁 Share it with someone who needs to see this"
+    - "💬 Comment your answer below"
+
+schedule:
+  shorts_per_day: 1                       # 1-3 recommended; more = higher "mass-produced" risk
+  long_music_mix_weekday: null            # music mixes stay on the main channel
+  long_music_mix_minutes: 60
+
+# Formats rotate so videos don't look template-identical
+# (YouTube's "inauthentic content" policy targets near-identical, mass-produced uploads).
+formats:
+  - id: facts_list
+    brief: "3-5 surprising, verifiable facts about the topic, building to the most surprising one."
+  - id: myth_vs_fact
+    brief: "Open with a common myth, debunk it clearly, explain what is actually true and why."
+  - id: how_it_works
+    brief: "Explain how something works in simple steps with a vivid analogy."
+  - id: what_if
+    brief: "A science-grounded 'what if...' scenario, clearly framed as a thought experiment."
+  - id: mini_story
+    brief: "A true, little-known historical or science story told with a hook, a twist and a payoff."
+
+safety:
+  # Topics the writer must refuse/skip. Also keeps you clear of YouTube's
+  # "AI voice on sensitive topics" monetisation category.
+  avoid_topics:
+    - medical or health advice
+    - personal finance, investing, trading or crypto tips
+    - legal advice
+    - politics, elections, religion or communal issues
+    - tragedies, crimes, accidents, deaths, disasters (breaking news)
+    - real people's private lives or rumours
+    - anything sexual, violent or distressing
+    - content aimed at children
+  made_for_kids: false
+  disclose_synthetic_media: true          # sets YouTube's containsSyntheticMedia flag
+
+llm:
+  # "auto" = Claude if ANTHROPIC_API_KEY is set, otherwise Google Gemini (free tier) via GEMINI_API_KEY
+  provider: "auto"                        # auto | anthropic | gemini
+  model: "claude-sonnet-5-5"              # used when provider is Anthropic
+  gemini_model: "gemini-flash-latest"     # auto-falls back to the newest Flash model if retired
+  max_tokens: 3000
+  temperature: 0.9
+  polish_pass: true                       # 2nd pass: an "editor" tightens hook, pacing and visuals
+
+voice:
+  # "auto" picks the most human voice available:
+  #   ElevenLabs (ELEVENLABS_API_KEY + voice ids) → Gemini TTS (GEMINI_API_KEY, free tier) → Edge (free)
+  provider: "auto"                        # auto | elevenlabs | gemini | edge | tone (offline test)
+  # Gemini: one natural take of the whole script, directed like a voice actor.
+  # One signature narrator sounds like a real host; preview voices free at aistudio.google.com
+  # (Puck = upbeat, Charon = informative, Fenrir = excitable, Sadaltager = knowledgeable, Achird = friendly)
+  gemini_voices: ["Charon"]               # different narrator from the India channel
+  gemini_models: ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts", "gemini-3.8-flash-tts"]
+  gemini_style: >
+    You are a charismatic storyteller hosting a hit YouTube Shorts channel. Talk to ONE friend,
+    not an audience. Warm, curious and genuinely amazed; conversational, never announcer-like.
+    Vary your pace: lean in and slow down before a reveal, speed up through the build-up,
+    land surprising facts with a tiny pause and a smile in your voice. Natural breaths,
+    real emphasis on key words, light humour where it fits. Neutral international English
+    with a friendly American feel. Pause briefly between paragraphs.
+  # Rotated per video for variety. Edge voices: en-IN-NeerjaNeural, en-IN-PrashantNeural,
+  # en-US-AriaNeural, en-GB-RyanNeural, hi-IN-SwaraNeural, hi-IN-MadhurNeural
+  voices: ["en-US-AriaNeural", "en-US-GuyNeural", "en-GB-RyanNeural", "en-US-JennyNeural"]
+  rate: "+8%"
+  elevenlabs_voice_ids: []                # e.g. ["voiceId1", "voiceId2"] from elevenlabs.io → Voices
+  elevenlabs_model: "eleven_multilingual_v2"
+
+visuals:
+  provider: "auto"                        # Pexels or Pixabay, whichever key is set — falls back to animated backgrounds
+  min_clip_seconds: 2.5
+  # Colour themes rotate per video (caption highlight colours, background fallback)
+  themes:
+    - { name: "sunset", primary: "#FFD23F", accent: "#FF6B35", bg1: "#1B1B3A", bg2: "#693668" }
+    - { name: "ocean",  primary: "#7CFFCB", accent: "#00B4D8", bg1: "#03045E", bg2: "#0077B6" }
+    - { name: "neon",   primary: "#F72585", accent: "#4CC9F0", bg1: "#10002B", bg2: "#3C096C" }
+    - { name: "forest", primary: "#F4F1DE", accent: "#81B29A", bg1: "#1B4332", bg2: "#2D6A4F" }
+
+music:
+  library_dir: "assets/music"             # put licensed tracks here (see assets/music/README.md)
+  credits_file: "assets/music/credits.csv"
+  shorts_music_volume: 0.12               # background level under voice
+  long_mix_genres_hint: "lofi study / chill / ambient"
+
+render:
+  short_width: 1080
+  short_height: 1920
+  long_width: 1920
+  long_height: 1080
+  fps: 30
+  crf: 18                                 # lower = sharper (17-20 is visually lossless territory)
+  preset: "slow"
+  font: "DejaVu Sans"                     # any installed font; GitHub runner installs Noto + DejaVu
+  target_short_seconds: 50                # what the writer aims for (best retention band)
+  max_short_seconds: 59                   # voice is gently sped up (max 1.12x) if it runs longer
+  end_card: true                          # animated LIKE / SHARE / COMMENT prompt in the last seconds
+
+publish:
+  youtube: true
+  instagram: false                        # set true + add IG2_* secrets for a second Instagram
+  youtube_privacy: "public"               # public | unlisted | private
+  youtube_category_id: "28"               # 28 = Science & Tech
+  instagram_share_to_feed: true
+  graph_api_version: "v25.0"
+
+paths:
+  output_dir: "output/us"
+  data_dir: "data/us"

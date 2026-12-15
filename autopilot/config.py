@@ -34,7 +34,8 @@ class Config(dict):
 
 def load_config(path: str | Path | None = None) -> Config:
     _load_dotenv(ROOT / ".env")
-    path = Path(path) if path else ROOT / "config.yaml"
+    # AUTOPILOT_CONFIG lets a second channel run from the same code (e.g. config_us.yaml)
+    path = Path(path) if path else ROOT / os.environ.get("AUTOPILOT_CONFIG", "config.yaml")
     with open(path, encoding="utf-8") as f:
         cfg = Config(yaml.safe_load(f))
     for key in ("output_dir", "data_dir"):

@@ -28,8 +28,7 @@ FORMAT FOR THIS VIDEO: {format_id} — {format_brief}
 
 TODAY'S TRENDS ({region}). Use one ONLY if it leads to a jaw-dropping, evergreen story that fits
 the niche; otherwise ignore them and pick the most irresistible topic you can find in the niche
-(weird science, hidden history, space, the human body, animals, engineering marvels, India's
-untold stories, everyday things with crazy origins):
+({topic_ideas}):
 {trends}
 
 DO NOT repeat or closely resemble these recent topics:
@@ -45,8 +44,7 @@ Write a {seconds}-second vertical short — {min_words}-{max_words} spoken words
 2. STAKES (next 1-2 sentences). Why this matters to "you" personally or why it seems impossible.
 3. ESCALATION (3-4 beats). Each beat reveals something more surprising than the last and ends
    with a pull-forward line ("But that's not the strangest part." / "And then it got worse.").
-   Use one vivid comparison that makes a number tangible (e.g. "that's like stacking 40
-   Qutub Minars"). Light, smart humour at least once.
+   Use one vivid comparison that makes a number tangible (e.g. {comparison_example}). Light, smart humour at least once.
 4. RE-HOOK around 60-70% through: a twist or question that resets attention.
 5. PAYOFF. The single most satisfying reveal, which fully answers the hook. Never end flat.
 6. ENGAGEMENT LINE (right after the payoff, max 16 words). One natural, topic-specific question
@@ -192,13 +190,17 @@ def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
         for t in trends[:30]) or "- (no trend data today)"
     prompt = PROMPT.format(
         name=ch.name, niche=ch.niche.strip(), audience=ch.audience,
-        language_rule=LANG_RULES.get(ch.language, LANG_RULES["en"]),
+        language_rule=ch.get("language_rule") or LANG_RULES.get(ch.language, LANG_RULES["en"]),
         format_id=fmt["id"], format_brief=fmt["brief"], region=ch.region,
         trends=trend_lines,
         recent="\n".join(f"- {t}" for t in recent_topics[:40]) or "- (none yet)",
         avoid="; ".join(cfg.safety.avoid_topics),
         min_words=int(seconds * 2.2), max_words=int(seconds * 2.5), seconds=seconds,
         min_scenes=6, max_scenes=9,
+        topic_ideas=ch.get("topic_ideas") or (
+            "weird science, hidden history, space, the human body, animals, engineering marvels, "
+            "India's untold stories, everyday things with crazy origins"),
+        comparison_example=ch.get("comparison_example") or "\"that's like stacking 40\n   Qutub Minars\"",
     )
     last_err = None
     for attempt in range(3):
