@@ -146,8 +146,13 @@ def call_gemini(api_key: str, model: str, system: str, prompt: str,
                                  "responseMimeType": "application/json"}}
     import time
     for attempt in range(2):   # free tier: ride out short 429 (rate) / 503 (busy) bursts
-        r = requests.post(f"{base}/models/{model}:generateContent", params={"key": api_key},
-                          json=body, timeout=180)
+        try:
+            r = requests.post(f"{base}/models/{model}:generateContent", params={"key": api_key},
+                              json=body, timeout=110)
+        except requests.exceptions.Timeout:
+            if attempt == 1:
+                raise RuntimeError("Gemini API 503: timed out")
+            continue
         if r.status_code not in (429, 500, 503):
             break
         time.sleep(20 * (attempt + 1))
