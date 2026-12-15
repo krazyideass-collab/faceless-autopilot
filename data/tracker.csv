@@ -1,5 +1,9 @@
-id,created_at,kind,format,topic,title,status,duration_s,yt_url,yt_views,yt_likes,ig_url,ig_views,ig_likes,error
-4,2026-12-15T03:42:05+00:00,short,what_if,What if Earth Spun in Reverse,What If Earth Spun Backwards?,rendered (dry run),58.57,,,,,,,
-3,2026-12-15T03:00:48+00:00,short,how_it_works,How Noise-Cancelling Headphones Work,Why Your Headphones Blast Sound to Make Silence,rendered (dry run),59.0,,,,,,,
-2,2026-12-15T02:47:55+00:00,short,myth_vs_fact,Zero Gravity Myth in Space,Why Floating in Space Is Actually an Endless Fall,rendered (dry run),64.37,,,,,,,
-1,2026-12-15T02:26:05+00:00,short,facts_list,The Strange Geology of Coal,Why Earth Will Never Make Coal Again,rendered (dry run),53.17,,,,,,,
+id,created_at,platform,kind,format,topic,title,status,duration_s,yt_url,yt_views,yt_likes,ig_url,ig_views,ig_likes,error
+5,2026-12-15T04:01:09+00:00,instagram,short,quick_hits,,,failed,,,,,,,,"Script generation failed: Gemini API 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, li"
+4,2026-12-15T03:42:05+00:00,,short,what_if,What if Earth Spun in Reverse,What If Earth Spun Backwards?,rendered (dry run),58.57,,,,,,,
+3,2026-12-15T03:00:48+00:00,,short,how_it_works,How Noise-Cancelling Headphones Work,Why Your Headphones Blast Sound to Make Silence,rendered (dry run),59.0,,,,,,,
+2,2026-12-15T02:47:55+00:00,,short,myth_vs_fact,Zero Gravity Myth in Space,Why Floating in Space Is Actually an Endless Fall,rendered (dry run),64.37,,,,,,,
+1,2026-12-15T02:26:05+00:00,,short,facts_list,The Strange Geology of Coal,Why Earth Will Never Make Coal Again,rendered (dry run),53.17,,,,,,,
