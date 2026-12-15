@@ -1,4 +1,5 @@
 id,created_at,platform,kind,format,topic,title,status,duration_s,yt_url,yt_views,yt_likes,ig_url,ig_views,ig_likes,error
+7,2026-12-15T08:50:34+00:00,instagram,short,you_vs,You vs. A Blue Whale,You vs. A Blue Whale: The Throat Paradox,failed,38.83,,,,,,,Instagram: Instagram credentials not set
 6,2026-12-15T06:02:13+00:00,youtube,short,facts_list,Voyager 1 Distance and Speed,Voyager 1: Earth's Farthest Human-Made Object,rendered (dry run),70.03,,,,,,,
 5,2026-12-15T04:01:09+00:00,instagram,short,quick_hits,,,failed,,,,,,,,"Script generation failed: Gemini API 429: {
   ""error"": {
