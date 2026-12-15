@@ -229,7 +229,7 @@ def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
             script["format"] = fmt["id"]
             if cfg.llm.get("polish_pass", True):
                 script = polish(cfg, llm, script)
-            return script
+            return enforce_length(llm, script, int(seconds * 2.5))
         except Exception as e:  # noqa: BLE001
             last_err = e
             log.warning("writer attempt %d failed: %s", attempt + 1, e)
@@ -251,6 +251,37 @@ Keep the same JSON schema and a similar length. Return only the rewritten JSON.
 
 SCRIPT:
 {script}"""
+
+
+def _words(script: dict) -> int:
+    return sum(len(sc["narration"].split()) for sc in script["scenes"])
+
+
+def enforce_length(llm: "LLM", script: dict, max_words: int) -> dict:
+    """Scripts that run long get tightened (keeps hook, payoff, engagement and loop lines)."""
+    n = _words(script)
+    if n <= max_words * 1.1:
+        return script
+    log.info("script is %d words (limit %d) — tightening", n, max_words)
+    try:
+        raw = llm.complete(SYSTEM, (
+            f"This short-video script is {n} words; it must be at most {max_words} words. "
+            "Cut words, not ideas: keep the hook, the escalation beats, the payoff, the "
+            "engagement line and the final loop line; merge or drop the weakest middle beat if "
+            "needed. Keep the same JSON schema. Return only JSON.\n\n"
+            + json.dumps(script, ensure_ascii=False)), 4000, 0.4)
+        shorter = _validate(_extract_json(raw))
+        shorter["format"] = script["format"]
+        if _words(shorter) < n:
+            return shorter
+    except Exception as e:  # noqa: BLE001
+        log.warning("tightening failed (%s) — trimming the weakest middle scene", e)
+    # deterministic fallback: drop middle scenes (never the first two or last two)
+    sc = list(script["scenes"])
+    while sum(len(x["narration"].split()) for x in sc) > max_words * 1.1 and len(sc) > 5:
+        sc.pop(len(sc) // 2)
+    script["scenes"] = sc
+    return script
 
 
 def polish(cfg, llm: "LLM", script: dict) -> dict:
