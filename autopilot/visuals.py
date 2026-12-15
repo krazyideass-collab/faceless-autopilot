@@ -135,52 +135,67 @@ def _hex(c: str) -> str:
 
 
 def scene_clip(out: Path, secs: float, w: int, h: int, fps: int, theme: dict,
-               source: Path | None, crf: int = 18, idx: int = 0) -> None:
+               source: Path | None, crf: int = 18, idx: int = 0, is_photo: bool = False,
+               offset: float = 0.0) -> None:
     """Render one silent, graded scene clip (normalised for xfade)."""
     common = ["-t", f"{secs:.3f}", "-r", str(fps), "-an", "-c:v", "libx264",
               "-preset", "fast", "-crf", str(max(14, crf - 3)), "-pix_fmt", "yuv420p"]
-    # alternate between slow push-in and slow drift so motion never feels static
-    if idx % 2 == 0:
+    # photos always get a slow push-in (Ken Burns); videos alternate push-in and drift
+    if idx % 2 == 0 and not is_photo:
         motion = (f"scale={int(w*1.12)}:{int(h*1.12)}:force_original_aspect_ratio=increase,"
                   f"crop={w}:{h}:x='(iw-{w})/2+(iw-{w})/2*sin(t/4)':y='(ih-{h})/2',")
     else:
-        motion = (f"scale={int(w*1.12)}:{int(h*1.12)}:force_original_aspect_ratio=increase,"
+        zoom = 1.18 if is_photo else 1.12
+        motion = (f"scale={int(w*zoom)}:{int(h*zoom)}:force_original_aspect_ratio=increase,"
                   f"crop='{w}+(iw-{w})*(1-min(t/{secs:.2f},1))':'{h}+(ih-{h})*(1-min(t/{secs:.2f},1))'"
                   f":'(iw-ow)/2':'(ih-oh)/2',scale={w}:{h},")
     grade = ("setsar=1,eq=contrast=1.06:brightness=-0.04:saturation=1.15,"
              "unsharp=5:5:0.6:5:5:0.0,vignette=PI/5")
-    if source is not None:
-        ffmpeg("-stream_loop", "-1", "-i", str(source), "-vf", motion + grade, *common, str(out))
+    if source is not None and is_photo:
+        ffmpeg("-loop", "1", "-framerate", str(fps), "-i", str(source), "-vf", motion + grade,
+               *common, str(out))
+    elif source is not None:
+        ffmpeg("-stream_loop", "-1", "-ss", f"{offset:.2f}", "-i", str(source),
+               "-vf", motion + grade, *common, str(out))
     else:
         src = (f"gradients=s={w}x{h}:c0={_hex(theme['bg1'])}:c1={_hex(theme['bg2'])}"
                f":c2={_hex(theme['accent'])}:nb_colors=3:x0=0:y0=0:x1={w}:y1={h}"
                f":speed=0.015:rate={fps}:d={secs:.3f}")
-        ffmpeg("-f", "lavfi", "-i", src, "-vf", "setsar=1,vignette=PI/4",
-               *common, str(out))
+        ffmpeg("-f", "lavfi", "-i", src, "-vf", "setsar=1,vignette=PI/4", *common, str(out))
 
 
 def build_scenes(scenes: list[dict], lengths: list[float], cfg, theme: dict,
-                 workdir: Path, pexels_key: str | None) -> tuple[list[Path], list[dict]]:
-    """lengths already include transition overlap."""
+                 workdir: Path, source: str | None, topic: str = "", visual_topic: str = "",
+                 gemini_key: str | None = None) -> tuple[list[Path], list[dict]]:
+    """lengths already include transition overlap. Each scene gets footage matched to its line."""
+    from . import matcher
+
     w, h, fps = cfg.render.short_width, cfg.render.short_height, cfg.render.fps
+    vision_model = cfg.llm.get("gemini_model", "gemini-flash-latest")
     used: set = set()
-    clips, credits = [], []
+    clips, credits, got = [], [], []   # got: (path, is_photo) of matched footage for reuse
     for i, (sc, d) in enumerate(zip(scenes, lengths)):
-        src = None
-        if pexels_key:
-            queries = [sc["visual_query"], sc.get("alt_query") or "",
-                       " ".join(sc["visual_query"].split()[:2])]
-            for q in [q for q in queries if q]:
+        src, is_photo, offset = None, False, 0.0
+        if source:
+            pick = matcher.choose(sc, topic, visual_topic, source, d, used, gemini_key, vision_model)
+            if pick:
+                ext = ".mp4" if pick["kind"] == "video" else ".jpg"
                 try:
-                    hit = find_video(q, pexels_key, d, used)
+                    src = _download(pick["url"], workdir / f"src_{i:02d}{ext}")
+                    is_photo = pick["kind"] == "photo"
+                    credits.append(pick)
+                    got.append((src, is_photo))
+                    log.info("scene %d: %s %s [%s] ← %r", i + 1, pick["kind"], pick["id"],
+                             pick["tags"][:50], sc["visual_query"])
                 except Exception as e:  # noqa: BLE001
-                    log.warning("pexels failed for %r: %s", q, e)
-                    hit = None
-                if hit:
-                    src = _download(hit["url"], workdir / f"src_{i:02d}.mp4")
-                    credits.append(hit)
-                    break
+                    log.warning("download failed: %s", e)
+                    src = None
+            if src is None and got:
+                # nothing relevant for this line → reuse an earlier on-topic shot (new section)
+                src, is_photo = got[i % len(got)]
+                offset = 0.0 if is_photo else 3.0
+                log.info("scene %d: reusing on-topic footage", i + 1)
         out = workdir / f"scene_{i:02d}.mp4"
-        scene_clip(out, d, w, h, fps, theme, src, cfg.render.crf, i)
+        scene_clip(out, d, w, h, fps, theme, src, cfg.render.crf, i, is_photo, offset)
         clips.append(out)
     return clips, credits

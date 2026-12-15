@@ -62,14 +62,22 @@ vague words. Banned: "Did you know", "In this video", "Let's dive in", "fascinat
 "Imagine a world", "Stay tuned", "mind-blowing", rhetorical filler, lists of adjectives.
 
 Split the narration into {min_scenes}-{max_scenes} scenes (one idea each, matching the beats).
-Each scene gets a concrete 2-4 word English stock-footage search that literally shows something
-filmable (e.g. "rocket launch night", "honey bee flower") plus a different fallback search.
+VISUALS — footage comes from free stock libraries (Pixabay/Pexels), searched by keyword, so:
+- visual_query: 1-3 plain English words naming the main THING ON SCREEN for that line, the way a
+  stock library would tag it: concrete nouns, no verbs, no adjectives of feeling, no abstract
+  ideas. Good: "headphones", "airplane cabin", "sound wave", "astronaut", "coal mine".
+  Bad: "faking silence", "terrifying speed", "hand holding chunk of black anthracite coal".
+- alt_query: a different 1-2 word concrete noun for the same line (a simpler or wider subject).
+- Every query must clearly belong to THIS video's subject — never generic words like "person",
+  "hand", "background", "abstract", "light" on their own.
+Also give "visual_topic": the 1-2 word main subject of the whole video (e.g. "headphones").
 
 Return JSON exactly in this shape:
 {{
   "topic": "short topic label",
   "trend_used": "the trend title you used, or null",
   "title": "max 60 characters, curiosity-driven but honest",
+  "visual_topic": "1-2 word main subject",
   "hook_text": "max 5 punchy words shown on screen in the first 2 seconds (not the same as the first sentence)",
   "scenes": [{{"narration": "...", "visual_query": "...", "alt_query": "..."}}],
   "music_mood": "one of: upbeat, curious, epic, calm, mysterious, playful",
@@ -216,7 +224,8 @@ payoff, loop ending, accuracy. Then REWRITE it so every score is 9+:
 - Keep one natural, topic-specific engagement line after the payoff (a question to answer in the
   comments + a nudge to share). Then the final line must loop smoothly into the first line.
 - Remove or soften any claim that is not certainly true.
-- Make visual_query/alt_query literal, filmable stock-footage searches.
+- visual_query/alt_query: 1-3 word concrete nouns a stock library would tag (what is literally on
+  screen), always on this video's subject; keep visual_topic.
 Keep the same JSON schema and a similar length. Return only the rewritten JSON.
 
 SCRIPT:

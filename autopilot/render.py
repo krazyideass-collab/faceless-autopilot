@@ -77,7 +77,8 @@ def render_short(script: dict, cfg, theme: dict, provider: str, voice_name: str,
     n = len(durs)
     lengths = [d + T for d in durs[:-1]] + [durs[-1]]
     clips, stock_credits = visuals.build_scenes(script["scenes"], lengths, cfg, theme,
-                                                workdir, pexels_key)
+                                                workdir, pexels_key, script.get("topic", ""),
+                                                script.get("visual_topic", ""), gemini_key)
     ass = captions.build_ass(timings, durs, script.get("hook_text", ""), theme, w, h,
                              cfg.render.font, workdir / "captions.ass",
                              end_card=bool(cfg.render.get("end_card", True)))
