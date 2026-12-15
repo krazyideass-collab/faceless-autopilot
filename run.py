@@ -20,7 +20,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from autopilot import dashboard, music, render, trends, writer
+from autopilot import brand, dashboard, music, render, trends, writer
 from autopilot import youtube as yt
 from autopilot.config import load_config, secret
 from autopilot.instagram import IG
@@ -57,6 +57,21 @@ class Ctx:
         log.warning("no stock footage key — using animated backgrounds")
         return None
 
+    def logo(self):
+        if not hasattr(self, "_logo"):
+            self._logo = brand.get_logo(self.cfg.paths.data_dir,
+                                        None if self.demo else self._safe_yt_token)
+            if self._logo:
+                log.info("watermark: %s", self._logo.name)
+        return self._logo
+
+    def _safe_yt_token(self):
+        try:
+            return self.yt_token()
+        except Exception as e:  # noqa: BLE001
+            log.warning("YouTube token unavailable: %s", e)
+            return None
+
     def llm(self):
         if self._llm is None:
             self._llm = writer.LLM(self.cfg, self.keys["ANTHROPIC_API_KEY"], self.keys["GEMINI_API_KEY"])
@@ -91,7 +106,7 @@ def _compose_description(cfg, script: dict, extra_credits: str) -> str:
 
 def _publish(ctx: Ctx, post_id: int, video: Path, title: str, description: str,
              tags: list[str], ig_caption: str | None, category: str,
-             thumbnail: Path | None = None) -> None:
+             thumbnail: Path | None = None, first_comment: str | None = None) -> None:
     cfg, results, errors = ctx.cfg, {}, []
     if ctx.dry:
         ctx.tracker.update(post_id, status="rendered (dry run)")
@@ -108,6 +123,8 @@ def _publish(ctx: Ctx, post_id: int, video: Path, title: str, description: str,
                           "en" if cfg.channel.language != "hi" else "hi")
             if thumbnail and thumbnail.exists():
                 yt.set_thumbnail(token, r["id"], thumbnail)
+            if first_comment:
+                yt.comment(token, r["id"], first_comment)
             ctx.tracker.update(post_id, yt_id=r["id"], yt_url=r["url"])
             results["youtube"] = r
             log.info("YouTube ✓ %s", r["url"])
@@ -136,8 +153,10 @@ def make_short(ctx: Ctx, todays_trends: list[dict], slot: int) -> None:
     n = tr.count("short")
     fmt = _rotate(cfg.formats, n)
     theme = _rotate(cfg.visuals.themes, n)
-    provider = "tone" if ctx.demo else resolve_provider(cfg, ctx.keys["ELEVENLABS_API_KEY"])
-    voices = cfg.voice.elevenlabs_voice_ids if provider == "elevenlabs" else cfg.voice.voices
+    provider = "tone" if ctx.demo else resolve_provider(cfg, ctx.keys["ELEVENLABS_API_KEY"],
+                                                         ctx.keys["GEMINI_API_KEY"])
+    voices = {"elevenlabs": cfg.voice.elevenlabs_voice_ids,
+              "gemini": cfg.voice.gemini_voices}.get(provider) or cfg.voice.voices
     voice_name = _rotate(voices, n)
     post_id = tr.new_post(kind="short", format=fmt["id"], voice=voice_name, theme=theme["name"])
     try:
@@ -156,7 +175,8 @@ def make_short(ctx: Ctx, todays_trends: list[dict], slot: int) -> None:
         meta = render.render_short(script, cfg, theme, provider, voice_name,
                                    ctx.out / f"_work_{stem}", video, bed,
                                    ctx.stock(),
-                                   ctx.keys["ELEVENLABS_API_KEY"])
+                                   ctx.keys["ELEVENLABS_API_KEY"], ctx.keys["GEMINI_API_KEY"],
+                                   ctx.logo())
         tr.update(post_id, duration=meta["duration"], video_file=str(video),
                   music=bed["path"].name if bed else None, status="rendered")
         credits = music.attribution_block([bed] if bed else [])
@@ -173,7 +193,7 @@ def make_short(ctx: Ctx, todays_trends: list[dict], slot: int) -> None:
         if "#shorts" not in title.lower() and len(title) <= 90:
             title = f"{title} #shorts"
         _publish(ctx, post_id, video, title, description, script["tags"], ig_caption,
-                 cfg.publish.youtube_category_id)
+                 cfg.publish.youtube_category_id, first_comment=script.get("pinned_comment"))
         shutil.rmtree(ctx.out / f"_work_{stem}", ignore_errors=True)
     except Exception as e:  # noqa: BLE001
         tr.update(post_id, status="failed", error=str(e)[:900])
@@ -203,7 +223,7 @@ def make_mix(ctx: Ctx) -> None:
         meta = render.render_long_mix(tracks, minutes, m["title"], m.get("subtitle", ""), cfg,
                                       theme, ctx.out / f"_work_mix_{post_id}", video,
                                       ctx.stock(),
-                                      m["visual_query"])
+                                      m["visual_query"], ctx.logo())
         tr.update(post_id, duration=meta["duration"], video_file=str(video), status="rendered")
         credits = music.attribution_block(meta["tracks_used"])
         desc = "\n".join([m.get("description", ""), "", "Tracklist:", *meta["tracklist"],

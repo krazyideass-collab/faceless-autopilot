@@ -6,7 +6,7 @@
 # ─────────────────────────────────────────────────────────────
 
 channel:
-  name: "Curious Minute"                 # shown in captions/descriptions
+  name: "Iron Agora"                      # shown in descriptions and the tracker
   niche: >
     Mind-blowing facts and quick explainers on science, space, technology, AI,
     history, geography and India GK. Curious, upbeat, family-friendly.
@@ -61,8 +61,21 @@ llm:
   polish_pass: true                       # 2nd pass: an "editor" tightens hook, pacing and visuals
 
 voice:
-  # "auto" = ElevenLabs when ELEVENLABS_API_KEY + voice ids are set (best quality), else Edge (free)
-  provider: "auto"                        # auto | elevenlabs | edge | tone (offline test)
+  # "auto" picks the most human voice available:
+  #   ElevenLabs (ELEVENLABS_API_KEY + voice ids) → Gemini TTS (GEMINI_API_KEY, free tier) → Edge (free)
+  provider: "auto"                        # auto | elevenlabs | gemini | edge | tone (offline test)
+  # Gemini: one natural take of the whole script, directed like a voice actor.
+  # One signature narrator sounds like a real host; preview voices free at aistudio.google.com
+  # (Puck = upbeat, Charon = informative, Fenrir = excitable, Sadaltager = knowledgeable, Achird = friendly)
+  gemini_voices: ["Puck"]
+  gemini_models: ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts", "gemini-3.8-flash-tts"]
+  gemini_style: >
+    You are a charismatic storyteller hosting a hit YouTube Shorts channel. Talk to ONE friend,
+    not an audience. Warm, curious and genuinely amazed; conversational, never announcer-like.
+    Vary your pace: lean in and slow down before a reveal, speed up through the build-up,
+    land surprising facts with a tiny pause and a smile in your voice. Natural breaths,
+    real emphasis on key words, light humour where it fits. Neutral international English
+    with a subtle Indian warmth. Pause briefly between paragraphs.
   # Rotated per video for variety. Edge voices: en-IN-NeerjaNeural, en-IN-PrashantNeural,
   # en-US-AriaNeural, en-GB-RyanNeural, hi-IN-SwaraNeural, hi-IN-MadhurNeural
   voices: ["en-IN-NeerjaNeural", "en-IN-PrashantNeural", "en-US-AriaNeural", "en-GB-RyanNeural"]

@@ -4,7 +4,7 @@ Each day this program:
 
 1. **Finds what's trending** in your region from Google Trends and YouTube's Most Popular chart.
 2. **Writes an original script.** The AI writer (Google Gemini on its free tier, or Claude if you add an Anthropic key) picks a trend that fits your niche, or an evergreen topic, and writes the script in one of 5 rotating formats. A second "editor" pass sharpens the hook and pacing. It never repeats a recent topic.
-3. **Voices it.** It uses ElevenLabs (best quality) or free Microsoft neural voices, then applies broadcast voice processing: EQ, de-essing and compression.
+3. **Voices it.** It records one natural take of the whole script with Gemini TTS (free tier), directed like a voice actor: pacing, pauses before reveals, warmth. ElevenLabs is used instead if you add a key, and free Edge voices are the backup. It then applies broadcast voice processing: EQ, de-essing and compression.
 4. **Finds visuals.** It pulls HD stock footage from Pixabay or Pexels for each scene, adds slow push-in and drift motion, and colour-grades it.
 5. **Edits the video:**
    - timed transitions with a whoosh on each cut
@@ -13,6 +13,7 @@ Each day this program:
    - final mix set to −14 LUFS (YouTube's loudness standard)
    - 1080×1920, x264 CRF 18
 6. **Posts it** to YouTube (as a Short, with the AI-content disclosure set) and to Instagram (as a Reel).
+6b. **Brands it.** Your channel logo is added as a circular watermark. It's pulled from your YouTube channel automatically, or you can drop your own file in `assets/brand/logo.png`.
 7. **Tracks everything** in `data/tracker.db`, `data/tracker.csv` and a dashboard at `data/dashboard.html`. The dashboard shows views, likes, failures and which formats perform best.
 8. **Weekly music mix (optional).** It builds a 60-minute lo-fi/chill mix: tracks crossfaded and mastered over a seamlessly looping HD video, with a tracklist and timestamps. It posts the mix plus a 30-second teaser Short/Reel.
 

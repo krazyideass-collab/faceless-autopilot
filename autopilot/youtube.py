@@ -90,3 +90,14 @@ def stats(token: str, video_ids: list[str]) -> dict[str, dict]:
                             "comments": int(s.get("commentCount", 0)),
                             "privacy": v.get("status", {}).get("privacyStatus")}
     return out
+
+
+def comment(token: str, video_id: str, text: str) -> None:
+    """Post the first comment (a question to spark discussion). Pin it in Studio if you like."""
+    r = requests.post("https://www.googleapis.com/youtube/v3/commentThreads",
+                      params={"part": "snippet"},
+                      headers={"Authorization": f"Bearer {token}"},
+                      json={"snippet": {"videoId": video_id, "topLevelComment": {
+                          "snippet": {"textOriginal": text[:1000]}}}}, timeout=30)
+    if r.status_code >= 400:
+        log.warning("comment not posted (%s): %s", r.status_code, r.text[:200])

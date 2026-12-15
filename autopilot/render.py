@@ -25,6 +25,21 @@ TRANSITION_SETS = [
 FINAL_MASTER = "loudnorm=I=-14:TP=-1.0:LRA=9"
 
 
+def logo_chain(frame_w: int) -> str:
+    """Scale the circular badge to ~11% of frame width, 88% opacity."""
+    size = int(frame_w * 0.11) if frame_w < 1500 else int(frame_w * 0.06)
+    return f"scale={size}:{size},format=rgba,colorchannelmixer=aa=0.88"
+
+
+def logo_overlay(frame_w: int) -> str:
+    """Vertical video: left edge at ~30% height — clear of the Shorts/Reels buttons (right side),
+    top bar, hook card and captions. Landscape: top-right corner."""
+    m = int(frame_w * 0.045)
+    if frame_w < 1500:
+        return f"overlay={m}:H*0.30:shortest=1"
+    return f"overlay=W-w-{m}:{m}:shortest=1"
+
+
 def _xfade_graph(n: int, durs: list[float], kinds: list[str]) -> tuple[str, str]:
     if n == 1:
         return "[0:v]null[xv]", "[xv]"
@@ -40,12 +55,13 @@ def _xfade_graph(n: int, durs: list[float], kinds: list[str]) -> tuple[str, str]
 
 def render_short(script: dict, cfg, theme: dict, provider: str, voice_name: str,
                  workdir: Path, out_path: Path, music_track: dict | None,
-                 pexels_key: str | None, eleven_key: str | None = None) -> dict:
+                 pexels_key: str | None, eleven_key: str | None = None,
+                 gemini_key: str | None = None, logo: Path | None = None) -> dict:
     workdir.mkdir(parents=True, exist_ok=True)
     w, h, fps = cfg.render.short_width, cfg.render.short_height, cfg.render.fps
 
     vo, durs, timings = voice.synthesize(script["scenes"], cfg, provider, voice_name,
-                                         workdir, eleven_key)
+                                         workdir, eleven_key, gemini_key)
     total = sum(durs)
     if total > cfg.render.max_short_seconds + 3:
         log.warning("voiceover %.1fs exceeds max %ss", total, cfg.render.max_short_seconds)
@@ -83,9 +99,19 @@ def render_short(script: dict, cfg, theme: dict, provider: str, voice_name: str,
         sfx_inputs.append((idx, 0.05, 0.35))
         idx += 1
 
+    li = None
+    if logo:
+        args += ["-loop", "1", "-i", str(logo)]
+        li, idx = idx, idx + 1
+
     kinds = random.choice(TRANSITION_SETS)
     vgraph, vlast = _xfade_graph(n, durs, kinds)
-    fc = [vgraph, f"{vlast}ass={ass},fade=t=in:st=0:d=0.2,format=yuv420p[v]"]
+    fc = [vgraph, f"{vlast}ass={ass},fade=t=in:st=0:d=0.2[vc]"]
+    if li is not None:
+        fc.append(f"[{li}:v]{logo_chain(w)}[lg]")
+        fc.append(f"[vc][lg]{logo_overlay(w)},format=yuv420p[v]")
+    else:
+        fc.append("[vc]format=yuv420p[v]")
 
     mix_inputs = ["[vo]"]
     if mi is not None:
@@ -138,7 +164,8 @@ def _seamless_loop(src: Path, out: Path, w: int, h: int, max_len: float = 20.0) 
 
 def render_long_mix(tracks: list[dict], minutes: int, title: str, subtitle: str,
                     cfg, theme: dict, workdir: Path, out_path: Path,
-                    pexels_key: str | None, visual_query: str) -> dict:
+                    pexels_key: str | None, visual_query: str,
+                    logo: Path | None = None) -> dict:
     workdir.mkdir(parents=True, exist_ok=True)
     w, h = cfg.render.long_width, cfg.render.long_height
     target = minutes * 60
@@ -204,8 +231,14 @@ def render_long_mix(tracks: list[dict], minutes: int, title: str, subtitle: str,
     thumb = out_path.with_name(out_path.stem + "_thumb.jpg")
     if looped:
         titled = workdir / "loop_titled.mp4"
-        ffmpeg("-i", str(loop), "-vf", f"ass={title_ass}", "-an", "-c:v", "libx264",
-               "-preset", "medium", "-crf", "19", "-g", "60", str(titled))
+        if logo:
+            ffmpeg("-i", str(loop), "-loop", "1", "-i", str(logo), "-filter_complex",
+                   f"[0:v]ass={title_ass}[b];[1:v]{logo_chain(w)}[lg];[b][lg]{logo_overlay(w)},"
+                   f"format=yuv420p[v]", "-map", "[v]", "-an", "-c:v", "libx264",
+                   "-preset", "medium", "-crf", "19", "-g", "60", str(titled))
+        else:
+            ffmpeg("-i", str(loop), "-vf", f"ass={title_ass}", "-an", "-c:v", "libx264",
+                   "-preset", "medium", "-crf", "19", "-g", "60", str(titled))
         ffmpeg("-stream_loop", "-1", "-i", str(titled), "-i", str(audio),
                "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "copy",
                "-t", str(target), "-movflags", "+faststart", str(out_path))
@@ -218,9 +251,14 @@ def render_long_mix(tracks: list[dict], minutes: int, title: str, subtitle: str,
                    f"gradients=s={w}x{h}:c0={visuals._hex(theme['bg1'])}:"
                    f"c1={visuals._hex(theme['bg2'])}:d=1", "-frames:v", "1", str(bg_img))
         still = workdir / "still.png"
-        ffmpeg("-i", str(bg_img), "-vf",
-               f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},"
-               f"eq=brightness=-0.1,vignette=PI/4,ass={title_ass}", "-frames:v", "1", str(still))
+        base = (f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},"
+                f"eq=brightness=-0.1,vignette=PI/4,ass={title_ass}")
+        if logo:
+            ffmpeg("-i", str(bg_img), "-i", str(logo), "-filter_complex",
+                   f"[0:v]{base}[b];[1:v]{logo_chain(w)}[lg];[b][lg]{logo_overlay(w)}",
+                   "-frames:v", "1", str(still))
+        else:
+            ffmpeg("-i", str(bg_img), "-vf", base, "-frames:v", "1", str(still))
         ffmpeg("-loop", "1", "-framerate", "1", "-i", str(still), "-i", str(audio),
                "-c:v", "libx264", "-tune", "stillimage", "-preset", "veryfast", "-crf", "20",
                "-pix_fmt", "yuv420p", "-r", "1", "-c:a", "copy",
@@ -235,11 +273,17 @@ def render_long_mix(tracks: list[dict], minutes: int, title: str, subtitle: str,
                                     cfg.render.font, workdir / "teaser.ass", 30)
     src_args = (["-stream_loop", "-1", "-i", str(bg_for_teaser)] if looped
                 else ["-loop", "1", "-framerate", "30", "-i", str(bg_for_teaser)])
-    ffmpeg(*src_args, "-ss", "30", "-i", str(audio),
-           "-vf", f"scale={int(sw*1.1)}:{int(sh*1.1)}:force_original_aspect_ratio=increase,"
-                  f"crop={sw}:{sh}:x='(iw-{sw})/2+(iw-{sw})/2*sin(t/6)':y=(ih-{sh})/2,"
-                  f"ass={tass},format=yuv420p",
-           "-map", "0:v", "-map", "1:a", "-t", "30", "-r", "30",
+    tv = (f"[0:v]scale={int(sw*1.1)}:{int(sh*1.1)}:force_original_aspect_ratio=increase,"
+          f"crop={sw}:{sh}:x='(iw-{sw})/2+(iw-{sw})/2*sin(t/6)':y=(ih-{sh})/2,ass={tass}")
+    logo_args = []
+    if logo:
+        logo_args = ["-loop", "1", "-i", str(logo)]
+        tv += f"[b];[2:v]{logo_chain(sw)}[lg];[b][lg]{logo_overlay(sw)},format=yuv420p[v]"
+    else:
+        tv += ",format=yuv420p[v]"
+    ffmpeg(*src_args, "-ss", "30", "-i", str(audio), *logo_args,
+           "-filter_complex", tv,
+           "-map", "[v]", "-map", "1:a", "-t", "30", "-r", "30",
            "-af", "afade=t=in:d=1,afade=t=out:st=28:d=2",
            "-c:v", "libx264", "-preset", "slow", "-crf", "19",
            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(teaser))

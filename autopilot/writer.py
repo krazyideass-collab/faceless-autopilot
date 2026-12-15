@@ -9,16 +9,16 @@ import requests
 
 log = logging.getLogger(__name__)
 
-SYSTEM = """You are the head writer of a faceless short-video channel. You write original,
-accurate, genuinely interesting scripts — never generic filler. Every video must teach
-the viewer something specific they did not know. You only state facts you are highly
-confident are true; you never invent statistics, quotes, dates or studies. If a trend
-is breaking news, you do NOT report on it (your knowledge may be outdated) — instead you
-find an evergreen, factual angle connected to it (the science, history or 'how it works'
-behind it), or you skip it. Avoid viral "fun facts" that experts dispute or that are
-oversimplified myths; if the scientific picture is contested, either say so plainly in the
-script or pick a different topic. Never write absolute claims ("never", "always", "only")
-unless they are literally true. Return only valid JSON, no markdown fences."""
+SYSTEM = """You are the head writer of a viral short-form channel that is famous for one thing:
+people never swipe away. You write like a gifted storyteller talking to a friend — witty,
+vivid, specific, a little dramatic — never like a textbook, a news anchor or an AI.
+Every script teaches something genuinely surprising AND is entertaining for its own sake.
+
+Accuracy is non-negotiable: state only facts you are highly confident are true; never invent
+numbers, quotes, dates or studies; avoid viral "fun facts" that experts dispute or that are
+oversimplified myths; never use absolute words ("never", "always", "only") unless literally
+true. If a trend is breaking news, don't report it (your knowledge may be outdated) — use an
+evergreen angle behind it, or skip it. Return only valid JSON, no markdown fences."""
 
 PROMPT = """CHANNEL: {name}
 NICHE: {niche}
@@ -26,7 +26,10 @@ AUDIENCE: {audience}
 LANGUAGE: {language_rule}
 FORMAT FOR THIS VIDEO: {format_id} — {format_brief}
 
-TODAY'S TRENDS ({region}) — use one if it can honestly connect to the niche, otherwise pick a strong evergreen topic in the niche:
+TODAY'S TRENDS ({region}). Use one ONLY if it leads to a jaw-dropping, evergreen story that fits
+the niche; otherwise ignore them and pick the most irresistible topic you can find in the niche
+(weird science, hidden history, space, the human body, animals, engineering marvels, India's
+untold stories, everyday things with crazy origins):
 {trends}
 
 DO NOT repeat or closely resemble these recent topics:
@@ -34,27 +37,44 @@ DO NOT repeat or closely resemble these recent topics:
 
 NEVER cover: {avoid}
 
-Write a vertical short (target {target_words} spoken words, about {seconds} seconds).
-Rules:
-- First line is a scroll-stopping hook (curiosity gap, no clickbait lies).
-- Short punchy sentences written for the ear. No emojis in narration.
-- Split narration into {min_scenes}-{max_scenes} scenes; each scene gets a concrete 2-4 word English stock-footage search query that literally shows something on screen (e.g. "rocket launch night", "honey bee flower"), never abstract words.
-- End with a one-line payoff, then the call to action: "{cta}"
-- Title: max 70 characters, accurate, intriguing.
+Write a {seconds}-second vertical short — {min_words}-{max_words} spoken words — engineered for
+100% retention. Follow this structure exactly:
+
+1. HOOK (first sentence, under 12 words). A bold, concrete, visual claim or question that opens
+   a curiosity gap the viewer NEEDS closed. No "Did you know", no greetings, no setup.
+2. STAKES (next 1-2 sentences). Why this matters to "you" personally or why it seems impossible.
+3. ESCALATION (3-4 beats). Each beat reveals something more surprising than the last and ends
+   with a pull-forward line ("But that's not the strangest part." / "And then it got worse.").
+   Use one vivid comparison that makes a number tangible (e.g. "that's like stacking 40
+   Qutub Minars"). Light, smart humour at least once.
+4. RE-HOOK around 60-70% through: a twist or question that resets attention.
+5. PAYOFF. The single most satisfying reveal, which fully answers the hook. Never end flat.
+6. LOOP LINE. The last sentence must flow naturally back into the first sentence so a replay
+   feels seamless (Shorts auto-loop; rewatches are gold). No call-to-action in the narration.
+
+Style rules: write for the ear; contractions; short punchy sentences (mostly under 14 words)
+mixed with the occasional longer one for rhythm; talk to "you"; specific numbers and names over
+vague words. Banned: "Did you know", "In this video", "Let's dive in", "fascinating",
+"Imagine a world", "Stay tuned", "mind-blowing", rhetorical filler, lists of adjectives.
+
+Split the narration into {min_scenes}-{max_scenes} scenes (one idea each, matching the beats).
+Each scene gets a concrete 2-4 word English stock-footage search that literally shows something
+filmable (e.g. "rocket launch night", "honey bee flower") plus a different fallback search.
 
 Return JSON exactly in this shape:
 {{
   "topic": "short topic label",
   "trend_used": "the trend title you used, or null",
-  "title": "...",
-  "hook_text": "max 6 words shown on screen in the first seconds",
-  "scenes": [{{"narration": "...", "visual_query": "...", "alt_query": "a different 2-3 word fallback search"}}],
+  "title": "max 60 characters, curiosity-driven but honest",
+  "hook_text": "max 5 punchy words shown on screen in the first 2 seconds (not the same as the first sentence)",
+  "scenes": [{{"narration": "...", "visual_query": "...", "alt_query": "..."}}],
   "music_mood": "one of: upbeat, curious, epic, calm, mysterious, playful",
-  "description": "2-3 sentence YouTube description, factual",
+  "description": "2-3 sentence YouTube description that adds one extra fact",
   "tags": ["8-15 lowercase youtube tags"],
   "hashtags": ["#5-8 hashtags"],
-  "instagram_caption": "engaging caption, 1-3 lines + hashtags",
-  "confidence_notes": "one line on why the facts are reliable"
+  "instagram_caption": "1-2 line caption that teases the payoff + a question to drive comments + hashtags",
+  "pinned_comment": "a question that sparks debate in the comments",
+  "confidence_notes": "one line on why every fact is reliable"
 }}"""
 
 LANG_RULES = {
@@ -165,8 +185,8 @@ def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
         trends=trend_lines,
         recent="\n".join(f"- {t}" for t in recent_topics[:40]) or "- (none yet)",
         avoid="; ".join(cfg.safety.avoid_topics),
-        target_words=int(seconds * 2.6), seconds=seconds,
-        min_scenes=5, max_scenes=9, cta=ch.call_to_action,
+        min_words=int(seconds * 2.4), max_words=int(seconds * 2.8), seconds=seconds,
+        min_scenes=6, max_scenes=9,
     )
     last_err = None
     for attempt in range(3):
@@ -183,13 +203,16 @@ def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
     raise RuntimeError(f"Script generation failed: {last_err}")
 
 
-POLISH = """You are a ruthless short-form video editor. Improve this script JSON for
-retention while keeping every fact accurate (remove any claim you are not certain of):
-- The first sentence must hook within 1.5 seconds (specific, surprising, concrete).
-- Cut filler, hedges and repetition; vary sentence length for rhythm; write for the ear.
-- Each scene should land one clear idea; add an open loop early that pays off at the end.
+POLISH = """You are a ruthless short-form editor whose videos average 90%+ retention.
+Score this script 1-10 on: hook strength, curiosity loops, escalation, humour/personality,
+payoff, loop ending, accuracy. Then REWRITE it so every score is 9+:
+- The first sentence must stop the scroll within 1.5 seconds.
+- Every scene must make the viewer need the next one; cut anything that doesn't.
+- Make it sound like a witty human storyteller, not an AI. Kill clichés and filler.
+- The final line must loop smoothly into the first line. No call-to-action.
+- Remove or soften any claim that is not certainly true.
 - Make visual_query/alt_query literal, filmable stock-footage searches.
-- Keep the same JSON schema and roughly the same length. Return only JSON.
+Keep the same JSON schema and a similar length. Return only the rewritten JSON.
 
 SCRIPT:
 {script}"""

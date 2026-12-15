@@ -33,11 +33,142 @@ VOICE_MASTER = (
 )
 
 
-def resolve_provider(cfg, eleven_key: str | None) -> str:
+def resolve_provider(cfg, eleven_key: str | None, gemini_key: str | None = None) -> str:
     p = cfg.voice.provider
     if p == "auto":
-        return "elevenlabs" if eleven_key and cfg.voice.get("elevenlabs_voice_ids") else "edge"
+        if eleven_key and cfg.voice.get("elevenlabs_voice_ids"):
+            return "elevenlabs"
+        if gemini_key:
+            return "gemini"
+        return "edge"
     return p
+
+
+# ───────────── Gemini TTS: whole script in one natural take ─────────────
+
+GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta"
+
+
+def _pcm_to_wav(pcm: bytes, out: Path, rate: int = 24000) -> None:
+    import wave
+    with wave.open(str(out), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(rate)
+        w.writeframes(pcm)
+
+
+def _gemini_tts(text: str, voice: str, style: str, key: str, models: list[str], out: Path) -> str:
+    errors = []
+    for model in models:
+        # 1) current Interactions API
+        try:
+            r = requests.post(f"{GEMINI_BASE}/interactions",
+                              headers={"x-goog-api-key": key, "Content-Type": "application/json"},
+                              json={"model": model,
+                                    "input": [{"type": "user_input", "content": [{
+                                        "type": "text", "text": text,
+                                        "annotations": [{"type": "speech_metadata", "style": style}]}]}],
+                                    "response_format": {"type": "audio"},
+                                    "generation_config": {"speech_config": [{"voice": voice}]}},
+                              timeout=300)
+            if r.status_code < 400:
+                for step in r.json().get("steps", []):
+                    for c in step.get("content", []) or []:
+                        if c.get("type") == "audio" and c.get("data"):
+                            raw = base64.b64decode(c["data"])
+                            if raw[:4] == b"RIFF":
+                                out.write_bytes(raw)
+                            else:
+                                _pcm_to_wav(raw, out)
+                            return model
+            errors.append(f"{model}/interactions {r.status_code}: {r.text[:160]}")
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"{model}/interactions {e}")
+        # 2) classic generateContent API
+        try:
+            r = requests.post(f"{GEMINI_BASE}/models/{model}:generateContent", params={"key": key},
+                              json={"contents": [{"parts": [{"text": f"{style}:\n\n{text}"}]}],
+                                    "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
+                                        "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}},
+                              timeout=300)
+            if r.status_code < 400:
+                part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
+                raw = base64.b64decode(part["data"])
+                rate = 24000
+                if "rate=" in part.get("mimeType", ""):
+                    rate = int(part["mimeType"].split("rate=")[1].split(";")[0])
+                if raw[:4] == b"RIFF":
+                    out.write_bytes(raw)
+                else:
+                    _pcm_to_wav(raw, out, rate)
+                return model
+            errors.append(f"{model}/generateContent {r.status_code}: {r.text[:160]}")
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"{model}/generateContent {e}")
+    raise RuntimeError("Gemini TTS failed: " + " | ".join(errors))
+
+
+def _silences(path: Path) -> list[tuple[float, float]]:
+    import re
+    import subprocess
+    p = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af",
+                        "silencedetect=noise=-38dB:d=0.18", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    starts = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", p.stderr)]
+    ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", p.stderr)]
+    return list(zip(starts, ends))
+
+
+def _synthesize_gemini(scenes, cfg, voice_name, workdir, key):
+    texts = [sc["narration"].strip() for sc in scenes]
+    raw = workdir / "vo_gemini.wav"
+    model = _gemini_tts("\n\n".join(texts), voice_name, cfg.voice.gemini_style.strip(), key,
+                        list(cfg.voice.gemini_models), raw)
+    log.info("voice: Gemini %s / %s", model, voice_name)
+    clean = workdir / "vo_clean.wav"
+    # trim leading/trailing silence, keep a short natural tail
+    ffmpeg("-i", str(raw), "-af",
+           "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+           "silenceremove=start_periods=1:start_threshold=-45dB,areverse,apad=pad_dur=0.35",
+           "-ar", str(SR), "-ac", "1", str(clean))
+    total = duration(str(clean))
+    sil = [s for s in _silences(clean) if s[0] > 0.3 and s[1] < total - 0.2]
+    # expected boundaries from text length; snap each to the nearest real pause
+    lens = [max(len(t), 1) for t in texts]
+    cum, expected = 0, []
+    for ln in lens[:-1]:
+        cum += ln
+        expected.append(total * cum / sum(lens))
+    bounds, used = [], set()
+    for exp in expected:
+        best, bd = None, 1e9
+        for i, (a, b) in enumerate(sil):
+            mid = (a + b) / 2
+            if i in used or (bounds and mid <= bounds[-1] + 0.4):
+                continue
+            score = abs(mid - exp) - 0.6 * (b - a)  # prefer longer pauses near the expected spot
+            if score < bd:
+                best, bd = i, score
+        if best is not None and abs((sil[best][0] + sil[best][1]) / 2 - exp) < 3.0:
+            used.add(best)
+            bounds.append((sil[best][0] + sil[best][1]) / 2)
+        else:
+            bounds.append(max(exp, (bounds[-1] + 0.5) if bounds else exp))
+    edges = [0.0] + bounds + [total]
+    durs = [edges[i + 1] - edges[i] for i in range(len(texts))]
+    timings = []
+    for i, t in enumerate(texts):
+        a, b = edges[i], edges[i + 1]
+        # speech inside the segment: skip pause halves at either side
+        lead = next((s[1] - a for s in sil if s[0] <= a + 0.01 <= s[1]), 0.0)
+        tail = next((b - s[0] for s in sil if s[0] <= b - 0.01 <= s[1]), 0.15)
+        start, end = a + min(lead, 0.4), max(a + 0.3, b - min(tail, 0.5))
+        timings.append([(w, start + s0, start + e0) for w, s0, e0 in _words_even(t, end - start)])
+    track = workdir / "voice.wav"
+    ffmpeg("-i", str(clean), "-af", VOICE_MASTER, "-ar", str(SR), str(track))
+    # keep exact total so video and audio stay aligned
+    return track, durs, timings
 
 
 def _words_even(text: str, secs: float) -> list[tuple[str, float, float]]:
@@ -114,8 +245,14 @@ def _tone(text: str, out: Path) -> list:
 
 
 def synthesize(scenes: list[dict], cfg, provider: str, voice_name: str, workdir: Path,
-               eleven_key: str | None = None):
+               eleven_key: str | None = None, gemini_key: str | None = None):
     """Returns (mastered voice.wav, scene durations, per-scene word timings [abs seconds])."""
+    if provider == "gemini":
+        try:
+            return _synthesize_gemini(scenes, cfg, voice_name, workdir, gemini_key)
+        except Exception as e:  # noqa: BLE001
+            log.warning("Gemini voice failed (%s) — falling back to Edge voice", e)
+            provider, voice_name = "edge", cfg.voice.voices[0]
     parts, durs, timings = [], [], []
     t0 = 0.0
     for i, sc in enumerate(scenes):
