@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "daily | stats"
+        description: "daily | long | stats"
         default: "daily"
       dry_run:
         description: "Render only, don't post (true/false)"
@@ -58,7 +58,7 @@ jobs:
           MODE="${{ github.event.inputs.mode || 'daily' }}"
           FLAGS=""
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then FLAGS="--dry-run"; fi
-          python run.py "$MODE" $FLAGS || echo "::warning::some items failed - see tracker"
+          python run.py "$MODE" --platform youtube $FLAGS || echo "::warning::some items failed - see tracker"
           python run.py stats
 
       - name: Keep rendered videos for 7 days
@@ -79,6 +79,10 @@ jobs:
           git config user.name "autopilot-bot"
           git config user.email "autopilot-bot@users.noreply.github.com"
           git add data/
-          git diff --cached --quiet || git commit -m "tracker (US): $(date -u +%F)"
-          git pull --rebase --autostash || true   # other autopilot jobs also commit to data/
-          git push
+          git diff --cached --quiet && exit 0
+          git commit -m "tracker (US): $(date -u +%F)"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1
