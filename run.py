@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import logging
 import shutil
 import sys
@@ -120,7 +121,7 @@ def _publish(ctx: Ctx, post_id: int, video: Path, title: str, description: str,
             if not token:
                 raise RuntimeError("YouTube credentials not set")
             r = yt.upload(token, video, title, description, tags, category,
-                          cfg.publish.youtube_privacy, cfg.safety.made_for_kids,
+                          os.environ.get("YT_PRIVACY_OVERRIDE") or cfg.publish.youtube_privacy, cfg.safety.made_for_kids,
                           cfg.safety.disclose_synthetic_media,
                           "en" if cfg.channel.language != "hi" else "hi")
             if thumbnail and thumbnail.exists():
