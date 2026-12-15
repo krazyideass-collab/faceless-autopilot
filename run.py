@@ -1,0 +1,280 @@
+#!/usr/bin/env python3
+"""Faceless Autopilot — daily executor.
+
+  python run.py daily              # trends → script → render → post (YouTube + Instagram) → track
+  python run.py daily --dry-run    # everything except posting
+  python run.py demo               # offline render test, no API keys needed
+  python run.py mix [--dry-run]    # force a long-form music mix today
+  python run.py stats              # refresh views/likes for posted videos
+  python run.py dashboard          # rebuild data/dashboard.html + data/tracker.csv
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import shutil
+import sys
+import traceback
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from autopilot import dashboard, music, render, trends, writer
+from autopilot import youtube as yt
+from autopilot.config import load_config, secret
+from autopilot.instagram import IG
+from autopilot.tracker import Tracker
+from autopilot.voice import resolve_provider
+
+log = logging.getLogger("autopilot")
+
+
+class Ctx:
+    def __init__(self, dry_run: bool = False, demo: bool = False):
+        self.cfg = load_config()
+        self.dry, self.demo = dry_run, demo
+        self.tracker = Tracker(self.cfg.paths.data_dir)
+        tz = ZoneInfo(self.cfg.channel.get("timezone", "Asia/Kolkata"))
+        self.today = datetime.now(tz)
+        self.out = Path(self.cfg.paths.output_dir) / self.today.strftime("%Y-%m-%d")
+        self.out.mkdir(parents=True, exist_ok=True)
+        self.keys = {k: secret(k, required=False) for k in (
+            "ANTHROPIC_API_KEY", "PEXELS_API_KEY", "ELEVENLABS_API_KEY",
+            "YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "YOUTUBE_API_KEY",
+            "IG_USER_ID", "IG_ACCESS_TOKEN")}
+        self._yt_token = None
+
+    def yt_token(self) -> str | None:
+        if self._yt_token is None and all(self.keys[k] for k in
+                                          ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")):
+            self._yt_token = yt.access_token(self.keys["YT_CLIENT_ID"],
+                                             self.keys["YT_CLIENT_SECRET"],
+                                             self.keys["YT_REFRESH_TOKEN"])
+        return self._yt_token
+
+    def ig(self) -> IG | None:
+        if self.keys["IG_USER_ID"] and self.keys["IG_ACCESS_TOKEN"]:
+            return IG(self.keys["IG_USER_ID"], self.keys["IG_ACCESS_TOKEN"],
+                      self.cfg.publish.graph_api_version)
+        return None
+
+
+def _rotate(items: list, n: int):
+    return items[n % len(items)]
+
+
+def _compose_description(cfg, script: dict, extra_credits: str) -> str:
+    tags = " ".join(dict.fromkeys(list(script.get("hashtags", [])) + list(cfg.channel.hashtags)))
+    parts = [script["description"].strip(), "", cfg.channel.call_to_action, "", tags]
+    if extra_credits:
+        parts.append(extra_credits)
+    return "\n".join(parts).strip()
+
+
+def _publish(ctx: Ctx, post_id: int, video: Path, title: str, description: str,
+             tags: list[str], ig_caption: str | None, category: str,
+             thumbnail: Path | None = None) -> None:
+    cfg, results, errors = ctx.cfg, {}, []
+    if ctx.dry:
+        ctx.tracker.update(post_id, status="rendered (dry run)")
+        log.info("dry run — not posting %s", video.name)
+        return
+    if cfg.publish.youtube:
+        try:
+            token = ctx.yt_token()
+            if not token:
+                raise RuntimeError("YouTube credentials not set")
+            r = yt.upload(token, video, title, description, tags, category,
+                          cfg.publish.youtube_privacy, cfg.safety.made_for_kids,
+                          cfg.safety.disclose_synthetic_media,
+                          "en" if cfg.channel.language != "hi" else "hi")
+            if thumbnail and thumbnail.exists():
+                yt.set_thumbnail(token, r["id"], thumbnail)
+            ctx.tracker.update(post_id, yt_id=r["id"], yt_url=r["url"])
+            results["youtube"] = r
+            log.info("YouTube ✓ %s", r["url"])
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"YouTube: {e}")
+            log.error("YouTube failed: %s", e)
+    if cfg.publish.instagram and ig_caption is not None:
+        try:
+            ig = ctx.ig()
+            if not ig:
+                raise RuntimeError("Instagram credentials not set")
+            r = ig.publish_reel(video, ig_caption, cfg.publish.instagram_share_to_feed)
+            ctx.tracker.update(post_id, ig_id=r["id"], ig_url=r["url"])
+            results["instagram"] = r
+            log.info("Instagram ✓ %s", r["url"] or r["id"])
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"Instagram: {e}")
+            log.error("Instagram failed: %s", e)
+    wanted = int(bool(cfg.publish.youtube)) + int(bool(cfg.publish.instagram and ig_caption is not None))
+    status = "posted" if len(results) == wanted and wanted else ("partial" if results else "failed")
+    ctx.tracker.update(post_id, status=status, error=" | ".join(errors) or None)
+
+
+def make_short(ctx: Ctx, todays_trends: list[dict], slot: int) -> None:
+    cfg, tr = ctx.cfg, ctx.tracker
+    n = tr.count("short")
+    fmt = _rotate(cfg.formats, n)
+    theme = _rotate(cfg.visuals.themes, n)
+    provider = "tone" if ctx.demo else resolve_provider(cfg, ctx.keys["ELEVENLABS_API_KEY"])
+    voices = cfg.voice.elevenlabs_voice_ids if provider == "elevenlabs" else cfg.voice.voices
+    voice_name = _rotate(voices, n)
+    post_id = tr.new_post(kind="short", format=fmt["id"], voice=voice_name, theme=theme["name"])
+    try:
+        if ctx.demo or not ctx.keys["ANTHROPIC_API_KEY"]:
+            if not ctx.demo:
+                raise RuntimeError("ANTHROPIC_API_KEY not set")
+            script = writer.demo_script(fmt["id"])
+        else:
+            script = writer.write_script(cfg, ctx.keys["ANTHROPIC_API_KEY"], fmt,
+                                         todays_trends, tr.recent_topics())
+        tr.update(post_id, topic=script["topic"], trend_used=script.get("trend_used"),
+                  title=script["title"], script_json=script)
+        log.info("script: [%s] %s", fmt["id"], script["title"])
+
+        bed = music.pick_bed(cfg, tr.recent_music(), script.get("music_mood", ""))
+        stem = f"short{slot+1}_{post_id:04d}"
+        video = ctx.out / f"{stem}.mp4"
+        meta = render.render_short(script, cfg, theme, provider, voice_name,
+                                   ctx.out / f"_work_{stem}", video, bed,
+                                   None if ctx.demo else ctx.keys["PEXELS_API_KEY"],
+                                   ctx.keys["ELEVENLABS_API_KEY"])
+        tr.update(post_id, duration=meta["duration"], video_file=str(video),
+                  music=bed["path"].name if bed else None, status="rendered")
+        credits = music.attribution_block([bed] if bed else [])
+        description = _compose_description(cfg, script, credits)
+        ig_caption = script["instagram_caption"] + (credits.replace("\n\n", "\n") if credits else "")
+        (ctx.out / f"{stem}.json").write_text(json.dumps(
+            {"script": script, "description": description, "ig_caption": ig_caption,
+             "stock": meta["stock"], "transitions": meta["transitions"]},
+            ensure_ascii=False, indent=2, default=str))
+        title = script["title"]
+        if "#shorts" not in title.lower() and len(title) <= 90:
+            title = f"{title} #shorts"
+        _publish(ctx, post_id, video, title, description, script["tags"], ig_caption,
+                 cfg.publish.youtube_category_id)
+        shutil.rmtree(ctx.out / f"_work_{stem}", ignore_errors=True)
+    except Exception as e:  # noqa: BLE001
+        tr.update(post_id, status="failed", error=str(e)[:900])
+        log.error("short failed: %s\n%s", e, traceback.format_exc())
+
+
+def make_mix(ctx: Ctx) -> None:
+    cfg, tr = ctx.cfg, ctx.tracker
+    tracks = music.mix_tracks(cfg)
+    if not tracks:
+        log.warning("music mix skipped: no licensed tracks in %s (see assets/music/README.md)",
+                    cfg.music.library_dir)
+        return
+    minutes = int(cfg.schedule.long_music_mix_minutes)
+    n = tr.count("mix")
+    theme = _rotate(cfg.visuals.themes, n + 1)
+    recent = [r["topic"] for r in tr.posts(200) if r["kind"] == "mix" and r["topic"]]
+    m = writer.mix_meta(cfg, ctx.keys["ANTHROPIC_API_KEY"], minutes, recent)
+    post_id = tr.new_post(kind="mix", format="music_mix", topic=m["theme"] if "theme" in m else m["title"],
+                          title=m["title"], theme=theme["name"])
+    try:
+        video = ctx.out / f"mix_{post_id:04d}.mp4"
+        meta = render.render_long_mix(tracks, minutes, m["title"], m.get("subtitle", ""), cfg,
+                                      theme, ctx.out / f"_work_mix_{post_id}", video,
+                                      None if ctx.demo else ctx.keys["PEXELS_API_KEY"],
+                                      m["visual_query"])
+        tr.update(post_id, duration=meta["duration"], video_file=str(video), status="rendered")
+        credits = music.attribution_block(meta["tracks_used"])
+        desc = "\n".join([m.get("description", ""), "", "Tracklist:", *meta["tracklist"],
+                          credits, "", " ".join(cfg.channel.hashtags[:3])]).strip()
+        _publish(ctx, post_id, video, m["title"], desc, m.get("tags", []), None, "10",
+                 meta["thumbnail"])
+        # teaser short (YouTube Short + Reel) that points to the full mix
+        teaser_id = tr.new_post(kind="short", format="mix_teaser", topic=f"teaser: {m['title']}",
+                                title=f"{m['title'][:70]} #shorts", theme=theme["name"],
+                                video_file=str(meta["teaser"]), duration=30)
+        cap = f"{m['title']} — full mix on our YouTube channel 🎧{credits.replace(chr(10)*2, chr(10))}"
+        _publish(ctx, teaser_id, meta["teaser"], f"{m['title'][:70]} #shorts",
+                 desc, m.get("tags", []), cap, "10")
+        shutil.rmtree(ctx.out / f"_work_mix_{post_id}", ignore_errors=True)
+    except Exception as e:  # noqa: BLE001
+        tr.update(post_id, status="failed", error=str(e)[:900])
+        log.error("mix failed: %s\n%s", e, traceback.format_exc())
+
+
+def cmd_daily(ctx: Ctx, force_mix: bool = False, shorts: int | None = None) -> None:
+    cfg = ctx.cfg
+    todays = []
+    if not ctx.demo:
+        token = None
+        try:
+            token = ctx.yt_token()
+        except Exception as e:  # noqa: BLE001
+            log.warning("YouTube auth unavailable for trends: %s", e)
+        todays = trends.collect(cfg.channel.region, token, ctx.keys["YOUTUBE_API_KEY"])
+        (ctx.out / "trends.json").write_text(json.dumps(todays, ensure_ascii=False, indent=2))
+    count = cfg.schedule.shorts_per_day if shorts is None else shorts
+    for slot in range(count):
+        make_short(ctx, todays, slot)
+    mix_day = cfg.schedule.get("long_music_mix_weekday")
+    if force_mix or (mix_day and ctx.today.strftime("%a") == mix_day):
+        make_mix(ctx)
+
+
+def cmd_stats(ctx: Ctx) -> None:
+    posts = [p for p in ctx.tracker.posts(500) if p["yt_id"] or p["ig_id"]]
+    yt_ids = {p["yt_id"]: p["id"] for p in posts if p["yt_id"]}
+    if yt_ids:
+        try:
+            token = ctx.yt_token()
+            if token:
+                for vid, s in yt.stats(token, list(yt_ids)).items():
+                    ctx.tracker.add_stats(yt_ids[vid], "youtube", s["views"], s["likes"],
+                                          s["comments"], {"privacy": s["privacy"]})
+        except Exception as e:  # noqa: BLE001
+            log.warning("YouTube stats failed: %s", e)
+    ig = ctx.ig()
+    if ig:
+        for p in posts:
+            if p["ig_id"]:
+                s = ig.insights(p["ig_id"])
+                if s:
+                    ctx.tracker.add_stats(p["id"], "instagram", s.get("views", 0),
+                                          s.get("likes", 0), s.get("comments", 0), s)
+    log.info("stats refreshed for %d posts", len(posts))
+
+
+def cmd_dashboard(ctx: Ctx) -> None:
+    d = Path(ctx.cfg.paths.data_dir)
+    dashboard.build(ctx.tracker, d / "dashboard.html", ctx.cfg.channel.name)
+    ctx.tracker.export_csv(d / "tracker.csv")
+    log.info("dashboard → %s", d / "dashboard.html")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("command", choices=["daily", "demo", "mix", "stats", "dashboard"])
+    ap.add_argument("--dry-run", action="store_true", help="render but do not post")
+    ap.add_argument("--shorts", type=int, help="override shorts_per_day for this run")
+    ap.add_argument("-v", "--verbose", action="store_true")
+    a = ap.parse_args()
+    logging.basicConfig(level=logging.DEBUG if a.verbose else logging.INFO,
+                        format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    if a.command == "demo":
+        ctx = Ctx(dry_run=True, demo=True)
+        cmd_daily(ctx, shorts=a.shorts or 1)
+    else:
+        ctx = Ctx(dry_run=a.dry_run)
+        if a.command == "daily":
+            cmd_daily(ctx, shorts=a.shorts)
+        elif a.command == "mix":
+            make_mix(ctx)
+        elif a.command == "stats":
+            cmd_stats(ctx)
+    cmd_dashboard(ctx)
+    failed = [p for p in ctx.tracker.posts(20) if p["status"] == "failed"
+              and p["created_at"][:10] == datetime.now(ZoneInfo("UTC")).strftime("%Y-%m-%d")]
+    return 1 if failed and a.command in ("daily", "mix") else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

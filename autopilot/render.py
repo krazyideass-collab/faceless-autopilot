@@ -1,0 +1,255 @@
+"""Video assembly: vertical Shorts/Reels and long-form music mixes.
+
+Quality choices:
+- scene clips graded (contrast/saturation/sharpen/vignette/film grain) with motion
+- crossfade-family transitions timed exactly on scene boundaries, whoosh on each cut
+- karaoke captions from real word timings
+- voice mastered, music side-chain ducked under voice, final master at -14 LUFS
+- encoded x264 'slow' CRF 18 (Shorts are short, so this is cheap)
+"""
+from __future__ import annotations
+
+import logging
+import random
+from pathlib import Path
+
+from . import captions, sfx, visuals, voice
+from .media import duration, ffmpeg
+
+log = logging.getLogger(__name__)
+T = 0.35  # transition length (s)
+TRANSITION_SETS = [
+    ["smoothleft", "smoothright"], ["fade", "dissolve"], ["slideup", "smoothup"],
+    ["circleopen", "fade"], ["zoomin", "fade"], ["wipeleft", "wiperight"],
+]
+FINAL_MASTER = "loudnorm=I=-14:TP=-1.0:LRA=9"
+
+
+def _xfade_graph(n: int, durs: list[float], kinds: list[str]) -> tuple[str, str]:
+    if n == 1:
+        return "[0:v]null[xv]", "[xv]"
+    parts, prev, acc = [], "[0:v]", 0.0
+    for k in range(n - 1):
+        acc += durs[k]
+        tag = f"[x{k}]"
+        parts.append(f"{prev}[{k+1}:v]xfade=transition={kinds[k % len(kinds)]}:"
+                     f"duration={T}:offset={acc:.3f}{tag}")
+        prev = tag
+    return ";".join(parts), prev
+
+
+def render_short(script: dict, cfg, theme: dict, provider: str, voice_name: str,
+                 workdir: Path, out_path: Path, music_track: dict | None,
+                 pexels_key: str | None, eleven_key: str | None = None) -> dict:
+    workdir.mkdir(parents=True, exist_ok=True)
+    w, h, fps = cfg.render.short_width, cfg.render.short_height, cfg.render.fps
+
+    vo, durs, timings = voice.synthesize(script["scenes"], cfg, provider, voice_name,
+                                         workdir, eleven_key)
+    total = sum(durs)
+    if total > cfg.render.max_short_seconds + 3:
+        log.warning("voiceover %.1fs exceeds max %ss", total, cfg.render.max_short_seconds)
+
+    n = len(durs)
+    lengths = [d + T for d in durs[:-1]] + [durs[-1]]
+    clips, stock_credits = visuals.build_scenes(script["scenes"], lengths, cfg, theme,
+                                                workdir, pexels_key)
+    ass = captions.build_ass(timings, durs, script.get("hook_text", ""), theme, w, h,
+                             cfg.render.font, workdir / "captions.ass")
+
+    # ── inputs: clips..., voice, [music], sfx...
+    args: list[str] = []
+    for c in clips:
+        args += ["-i", str(c)]
+    vi = n
+    args += ["-i", str(vo)]
+    idx = n + 1
+    mi = None
+    if music_track:
+        args += ["-stream_loop", "-1", "-i", str(music_track["path"])]
+        mi, idx = idx, idx + 1
+    whooshes = sfx.get("whoosh")
+    sfx_inputs = []  # (input index, delay seconds, volume)
+    cut_times, acc = [], 0.0
+    for d in durs[:-1]:
+        acc += d
+        cut_times.append(acc)
+    for k, ct in enumerate(cut_times):
+        args += ["-i", str(whooshes[k % len(whooshes)])]
+        sfx_inputs.append((idx, max(0.0, ct - 0.25), 0.28))
+        idx += 1
+    if script.get("hook_text"):
+        args += ["-i", str(sfx.get("pop")[0])]
+        sfx_inputs.append((idx, 0.05, 0.35))
+        idx += 1
+
+    kinds = random.choice(TRANSITION_SETS)
+    vgraph, vlast = _xfade_graph(n, durs, kinds)
+    fc = [vgraph, f"{vlast}ass={ass},fade=t=in:st=0:d=0.2,format=yuv420p[v]"]
+
+    mix_inputs = ["[vo]"]
+    if mi is not None:
+        vol = cfg.music.shorts_music_volume
+        fc.append(f"[{vi}:a]aformat=channel_layouts=stereo,asplit=2[vo][sc]")
+        fc.append(f"[{mi}:a]aresample=48000,aformat=channel_layouts=stereo,volume={vol},"
+                  f"afade=t=in:d=0.8[m]")
+        fc.append("[m][sc]sidechaincompress=threshold=0.025:ratio=8:attack=10:release=380:"
+                  "makeup=1[md]")
+        mix_inputs.append("[md]")
+    else:
+        fc.append(f"[{vi}:a]aformat=channel_layouts=stereo[vo]")
+    for j, (si, delay, vol) in enumerate(sfx_inputs):
+        ms = int(delay * 1000)
+        fc.append(f"[{si}:a]aresample=48000,aformat=channel_layouts=stereo,volume={vol},"
+                  f"adelay={ms}|{ms}[s{j}]")
+        mix_inputs.append(f"[s{j}]")
+    fc.append(f"{''.join(mix_inputs)}amix=inputs={len(mix_inputs)}:duration=first:normalize=0,"
+              f"{FINAL_MASTER},afade=t=out:st={max(0, total - 0.5):.2f}:d=0.5[a]")
+
+    ffmpeg(*args, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]",
+           "-t", f"{total:.3f}", "-r", str(fps),
+           "-c:v", "libx264", "-preset", cfg.render.preset, "-crf", str(cfg.render.crf),
+           "-profile:v", "high", "-pix_fmt", "yuv420p", "-maxrate", "14M", "-bufsize", "28M",
+           "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart",
+           str(out_path))
+    return {"duration": round(duration(str(out_path)), 2), "stock": stock_credits,
+            "music": music_track, "transitions": kinds}
+
+
+# ───────────────────────── long-form music mix ─────────────────────────
+
+def _seamless_loop(src: Path, out: Path, w: int, h: int, max_len: float = 20.0) -> bool:
+    """Turn a stock clip into a perfectly seamless loop (end crossfades into start)."""
+    d = min(duration(str(src)), max_len)
+    if d < 6:
+        return False
+    xf = min(2.0, d / 4)
+    scale = (f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},setsar=1,"
+             f"fps=30,eq=contrast=1.04:brightness=-0.06:saturation=1.08,vignette=PI/5")
+    fc = (f"[0:v]{scale},split=2[a][b];"
+          f"[a]trim=start={xf}:end={d},setpts=PTS-STARTPTS[body];"
+          f"[b]trim=start=0:end={xf},setpts=PTS-STARTPTS[head];"
+          f"[body][head]xfade=transition=fade:duration={xf}:offset={d - 2 * xf:.3f},"
+          f"format=yuv420p[v]")
+    ffmpeg("-i", str(src), "-filter_complex", fc, "-map", "[v]", "-an",
+           "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-g", "60", str(out))
+    return True
+
+
+def render_long_mix(tracks: list[dict], minutes: int, title: str, subtitle: str,
+                    cfg, theme: dict, workdir: Path, out_path: Path,
+                    pexels_key: str | None, visual_query: str) -> dict:
+    workdir.mkdir(parents=True, exist_ok=True)
+    w, h = cfg.render.long_width, cfg.render.long_height
+    target = minutes * 60
+    cf = 4.0  # crossfade between tracks
+
+    order, t, pool = [], 0.0, tracks[:]
+    while t < target + cf and pool:
+        random.shuffle(pool)
+        for tr in pool:
+            if order and order[-1] is tr:
+                continue
+            order.append(tr)
+            t += duration(str(tr["path"])) - cf
+            if t >= target + cf:
+                break
+
+    norm, starts, pos = [], [], 0.0
+    for i, tr in enumerate(order):
+        p = workdir / f"mix_{i:03d}.wav"
+        ffmpeg("-i", str(tr["path"]), "-ar", "48000", "-ac", "2", str(p))
+        starts.append(pos)
+        pos += duration(str(p)) - cf
+        norm.append(p)
+    audio = workdir / "mix.m4a"
+    a_args = []
+    for p in norm:
+        a_args += ["-i", str(p)]
+    if len(norm) == 1:
+        chain, last = "[0:a]anull[c0]", "[c0]"
+    else:
+        parts, prev = [], "[0:a]"
+        for k in range(1, len(norm)):
+            parts.append(f"{prev}[{k}:a]acrossfade=d={cf}:c1=tri:c2=tri[c{k}]")
+            prev = f"[c{k}]"
+        chain, last = ";".join(parts), prev
+    ffmpeg(*a_args, "-filter_complex",
+           f"{chain};{last}atrim=0:{target},afade=t=in:d=2,afade=t=out:st={target-6}:d=6,"
+           f"{FINAL_MASTER}[a]", "-map", "[a]", "-ar", "48000",
+           "-c:a", "aac", "-b:a", "256k", str(audio))
+
+    title_ass = captions.build_title_ass(title, subtitle, theme, w, h, cfg.render.font,
+                                         workdir / "title.ass", 3600 * 12)
+    credit, bg_img, looped = None, None, False
+    loop = workdir / "loop.mp4"
+    if pexels_key:
+        try:
+            hit = visuals.find_video(visual_query, pexels_key, 8, set(), orientation="landscape")
+            if hit:
+                credit = hit
+                src = visuals._download(hit["url"], workdir / "loop_src.mp4")
+                looped = _seamless_loop(src, loop, w, h)
+        except Exception as e:  # noqa: BLE001
+            log.warning("loop video failed: %s", e)
+        if not looped:
+            try:
+                ph = visuals.find_photo(visual_query, pexels_key)
+                if ph:
+                    credit = ph
+                    bg_img = visuals._download(ph["url"], workdir / "bg.jpg")
+            except Exception as e:  # noqa: BLE001
+                log.warning("pexels photo failed: %s", e)
+
+    thumb = out_path.with_name(out_path.stem + "_thumb.jpg")
+    if looped:
+        titled = workdir / "loop_titled.mp4"
+        ffmpeg("-i", str(loop), "-vf", f"ass={title_ass}", "-an", "-c:v", "libx264",
+               "-preset", "medium", "-crf", "19", "-g", "60", str(titled))
+        ffmpeg("-stream_loop", "-1", "-i", str(titled), "-i", str(audio),
+               "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "copy",
+               "-t", str(target), "-movflags", "+faststart", str(out_path))
+        ffmpeg("-ss", "3", "-i", str(titled), "-frames:v", "1", "-q:v", "2", str(thumb))
+        bg_for_teaser = loop
+    else:
+        if bg_img is None:
+            bg_img = workdir / "bg.png"
+            ffmpeg("-f", "lavfi", "-i",
+                   f"gradients=s={w}x{h}:c0={visuals._hex(theme['bg1'])}:"
+                   f"c1={visuals._hex(theme['bg2'])}:d=1", "-frames:v", "1", str(bg_img))
+        still = workdir / "still.png"
+        ffmpeg("-i", str(bg_img), "-vf",
+               f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},"
+               f"eq=brightness=-0.1,vignette=PI/4,ass={title_ass}", "-frames:v", "1", str(still))
+        ffmpeg("-loop", "1", "-framerate", "1", "-i", str(still), "-i", str(audio),
+               "-c:v", "libx264", "-tune", "stillimage", "-preset", "veryfast", "-crf", "20",
+               "-pix_fmt", "yuv420p", "-r", "1", "-c:a", "copy",
+               "-shortest", "-movflags", "+faststart", str(out_path))
+        ffmpeg("-i", str(still), "-q:v", "2", str(thumb))
+        bg_for_teaser = bg_img
+
+    # 30-second vertical teaser for Shorts/Reels
+    teaser = out_path.with_name(out_path.stem + "_teaser.mp4")
+    sw, sh = cfg.render.short_width, cfg.render.short_height
+    tass = captions.build_title_ass(title, "full mix on the channel", theme, sw, sh,
+                                    cfg.render.font, workdir / "teaser.ass", 30)
+    src_args = (["-stream_loop", "-1", "-i", str(bg_for_teaser)] if looped
+                else ["-loop", "1", "-framerate", "30", "-i", str(bg_for_teaser)])
+    ffmpeg(*src_args, "-ss", "30", "-i", str(audio),
+           "-vf", f"scale={int(sw*1.1)}:{int(sh*1.1)}:force_original_aspect_ratio=increase,"
+                  f"crop={sw}:{sh}:x='(iw-{sw})/2+(iw-{sw})/2*sin(t/6)':y=(ih-{sh})/2,"
+                  f"ass={tass},format=yuv420p",
+           "-map", "0:v", "-map", "1:a", "-t", "30", "-r", "30",
+           "-af", "afade=t=in:d=1,afade=t=out:st=28:d=2",
+           "-c:v", "libx264", "-preset", "slow", "-crf", "19",
+           "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(teaser))
+
+    def stamp(s: float) -> str:
+        s = int(s)
+        return f"{s//3600}:{(s%3600)//60:02d}:{s%60:02d}" if s >= 3600 else f"{s//60}:{s%60:02d}"
+
+    tracklist = [f"{stamp(s)} {tr['title']}" + (f" — {tr['artist']}" if tr["artist"] else "")
+                 for s, tr in zip(starts, order) if s < target]
+    return {"tracklist": tracklist, "tracks_used": order[:len(tracklist)], "teaser": teaser,
+            "thumbnail": thumb, "visual_credit": credit,
+            "duration": round(duration(str(out_path)), 1)}

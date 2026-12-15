@@ -1,0 +1,54 @@
+"""Configuration + secrets loading."""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def _load_dotenv(path: Path) -> None:
+    """Minimal .env loader (no extra dependency). Existing env vars win."""
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, val = line.partition("=")
+        os.environ.setdefault(key.strip(), val.strip().strip('"').strip("'"))
+
+
+class Config(dict):
+    """dict with attribute-style access for nested sections."""
+
+    def __getattr__(self, item):
+        try:
+            val = self[item]
+        except KeyError as e:
+            raise AttributeError(item) from e
+        return Config(val) if isinstance(val, dict) else val
+
+
+def load_config(path: str | Path | None = None) -> Config:
+    _load_dotenv(ROOT / ".env")
+    path = Path(path) if path else ROOT / "config.yaml"
+    with open(path, encoding="utf-8") as f:
+        cfg = Config(yaml.safe_load(f))
+    for key in ("output_dir", "data_dir"):
+        p = ROOT / cfg["paths"][key]
+        p.mkdir(parents=True, exist_ok=True)
+        cfg["paths"][key] = str(p)
+    return cfg
+
+
+def secret(name: str, required: bool = True) -> str | None:
+    val = os.environ.get(name, "").strip()
+    if not val and required:
+        raise RuntimeError(
+            f"Missing secret {name}. Add it to .env (local) or GitHub → Settings → "
+            f"Secrets and variables → Actions."
+        )
+    return val or None

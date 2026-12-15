@@ -1,0 +1,81 @@
+"""Instagram Reels publishing via the Graph API (Facebook Login path, resumable upload).
+
+Needs: an Instagram Professional (Business/Creator) account linked to a Facebook Page,
+a Meta app with instagram_basic + instagram_content_publish + pages_show_list +
+pages_read_engagement, and a long-lived Page access token (does not expire).
+"""
+from __future__ import annotations
+
+import logging
+import os
+import time
+from pathlib import Path
+
+import requests
+
+log = logging.getLogger(__name__)
+
+
+class IG:
+    def __init__(self, ig_user_id: str, token: str, version: str = "v25.0"):
+        self.uid, self.token, self.v = ig_user_id, token, version
+        self.base = f"https://graph.facebook.com/{version}"
+
+    def _check(self, r: requests.Response, what: str) -> dict:
+        if r.status_code >= 400:
+            raise RuntimeError(f"Instagram {what} {r.status_code}: {r.text[:400]}")
+        return r.json()
+
+    def publish_reel(self, path: Path, caption: str, share_to_feed: bool = True,
+                     timeout_s: int = 900) -> dict:
+        c = self._check(requests.post(f"{self.base}/{self.uid}/media", data={
+            "media_type": "REELS", "upload_type": "resumable", "caption": caption[:2200],
+            "share_to_feed": str(share_to_feed).lower(), "access_token": self.token},
+            timeout=60), "container")
+        cid = c["id"]
+        upload_uri = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{self.v}/{cid}"
+        size = os.path.getsize(path)
+        with open(path, "rb") as f:
+            self._check(requests.post(upload_uri, data=f, timeout=1800, headers={
+                "Authorization": f"OAuth {self.token}", "offset": "0",
+                "file_size": str(size)}), "upload")
+        deadline = time.time() + timeout_s
+        while time.time() < deadline:
+            st = self._check(requests.get(f"{self.base}/{cid}", params={
+                "fields": "status_code,status", "access_token": self.token}, timeout=30), "status")
+            code = st.get("status_code")
+            if code == "FINISHED":
+                break
+            if code in ("ERROR", "EXPIRED"):
+                raise RuntimeError(f"Instagram processing {code}: {st.get('status')}")
+            time.sleep(10)
+        else:
+            raise RuntimeError("Instagram processing timed out")
+        pub = self._check(requests.post(f"{self.base}/{self.uid}/media_publish", data={
+            "creation_id": cid, "access_token": self.token}, timeout=60), "publish")
+        mid = pub["id"]
+        link = ""
+        try:
+            link = self._check(requests.get(f"{self.base}/{mid}", params={
+                "fields": "permalink", "access_token": self.token}, timeout=30), "permalink").get("permalink", "")
+        except Exception:  # noqa: BLE001
+            pass
+        return {"id": mid, "url": link}
+
+    def insights(self, media_id: str) -> dict:
+        out = {}
+        try:
+            r = requests.get(f"{self.base}/{media_id}/insights", params={
+                "metric": "views,reach,likes,comments,shares,saved", "access_token": self.token},
+                timeout=30)
+            for m in self._check(r, "insights").get("data", []):
+                vals = m.get("values") or [{}]
+                out[m["name"]] = vals[0].get("value", m.get("total_value", {}).get("value", 0))
+        except Exception as e:  # noqa: BLE001
+            log.warning("IG insights failed for %s: %s", media_id, e)
+        return out
+
+    def publish_limit(self) -> dict:
+        r = requests.get(f"{self.base}/{self.uid}/content_publishing_limit", params={
+            "fields": "quota_usage,config", "access_token": self.token}, timeout=30)
+        return self._check(r, "limit")

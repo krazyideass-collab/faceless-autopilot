@@ -1,0 +1,108 @@
+# ─────────────────────────────────────────────────────────────
+#  Faceless Autopilot — channel configuration
+#  Edit this file to change niche, language, schedule and style.
+#  Secrets (API keys, tokens) go in environment variables / GitHub Secrets,
+#  never in this file. See .env.example.
+# ─────────────────────────────────────────────────────────────
+
+channel:
+  name: "Curious Minute"                 # shown in captions/descriptions
+  niche: >
+    Mind-blowing facts and quick explainers on science, space, technology, AI,
+    history, geography and India GK. Curious, upbeat, family-friendly.
+  audience: "Indian and global English-speaking viewers aged 16-35"
+  language: "en"                          # "en" = English, "hi" = Hindi, "hinglish"
+  region: "IN"                            # trend region (ISO country code)
+  timezone: "Asia/Kolkata"
+  hashtags: ["#facts", "#shorts", "#didyouknow", "#science", "#gk"]
+  call_to_action: "Follow for a new mind-blowing fact every day."
+
+schedule:
+  shorts_per_day: 1                       # 1-3 recommended; more = higher "mass-produced" risk
+  long_music_mix_weekday: "Sun"           # weekly long-form music mix; set to null to disable
+  long_music_mix_minutes: 60
+
+# Formats rotate so videos don't look template-identical
+# (YouTube's "inauthentic content" policy targets near-identical, mass-produced uploads).
+formats:
+  - id: facts_list
+    brief: "3-5 surprising, verifiable facts about the topic, building to the most surprising one."
+  - id: myth_vs_fact
+    brief: "Open with a common myth, debunk it clearly, explain what is actually true and why."
+  - id: how_it_works
+    brief: "Explain how something works in simple steps with a vivid analogy."
+  - id: what_if
+    brief: "A science-grounded 'what if...' scenario, clearly framed as a thought experiment."
+  - id: mini_story
+    brief: "A true, little-known historical or science story told with a hook, a twist and a payoff."
+
+safety:
+  # Topics the writer must refuse/skip. Also keeps you clear of YouTube's
+  # "AI voice on sensitive topics" monetisation category.
+  avoid_topics:
+    - medical or health advice
+    - personal finance, investing, trading or crypto tips
+    - legal advice
+    - politics, elections, religion or communal issues
+    - tragedies, crimes, accidents, deaths, disasters (breaking news)
+    - real people's private lives or rumours
+    - anything sexual, violent or distressing
+    - content aimed at children
+  made_for_kids: false
+  disclose_synthetic_media: true          # sets YouTube's containsSyntheticMedia flag
+
+llm:
+  provider: "anthropic"
+  model: "claude-sonnet-5-5"
+  max_tokens: 3000
+  temperature: 0.9
+  polish_pass: true                       # 2nd pass: an "editor" tightens hook, pacing and visuals
+
+voice:
+  # "auto" = ElevenLabs when ELEVENLABS_API_KEY + voice ids are set (best quality), else Edge (free)
+  provider: "auto"                        # auto | elevenlabs | edge | tone (offline test)
+  # Rotated per video for variety. Edge voices: en-IN-NeerjaNeural, en-IN-PrashantNeural,
+  # en-US-AriaNeural, en-GB-RyanNeural, hi-IN-SwaraNeural, hi-IN-MadhurNeural
+  voices: ["en-IN-NeerjaNeural", "en-IN-PrashantNeural", "en-US-AriaNeural", "en-GB-RyanNeural"]
+  rate: "+8%"
+  elevenlabs_voice_ids: []                # e.g. ["voiceId1", "voiceId2"] from elevenlabs.io → Voices
+  elevenlabs_model: "eleven_multilingual_v2"
+
+visuals:
+  provider: "pexels"                      # stock video (free API key) — falls back to animated backgrounds
+  min_clip_seconds: 2.5
+  # Colour themes rotate per video (caption highlight colours, background fallback)
+  themes:
+    - { name: "sunset", primary: "#FFD23F", accent: "#FF6B35", bg1: "#1B1B3A", bg2: "#693668" }
+    - { name: "ocean",  primary: "#7CFFCB", accent: "#00B4D8", bg1: "#03045E", bg2: "#0077B6" }
+    - { name: "neon",   primary: "#F72585", accent: "#4CC9F0", bg1: "#10002B", bg2: "#3C096C" }
+    - { name: "forest", primary: "#F4F1DE", accent: "#81B29A", bg1: "#1B4332", bg2: "#2D6A4F" }
+
+music:
+  library_dir: "assets/music"             # put licensed tracks here (see assets/music/README.md)
+  credits_file: "assets/music/credits.csv"
+  shorts_music_volume: 0.12               # background level under voice
+  long_mix_genres_hint: "lofi study / chill / ambient"
+
+render:
+  short_width: 1080
+  short_height: 1920
+  long_width: 1920
+  long_height: 1080
+  fps: 30
+  crf: 18                                 # lower = sharper (17-20 is visually lossless territory)
+  preset: "slow"
+  font: "DejaVu Sans"                     # any installed font; GitHub runner installs Noto + DejaVu
+  max_short_seconds: 58
+
+publish:
+  youtube: true
+  instagram: true
+  youtube_privacy: "public"               # public | unlisted | private
+  youtube_category_id: "27"               # 27 = Education, 28 = Science & Tech, 10 = Music
+  instagram_share_to_feed: true
+  graph_api_version: "v25.0"
+
+paths:
+  output_dir: "output"
+  data_dir: "data"
