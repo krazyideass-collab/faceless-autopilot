@@ -14,6 +14,7 @@ import base64
 import json
 import logging
 import re
+import time
 
 import requests
 
@@ -114,6 +115,8 @@ def search(query: str, source: str, kind: str, orientation: str = "portrait") ->
 def _score(c: dict, must: set[str], nice: set[str], min_secs: float) -> float:
     tags = {_stem(w) for w in _words(c["tags"])}
     must_s, nice_s = {_stem(w) for w in must}, {_stem(w) for w in nice}
+    c["scene_hit"] = bool(tags & must_s)
+    c["topic_hit"] = bool(tags & nice_s)
     score = 3.0 * len(tags & must_s) + 1.0 * len(tags & nice_s)
     if c["kind"] == "video":
         score += 1.5                      # motion beats stills when equally relevant
@@ -157,23 +160,33 @@ def ai_pick(narration: str, topic: str, cands: list[dict], gemini_key: str, mode
     base = "https://generativelanguage.googleapis.com/v1beta"
     body = {"contents": [{"role": "user", "parts": parts}],
             "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json",
-                                 "maxOutputTokens": 2048}}
-    try:
-        r = requests.post(f"{base}/models/{model}:generateContent", params={"key": gemini_key},
-                          json=body, timeout=90)
-        if r.status_code == 404 and model != "gemini-flash-latest":
-            r = requests.post(f"{base}/models/gemini-flash-latest:generateContent",
-                              params={"key": gemini_key}, json=body, timeout=90)
-        r.raise_for_status()
-        txt = "".join(p.get("text", "") for p in
-                      (r.json().get("candidates") or [{}])[0].get("content", {}).get("parts", []))
-        best = int(json.loads(txt[txt.find("{"): txt.rfind("}") + 1]).get("best", -1))
-        if best < 0:
-            return -1
-        return shown[best] if best < len(shown) else None
-    except Exception as e:  # noqa: BLE001
-        log.warning("AI picture editor unavailable (%s) — using tag matching", e)
-        return None
+                                 "maxOutputTokens": 1024}}
+    models = [model, "gemini-flash-lite-latest", "gemini-flash-latest"]
+    last = None
+    for attempt in range(4):
+        m = models[min(attempt, len(models) - 1)]
+        try:
+            r = requests.post(f"{base}/models/{m}:generateContent", params={"key": gemini_key},
+                              json=body, timeout=60)
+            if r.status_code in (429, 500, 503):
+                last = f"{r.status_code}"
+                time.sleep(15 * (attempt + 1))   # free tier: wait out the per-minute limit
+                continue
+            if r.status_code == 404:
+                last = "404"
+                continue
+            r.raise_for_status()
+            txt = "".join(p.get("text", "") for p in
+                          (r.json().get("candidates") or [{}])[0].get("content", {}).get("parts", []))
+            best = int(json.loads(txt[txt.find("{"): txt.rfind("}") + 1]).get("best", -1))
+            if best < 0:
+                return -1
+            return shown[best] if best < len(shown) else None
+        except Exception as e:  # noqa: BLE001
+            last = str(e)[:120]
+            time.sleep(5)
+    log.warning("AI picture editor unavailable (%s) — using tag matching", last)
+    return None
 
 
 def choose(scene: dict, topic: str, visual_topic: str, source: str, min_secs: float,
@@ -182,7 +195,7 @@ def choose(scene: dict, topic: str, visual_topic: str, source: str, min_secs: fl
     q2 = scene.get("alt_query") or ""
     q3 = visual_topic or topic
     must = _words(q1) | _words(q2)
-    nice = _words(q3) | _words(scene.get("narration", ""))
+    nice = _words(q3) | _words(topic)
 
     pool, seen = [], set()
     for q, kinds in ((q1, ("video", "photo")), (q2, ("video",)), (q3, ("video", "photo"))):
@@ -196,12 +209,13 @@ def choose(scene: dict, topic: str, visual_topic: str, source: str, min_secs: fl
                 c["score"] = _score(c, must, nice, min_secs)
                 pool.append(c)
     # only candidates that share at least one meaningful word with the scene/topic
-    relevant = sorted([c for c in pool if c["score"] >= 3.0], key=lambda c: -c["score"])
+    # tier 1: tags match this line's subject; tier 2: tags match the video's main subject
+    relevant = sorted([c for c in pool if c["scene_hit"]], key=lambda c: -c["score"])
     if not relevant:
-        relevant = sorted([c for c in pool if c["score"] >= 1.0], key=lambda c: -c["score"])
+        relevant = sorted([c for c in pool if c["topic_hit"]], key=lambda c: -c["score"])
     if not relevant:
         return None
-    shortlist = relevant[:8]
+    shortlist = relevant[:6]
     if gemini_key:
         idx = ai_pick(scene.get("narration", ""), topic, shortlist, gemini_key, vision_model)
         if idx is None:                       # editor unavailable → best tag match
@@ -209,7 +223,7 @@ def choose(scene: dict, topic: str, visual_topic: str, source: str, min_secs: fl
         elif idx >= 0:
             pick = shortlist[idx]
         else:                                 # editor rejected all → only a strong tag match
-            pick = next((c for c in shortlist if c["score"] >= 6), None)
+            pick = next((c for c in shortlist if c["scene_hit"] and c["score"] >= 6), None)
     else:
         pick = shortlist[0]
     if pick:
