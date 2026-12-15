@@ -15,7 +15,10 @@ the viewer something specific they did not know. You only state facts you are hi
 confident are true; you never invent statistics, quotes, dates or studies. If a trend
 is breaking news, you do NOT report on it (your knowledge may be outdated) — instead you
 find an evergreen, factual angle connected to it (the science, history or 'how it works'
-behind it), or you skip it. Return only valid JSON, no markdown fences."""
+behind it), or you skip it. Avoid viral "fun facts" that experts dispute or that are
+oversimplified myths; if the scientific picture is contested, either say so plainly in the
+script or pick a different topic. Never write absolute claims ("never", "always", "only")
+unless they are literally true. Return only valid JSON, no markdown fences."""
 
 PROMPT = """CHANNEL: {name}
 NICHE: {niche}
