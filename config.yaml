@@ -52,8 +52,10 @@ safety:
   disclose_synthetic_media: true          # sets YouTube's containsSyntheticMedia flag
 
 llm:
-  provider: "anthropic"
-  model: "claude-sonnet-5-5"
+  # "auto" = Claude if ANTHROPIC_API_KEY is set, otherwise Google Gemini (free tier) via GEMINI_API_KEY
+  provider: "auto"                        # auto | anthropic | gemini
+  model: "claude-sonnet-5-5"              # used when provider is Anthropic
+  gemini_model: "gemini-flash-latest"     # auto-falls back to the newest Flash model if retired
   max_tokens: 3000
   temperature: 0.9
   polish_pass: true                       # 2nd pass: an "editor" tightens hook, pacing and visuals

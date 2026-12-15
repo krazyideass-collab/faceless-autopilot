@@ -40,10 +40,16 @@ class Ctx:
         self.out = Path(self.cfg.paths.output_dir) / self.today.strftime("%Y-%m-%d")
         self.out.mkdir(parents=True, exist_ok=True)
         self.keys = {k: secret(k, required=False) for k in (
-            "ANTHROPIC_API_KEY", "PEXELS_API_KEY", "ELEVENLABS_API_KEY",
+            "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "PEXELS_API_KEY", "ELEVENLABS_API_KEY",
             "YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "YOUTUBE_API_KEY",
             "IG_USER_ID", "IG_ACCESS_TOKEN")}
         self._yt_token = None
+        self._llm = None
+
+    def llm(self):
+        if self._llm is None:
+            self._llm = writer.LLM(self.cfg, self.keys["ANTHROPIC_API_KEY"], self.keys["GEMINI_API_KEY"])
+        return self._llm
 
     def yt_token(self) -> str | None:
         if self._yt_token is None and all(self.keys[k] for k in
@@ -124,16 +130,14 @@ def make_short(ctx: Ctx, todays_trends: list[dict], slot: int) -> None:
     voice_name = _rotate(voices, n)
     post_id = tr.new_post(kind="short", format=fmt["id"], voice=voice_name, theme=theme["name"])
     try:
-        if ctx.demo or not ctx.keys["ANTHROPIC_API_KEY"]:
-            if not ctx.demo:
-                raise RuntimeError("ANTHROPIC_API_KEY not set")
+        if ctx.demo:
             script = writer.demo_script(fmt["id"])
         else:
-            script = writer.write_script(cfg, ctx.keys["ANTHROPIC_API_KEY"], fmt,
+            script = writer.write_script(cfg, ctx.llm(), fmt,
                                          todays_trends, tr.recent_topics())
         tr.update(post_id, topic=script["topic"], trend_used=script.get("trend_used"),
                   title=script["title"], script_json=script)
-        log.info("script: [%s] %s", fmt["id"], script["title"])
+        log.info("script: [%s] %s (%s)", fmt["id"], script["title"], "demo" if ctx.demo else ctx.llm().provider)
 
         bed = music.pick_bed(cfg, tr.recent_music(), script.get("music_mood", ""))
         stem = f"short{slot+1}_{post_id:04d}"
@@ -173,7 +177,11 @@ def make_mix(ctx: Ctx) -> None:
     n = tr.count("mix")
     theme = _rotate(cfg.visuals.themes, n + 1)
     recent = [r["topic"] for r in tr.posts(200) if r["kind"] == "mix" and r["topic"]]
-    m = writer.mix_meta(cfg, ctx.keys["ANTHROPIC_API_KEY"], minutes, recent)
+    try:
+        llm = None if ctx.demo else ctx.llm()
+    except RuntimeError:
+        llm = None
+    m = writer.mix_meta(cfg, llm, minutes, recent)
     post_id = tr.new_post(kind="mix", format="music_mix", topic=m["theme"] if "theme" in m else m["title"],
                           title=m["title"], theme=theme["name"])
     try:

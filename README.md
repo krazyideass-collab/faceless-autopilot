@@ -3,7 +3,7 @@
 Each day this program:
 
 1. **Finds what's trending** in your region from Google Trends and YouTube's Most Popular chart.
-2. **Writes an original script.** Claude picks a trend that fits your niche, or an evergreen topic, and writes the script in one of 5 rotating formats. A second "editor" pass sharpens the hook and pacing. It never repeats a recent topic.
+2. **Writes an original script.** The AI writer (Google Gemini on its free tier, or Claude if you add an Anthropic key) picks a trend that fits your niche, or an evergreen topic, and writes the script in one of 5 rotating formats. A second "editor" pass sharpens the hook and pacing. It never repeats a recent topic.
 3. **Voices it.** It uses ElevenLabs (best quality) or free Microsoft neural voices, then applies broadcast voice processing: EQ, de-essing and compression.
 4. **Finds visuals.** It pulls HD vertical stock footage from Pexels for each scene, adds slow push-in and drift motion, and colour-grades it.
 5. **Edits the video:**
@@ -24,7 +24,7 @@ GitHub Actions runs it automatically every day. You don't need a server or a PC 
 
 | What | Where | Cost |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | console.anthropic.com → API keys | pay-as-you-go, a few cents per video |
+| `GEMINI_API_KEY` **or** `ANTHROPIC_API_KEY` | aistudio.google.com → Get API key (free tier) · or console.anthropic.com (prepaid credits) | Gemini: free tier · Claude: a few cents per video |
 | `PEXELS_API_KEY` | pexels.com/api | free |
 | `ELEVENLABS_API_KEY` (optional) | elevenlabs.io → Profile → API key | paid plan for commercial use |
 | YouTube OAuth (3 values) | Google Cloud Console (steps below) | free |

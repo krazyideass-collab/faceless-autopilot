@@ -102,7 +102,53 @@ def call_anthropic(api_key: str, model: str, system: str, prompt: str,
     return "".join(b.get("text", "") for b in r.json().get("content", []))
 
 
-def write_script(cfg, api_key: str, fmt: dict, trends: list[dict],
+def call_gemini(api_key: str, model: str, system: str, prompt: str,
+                max_tokens: int = 8192, temperature: float = 0.9) -> str:
+    base = "https://generativelanguage.googleapis.com/v1beta"
+    body = {"systemInstruction": {"parts": [{"text": system}]},
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": temperature,
+                                 "maxOutputTokens": max(max_tokens, 8192),
+                                 "responseMimeType": "application/json"}}
+    r = requests.post(f"{base}/models/{model}:generateContent", params={"key": api_key},
+                      json=body, timeout=180)
+    if r.status_code == 404:  # model name retired → pick the newest available Flash model
+        models = requests.get(f"{base}/models", params={"key": api_key}, timeout=30).json()
+        flash = [m["name"].split("/")[-1] for m in models.get("models", [])
+                 if "flash" in m["name"] and "generateContent" in m.get("supportedGenerationMethods", [])
+                 and not any(x in m["name"] for x in ("image", "tts", "live", "audio", "lite"))]
+        if not flash:
+            raise RuntimeError("No Gemini Flash model available for this key")
+        log.warning("Gemini model %s not found, using %s", model, sorted(flash)[-1])
+        r = requests.post(f"{base}/models/{sorted(flash)[-1]}:generateContent",
+                          params={"key": api_key}, json=body, timeout=180)
+    if r.status_code >= 400:
+        raise RuntimeError(f"Gemini API {r.status_code}: {r.text[:400]}")
+    cands = r.json().get("candidates") or [{}]
+    return "".join(p.get("text", "") for p in cands[0].get("content", {}).get("parts", []))
+
+
+class LLM:
+    """Picks the script-writing model: Anthropic Claude if a key is set, else Google Gemini
+    (Gemini's API has a free tier)."""
+
+    def __init__(self, cfg, anthropic_key: str | None, gemini_key: str | None):
+        want = cfg.llm.get("provider", "auto")
+        if want in ("auto", "anthropic") and anthropic_key:
+            self.provider, self.key, self.model = "anthropic", anthropic_key, cfg.llm.model
+        elif want in ("auto", "gemini") and gemini_key:
+            self.provider, self.key = "gemini", gemini_key
+            self.model = cfg.llm.get("gemini_model", "gemini-flash-latest")
+        else:
+            raise RuntimeError("No script-writing key: set GEMINI_API_KEY (free) or ANTHROPIC_API_KEY")
+
+    def complete(self, system: str, prompt: str, max_tokens: int = 3000,
+                 temperature: float = 0.9) -> str:
+        fn = call_anthropic if self.provider == "anthropic" else call_gemini
+        return fn(self.key, self.model, system, prompt, max_tokens, temperature)
+
+
+def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
                  recent_topics: list[str]) -> dict:
     ch = cfg.channel
     seconds = min(int(cfg.render.max_short_seconds), 55)
@@ -122,12 +168,11 @@ def write_script(cfg, api_key: str, fmt: dict, trends: list[dict],
     last_err = None
     for attempt in range(3):
         try:
-            raw = call_anthropic(api_key, cfg.llm.model, SYSTEM, prompt,
-                                 cfg.llm.max_tokens, cfg.llm.temperature)
+            raw = llm.complete(SYSTEM, prompt, cfg.llm.max_tokens, cfg.llm.temperature)
             script = _validate(_extract_json(raw))
             script["format"] = fmt["id"]
             if cfg.llm.get("polish_pass", True):
-                script = polish(cfg, api_key, script)
+                script = polish(cfg, llm, script)
             return script
         except Exception as e:  # noqa: BLE001
             last_err = e
@@ -147,10 +192,9 @@ SCRIPT:
 {script}"""
 
 
-def polish(cfg, api_key: str, script: dict) -> dict:
+def polish(cfg, llm: "LLM", script: dict) -> dict:
     try:
-        raw = call_anthropic(api_key, cfg.llm.model, SYSTEM,
-                             POLISH.format(script=json.dumps(script, ensure_ascii=False)),
+        raw = llm.complete(SYSTEM, POLISH.format(script=json.dumps(script, ensure_ascii=False)),
                              cfg.llm.max_tokens, 0.5)
         better = _validate(_extract_json(raw))
         better["format"] = script["format"]
@@ -201,10 +245,10 @@ MIX_FALLBACKS = [
 ]
 
 
-def mix_meta(cfg, api_key: str | None, minutes: int, recent: list[str]) -> dict:
-    if api_key:
+def mix_meta(cfg, llm: "LLM | None", minutes: int, recent: list[str]) -> dict:
+    if llm:
         try:
-            raw = call_anthropic(api_key, cfg.llm.model, "Return only valid JSON.",
+            raw = llm.complete("Return only valid JSON.",
                                  MIX_PROMPT.format(genres=cfg.music.long_mix_genres_hint,
                                                    recent="; ".join(recent[:10]) or "none"),
                                  800, 1.0)
