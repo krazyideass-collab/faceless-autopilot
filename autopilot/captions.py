@@ -34,8 +34,26 @@ def _esc(s: str) -> str:
     return s.replace("\\", "").replace("{", "(").replace("}", ")").replace("\n", " ")
 
 
+def _end_card(total: float, theme: dict, w: int, h: int, size: int) -> list[str]:
+    """LIKE / SHARE / COMMENT pills popping in over the last ~3.2 seconds."""
+    start = max(0.0, total - 3.2)
+    y = int(h * 0.47)
+    colors = [_ass_color(theme["accent"]), _ass_color("#FFFFFF"), _ass_color(theme["primary"])]
+    labels = ["LIKE", "SHARE", "COMMENT"]
+    xs = [int(w * 0.21), int(w * 0.5), int(w * 0.79)]
+    out = []
+    for i, (lab, x, col) in enumerate(zip(labels, xs, colors)):
+        t0 = start + i * 0.22
+        out.append(
+            f"Dialogue: 2,{_ts(t0)},{_ts(total)},Pill,,0,0,0,,"
+            f"{{\\an5\\pos({x},{y})\\3c{col}&\\4c{col}&\\fscx40\\fscy40"
+            f"\\t(0,160,\\fscx112\\fscy112)\\t(160,260,\\fscx100\\fscy100)}}{lab}")
+    return out
+
+
 def build_ass(timings: list[list[tuple[str, float, float]]], scene_durs: list[float],
-              hook: str, theme: dict, w: int, h: int, font: str, out: Path) -> Path:
+              hook: str, theme: dict, w: int, h: int, font: str, out: Path,
+              end_card: bool = False) -> Path:
     """Karaoke-style captions: 1-3 word groups, the spoken word highlighted + enlarged."""
     primary = _ass_color(theme["primary"])
     accent = _ass_color(theme["accent"])
@@ -51,6 +69,7 @@ ScaledBorderAndShadow: yes
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,{font},{size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,-1,0,0,0,100,100,1,0,1,{max(5, size // 10)},4,5,70,70,0,1
 Style: Hook,{font},{int(size*0.78)},&H00121212,&H00FFFFFF,{accent},{accent},-1,0,0,0,100,100,1,0,3,{max(12, size // 4)},0,8,80,80,{int(h*0.13)},1
+Style: Pill,{font},{int(size*0.52)},&H00121212,&H00FFFFFF,{accent},{accent},-1,0,0,0,100,100,2,0,3,{max(10, size // 5)},0,5,0,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -85,6 +104,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 anim = "\\fscx85\\fscy85\\t(0,90,\\fscx100\\fscy100)" if wi == 0 else ""
                 pos = f"{{\\an5\\pos({w // 2},{cy}){anim}}}"
                 lines.append(f"Dialogue: 0,{_ts(start)},{_ts(end)},Cap,,0,0,0,,{pos}{' '.join(parts)}")
+    if end_card:
+        lines += _end_card(sum(scene_durs), theme, w, h, size)
     out.write_text(header + "\n".join(lines) + "\n", encoding="utf-8")
     return out
 

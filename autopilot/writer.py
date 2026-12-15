@@ -49,8 +49,12 @@ Write a {seconds}-second vertical short — {min_words}-{max_words} spoken words
    Qutub Minars"). Light, smart humour at least once.
 4. RE-HOOK around 60-70% through: a twist or question that resets attention.
 5. PAYOFF. The single most satisfying reveal, which fully answers the hook. Never end flat.
-6. LOOP LINE. The last sentence must flow naturally back into the first sentence so a replay
-   feels seamless (Shorts auto-loop; rewatches are gold). No call-to-action in the narration.
+6. ENGAGEMENT LINE (right after the payoff, max 16 words). One natural, topic-specific question
+   that viewers will WANT to answer in the comments, plus a nudge to share — in the storyteller's
+   own voice, e.g. "Would you take that trip? Comment yes or no — and send this to your space-nerd
+   friend." Never generic ("like and subscribe"), never begging.
+7. LOOP LINE. The final sentence must flow naturally back into the first sentence so a replay
+   feels seamless (Shorts auto-loop; rewatches are gold).
 
 Style rules: write for the ear; contractions; short punchy sentences (mostly under 14 words)
 mixed with the occasional longer one for rhythm; talk to "you"; specific numbers and names over
@@ -174,7 +178,7 @@ class LLM:
 def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
                  recent_topics: list[str]) -> dict:
     ch = cfg.channel
-    seconds = min(int(cfg.render.max_short_seconds), 55)
+    seconds = int(cfg.render.get("target_short_seconds", 50))
     trend_lines = "\n".join(
         f"- {t['title']} ({t['source']}, {t.get('traffic','')}) — {'; '.join(c for c in t.get('context', []) if c)[:160]}"
         for t in trends[:30]) or "- (no trend data today)"
@@ -185,7 +189,7 @@ def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
         trends=trend_lines,
         recent="\n".join(f"- {t}" for t in recent_topics[:40]) or "- (none yet)",
         avoid="; ".join(cfg.safety.avoid_topics),
-        min_words=int(seconds * 2.4), max_words=int(seconds * 2.8), seconds=seconds,
+        min_words=int(seconds * 2.2), max_words=int(seconds * 2.5), seconds=seconds,
         min_scenes=6, max_scenes=9,
     )
     last_err = None
@@ -209,7 +213,8 @@ payoff, loop ending, accuracy. Then REWRITE it so every score is 9+:
 - The first sentence must stop the scroll within 1.5 seconds.
 - Every scene must make the viewer need the next one; cut anything that doesn't.
 - Make it sound like a witty human storyteller, not an AI. Kill clichés and filler.
-- The final line must loop smoothly into the first line. No call-to-action.
+- Keep one natural, topic-specific engagement line after the payoff (a question to answer in the
+  comments + a nudge to share). Then the final line must loop smoothly into the first line.
 - Remove or soften any claim that is not certainly true.
 - Make visual_query/alt_query literal, filmable stock-footage searches.
 Keep the same JSON schema and a similar length. Return only the rewritten JSON.

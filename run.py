@@ -98,7 +98,8 @@ def _rotate(items: list, n: int):
 
 def _compose_description(cfg, script: dict, extra_credits: str) -> str:
     tags = " ".join(dict.fromkeys(list(script.get("hashtags", [])) + list(cfg.channel.hashtags)))
-    parts = [script["description"].strip(), "", cfg.channel.call_to_action, "", tags]
+    engage = "\n".join(cfg.channel.get("engagement_lines", []))
+    parts = [script["description"].strip(), "", engage, "", cfg.channel.call_to_action, "", tags]
     if extra_credits:
         parts.append(extra_credits)
     return "\n".join(parts).strip()
@@ -184,7 +185,9 @@ def make_short(ctx: Ctx, todays_trends: list[dict], slot: int) -> None:
             src = sorted({c.get("source", "Pexels") for c in meta["stock"]})
             credits += "\nStock footage: " + ", ".join(src)
         description = _compose_description(cfg, script, credits)
-        ig_caption = script["instagram_caption"] + (credits.replace("\n\n", "\n") if credits else "")
+        ig_engage = " · ".join(cfg.channel.get("engagement_lines", []))
+        ig_caption = (script["instagram_caption"].strip() + ("\n\n" + ig_engage if ig_engage else "")
+                      + (credits.replace("\n\n", "\n") if credits else ""))
         (ctx.out / f"{stem}.json").write_text(json.dumps(
             {"script": script, "description": description, "ig_caption": ig_caption,
              "stock": meta["stock"], "transitions": meta["transitions"]},

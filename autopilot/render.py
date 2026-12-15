@@ -63,15 +63,24 @@ def render_short(script: dict, cfg, theme: dict, provider: str, voice_name: str,
     vo, durs, timings = voice.synthesize(script["scenes"], cfg, provider, voice_name,
                                          workdir, eleven_key, gemini_key)
     total = sum(durs)
-    if total > cfg.render.max_short_seconds + 3:
-        log.warning("voiceover %.1fs exceeds max %ss", total, cfg.render.max_short_seconds)
+    limit = float(cfg.render.max_short_seconds)
+    if total > limit:
+        tempo = min(1.12, total / limit)
+        fast = workdir / "voice_fast.wav"
+        ffmpeg("-i", str(vo), "-af", f"atempo={tempo:.4f}", "-ar", "48000", str(fast))
+        vo = fast
+        durs = [d / tempo for d in durs]
+        timings = [[(wd, a / tempo, b / tempo) for wd, a, b in sc] for sc in timings]
+        log.info("voice %.1fs → sped up %.2fx to %.1fs", total, tempo, sum(durs))
+        total = sum(durs)
 
     n = len(durs)
     lengths = [d + T for d in durs[:-1]] + [durs[-1]]
     clips, stock_credits = visuals.build_scenes(script["scenes"], lengths, cfg, theme,
                                                 workdir, pexels_key)
     ass = captions.build_ass(timings, durs, script.get("hook_text", ""), theme, w, h,
-                             cfg.render.font, workdir / "captions.ass")
+                             cfg.render.font, workdir / "captions.ass",
+                             end_card=bool(cfg.render.get("end_card", True)))
 
     # ── inputs: clips..., voice, [music], sfx...
     args: list[str] = []
