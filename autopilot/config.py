@@ -53,3 +53,27 @@ def secret(name: str, required: bool = True) -> str | None:
             f"Secrets and variables → Actions."
         )
     return val or None
+
+
+def _merge(base: dict, over: dict) -> dict:
+    out = dict(base)
+    for k, v in over.items():
+        if isinstance(v, dict) and isinstance(out.get(k), dict):
+            out[k] = _merge(out[k], v)
+        else:
+            out[k] = v
+    return out
+
+
+def for_platform(cfg: Config, platform: str | None) -> Config:
+    """Return the config for one engine ('youtube' / 'instagram'), or the shared one."""
+    if not platform or platform == "both":
+        c = Config(dict(cfg))
+        c["platform"] = "both"
+        return c
+    engines = cfg.get("platforms") or {}
+    if platform not in engines:
+        raise SystemExit(f"No 'platforms.{platform}' section in the config")
+    c = Config(_merge(dict(cfg), engines[platform]))
+    c["platform"] = platform
+    return c

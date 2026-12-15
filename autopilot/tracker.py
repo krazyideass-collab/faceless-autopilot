@@ -32,15 +32,11 @@ class Tracker:
         self.db = sqlite3.connect(self.path)
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
-
-    def new_post(self, **fields) -> int:
-        fields.setdefault("created_at", now())
-        fields.setdefault("status", "started")
-        cols = ",".join(fields)
-        cur = self.db.execute(f"INSERT INTO posts ({cols}) VALUES ({','.join('?'*len(fields))})",
-                              list(fields.values()))
-        self.db.commit()
-        return cur.lastrowid
+        cols = {r[1] for r in self.db.execute("PRAGMA table_info(posts)")}
+        if "platform" not in cols:
+            self.db.execute("ALTER TABLE posts ADD COLUMN platform TEXT")
+            self.db.commit()
+        self.platform = None   # set by the runner; scopes topic/format rotation per engine
 
     def update(self, post_id: int, **fields) -> None:
         if "script_json" in fields and not isinstance(fields["script_json"], str):
@@ -49,9 +45,25 @@ class Tracker:
         self.db.execute(f"UPDATE posts SET {sets} WHERE id=?", [*fields.values(), post_id])
         self.db.commit()
 
+    def _scope(self) -> tuple[str, list]:
+        if self.platform and self.platform != "both":
+            return " AND platform=?", [self.platform]
+        return "", []
+
+    def new_post(self, **fields) -> int:
+        fields.setdefault("platform", self.platform or "both")
+        fields.setdefault("created_at", now())
+        fields.setdefault("status", "started")
+        cols = ",".join(fields)
+        cur = self.db.execute(f"INSERT INTO posts ({cols}) VALUES ({','.join('?'*len(fields))})",
+                              list(fields.values()))
+        self.db.commit()
+        return cur.lastrowid
+
     def recent_topics(self, n: int = 60) -> list[str]:
-        rows = self.db.execute("SELECT topic FROM posts WHERE topic IS NOT NULL "
-                               "ORDER BY id DESC LIMIT ?", (n,))
+        where, args = self._scope()
+        rows = self.db.execute("SELECT topic FROM posts WHERE topic IS NOT NULL" + where +
+                               " ORDER BY id DESC LIMIT ?", (*args, n))
         return [r[0] for r in rows]
 
     def recent_music(self, n: int = 5) -> list[str]:
@@ -60,7 +72,9 @@ class Tracker:
         return [r[0] for r in rows]
 
     def count(self, kind: str) -> int:
-        return self.db.execute("SELECT COUNT(*) FROM posts WHERE kind=?", (kind,)).fetchone()[0]
+        where, args = self._scope()
+        return self.db.execute("SELECT COUNT(*) FROM posts WHERE kind=?" + where,
+                               (kind, *args)).fetchone()[0]
 
     def posts(self, limit: int = 500) -> list[sqlite3.Row]:
         return list(self.db.execute("SELECT * FROM posts ORDER BY id DESC LIMIT ?", (limit,)))
@@ -81,12 +95,12 @@ class Tracker:
         latest = self.latest_stats()
         with open(out, "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
-            w.writerow(["id", "created_at", "kind", "format", "topic", "title", "status",
+            w.writerow(["id", "created_at", "platform", "kind", "format", "topic", "title", "status",
                         "duration_s", "yt_url", "yt_views", "yt_likes", "ig_url", "ig_views",
                         "ig_likes", "error"])
             for p in self.posts(10000):
                 y, i = latest.get((p["id"], "youtube")), latest.get((p["id"], "instagram"))
-                w.writerow([p["id"], p["created_at"], p["kind"], p["format"], p["topic"],
+                w.writerow([p["id"], p["created_at"], p["platform"], p["kind"], p["format"], p["topic"],
                             p["title"], p["status"], p["duration"], p["yt_url"],
                             y["views"] if y else "", y["likes"] if y else "", p["ig_url"],
                             i["views"] if i else "", i["likes"] if i else "", p["error"]])

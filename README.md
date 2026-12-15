@@ -23,6 +23,21 @@ GitHub Actions runs it automatically every day. You don't need a server or a PC 
 
 ---
 
+## Two independent engines
+
+| | YouTube engine | Instagram engine |
+|---|---|---|
+| Workflow | `daily.yml` (17:37 IST) | `instagram.yml` (12:17 IST) |
+| Trend search | Google Trends + YouTube Most Popular | Google Trends + top posts for your niche hashtags* |
+| Content | 45-55s story Shorts, searchable titles, loop ending | 25-35s dense Reels built for saves/sends, mini-story captions |
+| Formats | facts, myth vs fact, how it works, what if, mini story | quick hits, you vs, myth busted, POV history |
+| Posts to | YouTube only (+ Sunday music mix) | Instagram only |
+
+Each engine has its own topic memory, so they never block each other. Tune them in
+`config.yaml → platforms`. Run one locally with `python run.py daily --platform instagram`.
+*Hashtag trends need the Meta app's "Instagram Public Content Access" feature; without it the
+Instagram engine uses Google Trends + evergreen topics.
+
 ## 1. Accounts and keys you need (one-time, about 1 hour)
 
 | What | Where | Cost |

@@ -124,6 +124,44 @@ publish:
   instagram_share_to_feed: true
   graph_api_version: "v25.0"
 
+# ─────────────────────────────────────────────────────────────
+#  Platform engines: YouTube and Instagram each run on their own
+#  (own trend search, own writing style, own length, own schedule).
+#  Anything here overrides the settings above for that engine only.
+#  Run one with:  python run.py daily --platform youtube   (or instagram)
+# ─────────────────────────────────────────────────────────────
+platforms:
+  youtube:
+    trend_sources: ["google_trends", "youtube_popular"]
+    publish: { youtube: true, instagram: false }
+    schedule: { shorts_per_day: 1, long_music_mix_weekday: "Sun" }
+    render: { target_short_seconds: 50, max_short_seconds: 59 }
+    platform_brief: >
+      YouTube Shorts. Viewers arrive from the Shorts feed AND from search, so the title must be
+      searchable (contain the subject's name) as well as intriguing. 45-55 seconds, a story arc
+      with escalation, a seamless loop ending, and an engagement question that drives comments.
+  instagram:
+    trend_sources: ["google_trends", "instagram_hashtags"]
+    trend_hashtags: ["facts", "science", "space", "history", "didyouknow"]   # max ~5 (Instagram allows 30 unique per week)
+    publish: { youtube: false, instagram: true }
+    schedule: { shorts_per_day: 1, long_music_mix_weekday: null }
+    render: { target_short_seconds: 32, max_short_seconds: 45 }
+    formats:
+      - id: quick_hits
+        brief: "3 rapid, verifiable facts about one subject, each crazier than the last — save-worthy."
+      - id: you_vs
+        brief: "Compare the viewer to something extreme ('Your body vs. a blue whale') with vivid numbers."
+      - id: myth_busted
+        brief: "One widely believed myth, busted in 3 punchy beats, ending with the surprising truth."
+      - id: pov_history
+        brief: "A 'you are there' moment from real history told in present tense, with a twist ending."
+    platform_brief: >
+      Instagram Reels. People scroll fast and decide in under 1 second, so open with the single most
+      surprising line. 25-35 seconds, very dense, no slow build-up. Reels reward SAVES and SENDS:
+      make it feel worth saving ("you'll want this later") and end by asking people to send it to
+      a specific kind of friend. The instagram_caption should be a mini-story: hook line, 2-3 short
+      lines of extra value, a comment question, then 3-5 niche hashtags.
+
 paths:
   output_dir: "output"
   data_dir: "data"

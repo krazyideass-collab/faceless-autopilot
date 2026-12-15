@@ -47,7 +47,7 @@ def build(tracker: Tracker, out: Path, channel: str) -> Path:
         err = f'<div class="err">{html.escape((p["error"] or "")[:160])}</div>' if p["error"] else ""
         return (f'<tr><td>{(p["created_at"] or "")[:16].replace("T", " ")}</td>'
                 f'<td><span class="pill {p["status"]}">{p["status"]}</span></td>'
-                f'<td>{html.escape(p["format"] or p["kind"] or "")}</td>'
+                f'<td>{html.escape((p["platform"] or "") + " · " + (p["format"] or p["kind"] or ""))}</td>'
                 f'<td class="t">{html.escape(p["title"] or p["topic"] or "")}{err}</td>'
                 f'<td>{p["duration"] or "–"}s</td><td>{yt}</td><td>{ig}</td></tr>')
 
@@ -82,7 +82,7 @@ th{{color:var(--mut);font-weight:500;font-size:12px}}td.t{{min-width:260px}}a{{c
 <div class="card"><h2>Views by publish day (last 30 days of posts)</h2><div class="chart">{bars or '<span style="color:var(--mut)">No data yet</span>'}</div></div>
 <div class="card"><h2>Which formats perform best (avg views per video)</h2><table><tr><th>Format</th><th>Avg views</th><th>Videos</th></tr>
 {''.join(f'<tr><td>{html.escape(f or "")}</td><td>{_n(a)}</td><td>{c}</td></tr>' for f, a, c in fmt_rows) or '<tr><td colspan=3>No data yet</td></tr>'}</table></div>
-<div class="card"><h2>All videos</h2><table><tr><th>Created (UTC)</th><th>Status</th><th>Format</th><th>Title</th><th>Length</th><th>YouTube</th><th>Instagram</th></tr>
+<div class="card"><h2>All videos</h2><table><tr><th>Created (UTC)</th><th>Status</th><th>Engine · format</th><th>Title</th><th>Length</th><th>YouTube</th><th>Instagram</th></tr>
 {''.join(row(p) for p in posts) or '<tr><td colspan=7>No runs yet</td></tr>'}</table></div>
 </main></body></html>"""
     out.write_text(page, encoding="utf-8")

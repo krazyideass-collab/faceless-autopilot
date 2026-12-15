@@ -22,7 +22,7 @@ from zoneinfo import ZoneInfo
 
 from autopilot import brand, dashboard, music, render, trends, writer
 from autopilot import youtube as yt
-from autopilot.config import load_config, secret
+from autopilot.config import for_platform, load_config, secret
 from autopilot.instagram import IG
 from autopilot.tracker import Tracker
 from autopilot.voice import resolve_provider
@@ -31,10 +31,11 @@ log = logging.getLogger("autopilot")
 
 
 class Ctx:
-    def __init__(self, dry_run: bool = False, demo: bool = False):
-        self.cfg = load_config()
+    def __init__(self, dry_run: bool = False, demo: bool = False, platform: str | None = None):
+        self.cfg = for_platform(load_config(), platform)
         self.dry, self.demo = dry_run, demo
         self.tracker = Tracker(self.cfg.paths.data_dir)
+        self.tracker.platform = self.cfg.platform
         tz = ZoneInfo(self.cfg.channel.get("timezone", "Asia/Kolkata"))
         self.today = datetime.now(tz)
         self.out = Path(self.cfg.paths.output_dir) / self.today.strftime("%Y-%m-%d")
@@ -171,7 +172,7 @@ def make_short(ctx: Ctx, todays_trends: list[dict], slot: int) -> None:
         log.info("script: [%s] %s (%s)", fmt["id"], script["title"], "demo" if ctx.demo else ctx.llm().provider)
 
         bed = music.pick_bed(cfg, tr.recent_music(), script.get("music_mood", ""))
-        stem = f"short{slot+1}_{post_id:04d}"
+        stem = f"{cfg.platform}_{slot+1}_{post_id:04d}"
         video = ctx.out / f"{stem}.mp4"
         meta = render.render_short(script, cfg, theme, provider, voice_name,
                                    ctx.out / f"_work_{stem}", video, bed,
@@ -255,8 +256,11 @@ def cmd_daily(ctx: Ctx, force_mix: bool = False, shorts: int | None = None) -> N
             token = ctx.yt_token()
         except Exception as e:  # noqa: BLE001
             log.warning("YouTube auth unavailable for trends: %s", e)
-        todays = trends.collect(cfg.channel.region, token, ctx.keys["YOUTUBE_API_KEY"])
-        (ctx.out / "trends.json").write_text(json.dumps(todays, ensure_ascii=False, indent=2))
+        todays = trends.collect(cfg.channel.region, token, ctx.keys["YOUTUBE_API_KEY"],
+                                cfg.get("trend_sources"),
+                                (ctx.keys["IG_USER_ID"], ctx.keys["IG_ACCESS_TOKEN"]),
+                                cfg.get("trend_hashtags"))
+        (ctx.out / f"trends_{cfg.platform}.json").write_text(json.dumps(todays, ensure_ascii=False, indent=2))
     count = cfg.schedule.shorts_per_day if shorts is None else shorts
     for slot in range(count):
         make_short(ctx, todays, slot)
@@ -300,15 +304,17 @@ def main() -> int:
     ap.add_argument("command", choices=["daily", "demo", "mix", "stats", "dashboard"])
     ap.add_argument("--dry-run", action="store_true", help="render but do not post")
     ap.add_argument("--shorts", type=int, help="override shorts_per_day for this run")
+    ap.add_argument("--platform", choices=["youtube", "instagram", "both"],
+                    help="run one engine on its own (own trends, style, length, posting)")
     ap.add_argument("-v", "--verbose", action="store_true")
     a = ap.parse_args()
     logging.basicConfig(level=logging.DEBUG if a.verbose else logging.INFO,
                         format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     if a.command == "demo":
-        ctx = Ctx(dry_run=True, demo=True)
+        ctx = Ctx(dry_run=True, demo=True, platform=a.platform)
         cmd_daily(ctx, shorts=a.shorts or 1)
     else:
-        ctx = Ctx(dry_run=a.dry_run)
+        ctx = Ctx(dry_run=a.dry_run, platform=a.platform if a.command != "stats" else None)
         if a.command == "daily":
             cmd_daily(ctx, shorts=a.shorts)
         elif a.command == "mix":

@@ -1,4 +1,4 @@
-name: Daily content autopilot
+name: YouTube engine (daily)
 
 on:
   schedule:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "daily | mix | stats"
+        description: "daily | mix | stats (YouTube engine)"
         default: "daily"
       dry_run:
         description: "Render only, don't post (true/false)"
@@ -55,7 +55,7 @@ jobs:
           MODE="${{ github.event.inputs.mode || 'daily' }}"
           FLAGS=""
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then FLAGS="--dry-run"; fi
-          python run.py "$MODE" $FLAGS || echo "::warning::some items failed - see tracker"
+          python run.py "$MODE" --platform youtube $FLAGS || echo "::warning::some items failed - see tracker"
           python run.py stats
 
       - name: Keep rendered videos for 7 days

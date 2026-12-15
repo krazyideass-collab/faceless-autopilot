@@ -25,6 +25,7 @@ NICHE: {niche}
 AUDIENCE: {audience}
 LANGUAGE: {language_rule}
 FORMAT FOR THIS VIDEO: {format_id} — {format_brief}
+PLATFORM: {platform_brief}
 
 TODAY'S TRENDS ({region}). Use one ONLY if it leads to a jaw-dropping, evergreen story that fits
 the niche; otherwise ignore them and pick the most irresistible topic you can find in the niche
@@ -143,8 +144,13 @@ def call_gemini(api_key: str, model: str, system: str, prompt: str,
             "generationConfig": {"temperature": temperature,
                                  "maxOutputTokens": max(max_tokens, 8192),
                                  "responseMimeType": "application/json"}}
-    r = requests.post(f"{base}/models/{model}:generateContent", params={"key": api_key},
-                      json=body, timeout=180)
+    import time
+    for attempt in range(4):   # free tier: ride out 429 (rate) / 503 (busy) responses
+        r = requests.post(f"{base}/models/{model}:generateContent", params={"key": api_key},
+                          json=body, timeout=180)
+        if r.status_code not in (429, 500, 503):
+            break
+        time.sleep(20 * (attempt + 1))
     if r.status_code == 404:  # model name retired → pick the newest available Flash model
         models = requests.get(f"{base}/models", params={"key": api_key}, timeout=30).json()
         flash = [m["name"].split("/")[-1] for m in models.get("models", [])
@@ -192,6 +198,7 @@ def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
         name=ch.name, niche=ch.niche.strip(), audience=ch.audience,
         language_rule=ch.get("language_rule") or LANG_RULES.get(ch.language, LANG_RULES["en"]),
         format_id=fmt["id"], format_brief=fmt["brief"], region=ch.region,
+        platform_brief=(cfg.get("platform_brief") or "YouTube Shorts and Instagram Reels").strip(),
         trends=trend_lines,
         recent="\n".join(f"- {t}" for t in recent_topics[:40]) or "- (none yet)",
         avoid="; ".join(cfg.safety.avoid_topics),
