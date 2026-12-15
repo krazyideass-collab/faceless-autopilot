@@ -71,7 +71,7 @@ voice:
   elevenlabs_model: "eleven_multilingual_v2"
 
 visuals:
-  provider: "pexels"                      # stock video (free API key) — falls back to animated backgrounds
+  provider: "auto"                        # Pexels or Pixabay, whichever key is set — falls back to animated backgrounds
   min_clip_seconds: 2.5
   # Colour themes rotate per video (caption highlight colours, background fallback)
   themes:

@@ -40,11 +40,22 @@ class Ctx:
         self.out = Path(self.cfg.paths.output_dir) / self.today.strftime("%Y-%m-%d")
         self.out.mkdir(parents=True, exist_ok=True)
         self.keys = {k: secret(k, required=False) for k in (
-            "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "PEXELS_API_KEY", "ELEVENLABS_API_KEY",
+            "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "PEXELS_API_KEY", "PIXABAY_API_KEY", "ELEVENLABS_API_KEY",
             "YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "YOUTUBE_API_KEY",
             "IG_USER_ID", "IG_ACCESS_TOKEN")}
         self._yt_token = None
         self._llm = None
+
+    def stock(self) -> str | None:
+        """Stock footage source: Pexels if a key exists, else Pixabay."""
+        if self.demo:
+            return None
+        if self.keys["PEXELS_API_KEY"]:
+            return "pexels:" + self.keys["PEXELS_API_KEY"]
+        if self.keys["PIXABAY_API_KEY"]:
+            return "pixabay:" + self.keys["PIXABAY_API_KEY"]
+        log.warning("no stock footage key — using animated backgrounds")
+        return None
 
     def llm(self):
         if self._llm is None:
@@ -144,11 +155,14 @@ def make_short(ctx: Ctx, todays_trends: list[dict], slot: int) -> None:
         video = ctx.out / f"{stem}.mp4"
         meta = render.render_short(script, cfg, theme, provider, voice_name,
                                    ctx.out / f"_work_{stem}", video, bed,
-                                   None if ctx.demo else ctx.keys["PEXELS_API_KEY"],
+                                   ctx.stock(),
                                    ctx.keys["ELEVENLABS_API_KEY"])
         tr.update(post_id, duration=meta["duration"], video_file=str(video),
                   music=bed["path"].name if bed else None, status="rendered")
         credits = music.attribution_block([bed] if bed else [])
+        if meta["stock"]:
+            src = sorted({c.get("source", "Pexels") for c in meta["stock"]})
+            credits += "\nStock footage: " + ", ".join(src)
         description = _compose_description(cfg, script, credits)
         ig_caption = script["instagram_caption"] + (credits.replace("\n\n", "\n") if credits else "")
         (ctx.out / f"{stem}.json").write_text(json.dumps(
@@ -188,7 +202,7 @@ def make_mix(ctx: Ctx) -> None:
         video = ctx.out / f"mix_{post_id:04d}.mp4"
         meta = render.render_long_mix(tracks, minutes, m["title"], m.get("subtitle", ""), cfg,
                                       theme, ctx.out / f"_work_mix_{post_id}", video,
-                                      None if ctx.demo else ctx.keys["PEXELS_API_KEY"],
+                                      ctx.stock(),
                                       m["visual_query"])
         tr.update(post_id, duration=meta["duration"], video_file=str(video), status="rendered")
         credits = music.attribution_block(meta["tracks_used"])

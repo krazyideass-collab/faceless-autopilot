@@ -1,4 +1,4 @@
-"""Stock visuals from Pexels (free API) with an animated-gradient fallback."""
+"""Stock visuals from Pixabay or Pexels (free APIs) with an animated-gradient fallback."""
 from __future__ import annotations
 
 import logging
@@ -28,8 +28,74 @@ def _download(url: str, out: Path) -> Path:
     return out
 
 
-def find_video(query: str, key: str, min_secs: float, used: set,
+PIXABAY = "https://pixabay.com/api"
+
+
+def _split(source: str) -> tuple[str, str]:
+    """source is 'pixabay:KEY' or 'pexels:KEY' (a bare key means Pexels)."""
+    if ":" in source and source.split(":", 1)[0] in ("pixabay", "pexels"):
+        prov, key = source.split(":", 1)
+        return prov, key
+    return "pexels", source
+
+
+def find_video(query: str, source: str, min_secs: float, used: set,
                orientation: str = "portrait") -> dict | None:
+    prov, key = _split(source)
+    if prov == "pixabay":
+        return _pixabay_video(query, key, min_secs, used, orientation)
+    return _pexels_video(query, key, min_secs, used, orientation)
+
+
+def find_photo(query: str, source: str, orientation: str = "landscape") -> dict | None:
+    prov, key = _split(source)
+    if prov == "pixabay":
+        r = requests.get(f"{PIXABAY}/", params={
+            "key": key, "q": query[:100], "image_type": "photo", "safesearch": "true",
+            "orientation": "horizontal" if orientation == "landscape" else "vertical",
+            "per_page": 20, "min_width": 1920}, timeout=30)
+        r.raise_for_status()
+        hits = r.json().get("hits", [])
+        if not hits:
+            return None
+        h = random.choice(hits[:8])
+        return {"id": h["id"], "url": h["largeImageURL"], "page": h.get("pageURL", ""),
+                "author": h.get("user", ""), "source": "Pixabay"}
+    return _pexels_photo(query, key, orientation)
+
+
+def _pixabay_video(query: str, key: str, min_secs: float, used: set,
+                   orientation: str) -> dict | None:
+    r = requests.get(f"{PIXABAY}/videos/", params={
+        "key": key, "q": query[:100], "safesearch": "true", "per_page": 30,
+        "video_type": "film"}, timeout=30)
+    r.raise_for_status()
+    portrait, landscape = [], []
+    for v in r.json().get("hits", []):
+        if v["id"] in used or v.get("duration", 0) < min(min_secs, 4):
+            continue
+        vids = v.get("videos", {})
+        # pick ~1080p rendition; avoid huge 4K downloads
+        options = [vids.get(k) for k in ("large", "medium") if vids.get(k, {}).get("url")]
+        options = [o for o in options if o.get("width")]
+        if not options:
+            continue
+        options.sort(key=lambda o: abs(max(o["width"], o["height"]) - 1920))
+        f = options[0]
+        hit = {"id": v["id"], "url": f["url"], "duration": v["duration"],
+               "page": v.get("pageURL", ""), "author": v.get("user", ""), "source": "Pixabay"}
+        (portrait if f["height"] > f["width"] else landscape).append(hit)
+    want = portrait if orientation == "portrait" else landscape
+    pool = (want or portrait + landscape)[:6]
+    if not pool:
+        return None
+    pick = random.choice(pool)
+    used.add(pick["id"])
+    return pick
+
+
+def _pexels_video(query: str, key: str, min_secs: float, used: set,
+                  orientation: str = "portrait") -> dict | None:
     data = _get(f"{PEXELS}/videos/search", key,
                 {"query": query, "orientation": orientation, "per_page": 15, "size": "medium"})
     candidates = []
@@ -53,7 +119,7 @@ def find_video(query: str, key: str, min_secs: float, used: set,
     return pick
 
 
-def find_photo(query: str, key: str, orientation: str = "landscape") -> dict | None:
+def _pexels_photo(query: str, key: str, orientation: str = "landscape") -> dict | None:
     data = _get(f"{PEXELS}/v1/search", key,
                 {"query": query, "orientation": orientation, "per_page": 15})
     photos = data.get("photos", [])
