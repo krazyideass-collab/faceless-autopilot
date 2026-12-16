@@ -83,3 +83,12 @@ jobs:
             sleep 5
           done
           exit 1
+
+      - name: Share dry-run sample (samples branch)
+        if: github.event.inputs.dry_run == 'true'
+        run: |
+          mkdir -p /tmp/sample && cp output/*/*.mp4 output/*/*.json /tmp/sample/ 2>/dev/null || true
+          cd /tmp/sample && ls && [ -n "$(ls *.mp4 2>/dev/null)" ] || exit 0
+          git init -q && git checkout -q -b samples && git add . 
+          git -c user.name=autopilot-bot -c user.email=autopilot-bot@users.noreply.github.com commit -qm "sample ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" samples
