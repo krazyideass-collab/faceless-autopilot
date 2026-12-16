@@ -25,3 +25,9 @@ lofi_rain.mp3,Lofi Rain,Me,Own work,,calm,mix
 - `use`: `shorts` (background for Shorts), `mix` (the weekly long music mix), or `both`.
 - For a 60-minute mix, aim for 20 or more `mix` tracks so the mix doesn't repeat. If
   there are fewer, the mix loops them in shuffled order.
+
+## Built-in library (Own work)
+
+The 12 `*.mp3` beds already here were composed for this channel by `tools/compose_music.py`
+(original, royalty-free, no Content ID). Two per mood, all seamless loops. Re-run the script to
+regenerate them, or add licensed tracks alongside them with their own `credits.csv` rows.
