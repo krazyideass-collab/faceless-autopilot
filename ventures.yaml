@@ -61,7 +61,7 @@ newsletter:                           # global; earns from sponsors / the platfo
     enabled: true
     name: "The 5-Minute AI Brief Pro"
     price_label: "£9 a year (75p a month)"
-    url: ""                           # the Gumroad membership link; the free issue shows the upgrade note once set
+    url: "https://krazymind7.gumroad.com/l/ai-brief-pro"   # Gumroad membership; the free issue ends with an upgrade note
   feeds:
     - "https://techcrunch.com/category/artificial-intelligence/feed/"
     - "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
