@@ -108,6 +108,80 @@ def to_html(c: dict, issue: dict, items: list[dict]) -> str:
     return "\n".join(parts)
 
 
+PRO_SYSTEM = ("You write the paid members' edition of a weekly AI newsletter. Members pay for practical, hands-on value: "
+              "workflows they can copy today, exact prompts, honest tool verdicts. Use only facts present in the inputs, "
+              "write in your own words, never invent prices, features or numbers. Return only JSON.")
+
+
+def write_pro_issue(c: dict, items: list[dict], free_subject: str) -> dict:
+    listing = "\n".join(f"[{i}] {x['title']} — {x['summary']} ({x['link']})" for i, x in enumerate(items))
+    return ask_json(PRO_SYSTEM, f"""Members' edition of {c['name']} (this week's free issue: "{free_subject}").
+Audience: {c.get('audience', 'busy professionals, global')}
+Write:
+{{"subject": "max 60 chars, starts with 'Pro: '",
+  "intro": "2 sentences",
+  "workflows": [{{"title": "...", "who": "who it's for", "steps": ["3-5 concrete steps"],
+                  "prompt": "a ready-to-copy prompt the reader can paste into an AI assistant", "idx": <item number it builds on, or -1>}}],
+  "verdict": {{"idx": <item number>, "tool": "name", "use_if": "1-2 sentences", "skip_if": "1-2 sentences"}},
+  "ignore": "1-2 sentences on one overhyped story this week and why readers can skip it (from the items)",
+  "outro": "1 sentence"}}
+Give exactly 3 workflows.
+Items:
+{listing}""", max_tokens=5000, temperature=0.6)
+
+
+def pro_to_html(issue: dict, items: list[dict]) -> str:
+    e = html.escape
+
+    def src(i):
+        try:
+            return items[int(i)]["link"] if int(i) >= 0 else ""
+        except (ValueError, IndexError, TypeError):
+            return ""
+    parts = [f"<p>{e(issue['intro'])}</p>"]
+    for n, w in enumerate(issue.get("workflows", [])[:3], 1):
+        steps = "".join(f"<li>{e(x)}</li>" for x in w.get("steps", []))
+        link = src(w.get("idx", -1))
+        parts.append(f"<h2>Workflow {n}: {e(w['title'])}</h2><p><em>For: {e(w.get('who', ''))}</em></p><ol>{steps}</ol>"
+                     f"<p><strong>Copy this prompt:</strong></p><pre style=\"white-space:pre-wrap\">{e(w.get('prompt', ''))}</pre>"
+                     + (f"<p><a href=\"{e(link)}\">Background →</a></p>" if link else ""))
+    v = issue.get("verdict") or {}
+    if v.get("tool"):
+        link = src(v.get("idx", -1))
+        parts.append(f"<h2>Tool verdict: {e(v['tool'])}</h2><p><strong>Use it if:</strong> {e(v.get('use_if', ''))}</p>"
+                     f"<p><strong>Skip it if:</strong> {e(v.get('skip_if', ''))}</p>" + (f"<p><a href=\"{e(link)}\">Source →</a></p>" if link else ""))
+    if issue.get("ignore"):
+        parts.append(f"<h2>Safe to ignore this week</h2><p>{e(issue['ignore'])}</p>")
+    parts.append(f"<p>{e(issue['outro'])}</p>")
+    return "\n".join(parts)
+
+
+def upsell(c: dict) -> str:
+    p = c.get("pro") or {}
+    if not (p.get("enabled") and p.get("url")):
+        return ""
+    e = html.escape
+    return (f"<hr><p><strong>Want the hands-on version?</strong> {e(p.get('name', 'Pro'))} members get a second issue every "
+            f"Friday: 3 copy-paste AI workflows with ready prompts, an honest tool verdict and what to ignore. "
+            f"{e(p.get('price_label', ''))}. <a href=\"{e(p['url'])}\">Join here →</a></p>")
+
+
+def run_pro(c: dict, items: list[dict], free_subject: str, week: str, dry: bool) -> None:
+    p = c.get("pro") or {}
+    if not p.get("enabled"):
+        return
+    issue = write_pro_issue(c, items, free_subject)
+    out = ROOT / "output" / "newsletter"
+    f = out / f"{week}-pro.html"
+    f.write_text(f"<!doctype html><meta charset=utf-8><title>{html.escape(issue['subject'])}</title>"
+                 f"{pro_to_html(issue, items)}", encoding="utf-8")
+    if dry:
+        log.info("[dry] pro issue %r → %s", issue["subject"], f)
+        return
+    notify(f"⭐ Members' issue: “{issue['subject']}”\nGumroad → Emails → New email → send to customers of "
+           f"“{p.get('name', 'Pro')}”, paste the file's contents, Publish (about 1 minute).", document=f)
+
+
 def beehiiv_draft(issue: dict, body: str) -> str | None:
     key, pub = env("BEEHIIV_API_KEY"), env("BEEHIIV_PUBLICATION_ID")
     if not (key and pub):
@@ -135,7 +209,7 @@ def run(cfg: dict, dry: bool = False) -> int:
         log.info("newsletter: only %d items, skipping", len(items))
         return 0
     issue = write_issue(c, items, st.get("recent", []))
-    body = to_html(c, issue, items)
+    body = to_html(c, issue, items) + upsell(c)
     out = ROOT / "output" / "newsletter"
     out.mkdir(parents=True, exist_ok=True)
     f = out / f"{week}.html"
@@ -143,12 +217,17 @@ def run(cfg: dict, dry: bool = False) -> int:
                  f"<p><em>Preview: {html.escape(issue['preview'])}</em></p>{body}", encoding="utf-8")
     if dry:
         log.info("[dry] newsletter %r → %s", issue["subject"], f)
+        run_pro(c, items, issue["subject"], week, dry)
         return 1
     if beehiiv_draft(issue, body):
         notify(f"📰 Newsletter draft ready on Beehiiv: “{issue['subject']}”. Open Beehiiv → Posts → schedule it.")
     else:
         notify(f"📰 This week's issue: “{issue['subject']}”\nPreview text: {issue['preview']}\n"
                "Open the file, copy everything into a new post on your newsletter platform and send.", document=f)
+    try:
+        run_pro(c, items, issue["subject"], week, dry)
+    except Exception as ex:  # the free issue already went out; don't fail the week over the members' issue
+        log.warning("pro issue failed: %s", ex)
     st.mark(week, issue["subject"])
     st.save()
     return 1

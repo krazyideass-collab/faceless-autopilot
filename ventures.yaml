@@ -57,6 +57,11 @@ newsletter:                           # global; earns from sponsors / the platfo
   audience: "busy professionals and small business owners worldwide"
   stories: 6
   days: 7
+  pro:                                # paid members' issue, sold as a Gumroad membership (£9/year)
+    enabled: true
+    name: "The 5-Minute AI Brief Pro"
+    price_label: "£9 a year (75p a month)"
+    url: ""                           # the Gumroad membership link; the free issue shows the upgrade note once set
   feeds:
     - "https://techcrunch.com/category/artificial-intelligence/feed/"
     - "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"

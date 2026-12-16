@@ -83,6 +83,14 @@ summary every Sunday.
    arrives in Telegram as a file. Paste it into a new post and send.
 3. Money: turn on beehiiv's ad network / boosts once you have subscribers, or sell sponsor slots.
 
+
+### 5b. Paid members' issue (£9/year on Gumroad)
+Every Friday the same run also writes **The 5-Minute AI Brief Pro**: 3 copy-paste AI workflows with
+prompts, a tool verdict and what to ignore. It arrives on Telegram as an .html file.
+1. Gumroad → Products → New → **Membership**, name "The 5-Minute AI Brief Pro", £9, billed **yearly**.
+2. Paste its link into `ventures.yaml` → `newsletter.pro.url`. The free issue then ends with an upgrade note.
+3. Each Friday: Gumroad → Emails → New email → send to that membership's customers → paste the file → Publish.
+
 ## 6. AI stock images (global $, off by default because it costs money)
 
 Gemini's image model usually needs billing turned on (a few US cents per image, about
