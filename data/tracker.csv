@@ -1,6 +1,7 @@
 id,created_at,platform,kind,format,topic,title,status,duration_s,yt_url,yt_views,yt_likes,ig_url,ig_views,ig_likes,error
+11,2026-12-16T01:52:06+00:00,instagram,short,pov_history,The Voyager Golden Record,We Sent Earth's Soundtrack to Deep Space,posted,40.0,,,,https://www.instagram.com/reel/Dg_fJv9wGiG/,,,
 10,2026-12-16T01:44:47+00:00,instagram,short,myth_busted,The Sahara Desert is not the biggest desert,The Sahara Is Not The Biggest Desert,failed,34.07,,,,,,,Instagram: Instagram credentials not set
-9,2026-12-15T13:45:06+00:00,youtube,short,how_it_works,How Noise-Cancelling Headphones Work,How Do Noise-Cancelling Headphones Actually Work?,posted,39.93,https://www.youtube.com/watch?v=bVZtcEkS4lQ,23,0,,,,
+9,2026-12-15T13:45:06+00:00,youtube,short,how_it_works,How Noise-Cancelling Headphones Work,How Do Noise-Cancelling Headphones Actually Work?,posted,39.93,https://www.youtube.com/watch?v=bVZtcEkS4lQ,28,0,,,,
 8,2026-12-15T13:25:29+00:00,youtube,short,myth_vs_fact,The Quietest Place on Earth,The Quietest Place on Earth Will Drive You Mad,rendered (dry run),39.87,,,,,,,
 7,2026-12-15T08:50:34+00:00,instagram,short,you_vs,You vs. A Blue Whale,You vs. A Blue Whale: The Throat Paradox,failed,38.83,,,,,,,Instagram: Instagram credentials not set
 6,2026-12-15T06:02:13+00:00,youtube,short,facts_list,Voyager 1 Distance and Speed,Voyager 1: Earth's Farthest Human-Made Object,rendered (dry run),70.03,,,,,,,
