@@ -1,5 +1,6 @@
 id,created_at,platform,kind,format,topic,title,status,duration_s,yt_url,yt_views,yt_likes,ig_url,ig_views,ig_likes,error
-11,2026-12-16T01:52:06+00:00,instagram,short,pov_history,The Voyager Golden Record,We Sent Earth's Soundtrack to Deep Space,posted,40.0,,,,https://www.instagram.com/reel/Dg_fJv9wGiG/,,,
+12,2026-12-16T07:44:26+00:00,instagram,short,quick_hits,The Quietest Room on Earth,Can silence actually drive you crazy?,posted,33.33,,,,https://www.instagram.com/reel/DhAHlGIN8TE/,0,0,
+11,2026-12-16T01:52:06+00:00,instagram,short,pov_history,The Voyager Golden Record,We Sent Earth's Soundtrack to Deep Space,posted,40.0,,,,https://www.instagram.com/reel/Dg_fJv9wGiG/,0,0,
 10,2026-12-16T01:44:47+00:00,instagram,short,myth_busted,The Sahara Desert is not the biggest desert,The Sahara Is Not The Biggest Desert,failed,34.07,,,,,,,Instagram: Instagram credentials not set
 9,2026-12-15T13:45:06+00:00,youtube,short,how_it_works,How Noise-Cancelling Headphones Work,How Do Noise-Cancelling Headphones Actually Work?,posted,39.93,https://www.youtube.com/watch?v=bVZtcEkS4lQ,28,0,,,,
 8,2026-12-15T13:25:29+00:00,youtube,short,myth_vs_fact,The Quietest Place on Earth,The Quietest Place on Earth Will Drive You Mad,rendered (dry run),39.87,,,,,,,
