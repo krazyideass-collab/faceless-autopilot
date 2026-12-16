@@ -1,5 +1,6 @@
 id,created_at,platform,kind,format,topic,title,status,duration_s,yt_url,yt_views,yt_likes,ig_url,ig_views,ig_likes,error
-15,2026-12-16T17:51:57+00:00,instagram,short,pov_history,,,failed,,,,,,,,Script generation failed: sensitive topic (religion/politics/tragedy/health/money) — rejected
+16,2026-12-16T17:57:35+00:00,hindi,short,hi_kaise,Indian Railways Track Gauge History,Why Indian Trains Keep Changing Sizes,rendered (dry run),44.23,,,,,,,
+15,2026-12-16T17:36:41+00:00,hindi,short,hi_facts,Venus Planet Facts,Venus: Jahan Din Saal Se Bada Hai,rendered (dry run),39.57,,,,,,,
 14,2026-12-16T13:11:41+00:00,youtube,long,deep_dive,The Cosmic and Quantum Secrets of Gold,Why Gold Defies the Universe: The Cosmic Secret in Your Hands,failed,507.6,,,,,,,"YouTube: YouTube upload init 401: {
   ""error"": {
     ""code"": 401,
