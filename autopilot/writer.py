@@ -133,19 +133,32 @@ HARD_BLOCK = re.compile(
     r"\b(relig\w*|bhagwan|allah|jesus|hindu\w*|muslim\w*|islam\w*|christian\w*|sikh\w*|"
     r"temple|mandir|masjid|mosque|church|gurudwara|puja|pooja|namaz|ramadan|ramzan|"
     r"caste|dalit|brahmin|communal|riot\w*|politic\w*|election\w*|bjp|aap party|"
-    r"modi|rahul gandhi|parliament|lok sabha|rajya sabha|terror\w*|porn\w*|sex\w*|nude)\b", re.I)
-# Not allowed as the SUBJECT (trend / topic / title): tragedies, health, money, conflict, worship.
-SOFT_BLOCK = re.compile(
-    r"\b(god|gods|goddess|deity|festival puja|minister|congress|vote\w*|pakistan|war|army|"
-    r"blast|bomb\w*|murder\w*|rape|crime|arrest\w*|accident\w*|killed|death|dies|died|dead|"
-    r"suicide|disaster|stampede|earthquake|flood\w*|cancer|covid|vaccine|disease|cure|"
-    r"medicine|doctor|stock\w*|share price|sensex|nifty|crypto|bitcoin|loan|ipo)\b", re.I)
+    r"modi|rahul gandhi|parliament|lok sabha|rajya sabha|terror\w*|porn\w*|sexual|sexy|nude)\b", re.I)
+# Trending NEWS to drop before the writer even sees it (broad: news about these is never evergreen).
+TREND_BLOCK = re.compile(
+    r"\b(god|gods|goddess|deity|minister|cm|pm|congress|vote\w*|pakistan|war|army|blast|bomb\w*|"
+    r"murder\w*|rape|crime|arrest\w*|accident\w*|killed|death|dies|died|dead|suicide|disaster|"
+    r"stampede|earthquake|flood\w*|cancer|covid|vaccine|disease|hospital|stock\w*|share price|"
+    r"sensex|nifty|crypto|bitcoin|loan|ipo|court|verdict|case|police)\b", re.I)
+# Not allowed as the SUBJECT of a video (topic/title). Science words like "star dies" are fine.
+TOPIC_BLOCK = re.compile(
+    r"\b(god|gods|goddess|deity|war|terror\w*|murder\w*|rape|crime|suicide|cancer|covid|vaccine|"
+    r"cure|stock market|sensex|nifty|crypto|bitcoin|loan|ipo|police|court)\b", re.I)
+
+
+def sensitive_hit(text: str, level: str = "topic") -> str | None:
+    """Return the blocked word (or None). level: 'trend' (broad), 'topic', 'narration' (hard only)."""
+    text = text or ""
+    m = HARD_BLOCK.search(text)
+    if not m and level == "trend":
+        m = TREND_BLOCK.search(text)
+    if not m and level == "topic":
+        m = TOPIC_BLOCK.search(text)
+    return m.group(0) if m else None
 
 
 def is_sensitive(text: str, subject: bool = True) -> bool:
-    """Hard block for religion/politics/tragedy/health/money topics (all engines)."""
-    text = text or ""
-    return bool(HARD_BLOCK.search(text) or (subject and SOFT_BLOCK.search(text)))
+    return bool(sensitive_hit(text, "topic" if subject else "narration"))
 
 
 def _validate(script: dict) -> dict:
@@ -163,9 +176,10 @@ def _validate(script: dict) -> dict:
         d = (s.get("delivery") or "").strip().lower()
         s["delivery"] = d if d in allowed and i > 0 else ""
         s["narration"] = re.sub(r"\[[^\]]{1,30}\]", "", s["narration"]).strip()  # tags never in captions
-    if is_sensitive(script.get("topic", "") + " " + script.get("title", "")) or \
-            is_sensitive(" ".join(s["narration"] for s in scenes), subject=False):
-        raise ValueError("sensitive topic (religion/politics/tragedy/health/money) — rejected")
+    hit = sensitive_hit(script.get("topic", "") + " " + script.get("title", ""), "topic") or \
+        sensitive_hit(" ".join(s["narration"] for s in scenes), "narration")
+    if hit:
+        raise ValueError(f"sensitive topic rejected (matched '{hit}')")
     script["scenes"] = scenes
     script["title"] = script["title"].strip()[:100]
     script.setdefault("hook_text", script["title"][:40])
@@ -262,7 +276,7 @@ def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
                  recent_topics: list[str]) -> dict:
     ch = cfg.channel
     seconds = int(fmt.get("seconds") or cfg.render.get("target_short_seconds", 50))
-    trends = [t for t in trends if not is_sensitive(t.get("title", "") + " " + " ".join(t.get("context", [])))]
+    trends = [t for t in trends if not sensitive_hit(t.get("title", "") + " " + " ".join(t.get("context", [])), "trend")]
     trend_lines = "\n".join(
         f"- {t['title']} ({t['source']}, {t.get('traffic','')}) — {'; '.join(c for c in t.get('context', []) if c)[:160]}"
         for t in trends[:30]) or "- (no trend data today)"
