@@ -343,6 +343,27 @@ def make_long(ctx: Ctx, todays_trends: list[dict]) -> None:
         log.error("long-form failed: %s\n%s", e, traceback.format_exc())
 
 
+def cmd_check(ctx: Ctx) -> None:
+    """Diagnose the Meta token without printing it: type, validity, scopes, linked Page/IG."""
+    import requests
+    tok, v = ctx.keys["IG_ACCESS_TOKEN"], ctx.cfg.publish.graph_api_version
+    if not tok:
+        log.error("IG_ACCESS_TOKEN not set"); return
+    g = f"https://graph.facebook.com/{v}"
+    d = requests.get(f"{g}/debug_token", params={"input_token": tok, "access_token": tok}, timeout=30).json()
+    data = d.get("data", d)
+    log.info("CHECK token: type=%s valid=%s app=%s expires=%s profile=%s",
+             data.get("type"), data.get("is_valid"), data.get("application"),
+             data.get("expires_at"), data.get("profile_id"))
+    log.info("CHECK scopes: %s", ",".join(data.get("scopes", [])))
+    me = requests.get(f"{g}/me", params={"fields": "id,name", "access_token": tok}, timeout=30).json()
+    log.info("CHECK /me: %s", me)
+    if ctx.keys["IG_USER_ID"]:
+        ig = requests.get(f"{g}/{ctx.keys['IG_USER_ID']}", params={"fields": "username,followers_count",
+                          "access_token": tok}, timeout=30).json()
+        log.info("CHECK IG user: %s", ig)
+
+
 def cmd_daily(ctx: Ctx, force_mix: bool = False, shorts: int | None = None,
               force_long: bool = False) -> None:
     cfg = ctx.cfg
@@ -412,7 +433,7 @@ def cmd_dashboard(ctx: Ctx) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["daily", "demo", "mix", "long", "stats", "dashboard"])
+    ap.add_argument("command", choices=["daily", "demo", "mix", "long", "stats", "dashboard", "check"])
     ap.add_argument("--dry-run", action="store_true", help="render but do not post")
     ap.add_argument("--shorts", type=int, help="override shorts_per_day for this run")
     ap.add_argument("--platform", choices=["youtube", "instagram", "hindi", "both"],
@@ -434,6 +455,8 @@ def main() -> int:
             cmd_daily(ctx, shorts=0, force_long=True)
         elif a.command == "stats":
             cmd_stats(ctx)
+        elif a.command == "check":
+            cmd_check(ctx)
     cmd_dashboard(ctx)
     failed = [p for p in ctx.tracker.posts(20) if p["status"] == "failed"
               and p["created_at"][:10] == datetime.now(ZoneInfo("UTC")).strftime("%Y-%m-%d")]
