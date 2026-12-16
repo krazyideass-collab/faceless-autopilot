@@ -89,6 +89,8 @@ VISUALS — footage comes from free stock libraries (Pixabay/Pexels), searched b
   "hand", "background", "abstract", "light" on their own.
 Also give "visual_topic": the 1-2 word main subject of the whole video (e.g. "headphones").
 
+LANGUAGE CHECK before you answer — every "narration" line must be written in: {language_rule}
+
 Return JSON exactly in this shape:
 {{
   "topic": "short topic label",
@@ -301,9 +303,11 @@ def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
             raw = llm.complete(SYSTEM, prompt, cfg.llm.max_tokens, cfg.llm.temperature)
             script = _validate(_extract_json(raw))
             script["format"] = fmt["id"]
+            if not language_ok(cfg, script):
+                raise ValueError(f"script is not in {cfg.channel.language}")
             if cfg.llm.get("polish_pass", True):
                 script = polish(cfg, llm, script)
-            return enforce_length(llm, script, int(seconds * 2.5))
+            return enforce_length(llm, script, int(seconds * 2.5), cfg)
         except Exception as e:  # noqa: BLE001
             last_err = e
             log.warning("writer attempt %d failed: %s", attempt + 1, e)
@@ -323,17 +327,37 @@ payoff, loop ending, accuracy. Then REWRITE it so every score is 9+:
 - Remove or soften any claim that is not certainly true.
 - visual_query/alt_query: 1-3 word concrete nouns a stock library would tag (what is literally on
   screen), always on this video's subject; keep visual_topic.
+- LANGUAGE (must stay exactly this): {language_rule}
 Keep the same JSON schema and a similar length. Return only the rewritten JSON.
 
 SCRIPT:
 {script}"""
 
 
+HINGLISH_MARKERS = set("hai hain ka ki ke ko nahi nahin kya toh to mein me aur ye yeh woh wo jo se tha thi the "
+                       "hota hoti karo kar karta karte tum aap apna apni bhi sirf ek bahut kyun kaise agar "
+                       "socho yaar matlab lekin par hi jab tab ab".split())
+
+
+def language_ok(cfg, script: dict) -> bool:
+    """For Hinglish engines: reject scripts that came back in plain English."""
+    if cfg.channel.language not in ("hinglish",):
+        return True
+    words = re.findall(r"[a-zA-Z']+", " ".join(sc["narration"] for sc in script["scenes"]).lower())
+    ratio = sum(w in HINGLISH_MARKERS for w in words) / max(len(words), 1)
+    return ratio >= 0.12
+
+
+def _lang_rule(cfg) -> str:
+    ch = cfg.channel
+    return ch.get("language_rule") or LANG_RULES.get(ch.language, LANG_RULES["en"])
+
+
 def _words(script: dict) -> int:
     return sum(len(sc["narration"].split()) for sc in script["scenes"])
 
 
-def enforce_length(llm: "LLM", script: dict, max_words: int) -> dict:
+def enforce_length(llm: "LLM", script: dict, max_words: int, cfg=None) -> dict:
     """Scripts that run long get tightened (keeps hook, payoff, engagement and loop lines)."""
     n = _words(script)
     if n <= max_words * 1.1:
@@ -344,11 +368,13 @@ def enforce_length(llm: "LLM", script: dict, max_words: int) -> dict:
             f"This short-video script is {n} words; it must be at most {max_words} words. "
             "Cut words, not ideas: keep the hook, the escalation beats, the payoff, the "
             "engagement line and the final loop line; merge or drop the weakest middle beat if "
-            "needed. Keep the same JSON schema. Return only JSON.\n\n"
+            "needed. Keep the same language and style ("
+            + (_lang_rule(cfg) if cfg is not None else "same as the input") + "), each scene's "
+            "'delivery' tag and the share_text. Keep the same JSON schema. Return only JSON.\n\n"
             + json.dumps(script, ensure_ascii=False)), 4000, 0.4)
         shorter = _validate(_extract_json(raw))
         shorter["format"] = script["format"]
-        if _words(shorter) < n:
+        if _words(shorter) < n and (cfg is None or language_ok(cfg, shorter)):
             return shorter
     except Exception as e:  # noqa: BLE001
         log.warning("tightening failed (%s) — trimming the weakest middle scene", e)
@@ -362,10 +388,14 @@ def enforce_length(llm: "LLM", script: dict, max_words: int) -> dict:
 
 def polish(cfg, llm: "LLM", script: dict) -> dict:
     try:
-        raw = llm.complete(SYSTEM, POLISH.format(script=json.dumps(script, ensure_ascii=False)),
+        raw = llm.complete(SYSTEM, POLISH.format(script=json.dumps(script, ensure_ascii=False),
+                                                 language_rule=_lang_rule(cfg)),
                              cfg.llm.max_tokens, 0.5)
         better = _validate(_extract_json(raw))
         better["format"] = script["format"]
+        if not language_ok(cfg, better):
+            log.warning("polish pass changed the language — keeping the first draft")
+            return script
         return better
     except Exception as e:  # noqa: BLE001
         log.warning("polish pass failed, keeping first draft: %s", e)
