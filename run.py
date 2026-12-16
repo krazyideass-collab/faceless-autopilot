@@ -25,6 +25,7 @@ from autopilot import brand, dashboard, music, render, seo, trends, writer
 from autopilot import youtube as yt
 from autopilot.config import for_platform, load_config, secret
 from autopilot.instagram import IG
+from autopilot.facebook import FBPage
 from autopilot.tracker import Tracker
 from autopilot.voice import resolve_provider
 
@@ -44,7 +45,7 @@ class Ctx:
         self.keys = {k: secret(k, required=False) for k in (
             "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "PEXELS_API_KEY", "PIXABAY_API_KEY", "ELEVENLABS_API_KEY",
             "YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "YOUTUBE_API_KEY",
-            "IG_USER_ID", "IG_ACCESS_TOKEN")}
+            "IG_USER_ID", "IG_ACCESS_TOKEN", "FB_PAGE_ID")}
         self._yt_token = None
         self._llm = None
 
@@ -149,7 +150,20 @@ def _publish(ctx: Ctx, post_id: int, video: Path, title: str, description: str,
         except Exception as e:  # noqa: BLE001
             errors.append(f"Instagram: {e}")
             log.error("Instagram failed: %s", e)
-    wanted = int(bool(cfg.publish.youtube)) + int(bool(cfg.publish.instagram and ig_caption is not None))
+    if cfg.publish.get("facebook") and ig_caption is not None:
+        try:
+            if not ctx.keys["IG_ACCESS_TOKEN"]:
+                raise RuntimeError("Page token not set")
+            fb = FBPage(ctx.keys["IG_ACCESS_TOKEN"], ctx.keys["FB_PAGE_ID"], cfg.publish.graph_api_version)
+            r = fb.publish_reel(video, ig_caption)
+            ctx.tracker.update(post_id, fb_id=r["id"], fb_url=r["url"])
+            results["facebook"] = r
+            log.info("Facebook ✓ %s", r["url"])
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"Facebook: {e}")
+            log.error("Facebook failed: %s", e)
+    wanted = int(bool(cfg.publish.youtube)) + int(bool(cfg.publish.instagram and ig_caption is not None)) \
+        + int(bool(cfg.publish.get("facebook") and ig_caption is not None))
     status = "posted" if len(results) == wanted and wanted else ("partial" if results else "failed")
     ctx.tracker.update(post_id, status=status, error=" | ".join(errors) or None)
 
@@ -349,6 +363,17 @@ def cmd_stats(ctx: Ctx) -> None:
                 if s:
                     ctx.tracker.add_stats(p["id"], "instagram", s.get("views", 0),
                                           s.get("likes", 0), s.get("comments", 0), s)
+    if ctx.keys["IG_ACCESS_TOKEN"]:
+        try:
+            fb = FBPage(ctx.keys["IG_ACCESS_TOKEN"], ctx.keys["FB_PAGE_ID"], ctx.cfg.publish.graph_api_version)
+            for p in ctx.tracker.posts(500):
+                if "fb_id" in p.keys() and p["fb_id"]:
+                    s = fb.video_stats(p["fb_id"])
+                    if s:
+                        ctx.tracker.add_stats(p["id"], "facebook", s.get("blue_reels_play_count", 0),
+                                              s.get("post_video_likes_by_reaction_type", 0), 0, s)
+        except Exception as e:  # noqa: BLE001
+            log.warning("Facebook stats failed: %s", e)
     log.info("stats refreshed for %d posts", len(posts))
 
 

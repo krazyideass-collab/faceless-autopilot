@@ -33,9 +33,10 @@ class Tracker:
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
         cols = {r[1] for r in self.db.execute("PRAGMA table_info(posts)")}
-        if "platform" not in cols:
-            self.db.execute("ALTER TABLE posts ADD COLUMN platform TEXT")
-            self.db.commit()
+        for col in ("platform", "fb_id", "fb_url"):
+            if col not in cols:
+                self.db.execute(f"ALTER TABLE posts ADD COLUMN {col} TEXT")
+        self.db.commit()
         self.platform = None   # set by the runner; scopes topic/format rotation per engine
 
     def update(self, post_id: int, **fields) -> None:
