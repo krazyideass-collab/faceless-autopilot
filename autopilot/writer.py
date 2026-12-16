@@ -32,6 +32,11 @@ the niche; otherwise ignore them and pick the most irresistible topic you can fi
 ({topic_ideas}):
 {trends}
 
+HARD RULE — skip any trend or topic touching religion, gods, temples/mosques/churches, caste,
+politics, politicians, elections, communal or India-Pakistan conflict, war, terrorism, crime,
+deaths, accidents, disasters, health/medical claims, money/investing tips, sexual content or
+real celebrities' private lives. Pick a safe evergreen science/space/tech/nature/history topic.
+
 DO NOT repeat or closely resemble these recent topics:
 {recent}
 
@@ -48,13 +53,26 @@ Write a {seconds}-second vertical short — {min_words}-{max_words} spoken words
    Use one vivid comparison that makes a number tangible (e.g. {comparison_example}). Light, smart humour at least once.
 4. RE-HOOK around 60-70% through: a twist or question that resets attention.
 5. PAYOFF. The single most satisfying reveal, which fully answers the hook. Never end flat.
-6. ENGAGEMENT LINE (right after the payoff, max 16 words). One natural, topic-specific question
-   that viewers will WANT to answer in the comments, plus a nudge to share — in the storyteller's
-   own voice, e.g. "Would you take that trip? Comment yes or no — and send this to your space-nerd
-   friend." Never generic ("like and subscribe"), never begging.
+6. ENGAGEMENT LINE (right after the payoff, max 16 words). One topic-specific EITHER/OR question
+   that anyone can answer in one word (binary questions get far more comments than open ones),
+   plus a nudge to send it to a SPECIFIC kind of friend — in the storyteller's own voice, e.g.
+   "Would you take that trip, yes or no? And send this to your space-nerd friend." DM shares are
+   the #1 reach signal on Reels and Shorts. Never generic ("like and subscribe"), never begging.
 7. LOOP LINE. The final sentence must flow naturally back into the first sentence so a replay
    feels seamless (Shorts auto-loop; rewatches are gold).
 
+SOUND HUMAN, NOT AI (the voice is read by TTS, so the TEXT must carry the humanity):
+- Write exactly how a real person talks to a friend: contractions, natural asides, the odd
+  "okay", "honestly", "wait", "here's the thing" (max 2 per script), a self-correction once
+  ("it's huge — no, it's ridiculous").
+- Join related thoughts with commas so they flow; use periods only at real sentence ends.
+  Use at most one "..." and one em-dash "—" per scene for natural thinking pauses.
+- Vary sentence length a lot. Never three short sentences of the same rhythm in a row.
+- No lists read aloud, no "firstly/secondly", no "In conclusion", no textbook phrasing.
+- "delivery" per scene: OPTIONAL one voice-direction tag for that line, chosen only from
+  [warmly], [thoughtfully], [cheerfully], [soft laugh], [whispers], [short pause] — or "".
+  Use 2-4 tags in the whole script, where a human would naturally change tone (a whisper for a
+  secret, a soft laugh after a joke, thoughtfully before a reveal). Never tag the hook.
 Style rules: write for the ear; contractions; short punchy sentences (mostly under 14 words)
 mixed with the occasional longer one for rhythm; talk to "you"; specific numbers and names over
 vague words. Banned: "Did you know", "In this video", "Let's dive in", "fascinating",
@@ -78,20 +96,28 @@ Return JSON exactly in this shape:
   "title": "max 60 characters, curiosity-driven but honest",
   "visual_topic": "1-2 word main subject",
   "hook_text": "max 5 punchy words shown on screen in the first 2 seconds (not the same as the first sentence)",
-  "scenes": [{{"narration": "...", "visual_query": "...", "alt_query": "..."}}],
+  "scenes": [{{"narration": "...", "delivery": "", "visual_query": "...", "alt_query": "..."}}],
+  "share_text": "max 6 words shown on screen mid-video naming who to send it to, e.g. 'Send this to your gym buddy'",
   "music_mood": "one of: upbeat, curious, epic, calm, mysterious, playful",
   "description": "2-3 sentence YouTube description that adds one extra fact",
   "tags": ["8-15 lowercase youtube tags"],
   "hashtags": ["#5-8 hashtags"],
-  "instagram_caption": "1-2 line caption that teases the payoff + a question to drive comments + hashtags",
-  "pinned_comment": "a question that sparks debate in the comments",
+  "instagram_caption": "FIRST LINE = plain searchable keywords for the subject (Instagram ranks captions like search, e.g. 'Black holes explained: what happens if you fall in'), then 1 line teasing the payoff, then the either/or question. No hashtags.",
+  "pinned_comment": "an either/or question about the video that anyone can answer in one word, e.g. 'Team A or Team B? 👇'",
   "confidence_notes": "one line on why every fact is reliable"
 }}"""
 
 LANG_RULES = {
     "en": "Simple, clear English (Indian + global audience friendly).",
     "hi": "Natural spoken Hindi in Devanagari script. visual_query, tags stay in English.",
-    "hinglish": "Conversational Hinglish written in Roman script. visual_query stays in English.",
+    "hinglish": ("Conversational Hinglish exactly as young urban Indians speak and text it, written in "
+                 "ROMAN script only (no Devanagari): mostly Hindi grammar with natural English words, "
+                 "e.g. 'Socho, agar Earth ek second ke liye ruk jaye toh kya hoga?'. Use 'aap'/'tum' "
+                 "consistently (prefer 'tum' for a friendly vibe), natural fillers like 'yaar', 'matlab', "
+                 "'socho', 'sach mein' (max 2-3 per script). Simple spellings people actually type "
+                 "(hai, nahi, kyun, bahut). title, description, instagram_caption, share_text, "
+                 "pinned_comment and hook_text also in Roman Hinglish; tags mix Hinglish and English; "
+                 "visual_query and alt_query stay in plain English."),
 }
 
 
@@ -100,6 +126,26 @@ def _extract_json(text: str) -> dict:
     text = re.sub(r"^```(?:json)?|```$", "", text, flags=re.M).strip()
     start, end = text.find("{"), text.rfind("}")
     return json.loads(text[start:end + 1])
+
+
+# Never allowed anywhere in a script (religion, caste, politics, communal, terror, sexual).
+HARD_BLOCK = re.compile(
+    r"\b(relig\w*|bhagwan|allah|jesus|hindu\w*|muslim\w*|islam\w*|christian\w*|sikh\w*|"
+    r"temple|mandir|masjid|mosque|church|gurudwara|puja|pooja|namaz|ramadan|ramzan|"
+    r"caste|dalit|brahmin|communal|riot\w*|politic\w*|election\w*|bjp|aap party|"
+    r"modi|rahul gandhi|parliament|lok sabha|rajya sabha|terror\w*|porn\w*|sex\w*|nude)\b", re.I)
+# Not allowed as the SUBJECT (trend / topic / title): tragedies, health, money, conflict, worship.
+SOFT_BLOCK = re.compile(
+    r"\b(god|gods|goddess|deity|festival puja|minister|congress|vote\w*|pakistan|war|army|"
+    r"blast|bomb\w*|murder\w*|rape|crime|arrest\w*|accident\w*|killed|death|dies|died|dead|"
+    r"suicide|disaster|stampede|earthquake|flood\w*|cancer|covid|vaccine|disease|cure|"
+    r"medicine|doctor|stock\w*|share price|sensex|nifty|crypto|bitcoin|loan|ipo)\b", re.I)
+
+
+def is_sensitive(text: str, subject: bool = True) -> bool:
+    """Hard block for religion/politics/tragedy/health/money topics (all engines)."""
+    text = text or ""
+    return bool(HARD_BLOCK.search(text) or (subject and SOFT_BLOCK.search(text)))
 
 
 def _validate(script: dict) -> dict:
@@ -112,6 +158,14 @@ def _validate(script: dict) -> dict:
         raise ValueError("LLM script has fewer than 3 scenes")
     for s in scenes:
         s["visual_query"] = (s.get("visual_query") or script["topic"]).strip()[:60]
+    allowed = {"[warmly]", "[thoughtfully]", "[cheerfully]", "[soft laugh]", "[whispers]", "[short pause]"}
+    for i, s in enumerate(scenes):
+        d = (s.get("delivery") or "").strip().lower()
+        s["delivery"] = d if d in allowed and i > 0 else ""
+        s["narration"] = re.sub(r"\[[^\]]{1,30}\]", "", s["narration"]).strip()  # tags never in captions
+    if is_sensitive(script.get("topic", "") + " " + script.get("title", "")) or \
+            is_sensitive(" ".join(s["narration"] for s in scenes), subject=False):
+        raise ValueError("sensitive topic (religion/politics/tragedy/health/money) — rejected")
     script["scenes"] = scenes
     script["title"] = script["title"].strip()[:100]
     script.setdefault("hook_text", script["title"][:40])
@@ -208,6 +262,7 @@ def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
                  recent_topics: list[str]) -> dict:
     ch = cfg.channel
     seconds = int(fmt.get("seconds") or cfg.render.get("target_short_seconds", 50))
+    trends = [t for t in trends if not is_sensitive(t.get("title", "") + " " + " ".join(t.get("context", [])))]
     trend_lines = "\n".join(
         f"- {t['title']} ({t['source']}, {t.get('traffic','')}) — {'; '.join(c for c in t.get('context', []) if c)[:160]}"
         for t in trends[:30]) or "- (no trend data today)"
@@ -247,8 +302,10 @@ payoff, loop ending, accuracy. Then REWRITE it so every score is 9+:
 - The first sentence must stop the scroll within 1.5 seconds.
 - Every scene must make the viewer need the next one; cut anything that doesn't.
 - Make it sound like a witty human storyteller, not an AI. Kill clichés and filler.
-- Keep one natural, topic-specific engagement line after the payoff (a question to answer in the
-  comments + a nudge to share). Then the final line must loop smoothly into the first line.
+- Keep one natural, topic-specific engagement line after the payoff (an either/or question to
+  answer in one word + a nudge to send it to a specific kind of friend).
+- Make it sound spoken: commas over periods for flowing thoughts, a natural aside or two, varied
+  rhythm. Keep each scene's "delivery" tag (or "") and the "share_text" field. Then the final line must loop smoothly into the first line.
 - Remove or soften any claim that is not certainly true.
 - visual_query/alt_query: 1-3 word concrete nouns a stock library would tag (what is literally on
   screen), always on this video's subject; keep visual_topic.
@@ -307,6 +364,7 @@ def demo_script(fmt_id: str = "facts_list") -> dict:
         "topic": "Octopus intelligence", "trend_used": None, "format": fmt_id,
         "title": "Octopuses Have 3 Hearts and Blue Blood",
         "hook_text": "This animal breaks every rule",
+        "share_text": "Send this to your animal-lover friend",
         "scenes": [
             {"narration": "This animal has three hearts, blue blood, and arms that can taste.", "visual_query": "octopus underwater"},
             {"narration": "Meet the octopus. Two of its hearts pump blood through the gills, and the third pumps it to the rest of the body.", "visual_query": "octopus swimming reef"},

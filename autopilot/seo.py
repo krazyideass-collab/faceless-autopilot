@@ -29,6 +29,7 @@ TITLE: {title}
 NARRATION: {narration}
 CHANNEL NICHE: {niche}
 REGION: {region}
+VIDEO LANGUAGE: {lang}
 
 WHAT PEOPLE SEARCH (YouTube autocomplete for this topic): {suggest}
 TAGS ON TODAY'S TRENDING VIDEOS THAT OVERLAP THIS TOPIC: {trend_tags}
@@ -46,6 +47,10 @@ Rules:
 - Instagram "ig_hashtags": exactly {ig_max} hashtags (Instagram allows 5 maximum):
   1 broad (large audience), 2 mid-size topic tags, 2 niche/specific tags.
 - "ig_keywords": 3-5 plain keywords to weave into the Instagram caption (IG search reads captions).
+- If the video is in Hinglish/Hindi: include 2-3 Hindi-audience hashtags people really follow
+  (e.g. #factsinhindi #hindifacts #gyaan) and search phrases typed in Roman Hinglish
+  (e.g. "black hole kya hai"), next to the English subject tags.
+- Never use religious, political or tragedy-related tags.
 - "primary_keyword": the single search phrase the title should contain.
 
 Return JSON only:
@@ -114,6 +119,7 @@ def optimize(cfg, llm, script: dict, trends: list[dict], platform: str = "both")
                 suggest="; ".join(sig["suggest"]) or "none",
                 trend_tags="; ".join(sig["trend_tags"]) or "none",
                 trends="; ".join(sig["trends"]) or "none",
+                lang={"hinglish": "Hinglish (Roman script)", "hi": "Hindi"}.get(cfg.channel.language, "English"),
                 yt_max=YT_MAX, ig_max=IG_MAX), 1500, 0.4)
             seo = json.loads(raw[raw.find("{"): raw.rfind("}") + 1])
         except Exception as e:  # noqa: BLE001
@@ -121,7 +127,7 @@ def optimize(cfg, llm, script: dict, trends: list[dict], platform: str = "both")
     base = [_clean_tag(h) for h in script.get("hashtags", [])]
     brand = [_clean_tag(h) for h in cfg.channel.get("hashtags", [])]
     yt = _dedupe([_clean_tag(h) for h in seo.get("yt_hashtags", [])] + base + brand)
-    if platform in ("youtube", "both") and "#shorts" not in yt and script.get("kind", "short") == "short":
+    if platform in ("youtube", "both", "hindi") and "#shorts" not in yt and script.get("kind", "short") == "short":
         yt.insert(3 if len(yt) >= 3 else len(yt), "#shorts")
     ig = _dedupe([_clean_tag(h) for h in seo.get("ig_hashtags", [])] + base)[:IG_MAX]
     tags = _dedupe([t.strip().lower() for t in seo.get("yt_tags", []) if t.strip()]

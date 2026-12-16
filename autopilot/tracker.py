@@ -106,3 +106,38 @@ class Tracker:
                             y["views"] if y else "", y["likes"] if y else "", p["ig_url"],
                             i["views"] if i else "", i["likes"] if i else "", p["error"]])
         return out
+
+    def format_scores(self, days: int = 45) -> dict[str, list[float]]:
+        """Per format (this engine only): list of engagement scores of posts with stats.
+        Shares/sends weigh most, then comments, then likes, then views (log-scaled)."""
+        import json as _json
+        import math
+        scope, args = self._scope()
+        rows = self.db.execute(
+            "SELECT id, format FROM posts WHERE kind='short' AND status IN ('posted','partial')"
+            f" AND created_at >= datetime('now', ?){scope}", [f"-{days} days"] + args).fetchall()
+        latest = self.latest_stats()
+        out: dict[str, list[float]] = {}
+        for r in rows:
+            sc, seen = 0.0, False
+            for plat in ("youtube", "instagram", "facebook"):
+                s = latest.get((r["id"], plat))
+                if not s:
+                    continue
+                seen = True
+                try:
+                    extra = _json.loads(s["extra"] or "{}")
+                except Exception:  # noqa: BLE001
+                    extra = {}
+                shares = int(extra.get("shares") or 0) + int(extra.get("saved") or 0)
+                sc += math.log1p((s["views"] or 0) + 3 * (s["likes"] or 0)
+                                 + 8 * (s["comments"] or 0) + 15 * shares)
+            if seen:
+                out.setdefault(r["format"], []).append(sc)
+        return out
+
+    def last_format(self) -> str | None:
+        scope, args = self._scope()
+        row = self.db.execute(f"SELECT format FROM posts WHERE kind='short'{scope} ORDER BY id DESC LIMIT 1",
+                              args).fetchone()
+        return row["format"] if row else None

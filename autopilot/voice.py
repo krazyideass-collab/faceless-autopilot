@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import re
 import logging
 from pathlib import Path
 
@@ -25,10 +26,10 @@ SR = 48000
 VOICE_MASTER = (
     "highpass=f=75,"
     "equalizer=f=250:t=q:w=1.0:g=-2.5,"
-    "equalizer=f=3200:t=q:w=1.2:g=2.5,"
+    "equalizer=f=3200:t=q:w=1.2:g=1.5,"
     "equalizer=f=7000:t=q:w=2.0:g=-1.5,"      # tame sibilance
     "equalizer=f=11000:t=h:w=0.7:g=1.5,"       # air
-    "acompressor=threshold=-20dB:ratio=3.5:attack=4:release=90:makeup=2.5,"
+    "acompressor=threshold=-22dB:ratio=2.2:attack=12:release=180:makeup=1.8,"   # gentle: keeps natural dynamics
     "loudnorm=I=-15:TP=-1.5:LRA=7"
 )
 
@@ -58,9 +59,28 @@ def _pcm_to_wav(pcm: bytes, out: Path, rate: int = 24000) -> None:
         w.writeframes(pcm)
 
 
+TAG_RE = re.compile(r"\[[a-z ]{2,20}\]\s*")
+
+
+def tts_direction(cfg) -> str:
+    """Audio profile + scene + performance notes (Gemini 3.x TTS prompting structure).
+    Short labels without apostrophes, so the model never reads them aloud."""
+    v = cfg.voice
+    prof = v.get("profile") or {}
+    return (f"# AUDIO PROFILE: {prof.get('name', 'Mira')}, {prof.get('persona', 'host of a short science-story channel')}\n"
+            f"## SCENE: {prof.get('scene', '').strip()}\n"
+            f"### PERFORMANCE\nStyle: {v.gemini_style.strip()}\n"
+            f"Pace: {prof.get('pace', 'lively and conversational, slowing down just before each reveal')}\n"
+            f"Accent: {prof.get('accent', 'warm Indian English')}\n"
+            f"### CONTEXT\n{prof.get('context', 'A 45-second vertical video story told to one friend.')}")
+
+
 def _gemini_tts(text: str, voice: str, style: str, key: str, models: list[str], out: Path) -> str:
     errors = []
-    for model in models:
+    tagged = text
+    for model in [m for m in models for _ in range(2)]:   # preview TTS sometimes returns empty: retry once
+        # 2.5 models don't understand inline tags (they'd read them aloud)
+        text = TAG_RE.sub("", tagged) if "2.5" in model else tagged
         # 1) current Interactions API
         try:
             r = requests.post(f"{GEMINI_BASE}/interactions",
@@ -88,7 +108,9 @@ def _gemini_tts(text: str, voice: str, style: str, key: str, models: list[str], 
         # 2) classic generateContent API
         try:
             r = requests.post(f"{GEMINI_BASE}/models/{model}:generateContent", params={"key": key},
-                              json={"contents": [{"parts": [{"text": f"{style}:\n\n{text}"}]}],
+                              json={"contents": [{"parts": [{"text": (
+                                  "Synthesize speech. Speak ONLY the transcript, never the notes above it.\n\n"
+                                  f"{style}\n\n#### TRANSCRIPT\n{text}")}]}],
                                     "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
                                         "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}},
                               timeout=300)
@@ -122,8 +144,9 @@ def _silences(path: Path) -> list[tuple[float, float]]:
 
 def _synthesize_gemini(scenes, cfg, voice_name, workdir, key):
     texts = [sc["narration"].strip() for sc in scenes]
+    spoken = [((sc.get("delivery") or "") + " " + sc["narration"].strip()).strip() for sc in scenes]
     raw = workdir / "vo_gemini.wav"
-    model = _gemini_tts("\n\n".join(texts), voice_name, cfg.voice.gemini_style.strip(), key,
+    model = _gemini_tts("\n\n".join(spoken), voice_name, tts_direction(cfg), key,
                         list(cfg.voice.gemini_models), raw)
     log.info("voice: Gemini %s / %s", model, voice_name)
     clean = workdir / "vo_clean.wav"

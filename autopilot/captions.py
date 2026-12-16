@@ -53,7 +53,7 @@ def _end_card(total: float, theme: dict, w: int, h: int, size: int) -> list[str]
 
 def build_ass(timings: list[list[tuple[str, float, float]]], scene_durs: list[float],
               hook: str, theme: dict, w: int, h: int, font: str, out: Path,
-              end_card: bool = False) -> Path:
+              end_card: bool = False, share: str = "") -> Path:
     """Karaoke-style captions: 1-3 word groups, the spoken word highlighted + enlarged."""
     primary = _ass_color(theme["primary"])
     accent = _ass_color(theme["accent"])
@@ -104,6 +104,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 anim = "\\fscx85\\fscy85\\t(0,90,\\fscx100\\fscy100)" if wi == 0 else ""
                 pos = f"{{\\an5\\pos({w // 2},{cy}){anim}}}"
                 lines.append(f"Dialogue: 0,{_ts(start)},{_ts(end)},Cap,,0,0,0,,{pos}{' '.join(parts)}")
+    if share and h > w:
+        # mid-video "send this to..." sticker: DM sends are the #1 reach signal on Reels/Shorts,
+        # and most viewers never reach the end card
+        total = sum(scene_durs)
+        t0 = total * 0.55
+        lines.append(f"Dialogue: 2,{_ts(t0)},{_ts(min(total - 3.5, t0 + 2.8))},Pill,,0,0,0,,"
+                     f"{{\\an5\\pos({w // 2},{int(h * 0.30)})\\fscx60\\fscy60\\t(0,160,\\fscx108\\fscy108)"
+                     f"\\t(160,260,\\fscx100\\fscy100)\\fad(0,250)}}{_esc(share.upper()[:40])} ➜")
     if end_card:
         lines += _end_card(sum(scene_durs), theme, w, h, size)
     out.write_text(header + "\n".join(lines) + "\n", encoding="utf-8")

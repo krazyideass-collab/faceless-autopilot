@@ -62,7 +62,7 @@ def render_short(script: dict, cfg, theme: dict, provider: str, voice_name: str,
     total = sum(durs)
     limit = float(cfg.render.max_short_seconds)
     if total > limit:
-        tempo = min(1.12, total / limit)
+        tempo = min(1.05, total / limit)   # >5% speed-up starts to sound synthetic
         fast = workdir / "voice_fast.wav"
         ffmpeg("-i", str(vo), "-af", f"atempo={tempo:.4f}", "-ar", "48000", str(fast))
         vo = fast
@@ -78,7 +78,8 @@ def render_short(script: dict, cfg, theme: dict, provider: str, voice_name: str,
                                                 script.get("visual_topic", ""), gemini_key)
     ass = captions.build_ass(timings, durs, script.get("hook_text", ""), theme, w, h,
                              cfg.render.font, workdir / "captions.ass",
-                             end_card=bool(cfg.render.get("end_card", True)))
+                             end_card=bool(cfg.render.get("end_card", True)),
+                             share=script.get("share_text", ""))
 
     # ── inputs: clips..., voice, [music], sfx...
     args: list[str] = []

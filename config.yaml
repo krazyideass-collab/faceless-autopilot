@@ -74,14 +74,25 @@ voice:
   # One signature narrator sounds like a real host; preview voices free at aistudio.google.com
   # (female: Zephyr = bright, Aoede = breezy, Laomedeia = upbeat, Sulafat = warm, Kore = firm, Leda = youthful)
   gemini_voices: ["Zephyr"]               # female narrator (alternatives: Aoede, Laomedeia, Sulafat, Kore, Leda)
-  gemini_models: ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts", "gemini-3.8-flash-tts"]
+  # newest first: 3.x models understand voice tags like [soft laugh] / [whispers]; 2.5 is a plain fallback
+  gemini_models: ["gemini-3.8-flash-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]
+  # Direction follows Google's Gemini TTS prompting structure (profile → scene → performance).
+  # Amplifying words only ("warm", "playful"): words like "calm/quiet/careful" make TTS sound flat.
   gemini_style: >
-    You are a charismatic female storyteller hosting a hit YouTube Shorts channel. Talk to ONE friend,
-    not an audience. Warm, curious and genuinely amazed; conversational, never announcer-like.
-    Vary your pace: lean in and slow down before a reveal, speed up through the build-up,
-    land surprising facts with a tiny pause and a smile in your voice. Natural breaths,
-    real emphasis on key words, light humour where it fits. Neutral international English
-    with a subtle Indian warmth. Pause briefly between paragraphs.
+    Warm, playful and genuinely amazed, like telling a best friend something wild you just found
+    out. Real conversational rhythm: speeds up with excitement, leans in and slows right before a
+    reveal, lets a smile be heard, small natural breaths, emphasis on the one word that matters.
+    Never an announcer, never a narrator reading a script.
+  profile:
+    name: "Mira"
+    persona: "26, science nerd and natural storyteller, hosts a hugely popular facts channel"
+    scene: >
+      A cosy home studio late in the evening, warm lamp light, a mug of chai on the desk. She has a
+      good microphone close to her mouth and is recording one take, grinning because this story
+      genuinely blew her mind.
+    pace: "lively and conversational, quicker through the build-up, a beat of pause before each reveal"
+    accent: "neutral international English with a light, warm Indian lilt"
+    context: "A short vertical video story for Instagram and YouTube, spoken to one friend."
   # Rotated per video for variety. Edge voices: en-IN-NeerjaNeural, en-IN-PrashantNeural,
   # en-US-AriaNeural, en-GB-RyanNeural, hi-IN-SwaraNeural, hi-IN-MadhurNeural
   voices: ["en-IN-NeerjaNeural", "en-US-AriaNeural"]   # backup voices (female)
@@ -174,6 +185,74 @@ platforms:
       make it feel worth saving ("you'll want this later") and end by asking people to send it to
       a specific kind of friend. The instagram_caption should be a mini-story: hook line, 2-3 short
       lines of extra value, a comment question, then 3-5 niche hashtags.
+
+  # ── Hindi engine: one Hinglish Short + Reel a day on the same Iron Agora accounts.
+  # Reels go out as Instagram TRIAL REELS (shown to non-followers first, auto-moved to the
+  # profile if they perform), so English followers' feeds stay English.
+  hindi:
+    channel:
+      language: "hinglish"
+      audience: "Hindi-speaking Indian viewers aged 16-35 who love quick, surprising facts"
+      hashtags: ["#factsinhindi", "#hindifacts", "#shorts", "#gyaan", "#ironagora"]
+      call_to_action: "Iron Agora ko follow karo — roz ek naya mind-blowing fact, Hinglish mein."
+      engagement_lines:
+        - "👍 Like karo agar ye surprising laga"
+        - "📤 Us dost ko bhejo jise ye pata hona chahiye"
+        - "💬 Comment mein jawab do"
+      topic_ideas: >
+        space, the human body, animals, science of everyday desi life (chai, monsoon, Indian
+        Railways, pressure cooker), India's engineering marvels, Indian scientists and inventions,
+        technology and AI, world records, geography of India, weird history (never religious)
+      comparison_example: "\"ye utna hai jitna 40 Qutub Minar ek ke upar ek\""
+    trend_sources: ["google_trends", "youtube_popular"]
+    publish: { youtube: true, instagram: true, facebook: true, instagram_trial: "SS_PERFORMANCE" }
+    schedule: { shorts_per_day: 1, long_music_mix_weekday: null }
+    render: { target_short_seconds: 42, max_short_seconds: 59 }
+    formats:
+      - { id: hi_facts,    seconds: 38, brief: "3 surprising, verifiable facts about one subject, each crazier than the last." }
+      - { id: hi_kya_hoga, seconds: 45, brief: "'Agar ... toh kya hoga?' — a science-grounded what-if, clearly a thought experiment." }
+      - { id: hi_kaise,    seconds: 45, brief: "How something everyday in India works, explained simply with a desi analogy." }
+      - { id: hi_myth,     seconds: 38, brief: "A myth most Indians believe (non-religious, non-medical), busted in 3 punchy beats." }
+      - { id: hi_kahani,   seconds: 50, brief: "A true, little-known story from science or history with a twist ending." }
+    playlists:
+      hi_facts:    { title: "Facts in Hindi | Iron Agora", description: "Roz ek naya amazing fact, Hinglish mein." }
+      hi_kya_hoga: { title: "Agar Aisa Ho Toh Kya Hoga? | Iron Agora", description: "Science ke mazedaar what-if sawaal." }
+      hi_kaise:    { title: "Kaise Kaam Karta Hai? | Iron Agora", description: "Rozmarra ki cheezein, simple bhasha mein." }
+      hi_myth:     { title: "Myth vs Fact Hindi | Iron Agora", description: "Popular myths ka sach." }
+      hi_kahani:   { title: "Ankahi Kahaniyan | Iron Agora", description: "Science aur history ki sachi kahaniyan." }
+    voice:
+      gemini_style: >
+        Warm, playful and genuinely amazed, like a young woman from Mumbai telling her best friend
+        something crazy she just learned. Natural spoken Hinglish exactly as people talk: Hindi
+        words with a native Hindi accent, English words with an Indian accent, easy code-switching,
+        expressive and smiling, a beat of pause before each reveal, real breaths.
+      profile:
+        name: "Riya"
+        persona: "25, from Mumbai, hosts a hugely popular Hinglish facts channel"
+        scene: >
+          Her bedroom studio in Mumbai in the evening, fairy lights on, chai on the desk, mic close.
+          She records in one take, grinning because she can't wait to share this.
+        pace: "fast and lively like real Mumbai conversation, slowing for a beat before each reveal"
+        accent: "native urban Hindi (Mumbai), natural Hinglish code-switching"
+        context: "A short Hinglish video for Instagram Reels and YouTube Shorts, spoken to one friend."
+      voices: ["en-IN-NeerjaNeural"]          # backup reads Roman Hinglish well with an Indian accent
+    platform_brief: >
+      Hinglish YouTube Short + Instagram Reel for a young Indian audience. Open with the most
+      shocking line in everyday Hinglish ("Tumhe pata hai...?" is banned; go straight to the claim).
+      35-45 seconds, very dense, desi comparisons, light humour, an either/or question
+      ("Haan ya na? Comment karo") and a nudge to send it to a specific friend. Title: Hinglish,
+      contains the subject's searchable name. instagram_caption: first line = searchable keywords
+      in Hinglish + English, then a teaser and the question.
+
+# YouTube series playlists (format id → playlist). Playlists turn one view into a binge
+# session and rank in YouTube search. Engines can override this.
+playlists:
+  facts_list:   { title: "Mind-Blowing Facts in 40 Seconds | Iron Agora", description: "Quick, verified facts about science, space and history." }
+  myth_vs_fact: { title: "Myth vs Fact | Iron Agora", description: "Popular myths, busted with real science." }
+  how_it_works: { title: "How It Works | Iron Agora", description: "Everyday things and big machines explained simply." }
+  what_if:      { title: "What If...? | Iron Agora", description: "Science-grounded thought experiments." }
+  mini_story:   { title: "Untold Stories | Iron Agora", description: "True, little-known stories from science and history." }
+  deep_dive:    { title: "Deep Dives | Iron Agora", description: "Longer explainers, every Wednesday." }
 
 paths:
   output_dir: "output"

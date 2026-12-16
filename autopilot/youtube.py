@@ -101,3 +101,41 @@ def comment(token: str, video_id: str, text: str) -> None:
                           "snippet": {"textOriginal": text[:1000]}}}}, timeout=30)
     if r.status_code >= 400:
         log.warning("comment not posted (%s): %s", r.status_code, r.text[:200])
+
+
+def add_to_playlist(token: str, title: str, video_id: str, cache_file: Path,
+                    description: str = "") -> str | None:
+    """File the video into a series playlist (created on first use). Playlists turn one view into
+    a binge session and rank in YouTube search."""
+    H = {"Authorization": f"Bearer {token}"}
+    cache = {}
+    try:
+        cache = json.loads(cache_file.read_text()) if cache_file.exists() else {}
+    except Exception:  # noqa: BLE001
+        cache = {}
+    pid = cache.get(title)
+    if not pid:
+        r = requests.get("https://www.googleapis.com/youtube/v3/playlists", headers=H, timeout=30,
+                         params={"part": "snippet", "mine": "true", "maxResults": 50})
+        if r.status_code < 400:
+            pid = next((p["id"] for p in r.json().get("items", [])
+                        if p["snippet"]["title"].strip().lower() == title.strip().lower()), None)
+        if not pid:
+            r = requests.post("https://www.googleapis.com/youtube/v3/playlists", headers=H, timeout=30,
+                              params={"part": "snippet,status"},
+                              json={"snippet": {"title": title[:150], "description": description[:4900]},
+                                    "status": {"privacyStatus": "public"}})
+            if r.status_code >= 400:
+                log.warning("playlist create failed (%s): %s", r.status_code, r.text[:200])
+                return None
+            pid = r.json()["id"]
+        cache[title] = pid
+        cache_file.write_text(json.dumps(cache, indent=2, ensure_ascii=False))
+    r = requests.post("https://www.googleapis.com/youtube/v3/playlistItems", headers=H, timeout=30,
+                      params={"part": "snippet"},
+                      json={"snippet": {"playlistId": pid,
+                                        "resourceId": {"kind": "youtube#video", "videoId": video_id}}})
+    if r.status_code >= 400:
+        log.warning("playlist add failed (%s): %s", r.status_code, r.text[:200])
+        return None
+    return pid

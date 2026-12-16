@@ -99,6 +99,25 @@ def _rotate(items: list, n: int):
     return items[n % len(items)]
 
 
+def choose_format(cfg, tr, n: int) -> dict:
+    """Learn from results: mostly pick formats that earned the most shares/comments/views on this
+    engine, keep exploring 30% of the time and until every format has 2+ measured posts."""
+    import random
+    formats = list(cfg.formats)
+    scores = tr.format_scores()
+    last = tr.last_format()
+    pool = [f for f in formats if f["id"] != last] or formats
+    untested = [f for f in pool if len(scores.get(f["id"], [])) < 2]
+    if untested or random.random() < 0.3:
+        return untested[n % len(untested)] if untested else random.choice(pool)
+    avg = {f["id"]: sum(scores[f["id"]]) / len(scores[f["id"]]) for f in pool}
+    best = max(avg.values()) or 1.0
+    weights = [max(0.05, avg[f["id"]] / best) ** 3 for f in pool]   # sharpen toward winners
+    pick = random.choices(pool, weights=weights)[0]
+    log.info("format scores %s → %s", {k: round(v, 2) for k, v in avg.items()}, pick["id"])
+    return pick
+
+
 def _compose_description(cfg, script: dict, extra_credits: str) -> str:
     if script.get("seo"):
         tags = " ".join(script["seo"]["yt_hashtags"])
@@ -127,11 +146,15 @@ def _publish(ctx: Ctx, post_id: int, video: Path, title: str, description: str,
             r = yt.upload(token, video, title, description, tags, category,
                           os.environ.get("YT_PRIVACY_OVERRIDE") or cfg.publish.youtube_privacy, cfg.safety.made_for_kids,
                           cfg.safety.disclose_synthetic_media,
-                          "en" if cfg.channel.language != "hi" else "hi")
+                          "hi" if cfg.channel.language in ("hi", "hinglish") else "en")
             if thumbnail and thumbnail.exists():
                 yt.set_thumbnail(token, r["id"], thumbnail)
             if first_comment:
                 yt.comment(token, r["id"], first_comment)
+            series = (cfg.get("playlists") or {}).get(getattr(ctx, "_series", None) or "")
+            if series:
+                yt.add_to_playlist(token, series["title"], r["id"],
+                                   Path(cfg.paths.data_dir) / "playlists.json", series.get("description", ""))
             ctx.tracker.update(post_id, yt_id=r["id"], yt_url=r["url"])
             results["youtube"] = r
             log.info("YouTube ✓ %s", r["url"])
@@ -143,7 +166,8 @@ def _publish(ctx: Ctx, post_id: int, video: Path, title: str, description: str,
             ig = ctx.ig()
             if not ig:
                 raise RuntimeError("Instagram credentials not set")
-            r = ig.publish_reel(video, ig_caption, cfg.publish.instagram_share_to_feed)
+            r = ig.publish_reel(video, ig_caption, cfg.publish.instagram_share_to_feed,
+                                trial=cfg.publish.get("instagram_trial") or None)
             ctx.tracker.update(post_id, ig_id=r["id"], ig_url=r["url"])
             results["instagram"] = r
             log.info("Instagram ✓ %s", r["url"] or r["id"])
@@ -171,7 +195,7 @@ def _publish(ctx: Ctx, post_id: int, video: Path, title: str, description: str,
 def make_short(ctx: Ctx, todays_trends: list[dict], slot: int) -> None:
     cfg, tr = ctx.cfg, ctx.tracker
     n = tr.count("short")
-    fmt = _rotate(cfg.formats, n)
+    fmt = choose_format(cfg, tr, n)
     theme = _rotate(cfg.visuals.themes, n)
     provider = "tone" if ctx.demo else resolve_provider(cfg, ctx.keys["ELEVENLABS_API_KEY"],
                                                          ctx.keys["GEMINI_API_KEY"])
@@ -185,6 +209,7 @@ def make_short(ctx: Ctx, todays_trends: list[dict], slot: int) -> None:
         else:
             script = writer.write_script(cfg, ctx.llm(), fmt,
                                          todays_trends, tr.recent_topics())
+        ctx._series = fmt["id"]
         tr.update(post_id, topic=script["topic"], trend_used=script.get("trend_used"),
                   title=script["title"], script_json=script)
         log.info("script: [%s] %s (%s)", fmt["id"], script["title"], "demo" if ctx.demo else ctx.llm().provider)
@@ -286,6 +311,7 @@ def make_long(ctx: Ctx, todays_trends: list[dict]) -> None:
     voices = {"elevenlabs": cfg.voice.elevenlabs_voice_ids,
               "gemini": cfg.voice.gemini_voices}.get(provider) or cfg.voice.voices
     voice_name = voices[0]
+    ctx._series = "deep_dive"
     post_id = tr.new_post(kind="long", format="deep_dive", voice=voice_name, theme=theme["name"])
     try:
         script = writer.write_longform(cfg, ctx.llm(), todays_trends, tr.recent_topics())
@@ -389,7 +415,7 @@ def main() -> int:
     ap.add_argument("command", choices=["daily", "demo", "mix", "long", "stats", "dashboard"])
     ap.add_argument("--dry-run", action="store_true", help="render but do not post")
     ap.add_argument("--shorts", type=int, help="override shorts_per_day for this run")
-    ap.add_argument("--platform", choices=["youtube", "instagram", "both"],
+    ap.add_argument("--platform", choices=["youtube", "instagram", "hindi", "both"],
                     help="run one engine on its own (own trends, style, length, posting)")
     ap.add_argument("-v", "--verbose", action="store_true")
     a = ap.parse_args()
