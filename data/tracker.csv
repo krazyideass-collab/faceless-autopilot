@@ -1,4 +1,15 @@
 id,created_at,platform,kind,format,topic,title,status,duration_s,yt_url,yt_views,yt_likes,ig_url,ig_views,ig_likes,error
+14,2026-12-16T13:11:41+00:00,youtube,long,deep_dive,The Cosmic and Quantum Secrets of Gold,Why Gold Defies the Universe: The Cosmic Secret in Your Hands,failed,507.6,,,,,,,"YouTube: YouTube upload init 401: {
+  ""error"": {
+    ""code"": 401,
+    ""message"": ""Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project."",
+    ""errors"": [
+      {
+        ""message"": ""Invalid Credentials"",
+        ""domain"": ""global"",
+        ""reason"": ""authError"",
+        ""locatio"
+13,2026-12-16T12:57:46+00:00,youtube,short,what_if,What happens if Earth stops spinning for 5 seconds,What If Earth Stopped for 5 Seconds?,posted,59.0,https://www.youtube.com/watch?v=nUrS_7ylXsc,0,0,,,,
 12,2026-12-16T07:44:26+00:00,instagram,short,quick_hits,The Quietest Room on Earth,Can silence actually drive you crazy?,posted,33.33,,,,https://www.instagram.com/reel/DhAHlGIN8TE/,0,0,
 11,2026-12-16T01:52:06+00:00,instagram,short,pov_history,The Voyager Golden Record,We Sent Earth's Soundtrack to Deep Space,posted,40.0,,,,https://www.instagram.com/reel/Dg_fJv9wGiG/,0,0,
 10,2026-12-16T01:44:47+00:00,instagram,short,myth_busted,The Sahara Desert is not the biggest desert,The Sahara Is Not The Biggest Desert,failed,34.07,,,,,,,Instagram: Instagram credentials not set
