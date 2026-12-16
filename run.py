@@ -21,7 +21,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from autopilot import brand, dashboard, music, render, trends, writer
+from autopilot import brand, dashboard, music, render, seo, trends, writer
 from autopilot import youtube as yt
 from autopilot.config import for_platform, load_config, secret
 from autopilot.instagram import IG
@@ -99,7 +99,10 @@ def _rotate(items: list, n: int):
 
 
 def _compose_description(cfg, script: dict, extra_credits: str) -> str:
-    tags = " ".join(dict.fromkeys(list(script.get("hashtags", [])) + list(cfg.channel.hashtags)))
+    if script.get("seo"):
+        tags = " ".join(script["seo"]["yt_hashtags"])
+    else:
+        tags = " ".join(dict.fromkeys(list(script.get("hashtags", [])) + list(cfg.channel.hashtags)))
     engage = "\n".join(cfg.channel.get("engagement_lines", []))
     parts = [script["description"].strip(), "", engage, "", cfg.channel.call_to_action, "", tags]
     if extra_credits:
@@ -172,6 +175,11 @@ def make_short(ctx: Ctx, todays_trends: list[dict], slot: int) -> None:
                   title=script["title"], script_json=script)
         log.info("script: [%s] %s (%s)", fmt["id"], script["title"], "demo" if ctx.demo else ctx.llm().provider)
 
+        if not ctx.demo:
+            try:
+                seo.optimize(cfg, ctx.llm(), script, todays_trends, cfg.platform)
+            except Exception as e:  # noqa: BLE001
+                log.warning("SEO step skipped: %s", e)
         bed = music.pick_bed(cfg, tr.recent_music(), script.get("music_mood", ""))
         stem = f"{cfg.platform}_{slot+1}_{post_id:04d}"
         video = ctx.out / f"{stem}.mp4"
@@ -188,8 +196,13 @@ def make_short(ctx: Ctx, todays_trends: list[dict], slot: int) -> None:
             credits += "\nStock footage: " + ", ".join(src)
         description = _compose_description(cfg, script, credits)
         ig_engage = " · ".join(cfg.channel.get("engagement_lines", []))
-        ig_caption = (script["instagram_caption"].strip() + ("\n\n" + ig_engage if ig_engage else "")
+        cap = script["instagram_caption"].strip()
+        if script.get("seo"):   # Instagram allows max 5 hashtags: replace any with the SEO five
+            cap = seo.strip_hashtags(cap)
+        ig_caption = (cap + ("\n\n" + ig_engage if ig_engage else "")
                       + (credits.replace("\n\n", "\n") if credits else ""))
+        if script.get("seo"):
+            ig_caption += "\n\n" + " ".join(script["seo"]["ig_hashtags"])
         (ctx.out / f"{stem}.json").write_text(json.dumps(
             {"script": script, "description": description, "ig_caption": ig_caption,
              "stock": meta["stock"], "transitions": meta["transitions"]},
@@ -197,7 +210,8 @@ def make_short(ctx: Ctx, todays_trends: list[dict], slot: int) -> None:
         title = script["title"]
         if "#shorts" not in title.lower() and len(title) <= 90:
             title = f"{title} #shorts"
-        _publish(ctx, post_id, video, title, description, script["tags"], ig_caption,
+        yt_tags = script["seo"]["yt_tags"] if script.get("seo") else script["tags"]
+        _publish(ctx, post_id, video, title, description, yt_tags, ig_caption,
                  cfg.publish.youtube_category_id, first_comment=script.get("pinned_comment"))
         shutil.rmtree(ctx.out / f"_work_{stem}", ignore_errors=True)
     except Exception as e:  # noqa: BLE001

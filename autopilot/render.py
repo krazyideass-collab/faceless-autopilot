@@ -32,11 +32,8 @@ def logo_chain(frame_w: int) -> str:
 
 
 def logo_overlay(frame_w: int) -> str:
-    """Vertical video: left edge at ~30% height — clear of the Shorts/Reels buttons (right side),
-    top bar, hook card and captions. Landscape: top-right corner."""
-    m = int(frame_w * 0.045)
-    if frame_w < 1500:
-        return f"overlay={m}:H*0.30:shortest=1"
+    """Channel watermark: always the TOP-RIGHT corner (owner's standing rule), on every format."""
+    m = int(frame_w * (0.035 if frame_w < 1500 else 0.025))
     return f"overlay=W-w-{m}:{m}:shortest=1"
 
 
