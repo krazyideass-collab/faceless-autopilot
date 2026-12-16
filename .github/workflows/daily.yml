@@ -54,7 +54,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           YT_PRIVACY_OVERRIDE: ${{ github.event.inputs.privacy }}
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN || secrets.G_ACCESS_TOKEN }}
         run: |
           MODE="${{ github.event.inputs.mode || 'daily' }}"
           FLAGS=""
