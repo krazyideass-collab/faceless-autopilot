@@ -131,10 +131,15 @@ def add_to_playlist(token: str, title: str, video_id: str, cache_file: Path,
             pid = r.json()["id"]
         cache[title] = pid
         cache_file.write_text(json.dumps(cache, indent=2, ensure_ascii=False))
-    r = requests.post("https://www.googleapis.com/youtube/v3/playlistItems", headers=H, timeout=30,
-                      params={"part": "snippet"},
-                      json={"snippet": {"playlistId": pid,
-                                        "resourceId": {"kind": "youtube#video", "videoId": video_id}}})
+    import time
+    for wait in (0, 5, 15, 40):   # 409/5xx are common for a few seconds after an upload or a new playlist
+        time.sleep(wait)
+        r = requests.post("https://www.googleapis.com/youtube/v3/playlistItems", headers=H, timeout=30,
+                          params={"part": "snippet"},
+                          json={"snippet": {"playlistId": pid,
+                                            "resourceId": {"kind": "youtube#video", "videoId": video_id}}})
+        if r.status_code not in (409, 500, 503):
+            break
     if r.status_code >= 400:
         log.warning("playlist add failed (%s): %s", r.status_code, r.text[:200])
         return None
