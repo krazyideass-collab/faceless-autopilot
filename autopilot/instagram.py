@@ -21,6 +21,24 @@ class IG:
     def __init__(self, ig_user_id: str, token: str, version: str = "v25.0"):
         self.uid, self.token, self.v = ig_user_id, token, version
         self.base = f"https://graph.facebook.com/{version}"
+        self._use_page_token()
+
+    def _use_page_token(self) -> None:
+        """Video uploads (rupload) only accept the linked Page's token. Given a user token, swap
+        in the token of the Page whose Instagram account is ours (a Page token passes through)."""
+        try:
+            r = requests.get(f"{self.base}/me/accounts", params={
+                "fields": "id,name,access_token,instagram_business_account",
+                "access_token": self.token}, timeout=30)
+            pages = r.json().get("data", []) if r.status_code < 400 else []
+        except Exception:  # noqa: BLE001
+            pages = []
+        page = next((p for p in pages
+                     if (p.get("instagram_business_account") or {}).get("id") == str(self.uid)), None) \
+            or (pages[0] if len(pages) == 1 else None)
+        if page and page.get("access_token"):
+            self.token = page["access_token"]
+            log.info("Instagram: using Page token of %s", page.get("name"))
 
     def _check(self, r: requests.Response, what: str) -> dict:
         if r.status_code >= 400:
