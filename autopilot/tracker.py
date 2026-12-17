@@ -141,3 +141,20 @@ class Tracker:
         row = self.db.execute(f"SELECT format FROM posts WHERE kind='short'{scope} ORDER BY id DESC LIMIT 1",
                               args).fetchone()
         return row["format"] if row else None
+
+    def posted_today(self, kind: str = "short", tz: str = "Asia/Kolkata") -> int:
+        """Posts of this engine already published today (local date), so a late scheduled run
+        and a manual run never double-post."""
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        where, args = self._scope()
+        today = datetime.now(ZoneInfo(tz)).date()
+        n = 0
+        for (ts,) in self.db.execute("SELECT created_at FROM posts WHERE kind=? AND status IN "
+                                     "('posted','partial')" + where, (kind, *args)):
+            try:
+                if datetime.fromisoformat(ts).astimezone(ZoneInfo(tz)).date() == today:
+                    n += 1
+            except Exception:  # noqa: BLE001
+                pass
+        return n

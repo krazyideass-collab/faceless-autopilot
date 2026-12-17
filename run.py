@@ -385,6 +385,13 @@ def cmd_daily(ctx: Ctx, force_mix: bool = False, shorts: int | None = None,
                                 cfg.get("trend_hashtags"))
         (ctx.out / f"trends_{cfg.platform}.json").write_text(json.dumps(todays, ensure_ascii=False, indent=2))
     count = cfg.schedule.shorts_per_day if shorts is None else shorts
+    if shorts is None and not ctx.demo and not ctx.dry:
+        done = ctx.tracker.posted_today("short", cfg.channel.get("timezone", "Asia/Kolkata"))
+        if done >= count:
+            log.info("%s engine already posted %d short(s) today — skipping", cfg.platform, done)
+            count = 0
+        else:
+            count -= done
     for slot in range(count):
         make_short(ctx, todays, slot)
     lv = cfg.get("long_video") or {}
