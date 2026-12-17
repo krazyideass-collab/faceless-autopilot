@@ -81,11 +81,16 @@ class Ctx:
         return self._llm
 
     def yt_token(self) -> str | None:
-        if self._yt_token is None and all(self.keys[k] for k in
-                                          ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")):
+        """Google access tokens last 1 hour and a long-video render can take longer, so refresh
+        the token whenever it's older than 40 minutes (this caused the 16 Dec deep-dive 401)."""
+        import time
+        stale = time.time() - getattr(self, "_yt_token_at", 0) > 40 * 60
+        if (self._yt_token is None or stale) and all(self.keys[k] for k in
+                                                     ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")):
             self._yt_token = yt.access_token(self.keys["YT_CLIENT_ID"],
                                              self.keys["YT_CLIENT_SECRET"],
                                              self.keys["YT_REFRESH_TOKEN"])
+            self._yt_token_at = time.time()
         return self._yt_token
 
     def ig(self) -> IG | None:
