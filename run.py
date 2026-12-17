@@ -77,7 +77,8 @@ class Ctx:
 
     def llm(self):
         if self._llm is None:
-            self._llm = writer.LLM(self.cfg, self.keys["ANTHROPIC_API_KEY"], self.keys["GEMINI_API_KEY"])
+            self._llm = writer.LLM(self.cfg, self.keys["ANTHROPIC_API_KEY"], self.keys["GEMINI_API_KEY"],
+                                   [os.environ.get("GEMINI_API_KEY_2", "")])
         return self._llm
 
     def yt_token(self) -> str | None:

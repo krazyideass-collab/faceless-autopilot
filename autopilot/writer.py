@@ -209,11 +209,17 @@ def call_anthropic(api_key: str, model: str, system: str, prompt: str,
 def call_gemini(api_key: str, model: str, system: str, prompt: str,
                 max_tokens: int = 8192, temperature: float = 0.9) -> str:
     base = "https://generativelanguage.googleapis.com/v1beta"
-    body = {"systemInstruction": {"parts": [{"text": system}]},
-            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": temperature,
-                                 "maxOutputTokens": max(max_tokens, 8192),
-                                 "responseMimeType": "application/json"}}
+    if model.startswith("gemma"):
+        # Gemma (free, high daily limit): no system instruction or JSON mode → put both in the prompt
+        body = {"contents": [{"role": "user", "parts": [{"text": f"{system}\n\n{prompt}\n\n"
+                                                                "Answer with the JSON only."}]}],
+                "generationConfig": {"temperature": temperature, "maxOutputTokens": 8192}}
+    else:
+        body = {"systemInstruction": {"parts": [{"text": system}]},
+                "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                "generationConfig": {"temperature": temperature,
+                                     "maxOutputTokens": max(max_tokens, 8192),
+                                     "responseMimeType": "application/json"}}
     import time
     for attempt in range(2):   # free tier: ride out short 429 (rate) / 503 (busy) bursts
         try:
@@ -226,11 +232,13 @@ def call_gemini(api_key: str, model: str, system: str, prompt: str,
         if r.status_code not in (429, 500, 503):
             break
         time.sleep(20 * (attempt + 1))
+    if r.status_code == 404 and model.startswith("gemma"):
+        raise RuntimeError(f"Gemini API 503: {model} not available")
     if r.status_code == 404:  # model name retired → pick the newest available Flash model
         models = requests.get(f"{base}/models", params={"key": api_key}, timeout=30).json()
         flash = [m["name"].split("/")[-1] for m in models.get("models", [])
                  if "flash" in m["name"] and "generateContent" in m.get("supportedGenerationMethods", [])
-                 and not any(x in m["name"] for x in ("image", "tts", "live", "audio", "lite"))]
+                 and not any(x in m["name"] for x in ("image", "tts", "live", "audio", "lite", "omni"))]
         if not flash:
             raise RuntimeError("No Gemini Flash model available for this key")
         log.warning("Gemini model %s not found, using %s", model, sorted(flash)[-1])
@@ -246,12 +254,15 @@ class LLM:
     """Picks the script-writing model: Anthropic Claude if a key is set, else Google Gemini
     (Gemini's API has a free tier)."""
 
-    def __init__(self, cfg, anthropic_key: str | None, gemini_key: str | None):
+    def __init__(self, cfg, anthropic_key: str | None, gemini_key: str | None,
+                 extra_gemini_keys: list[str] | None = None):
         want = cfg.llm.get("provider", "auto")
         if want in ("auto", "anthropic") and anthropic_key:
             self.provider, self.key, self.model = "anthropic", anthropic_key, cfg.llm.model
         elif want in ("auto", "gemini") and gemini_key:
             self.provider, self.key = "gemini", gemini_key
+            # optional extra free keys from OTHER Google Cloud projects (free quota is per project)
+            self.keys = [gemini_key] + [k for k in (extra_gemini_keys or []) if k and k != gemini_key]
             self.model = cfg.llm.get("gemini_model", "gemini-flash-latest")
             self.fallbacks = list(cfg.llm.get("gemini_fallback_models") or [])
         else:
@@ -261,16 +272,22 @@ class LLM:
                  temperature: float = 0.9) -> str:
         if self.provider == "anthropic":
             return call_anthropic(self.key, self.model, system, prompt, max_tokens, temperature)
-        # each Gemini model has its own free-tier quota: fall through them on quota errors
+        # each Gemini model has its own free-tier quota: fall through them on quota errors,
+        # then through any extra keys; Gemma models (huge free limits) come last
         last = None
-        for m in [self.model] + [x for x in self.fallbacks if x != self.model]:
-            try:
-                return call_gemini(self.key, m, system, prompt, max_tokens, temperature)
-            except RuntimeError as e:
-                last = e
-                if " 429" not in str(e) and " 503" not in str(e):
-                    raise
-                log.warning("Gemini %s busy/out of quota — trying next model", m)
+        models = [self.model] + [x for x in self.fallbacks if x != self.model]
+        for ki, key in enumerate(self.keys):
+            for m in models:
+                try:
+                    out = call_gemini(key, m, system, prompt, max_tokens, temperature)
+                    if ki or m.startswith("gemma"):
+                        log.info("LLM: answered by %s%s", m, f" (key {ki + 1})" if ki else "")
+                    return out
+                except RuntimeError as e:
+                    last = e
+                    if " 429" not in str(e) and " 503" not in str(e):
+                        raise
+                    log.warning("Gemini %s busy/out of quota — trying next model", m)
         raise last
 
 
