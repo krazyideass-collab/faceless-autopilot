@@ -28,6 +28,8 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main  # latest tracker, so a queued run sees today's posts
 
       - uses: actions/setup-python@v5
         with:
