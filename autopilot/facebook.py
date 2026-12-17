@@ -19,7 +19,22 @@ class FBPage:
     def __init__(self, token: str, page_id: str | None = None, version: str = "v25.0"):
         self.token, self.v = token, version
         self.base = f"https://graph.facebook.com/{version}"
+        self._use_page_token(page_id)
         self.page_id = page_id or self._me()
+
+    def _use_page_token(self, page_id: str | None) -> None:
+        """Accept either a Page token or a (never-expiring) user token: with a user token, swap in
+        the Page's own token (Page tokens from a long-lived user token don't expire either)."""
+        try:
+            r = requests.get(f"{self.base}/me/accounts", params={
+                "fields": "id,name,access_token", "access_token": self.token}, timeout=30)
+            pages = r.json().get("data", []) if r.status_code < 400 else []
+        except Exception:  # noqa: BLE001
+            pages = []
+        page = next((p for p in pages if not page_id or p["id"] == page_id), None)
+        if page and page.get("access_token"):
+            self.token = page["access_token"]
+            log.info("Facebook: using Page token for %s", page.get("name"))
 
     def _check(self, r: requests.Response, what: str) -> dict:
         if r.status_code >= 400:
