@@ -369,6 +369,30 @@ def cmd_check(ctx: Ctx) -> None:
         log.info("CHECK IG user: %s", ig)
 
 
+def cmd_fill(ctx: Ctx) -> None:
+    """Re-post for destinations that failed today: one fresh short, published ONLY to the
+    platforms this engine missed today (so platforms that already got today's post don't get two)."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    cfg, tr = ctx.cfg, ctx.tracker
+    tz = ZoneInfo(cfg.channel.get("timezone", "Asia/Kolkata"))
+    today = datetime.now(tz).date()
+    scope, args = tr._scope()
+    rows = [r for r in tr.db.execute("SELECT * FROM posts WHERE kind='short'" + scope, args)
+            if datetime.fromisoformat(r["created_at"]).astimezone(tz).date() == today]
+    pub = cfg["publish"]
+    got = {"youtube": any(r["yt_url"] for r in rows), "instagram": any(r["ig_url"] for r in rows),
+           "facebook": any(r["fb_url"] for r in rows)}
+    missing = [k for k in ("youtube", "instagram", "facebook") if pub.get(k) and not got[k]]
+    if not missing:
+        log.info("fill: nothing missing today for %s", cfg.platform)
+        return
+    for k in ("youtube", "instagram", "facebook"):
+        pub[k] = k in missing
+    log.info("fill: posting a fresh short only to %s", ", ".join(missing))
+    make_short(ctx, [], 0)
+
+
 def cmd_daily(ctx: Ctx, force_mix: bool = False, shorts: int | None = None,
               force_long: bool = False) -> None:
     cfg = ctx.cfg
@@ -445,7 +469,7 @@ def cmd_dashboard(ctx: Ctx) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["daily", "demo", "mix", "long", "stats", "dashboard", "check"])
+    ap.add_argument("command", choices=["daily", "demo", "mix", "long", "stats", "dashboard", "check", "fill"])
     ap.add_argument("--dry-run", action="store_true", help="render but do not post")
     ap.add_argument("--shorts", type=int, help="override shorts_per_day for this run")
     ap.add_argument("--platform", choices=["youtube", "instagram", "hindi", "both"],
@@ -469,6 +493,8 @@ def main() -> int:
             cmd_stats(ctx)
         elif a.command == "check":
             cmd_check(ctx)
+        elif a.command == "fill":
+            cmd_fill(ctx)
     cmd_dashboard(ctx)
     failed = [p for p in ctx.tracker.posts(20) if p["status"] == "failed"
               and p["created_at"][:10] == datetime.now(ZoneInfo("UTC")).strftime("%Y-%m-%d")]
