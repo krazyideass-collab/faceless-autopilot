@@ -54,22 +54,31 @@ class IG:
         if trial:
             data["trial_params"] = json.dumps({"graduation_strategy": trial})
             data.pop("share_to_feed")          # trial reels don't go to the feed/grid
-        try:
-            c = self._check(requests.post(f"{self.base}/{self.uid}/media", data=data, timeout=60), "container")
-        except RuntimeError as e:
-            if not trial:
-                raise
-            log.warning("Trial Reel not available for this account (%s) — posting a normal Reel", e)
-            data.pop("trial_params")
-            data["share_to_feed"] = str(share_to_feed).lower()
-            c = self._check(requests.post(f"{self.base}/{self.uid}/media", data=data, timeout=60), "container")
-        cid = c["id"]
-        upload_uri = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{self.v}/{cid}"
         size = os.path.getsize(path)
-        with open(path, "rb") as f:
-            self._check(requests.post(upload_uri, data=f, timeout=1800, headers={
-                "Authorization": f"OAuth {self.token}", "offset": "0",
-                "file_size": str(size)}), "upload")
+        for attempt in range(3):   # rupload sometimes answers ProcessingFailedError: new container + retry
+            try:
+                c = self._check(requests.post(f"{self.base}/{self.uid}/media", data=data, timeout=60), "container")
+            except RuntimeError as e:
+                if "trial_params" not in data:
+                    raise
+                log.warning("Trial Reel not available for this account (%s) — posting a normal Reel", e)
+                data.pop("trial_params")
+                data["share_to_feed"] = str(share_to_feed).lower()
+                c = self._check(requests.post(f"{self.base}/{self.uid}/media", data=data, timeout=60), "container")
+            cid = c["id"]
+            upload_uri = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{self.v}/{cid}"
+            time.sleep(3)
+            try:
+                with open(path, "rb") as f:
+                    self._check(requests.post(upload_uri, data=f, timeout=1800, headers={
+                        "Authorization": f"OAuth {self.token}", "offset": "0",
+                        "file_size": str(size)}), "upload")
+                break
+            except RuntimeError as e:
+                if "ProcessingFailedError" not in str(e) or attempt == 2:
+                    raise
+                log.warning("Instagram upload hiccup (attempt %d) — retrying with a new container", attempt + 1)
+                time.sleep(20 * (attempt + 1))
         deadline = time.time() + timeout_s
         while time.time() < deadline:
             st = self._check(requests.get(f"{self.base}/{cid}", params={

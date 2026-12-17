@@ -187,8 +187,6 @@ platforms:
       lines of extra value, a comment question, then 3-5 niche hashtags.
 
   # ── Hindi engine: one Hinglish Short + Reel a day on the same Iron Agora accounts.
-  # Reels go out as Instagram TRIAL REELS (shown to non-followers first, auto-moved to the
-  # profile if they perform), so English followers' feeds stay English.
   hindi:
     channel:
       language: "hinglish"
@@ -205,7 +203,7 @@ platforms:
         technology and AI, world records, geography of India, weird history (never religious)
       comparison_example: "\"ye utna hai jitna 40 Qutub Minar ek ke upar ek\""
     trend_sources: ["google_trends", "youtube_popular"]
-    publish: { youtube: true, instagram: true, facebook: true, instagram_trial: "SS_PERFORMANCE" }
+    publish: { youtube: true, instagram: true, facebook: true }   # Trial Reels need a Meta permission our app lacks
     schedule: { shorts_per_day: 1, long_music_mix_weekday: null }
     render: { target_short_seconds: 42, max_short_seconds: 59 }
     formats:
