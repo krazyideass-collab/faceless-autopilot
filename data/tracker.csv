@@ -1,13 +1,14 @@
 id,created_at,platform,kind,format,topic,title,status,duration_s,yt_url,yt_views,yt_likes,ig_url,ig_views,ig_likes,error
-24,2026-12-18T12:55:54+00:00,youtube,short,how_it_works,How Capacitive Touchscreens Work,How Touchscreens ACTUALLY Detect Your Finger,posted,57.04,https://www.youtube.com/watch?v=_Tqith20BZM,0,0,,,,
-23,2026-12-18T07:48:31+00:00,instagram,short,myth_busted,Why Chameleons Change Color,The Chameleon Color Myth Everyone Believes,posted,24.43,,,,https://www.instagram.com/reel/DhFRLiGtlSe/,16,0,
+25,2026-12-18T15:23:24+00:00,hindi,short,hi_kaise,The science of Indian Pressure Cooker,Cooker Itni Jaldi Khana Kaise Pakata Hai?,posted,31.37,https://www.youtube.com/watch?v=C-y4WRpPnDQ,0,0,https://www.instagram.com/reel/DhGFwvhgg9r/,0,0,
+24,2026-12-18T12:55:54+00:00,youtube,short,how_it_works,How Capacitive Touchscreens Work,How Touchscreens ACTUALLY Detect Your Finger,posted,57.04,https://www.youtube.com/watch?v=_Tqith20BZM,596,10,,,,
+23,2026-12-18T07:48:31+00:00,instagram,short,myth_busted,Why Chameleons Change Color,The Chameleon Color Myth Everyone Believes,posted,24.43,,,,https://www.instagram.com/reel/DhFRLiGtlSe/,17,0,
 22,2026-12-17T16:07:58+00:00,hindi,short,hi_facts,Ant Colony Superorganism Facts,"Chintiyan tumhare ghar ki nahi, duniya ki malik hain",posted,33.4,,,,https://www.instagram.com/reel/DhDmG0XA4kv/,149,1,
 21,2026-12-17T15:52:36+00:00,hindi,short,hi_kahani,Voyager 1 Golden Record,Space me 24 billion km door kya chal raha hai?,partial,42.27,https://www.youtube.com/watch?v=M-A1X6Vr7Z4,145,3,,,,"Instagram: Instagram upload 400: {""debug_info"":{""retriable"":false,""type"":""ProcessingFailedError"",""message"":""Request processing failed""}}"
 20,2026-12-17T15:25:46+00:00,hindi,short,hi_myth,,,failed,,,,,,,,"Script generation failed: Gemini API 429: {
   ""error"": {
     ""code"": 429,
     ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, li"
-19,2026-12-17T12:55:24+00:00,youtube,short,facts_list,Surprising Facts About Planet Venus,Venus: The Planet That Spins Backwards,posted,34.43,https://www.youtube.com/watch?v=LJiqfRrdZlk,422,11,,,,
+19,2026-12-17T12:55:24+00:00,youtube,short,facts_list,Surprising Facts About Planet Venus,Venus: The Planet That Spins Backwards,posted,34.43,https://www.youtube.com/watch?v=LJiqfRrdZlk,426,11,,,,
 18,2026-12-17T07:58:28+00:00,instagram,short,quick_hits,The Loneliest Tree on Earth,The Loneliest Tree on Earth,posted,32.27,,,,https://www.instagram.com/reel/DhCtnulNK-r/,10,0,
 17,2026-12-17T07:40:26+00:00,instagram,short,pov_history,The barking deer's hidden survival trait,The Deer That Barks Like a Dog,partial,31.87,,,,,,,"Instagram: Instagram upload 400: {""debug_info"":{""retriable"":false,""type"":""ProcessingFailedError"",""message"":""Request processing failed""}}"
 16,2026-12-16T17:57:35+00:00,hindi,short,hi_kaise,Indian Railways Track Gauge History,Why Indian Trains Keep Changing Sizes,rendered (dry run),44.23,,,,,,,
