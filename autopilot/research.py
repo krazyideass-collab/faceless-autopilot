@@ -125,8 +125,23 @@ def instagram_winners(ig_user_id: str, token: str, usernames: list[str], version
 
 def gather(ctx, cfg) -> list[dict]:
     """Collect this engine's winners per config `research:`; never raises."""
-    rc = cfg.get("research") or {}
+    rc = dict(cfg.get("research") or {})
     found: list[dict] = []
+    # owner's phone-shared references (Telegram inbox) join this engine's references + watch-list
+    try:
+        from .inbox import Inbox
+        ib = Inbox("", cfg.paths.data_dir)
+        urls, handles = ib.for_engine(cfg.platform)
+        if urls or handles:
+            rc["reference_reels"] = list(rc.get("reference_reels") or []) + [u for u in urls if "instagram" in u]
+            rc["instagram_accounts"] = list(dict.fromkeys(handles + list(rc.get("instagram_accounts") or [])))
+        yt_refs = [r for r in ib.refs if r["status"] == "ready" and "youtube" in r["url"]]
+        for r in yt_refs:   # YouTube Shorts the owner shared: Gemini watches them directly
+            found.append({"platform": "youtube", "title": "owner reference", "text": "", "views": 0,
+                          "likes": 0, "comments": 0, "creator": "owner pick", "url": r["url"],
+                          "score": 500.0, "reference": True})
+    except Exception as e:  # noqa: BLE001
+        log.warning("research: inbox not loaded: %s", e)
     try:
         if rc.get("youtube_queries") and ctx.yt_token():
             found += youtube_winners(ctx.yt_token(), list(rc["youtube_queries"]),

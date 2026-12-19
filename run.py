@@ -388,6 +388,25 @@ def cmd_check(ctx: Ctx) -> None:
         log.info("CHECK IG user: %s", ig)
 
 
+def poll_inbox(ctx: Ctx) -> None:
+    tok = os.environ.get("INBOX_BOT_TOKEN")
+    if not tok:
+        return
+    try:
+        from autopilot.inbox import Inbox
+        from autopilot.instagram import IG
+        igt, uid = ctx.keys["IG_ACCESS_TOKEN"], ctx.keys["IG_USER_ID"]
+        page_tok = IG(uid, igt, ctx.cfg.publish.graph_api_version).token if igt and uid else None
+        watched = sorted({h for p in ("instagram", "hindi")
+                          for h in ((ctx.cfg.get("platforms") or {}).get(p, {}).get("research", {})
+                                    .get("instagram_accounts") or [])})
+        n = Inbox(tok, ctx.cfg.paths.data_dir, uid, page_tok, ctx.cfg.publish.graph_api_version,
+                  ctx.keys["GEMINI_API_KEY"]).poll(watched)
+        log.info("inbox: %d new reference(s)", n)
+    except Exception as e:  # noqa: BLE001
+        log.warning("inbox poll failed: %s", e)
+
+
 def cmd_research(ctx: Ctx) -> None:
     """Gather and log this engine's competitor winners (no writing, no posting)."""
     for w in research.gather(ctx, ctx.cfg)[:10]:
@@ -547,7 +566,11 @@ def main() -> int:
         cmd_daily(ctx, shorts=a.shorts or 1)
     else:
         ctx = Ctx(dry_run=a.dry_run, platform=a.platform if a.command != "stats" else None)
-        if a.command == "daily":
+        if a.platform in ("instagram", "hindi", "youtube") and a.command != "demo":
+            poll_inbox(ctx)          # owner's phone-shared references (Telegram keeps them 24 h)
+        if a.command == "inbox":
+            pass
+        elif a.command == "daily":
             cmd_daily(ctx, shorts=a.shorts)
         elif a.command == "mix":
             make_mix(ctx)
