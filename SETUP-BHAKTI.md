@@ -1,0 +1,40 @@
+# Bhakti engine — "Meldi ane Chamunda no ghelo" (Instagram)
+
+Every day, separately for **Meldi Maa** and **Chamunda Maa**:
+
+1. **Research (04:37 IST):** reads the latest Reels of the biggest public Meldi / Chamunda pages
+   (Instagram Business Discovery) and the most-viewed Gujarati Shorts of the week, then
+   **watches the top 3 per Maa with Gemini** and updates a learned playbook
+   (`data/bhakti/playbook-meldi.json`, `playbook-chamunda.json`): hooks, line style, music,
+   visuals, comment/share triggers. It also reads this page's own results (views, likes,
+   shares, saves) and favours the formats that work best here.
+2. **Writes** one original Gujarati reel per Maa (6 rotating formats: shubh savar, bhakti
+   shayari, mahima katha, bhakt bhavna, aaj no sandesh, dham darshan).
+3. **Makes it:** original animated devotional art (Pachedi border, mandala, trishul / Chotila
+   shrine, diyas, petals) with an AI-painted hero image of Maa when available, a Gujarati
+   voiceover, the channel's own devotional music (dhol, manjira, bansuri, harmonium — own work,
+   no copyright claims) and big Gujarati on-screen lines. The page name sits top-right.
+4. **Asks you first:** both reels arrive on Telegram with **✅ Post / ❌ Skip**. Approved reels post
+   at the next slot (06:43, 08:13, 10:59, 18:31, 20:29 IST). Unapproved ones expire that night.
+   Without Telegram: GitHub → Actions → *Bhakti reels* → Run workflow → mode `approve`.
+
+Safety rules built in: no chain-letter threats, no miracle/money/health promises, no politics,
+no comparisons with other faiths or castes; legends are told as "manyata che ke".
+
+## One-time setup
+
+| Step | What |
+|---|---|
+| 1 | Create the Instagram account (username e.g. `meldi_ane_chamunda_no_ghelo`, name "Meldi ane Chamunda no ghelo"). If the username differs, change `channel.handle` in `bhakti.yaml`. |
+| 2 | Switch it to a **Creator** account and link it to a **new Facebook Page** "Meldi ane Chamunda no ghelo". |
+| 3 | In the existing Meta app (the one used for Iron Agora), generate a token that includes the new Page, then get the Page token + Instagram id (same steps as README → Instagram). |
+| 4 | Add GitHub secrets **`BK_IG_USER_ID`** and **`BK_IG_ACCESS_TOKEN`**. |
+| 5 | Telegram previews use the existing `TG_BOT_TOKEN` / `TG_OWNER_CHAT_ID`. Open the bot chat once so it can message you. |
+
+Until step 4 is done, reels are still made and previewed every morning; approved ones wait and
+post once the token is added.
+
+## Tuning
+- `bhakti.yaml`: watch-list accounts, formats, voice, posting slots, `art.ai_hero`.
+- Re-compose the music: `python3 tools/compose_bhakti_music.py`.
+- Local test without keys: `BK_VOICE_PROVIDER=tone python -m bhakti demo`.

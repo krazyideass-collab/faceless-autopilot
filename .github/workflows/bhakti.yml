@@ -1,0 +1,137 @@
+name: Bhakti reels (Meldi + Chamunda)
+
+# 04:37 IST: research + make 2 reels → Telegram previews with ✅ / ❌
+# Posting slots (IST 06:43, 08:13, 10:59, 18:31, 20:29): read taps, post approved reels
+on:
+  schedule:
+    - cron: "7 23 * * *"     # daily make (04:37 IST)
+    - cron: "13 1 * * *"     # slot 06:43 IST
+    - cron: "43 2 * * *"     # slot 08:13 IST
+    - cron: "29 5 * * *"     # slot 10:59 IST
+    - cron: "1 13 * * *"     # slot 18:31 IST
+    - cron: "59 14 * * *"    # slot 20:29 IST
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "daily | slot | approve | research | demo"
+        default: "daily"
+      approve:
+        description: "for mode=approve: meldi | chamunda | both"
+        default: "both"
+      deity:
+        description: "both | meldi | chamunda"
+        default: "both"
+      dry_run:
+        description: "Render only: no Telegram, no posting (true/false)"
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bhakti
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      BK_IG_USER_ID: ${{ secrets.BK_IG_USER_ID }}
+      BK_IG_ACCESS_TOKEN: ${{ secrets.BK_IG_ACCESS_TOKEN }}
+      TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+      TG_OWNER_CHAT_ID: ${{ secrets.TG_OWNER_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Pick mode
+        id: m
+        run: |
+          MODE="${{ github.event.inputs.mode }}"
+          if [ -z "$MODE" ]; then
+            if [ "${{ github.event.schedule }}" = "7 23 * * *" ]; then MODE=daily; else MODE=slot; fi
+          fi
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          FLAGS=""
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then FLAGS="--dry-run"; fi
+          echo "flags=$FLAGS --deity ${{ github.event.inputs.deity || 'both' }}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg (render modes)
+        if: steps.m.outputs.mode == 'daily' || steps.m.outputs.mode == 'demo'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2
+
+      - run: pip install -r requirements-bhakti.txt
+
+      - name: Fetch today's reels (posting modes)
+        if: steps.m.outputs.mode == 'slot' || steps.m.outputs.mode == 'approve'
+        run: |
+          git clone -q --depth 1 --branch bhakti-queue \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" queue \
+            || mkdir -p queue
+
+      - name: Run
+        run: |
+          case "${{ steps.m.outputs.mode }}" in
+            approve) python -m bhakti approve "${{ github.event.inputs.approve }}" ${{ steps.m.outputs.flags }} ;;
+            *)       python -m bhakti "${{ steps.m.outputs.mode }}" ${{ steps.m.outputs.flags }} ;;
+          esac
+
+      - name: Store today's reels for the posting slots (bhakti-queue branch)
+        if: steps.m.outputs.mode == 'daily' && github.event.inputs.dry_run != 'true'
+        run: |
+          D=$(TZ=Asia/Kolkata date +%F)
+          [ -d "output/bhakti/$D" ] || exit 0
+          mkdir -p /tmp/q/$D && cp output/bhakti/$D/*.mp4 output/bhakti/$D/*.jpg output/bhakti/$D/*.json /tmp/q/$D/ 2>/dev/null || true
+          cd /tmp/q && git init -q && git checkout -q -b bhakti-queue && git add .
+          git -c user.name=autopilot-bot -c user.email=autopilot-bot@users.noreply.github.com commit -qm "queue $D"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" bhakti-queue
+
+      - name: Share dry-run sample (bhakti-samples branch)
+        if: (steps.m.outputs.mode == 'daily' || steps.m.outputs.mode == 'demo') && github.event.inputs.dry_run == 'true'
+        run: |
+          mkdir -p /tmp/s && find output/bhakti -maxdepth 2 \( -name '*.mp4' -o -name '*.json' -o -name '*.jpg' \) -exec cp {} /tmp/s/ \;
+          cd /tmp/s && [ -n "$(ls *.mp4 2>/dev/null)" ] || exit 0
+          git init -q && git checkout -q -b bhakti-samples && git add .
+          git -c user.name=autopilot-bot -c user.email=autopilot-bot@users.noreply.github.com commit -qm "sample ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" bhakti-samples
+
+      - name: Keep rendered reels for 7 days
+        if: always() && (steps.m.outputs.mode == 'daily' || steps.m.outputs.mode == 'demo')
+        uses: actions/upload-artifact@v4
+        with:
+          name: bhakti-${{ github.run_id }}
+          path: |
+            output/bhakti/**/*.mp4
+            output/bhakti/**/*.json
+            output/bhakti/**/*.jpg
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Commit queue, playbooks and stats
+        if: always() && github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "autopilot-bot"
+          git config user.email "autopilot-bot@users.noreply.github.com"
+          git add data/bhakti/ 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "bhakti: $(date -u +%F' '%H:%M)"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1

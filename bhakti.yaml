@@ -1,0 +1,135 @@
+# ─────────────────────────────────────────────────────────────
+#  Bhakti engine — Instagram handle "Meldi ane Chamunda no ghelo"
+#  2 Gujarati devotional Reels a day (1 Meldi Maa + 1 Chamunda Maa),
+#  posted ONLY after the owner taps ✅ on the Telegram preview.
+#  Secrets: BK_IG_USER_ID, BK_IG_ACCESS_TOKEN (this handle's own Instagram),
+#  plus the shared GEMINI_API_KEY / ANTHROPIC_API_KEY, YT_* (research), TG_BOT_TOKEN, TG_OWNER_CHAT_ID.
+# ─────────────────────────────────────────────────────────────
+
+channel:
+  name: "Meldi ane Chamunda no ghelo"
+  display_gu: "મેલડી ને ચામુંડા નો ઘેલો"      # top-right watermark on every reel
+  handle: "meldi_ane_chamunda_no_ghelo"
+  language: "gu"
+  timezone: "Asia/Kolkata"
+
+deities:
+  meldi:
+    name_gu: "મેલડી માં"
+    name_en: "Meldi Maa"
+    jay: "જય મેલડી માં"
+    context: >
+      Meldi Maa, a much-loved Kuldevi of Gujarat, protector of devotees in Kaliyuga, shown seated on
+      a goat (bakro). Famous dhams include Malataj (Anand district) and many village Meldi mandirs.
+      Devotees offer coconut (shrifal) and chundadi when a wish (manta/badha) is fulfilled.
+      Popular phrases: "Jay Meldi Maa", "Maa Meldi sada sahayate", "Meldi Maa ni krupa".
+    image_prompt: >
+      An original devotional painting of the Gujarati goddess Meldi Maa, serene compassionate face,
+      seated gracefully on a white goat, wearing a red chundadi with gold border and jewellery,
+      holding a golden trishul, divine golden halo, marigold garlands, glowing diyas, rich
+      Mata-ni-Pachedi folk-art inspired background in maroon and gold, warm temple light,
+      ultra detailed, reverent, beautiful, vertical composition, no text, no watermark, no logo
+    youtube_queries: ["Meldi Maa status", "Jay Meldi Maa", "મેલડી માં", "Meldi Maa reels", "Malataj Meldi Maa"]
+    instagram_accounts: ["jay_meldi_ma_malataj", "maa_meldi_9642", "meldima__001", "jay_meldi._.maa",
+                         "jaymeldimaagarodiya"]
+    hashtags_core: ["#meldimaa", "#jaymeldimaa", "#gujarati"]
+  chamunda:
+    name_gu: "ચામુંડા માં"
+    name_en: "Chamunda Maa"
+    jay: "જય ચામુંડા માં"
+    context: >
+      Chamunda Maa, the fierce yet loving form of Shakti who defeated the demons Chanda and Munda.
+      Her most famous dham in Gujarat is the hilltop temple at Chotila (Surendranagar), reached by
+      climbing hundreds of steps. Popular phrases: "Jay Chamunda Maa", "Maa Chamunda sada
+      sahayate", "Chotila vali Maa".
+    image_prompt: >
+      An original devotional painting of goddess Chamunda Maa of Chotila, powerful yet loving
+      expression, red and gold saree with chundadi, crown and jewellery, holding a trishul, riding a
+      majestic lion, a hilltop temple with a red flag glowing at sunrise behind her, divine golden
+      aura, marigold flowers, diyas, rich Indian devotional art style in deep red, saffron and gold,
+      ultra detailed, reverent, vertical composition, no text, no watermark, no logo
+    youtube_queries: ["Chamunda Maa status", "Chotila Chamunda Maa", "ચામુંડા માં", "Chamunda Maa reels",
+                      "Jay Chamunda Maa"]
+    instagram_accounts: ["chotilachamundamaaofficial", "chamunda_maa__chotila09", "chamundamaamadhchotila",
+                         "jay___chamunda__maa__", "jay_chamunda_maa_chotila_", "chotila_chamundamaa_official"]
+    hashtags_core: ["#chamundamaa", "#chotila", "#gujarati"]
+
+# Formats rotate per deity so the page never looks template-identical.
+formats:
+  - id: shubh_savar
+    brief: "Morning darshan blessing: start the day with Maa's name, a warm wish for the viewer's family, and ask them to write 'Jay Maa' in the comments to receive the blessing."
+  - id: bhakti_shayari
+    brief: "An ORIGINAL 4-6 line Gujarati bhakti shayari/doha in the proud, loving style devotees use ('Nathi raj ke nathi rajvadu...' style pride in Maa), building to a powerful last line."
+  - id: mahima_katha
+    brief: "A short, reverent retelling of a well-known traditional legend or mahima of Maa, framed as 'manyata che ke' (it is believed), ending with what it teaches devotees today."
+  - id: bhakt_bhavna
+    brief: "Emotional and relatable: when nobody stands with you, Maa does. A devotee's feelings in simple lines that make people tag family and share."
+  - id: aaj_no_sandesh
+    brief: "Maa's message for today: one positive life lesson (patience, kindness, hard work, respect for parents) in Maa's voice of blessing."
+  - id: dham_darshan
+    brief: "Virtual darshan of Maa's famous dham (Malataj / Chotila): what devotees feel there and well-known traditions (no exact numbers unless certain), inviting viewers to comment if they have visited."
+
+safety:
+  # Respectful devotion only. The writer must never do any of these.
+  never:
+    - "chain-letter threats or fear ('share karo nahi to...', bad luck, curses) or fake 'miracle' guarantees"
+    - "promises of money, jobs, cures, lottery or medical results"
+    - "comparisons with or criticism of any other religion, deity, sect or caste"
+    - "politics, real people, news, controversies"
+    - "superstition that could harm (bali, tantra, black magic, dangerous rituals)"
+    - "exact historical dates or numbers that are not well known and certain"
+
+llm:
+  provider: "auto"                        # Claude if ANTHROPIC_API_KEY is set, else Gemini free tier
+  model: "claude-sonnet-5-5"
+  gemini_model: "gemini-flash-latest"
+  gemini_fallback_models: ["gemini-flash-lite-latest", "gemini-3.1-flash-lite", "gemma-3-27b-it"]
+  max_tokens: 3000
+  temperature: 0.9
+
+voice:
+  provider: "auto"                        # gemini (natural, free tier) → edge (gu-IN neural) fallback
+  gemini_voices: ["Sulafat"]              # warm female storyteller
+  gemini_models: ["gemini-3.8-flash-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]
+  gemini_style: >
+    Speak in natural, fluent Gujarati (Kathiyawadi warmth) like a devoted bhaktan sharing Maa's
+    glory with family at the evening aarti. Heartfelt, reverent and full of love, with real pride
+    when saying Maa's name; slow down and soften on emotional lines, rise with joy on 'Jay Maa'.
+    Natural breaths and pauses. Never robotic, never an announcer.
+  profile:
+    name: "Bhaktan"
+    persona: "a Gujarati devotee who has sung Maa's garba since childhood"
+    scene: "A small home mandir at dawn, a diya burning, recording one heartfelt take for Maa's devotees."
+    pace: "unhurried and devotional, a beat of pause between lines"
+    accent: "native Gujarati from Saurashtra"
+    context: "A 30-second devotional Instagram Reel in Gujarati."
+  voices: ["gu-IN-DhwaniNeural", "gu-IN-NiranjanNeural"]   # Edge fallback voices
+  rate: "-4%"
+  elevenlabs_voice_ids: []
+
+art:
+  ai_hero: true                           # paint an original hero image per reel with Gemini (falls back to drawn art)
+  image_models: ["gemini-2.5-flash-image", "gemini-3-pro-image-preview"]
+  hero_every: 1                           # 1 = every reel; 2 = every other reel (drawn emblem otherwise)
+
+render:
+  fps: 30
+  lead_in: 0.6                            # music before the first word
+  end_card_seconds: 2.6
+  max_seconds: 45
+  music_volume: 0.20
+
+instagram:
+  graph_api_version: "v25.0"
+  max_hashtags: 5                         # Instagram currently counts max 5 hashtags per post
+  share_to_feed: true
+
+approval:
+  # Previews go to Telegram (TG_OWNER_CHAT_ID). Tap ✅ to approve; approved reels post at the
+  # next slot below (IST). Unapproved reels expire at the end of the day.
+  post_slots: ["06:45", "08:15", "11:00", "18:30", "20:30"]
+  expire_hours: 20
+
+paths:
+  output_dir: "output/bhakti"
+  data_dir: "data/bhakti"
