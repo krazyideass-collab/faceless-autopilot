@@ -90,7 +90,7 @@ class IG:
                 c = self._check(requests.post(f"{self.base}/{self.uid}/media", data=data, timeout=60), "container")
             cid = c["id"]
             upload_uri = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{self.v}/{cid}"
-            time.sleep(3)
+            time.sleep(15)   # Instagram needs a moment after creating the container
             try:
                 with open(path, "rb") as f:
                     self._check(requests.post(upload_uri, data=f, timeout=1800, headers={
