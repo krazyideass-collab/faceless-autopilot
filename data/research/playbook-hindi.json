@@ -1,46 +1,55 @@
 {
   "topics_that_win": [
-    "Massive scale engineering megaprojects with hidden dangers and huge budgets",
-    "Counter-intuitive science behind everyday infrastructure (train tracks, bridges, tunnels)",
-    "High-stakes physical phenomena where common-sense ideas fail disastrously"
+    "Megaproject engineering marvels (sea bridges, underwater tunnels, artificial islands)",
+    "Everyday infrastructure mysteries (loose stones on rail tracks, highway disappearances)",
+    "Counter-intuitive physical phenomena where common-sense approaches fail disastrously",
+    "High-stakes engineering battles against natural forces (immense water pressure, earthquakes)"
   ],
   "hooks": [
-    "Challenge everyday common-sense assumptions within the first 5 seconds using conversational openings like 'Kya aapne kabhi गौर kiya hai yaar...'",
-    "Present a counter-intuitive problem or illusion (e.g., a highway disappearing underwater or tracks made of loose stones instead of cement)",
-    "Hook viewers immediately using extreme visual contrasts or high-stakes physical threats"
+    "Open with conversational address: 'Kya aapne kabhi gaur kiya hai yaar...' or 'Zara socho yaar...'",
+    "Highlight an intuitive contradiction (e.g., solid concrete road vs. loose stones under heavy train)",
+    "Show a shocking visual paradox within 3 seconds (highway vanishing into deep ocean)",
+    "Pair first-frame aerial or macro footage with a high-stakes catastrophe setup"
   ],
   "script_rules": [
-    "Structure explanations logically from macro (river, machine) down to micro (molecular gaps, rubber gaskets)",
-    "Use failure scenarios—explaining what happens if an engineering method is done wrong—to prove why the correct method is brilliant",
-    "Maintain a fast pacing of around 3.5 to 5 words per second with short, punchy sentences and dramatic pauses",
-    "Build curiosity loops and raise the stakes ('kisi bhi earthquake se darar aa jaye...') before revealing the solution"
+    "Maintain high pacing of 3.0 to 3.5 words per second with dramatic tension pauses",
+    "Show 'what-if' catastrophic failure scenarios before unveiling the real engineering fix",
+    "Escalate problems in cycles: Macro challenge -> Failure danger -> Ingenious solution -> Hidden twist",
+    "End with an ironic twist or mega-machine resolution (e.g., ocean pressure acts as the seal)",
+    "Keep sentence structures short, punchy, and structured logically from macro to micro"
   ],
   "language_rules": [
-    "Use a natural, conversational Hinglish mix (Hindi in Roman script)",
-    "Keep the tone authoritative, mysterious, and energetic",
-    "Incorporate dramatic pauses before major technical revelations"
+    "Conversational Hindi base infused with punchy English tech keywords (Lego blocks, vacuum seal)",
+    "Deliver with high vocal modulation—shift smoothly from mysterious suspense to energetic awe",
+    "Emphasize massive numbers dynamically ('55 km', '130 foot', '15,000 haathi', '2 lakh ton')",
+    "Use everyday idioms and conversational rhetorical questions ('Par pehle ye samjho')"
   ],
   "storytelling": [
-    "Personify technical challenges and physical forces as 'villains' (e.g., 'yahan ka asli villain hai upar behte lakhon ton paani ka bhayanak dabaav')",
-    "Compare massive industrial weights and scales to familiar, relatable objects (elephants, buildings, cushion springs, puzzle pieces)",
-    "Resolve tension at the climax by introducing ingenious engineering solutions or massive maintenance machinery"
+    "Frame natural forces (water pressure, vibration, mud) as deadly villains trying to crush the project",
+    "Translate abstract mass and metrics into absurd physical comparisons (elephants, pressure cookers)",
+    "Use household physical experiments (syringes, marbles on tiles) to explain complex physics",
+    "Structure as myth-busting: test intuitive bad ideas first, watch them fail, then reveal the truth"
   ],
-  "engagement_devices": [
-    "Include a brand or channel trust anchor early or mid-video",
-    "End with a clear subscription call-to-action tied directly to ongoing curiosity",
-    "Use extreme visual demonstrations, simulated failures, and dramatic sound effects"
+  "engagement": [
+    "Direct viewer challenges that test everyday observations ('Zara socho')",
+    "Dramatic CGI crash and collapse simulations to spike emotional retention",
+    "Layer powerful cinematic sound design (whooshes, metal creaks, sub-bass impacts) under every cut",
+    "Seamless verbal and visual channel subscribe CTA anchored to curiosity at the final payoff"
   ],
   "visual_rules": [
-    "Maintain a high cut rate of 5 to 7 cuts per 10 seconds",
-    "Use cinematic drone stock, 3D CGI cutaways, and micro-animations showing invisible mechanics",
-    "Use dynamic bold white and yellow fonts with dark outlines and centered placement, highlighting key terms dynamically",
-    "Start the first frame with an aerial or wide scenic shot paired with a bold question hook"
+    "Maintain a fast cut rate of 4 to 6 dynamic cuts per 10 seconds",
+    "Seamlessly blend cinematic drone footage, 3D CGI cutaways, and real industrial machinery",
+    "Use dynamic 3D cross-sections and directional arrows to reveal invisible mechanics instantly",
+    "Feature bold, glowing on-screen data callouts and key metric highlights rather than full subtitle walls",
+    "Begin with an arresting top-down aerial shot or an extreme high-contrast visual hook"
   ],
   "avoid": [
-    "Dry engineering jargon without visual analogies or physical experiments",
-    "Static talking-head shots or slow-paced academic explanations",
-    "Religious, political, or sensitive topics"
+    "Textbook academic jargon without immediate physical analogies or 3D visual proof",
+    "Flat, monotone voiceover delivery lacking suspense and energy",
+    "Static diagrams, slides, or slow talking-head footage",
+    "Religious, political, or sensitive social topics",
+    "Revealing solutions immediately without first establishing the danger of catastrophic failure"
   ],
-  "updated": "2026-12-19T04:11:17",
-  "based_on": 3
+  "updated": "2026-12-19T14:23:03",
+  "based_on": 6
 }
