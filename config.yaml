@@ -164,7 +164,7 @@ platforms:
     # ORIGINAL video on a closely related topic (never a copy).
     research:
       weekdays: ["Mon", "Thu"]
-      region: "IN"
+      region: "US"              # global English winners
       language: "en"
       days: 14
       youtube_queries: ["science facts shorts", "space facts", "what if science", "history facts shorts",
