@@ -52,11 +52,13 @@ def _clean(url: str) -> str:
 
 class Inbox:
     def __init__(self, token: str, data_dir: str, ig_uid: str | None = None, ig_token: str | None = None,
-                 graph_version: str = "v25.0", gemini_key: str | None = None):
+                 graph_version: str = "v25.0", gemini_key: str | None = None, name: str = "instagram"):
         self.token, self.ig_uid, self.ig_token, self.v, self.gkey = token, ig_uid, ig_token, graph_version, gemini_key
         self.dir = Path(data_dir) / "inbox"
         self.dir.mkdir(parents=True, exist_ok=True)
-        self.state_file, self.refs_file = self.dir / "state.json", self.dir / "references.json"
+        # one state (owner + offset) per bot; all bots share one reference list
+        self.state_file = self.dir / ("state.json" if name == "instagram" else f"state-{name}.json")
+        self.refs_file = self.dir / "references.json"
         self.state = json.loads(self.state_file.read_text()) if self.state_file.exists() else {}
         self.refs = json.loads(self.refs_file.read_text()) if self.refs_file.exists() else []
 

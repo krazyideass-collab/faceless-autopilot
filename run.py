@@ -389,9 +389,13 @@ def cmd_check(ctx: Ctx) -> None:
 
 
 def poll_inbox(ctx: Ctx) -> None:
-    tok = os.environ.get("INBOX_BOT_TOKEN")
-    if not tok:
-        return
+    bots = [(n, os.environ.get(v)) for n, v in (("instagram", "INBOX_BOT_TOKEN"), ("youtube", "YT_INBOX_BOT_TOKEN"))]
+    for name, tok in bots:
+        if tok:
+            _poll_one(ctx, name, tok)
+
+
+def _poll_one(ctx: Ctx, name: str, tok: str) -> None:
     try:
         from autopilot.inbox import Inbox
         from autopilot.instagram import IG
@@ -401,8 +405,8 @@ def poll_inbox(ctx: Ctx) -> None:
                           for h in ((ctx.cfg.get("platforms") or {}).get(p, {}).get("research", {})
                                     .get("instagram_accounts") or [])})
         n = Inbox(tok, ctx.cfg.paths.data_dir, uid, page_tok, ctx.cfg.publish.graph_api_version,
-                  ctx.keys["GEMINI_API_KEY"]).poll(watched)
-        log.info("inbox: %d new reference(s)", n)
+                  ctx.keys["GEMINI_API_KEY"], name).poll(watched)
+        log.info("inbox (%s bot): %d new reference(s)", name, n)
     except Exception as e:  # noqa: BLE001
         log.warning("inbox poll failed: %s", e)
 
