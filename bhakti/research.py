@@ -45,10 +45,12 @@ def instagram(cfg, deity: str, days: int = 10) -> list[dict]:
         return []
     since = datetime.now(timezone.utc) - timedelta(days=days)
     import re
-    pinned = {m.group(1) for u in (cfg.get("reference_reels") or [])
+    refs = core.read_json(core.data(cfg, "refs.json"), {"reels": [], "accounts": []})
+    pinned = {m.group(1) for u in list(cfg.get("reference_reels") or []) + refs["reels"]
               for m in [re.search(r"/(?:reel|p)/([A-Za-z0-9_-]+)", u)] if m}
     accounts = list(cfg.deities[deity]["instagram_accounts"]) + [
-        a for a in (cfg.get("reference_accounts") or []) if a not in cfg.deities[deity]["instagram_accounts"]]
+        a for a in dict.fromkeys(list(cfg.get("reference_accounts") or []) + refs["accounts"])
+        if a not in cfg.deities[deity]["instagram_accounts"]]
     out = []
     for u in accounts:
         fields = (f"business_discovery.username({u}){{username,followers_count,media.limit(40)"
@@ -186,6 +188,49 @@ def learn(cfg, deity: str, winners: list[dict], top: int = 3) -> dict:
         core.write_json(pb_file, merged)
         return merged
     return previous
+
+
+def _merge(cfg, deity: str, analyses: list[dict]) -> bool:
+    import json
+    from autopilot import intel
+    key = core.env("GEMINI_API_KEY")
+    pb_file = core.data(cfg, f"playbook-{deity}.json")
+    previous = core.read_json(pb_file, {})
+    models = [cfg.llm.gemini_model] + list(cfg.llm.gemini_fallback_models)
+    merged = intel._gemini(key, models, [{"text": MERGE.format(
+        deity=cfg.deities[deity]["name_en"],
+        previous=json.dumps({k: v for k, v in previous.items() if k not in ("updated", "based_on")}, ensure_ascii=False),
+        analyses=json.dumps(analyses, ensure_ascii=False)[:30000])}])
+    if not merged:
+        return False
+    merged["updated"] = datetime.now().isoformat(timespec="seconds")
+    merged["based_on"] = previous.get("based_on", 0) + len(analyses)
+    core.write_json(pb_file, merged)
+    return True
+
+
+def learn_from_video(cfg, deity: str, data: bytes, note: str = "") -> bool:
+    """A screen recording the owner sent: watched by Gemini and weighted as an owner pick."""
+    import base64
+    import json
+    from autopilot import intel
+    key = core.env("GEMINI_API_KEY")
+    if not key or not data:
+        return False
+    models = [cfg.llm.gemini_model] + list(cfg.llm.gemini_fallback_models)
+    prompt = ANALYSE.format(deity=cfg.deities[deity]["name_en"], platform="Instagram (OWNER'S PICK — the page "
+                            "owner loves this one, weight it strongly)", views="many", likes="many", comments="many")
+    if note.strip():
+        prompt += f"\n\nOwner's note about why they like it: {note[:400]}"
+    a = intel._gemini(key, models, [{"inlineData": {"mimeType": "video/mp4", "data": base64.b64encode(data).decode()}},
+                                    {"text": prompt}])
+    if not a:
+        return False
+    a["source"] = {"platform": "owner_reference", "note": note[:200]}
+    a["watched"] = True
+    with core.data(cfg, f"analyses-{deity}.jsonl").open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"at": datetime.now().isoformat(timespec="seconds"), **a}, ensure_ascii=False) + "\n")
+    return _merge(cfg, deity, [a])
 
 
 def own_results(cfg) -> None:

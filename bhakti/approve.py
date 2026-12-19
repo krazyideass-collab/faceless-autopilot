@@ -64,6 +64,13 @@ def read_taps(cfg) -> None:
     owner = str(core.env("TG_OWNER_CHAT_ID") or "")
     for u in ups:
         off = max(off, u["update_id"] + 1)
+        msg = u.get("message")
+        if msg and str(msg.get("chat", {}).get("id")) == owner:
+            try:
+                _owner_reference(cfg, msg)
+            except Exception as e:  # noqa: BLE001
+                log.warning("reference from Telegram failed: %s", e)
+            continue
         cb = u.get("callback_query")
         if not cb or not str(cb.get("data", "")).startswith("bk|"):
             continue
@@ -84,6 +91,36 @@ def read_taps(cfg) -> None:
             pass
     core.write_json(off_file, {"offset": off})
     _save(cfg, q)
+
+
+def _owner_reference(cfg, msg: dict) -> None:
+    """Owner sends the bot a screen recording (video) or reel links / @accounts → engine learns."""
+    import re
+    from . import research
+    text = (msg.get("caption") or msg.get("text") or "")
+    low = text.lower()
+    deities = [d for d in core.DEITIES if d in low or cfg.deities[d]["name_gu"][:4] in text] or list(core.DEITIES)
+    vid = msg.get("video") or (msg.get("document") if str((msg.get("document") or {}).get("mime_type", "")).startswith("video") else None)
+    if vid:
+        if int(vid.get("file_size") or 0) > 20_000_000:
+            core.tell_owner("⚠️ That video is over 20 MB — Telegram bots can't download it. Trim it and send again.")
+            return
+        f = core.tg("getFile", file_id=vid["file_id"])
+        import requests
+        data = requests.get(f"https://api.telegram.org/file/bot{core.env('TG_BOT_TOKEN')}/{f['file_path']}", timeout=120).content
+        learned = [d for d in deities if research.learn_from_video(cfg, d, data, text)]
+        core.tell_owner(("🙏 Learned from your reference for " + ", ".join(cfg.deities[d]["name_gu"] for d in learned)
+                         + " — it shapes the next reels.") if learned else "⚠️ Couldn't analyse that video (Gemini busy?). Send it again later.")
+        return
+    links = re.findall(r"https?://(?:www\.)?instagram\.com/(?:reel|p)/[A-Za-z0-9_-]+", text)
+    handles = [h.lower() for h in re.findall(r"@([A-Za-z0-9_.]{2,30})", text)]
+    if links or handles:
+        refs = core.read_json(core.data(cfg, "refs.json"), {"reels": [], "accounts": []})
+        refs["reels"] = list(dict.fromkeys(refs["reels"] + links))
+        refs["accounts"] = list(dict.fromkeys(refs["accounts"] + handles))
+        core.write_json(core.data(cfg, "refs.json"), refs)
+        tip = "" if handles else "\nAlso send the account's @username — Instagram only lets the engine read a reel through its account."
+        core.tell_owner(f"🙏 Saved {len(links)} reel link(s), {len(handles)} account(s) as references.{tip}")
 
 
 def approve(cfg, which: str) -> None:

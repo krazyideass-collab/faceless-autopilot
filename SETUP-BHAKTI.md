@@ -39,3 +39,11 @@ post once the token is added.
 - `bhakti.yaml`: watch-list accounts, formats, voice, posting slots, `art.ai_hero`.
 - Re-compose the music: `python3 tools/compose_bhakti_music.py`.
 - Local test without keys: `BK_VOICE_PROVIDER=tone python -m bhakti demo`.
+
+## Sending references (training the engine)
+- **Screen recording → Telegram bot** (best): record the reel on your phone and send the video
+  (under 20 MB) to the bot. Add "meldi" or "chamunda" in the caption, plus what you like about it.
+  At the next slot run Gemini watches it and folds the lessons into that Maa's playbook.
+- **Link + @account → Telegram bot** (or to Claude in chat): e.g.
+  `chamunda https://www.instagram.com/reel/XXXX/ @accountname`. Saved to `data/bhakti/refs.json`;
+  the account is added to the watch-list and the reel is studied first at the next 04:37 research.
