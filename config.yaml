@@ -194,7 +194,7 @@ platforms:
       weekdays: ["Tue", "Fri"]
       days: 21
       instagram_accounts: ["notcommonfacts", "fact", "scienceexplored", "interestingengineering",
-                           "sciencechannel", "natgeo", "nasa"]
+                           "sciencechannel"]
       reference_reels:          # hand-picked by the owner; add the account above for each one
         - "https://www.instagram.com/reel/DeURpuphQ85/"
         - "https://www.instagram.com/reel/DgtSiIPtRqP/"
