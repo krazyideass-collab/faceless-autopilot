@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "daily | slot | approve | research | demo"
+        description: "daily | slot | approve | research | demo | check"
         default: "daily"
       approve:
         description: "for mode=approve: meldi | chamunda | both"

@@ -129,7 +129,7 @@ def ig_for_posting(cfg):
             write_json(data(cfg, "account.json"), acc)
             log.info("Instagram: posting as @%s (Instagram Login, no Facebook Page)", ig.username)
         return ig
-    uid = env("BK_IG_USER_ID") or _discover(cfg, tok).get("id")
+    uid = env("BK_IG_USER_ID") or cfg.instagram.get("user_id") or _discover(cfg, tok).get("id")
     if not uid:
         tell_owner("⚠️ BK_IG_ACCESS_TOKEN is set, but no Instagram account linked to it was found. "
                    "Check the new account is a Creator account linked to its Facebook Page.")

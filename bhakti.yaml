@@ -135,6 +135,7 @@ render:
 
 instagram:
   graph_api_version: "v25.0"
+  user_id: "17841416603996778"            # @meldi_ane_chamunda_no_ghelo (Bhakti Autopilot app, system-user token)
   max_hashtags: 5                         # Instagram currently counts max 5 hashtags per post
   share_to_feed: true
 

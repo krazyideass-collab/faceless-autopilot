@@ -46,7 +46,7 @@ def daily(cfg, deities, dry: bool) -> int:
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["daily", "slot", "approve", "research", "demo"])
+    ap.add_argument("cmd", choices=["daily", "slot", "approve", "research", "demo", "check"])
     ap.add_argument("which", nargs="?", default="both")
     ap.add_argument("--deity", default="both", choices=["both", *core.DEITIES])
     ap.add_argument("--dry-run", action="store_true")
@@ -72,6 +72,24 @@ def main() -> int:
             log.warning("token refresh: %s", e)
         approve.publish_due(cfg, Path(a.queue_dir), a.dry_run)
         return 0
+    if a.cmd == "check":   # verify the posting token without posting anything
+        ig = core.ig_for_posting(cfg)
+        if not ig:
+            core.tell_owner("❌ Instagram check: BK_IG_ACCESS_TOKEN missing or not accepted.", cfg)
+            return 1
+        import requests
+        r = requests.get(f"{ig.base}/{ig.uid}", timeout=30,
+                         params={"fields": "username,followers_count,media_count", "access_token": ig.token})
+        lim = {}
+        try:
+            lim = ig.publish_limit()
+        except Exception as e:  # noqa: BLE001
+            lim = {"error": str(e)[:200]}
+        ok = r.status_code < 400 and "error" not in lim
+        msg = (f"{'✅' if ok else '❌'} Instagram check: {r.status_code} {r.text[:200]}\npublishing limit: {str(lim)[:200]}")
+        log.info(msg)
+        core.tell_owner(msg, cfg)
+        return 0 if ok else 1
     if a.cmd == "demo":
         out = Path(cfg.paths.output_dir) / "demo"
         for i, d in enumerate(deities):
