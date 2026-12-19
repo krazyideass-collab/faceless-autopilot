@@ -157,6 +157,32 @@ def approve(cfg, which: str) -> None:
     _save(cfg, q)
 
 
+def keep_token_fresh(cfg) -> None:
+    from .iglogin import IGLogin, is_ig_login_token
+    tok = core.env("BK_IG_ACCESS_TOKEN")
+    if not is_ig_login_token(tok):
+        return
+    acc = core.read_json(core.data(cfg, "account.json"), {})
+    last = acc.get("refreshed_at")
+    if last and datetime.fromisoformat(last) > datetime.now().astimezone() - timedelta(days=6):
+        return
+    ig = core.ig_for_posting(cfg)
+    if not ig:
+        return
+    res = ig.refresh()
+    acc = core.read_json(core.data(cfg, "account.json"), {})
+    acc["refreshed_at"] = datetime.now().astimezone().isoformat(timespec="seconds")
+    if res.get("expires_at"):
+        acc["expires_at"] = res["expires_at"]
+        acc["same_token"] = res.get("same_token")
+    core.write_json(core.data(cfg, "account.json"), acc)
+    exp = acc.get("expires_at")
+    if exp and datetime.fromisoformat(exp) - datetime.now().astimezone() < timedelta(days=10):
+        core.tell_owner("⏰ The Instagram posting token expires on " + exp[:10] + ". Generate a new one in the "
+                        "Meta app dashboard (Instagram → API setup → Generate token) and update the GitHub "
+                        "secret BK_IG_ACCESS_TOKEN.", cfg)
+
+
 def publish_due(cfg, queue_dir: Path, dry: bool = False) -> None:
     q = _queue(cfg)
     now = core.now(cfg)

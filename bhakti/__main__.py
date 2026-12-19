@@ -66,6 +66,10 @@ def main() -> int:
         return 0
     if a.cmd == "slot":
         approve.read_taps(cfg)
+        try:
+            approve.keep_token_fresh(cfg)
+        except Exception as e:  # noqa: BLE001
+            log.warning("token refresh: %s", e)
         approve.publish_due(cfg, Path(a.queue_dir), a.dry_run)
         return 0
     if a.cmd == "demo":

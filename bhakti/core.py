@@ -109,11 +109,26 @@ def handle(cfg) -> str:
 
 
 def ig_for_posting(cfg):
-    """This handle's own Instagram account (never the Iron Agora one)."""
+    """This handle's own Instagram account (never the Iron Agora one).
+    Accepts an Instagram-Login token (starts with "IG", no Facebook Page needed) or a Page token."""
     from autopilot.instagram import IG
     tok = env("BK_IG_ACCESS_TOKEN")
     if not tok:
         return None
+    from .iglogin import IGLogin, is_ig_login_token
+    if is_ig_login_token(tok):
+        try:
+            ig = IGLogin(tok, cfg.instagram.graph_api_version)
+        except Exception as e:  # noqa: BLE001
+            tell_owner(f"⚠️ Instagram token not accepted ({str(e)[:160]}). It may have expired — "
+                       "generate a new one and update BK_IG_ACCESS_TOKEN.", cfg)
+            return None
+        acc = read_json(data(cfg, "account.json"), {})
+        if acc.get("username") != ig.username or acc.get("id") != ig.uid:
+            acc.update(id=ig.uid, username=ig.username, token_tail=tok[-6:], api="instagram_login")
+            write_json(data(cfg, "account.json"), acc)
+            log.info("Instagram: posting as @%s (Instagram Login, no Facebook Page)", ig.username)
+        return ig
     uid = env("BK_IG_USER_ID") or _discover(cfg, tok).get("id")
     if not uid:
         tell_owner("⚠️ BK_IG_ACCESS_TOKEN is set, but no Instagram account linked to it was found. "
@@ -125,8 +140,9 @@ def ig_for_posting(cfg):
 def ig_for_research(cfg):
     """Business Discovery works from any Professional account: ours, else the existing one."""
     from autopilot.instagram import IG
-    if env("BK_IG_ACCESS_TOKEN"):
-        ig = ig_for_posting(cfg)
+    from .iglogin import is_ig_login_token
+    if env("BK_IG_ACCESS_TOKEN") and not is_ig_login_token(env("BK_IG_ACCESS_TOKEN")):
+        ig = ig_for_posting(cfg)   # Business Discovery needs a Facebook-login token
         if ig:
             return ig
     for u, t in (("IG_USER_ID", "IG_ACCESS_TOKEN"),):
