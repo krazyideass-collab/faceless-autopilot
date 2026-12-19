@@ -198,10 +198,12 @@ def _publish(ctx: Ctx, post_id: int, video: Path, title: str, description: str,
     ctx.tracker.update(post_id, status=status, error=" | ".join(errors) or None)
 
 
-def make_short(ctx: Ctx, todays_trends: list[dict], slot: int) -> None:
+def make_short(ctx: Ctx, todays_trends: list[dict], slot: int, preset: dict | None = None) -> None:
     cfg, tr = ctx.cfg, ctx.tracker
     n = tr.count("short")
     fmt = choose_format(cfg, tr, n)
+    if preset:                         # re-make an existing script (e.g. after a bad voice take)
+        fmt = next((f for f in cfg.formats if f["id"] == preset.get("format")), fmt)
     theme = _rotate(cfg.visuals.themes, n)
     provider = "tone" if ctx.demo else resolve_provider(cfg, ctx.keys["ELEVENLABS_API_KEY"],
                                                          ctx.keys["GEMINI_API_KEY"])
@@ -212,6 +214,8 @@ def make_short(ctx: Ctx, todays_trends: list[dict], slot: int) -> None:
     try:
         if ctx.demo:
             script = writer.demo_script(fmt["id"])
+        elif preset:
+            script = preset
         else:
             winners = []
             if research.is_research_day(cfg, cfg.channel.get("timezone", "Asia/Kolkata")) \
@@ -384,6 +388,42 @@ def cmd_research(ctx: Ctx) -> None:
                  " | REFERENCE" if w.get("reference") else "")
 
 
+def cmd_fix(ctx: Ctx, pid: int) -> None:
+    """Take a bad post down (YouTube → private, Facebook Reel → deleted) and publish the same
+    script again, freshly voiced and rendered, to those destinations only."""
+    import requests
+    cfg, tr = ctx.cfg, ctx.tracker
+    row = tr.db.execute("SELECT * FROM posts WHERE id=?", (pid,)).fetchone()
+    if not row:
+        log.error("fix: post %s not found", pid); return
+    redo = []
+    if row["yt_id"] and ctx.yt_token():
+        r = requests.put("https://www.googleapis.com/youtube/v3/videos", params={"part": "status"},
+                         headers={"Authorization": f"Bearer {ctx.yt_token()}"}, timeout=30,
+                         json={"id": row["yt_id"], "status": {"privacyStatus": "private",
+                               "selfDeclaredMadeForKids": False}})
+        log.info("fix: YouTube %s → private: %s %s", row["yt_id"], r.status_code, r.text[:120] if r.status_code >= 400 else "")
+        if r.status_code < 400:
+            redo.append("youtube")
+    if row["fb_id"] and ctx.keys["IG_ACCESS_TOKEN"]:
+        fb = FBPage(ctx.keys["IG_ACCESS_TOKEN"], ctx.keys["FB_PAGE_ID"], cfg.publish.graph_api_version)
+        r = requests.delete(f"https://graph.facebook.com/{cfg.publish.graph_api_version}/{row['fb_id']}",
+                            params={"access_token": fb.token}, timeout=30)
+        log.info("fix: Facebook %s deleted: %s %s", row["fb_id"], r.status_code, r.text[:120])
+        if r.status_code < 400:
+            redo.append("facebook")
+    tr.update(pid, status="removed", error=f"taken down {datetime.now():%Y-%m-%d %H:%M}: voice read notes aloud")
+    if not redo or not row["script_json"]:
+        return
+    pub = cfg["publish"]
+    for k in ("youtube", "instagram", "facebook"):
+        pub[k] = k in redo
+    preset = json.loads(row["script_json"])
+    preset["format"] = row["format"]
+    log.info("fix: re-making '%s' for %s", preset.get("title"), ", ".join(redo))
+    make_short(ctx, [], 0, preset)
+
+
 def cmd_fill(ctx: Ctx) -> None:
     """Re-post for destinations that failed today: one fresh short, published ONLY to the
     platforms this engine missed today (so platforms that already got today's post don't get two)."""
@@ -484,7 +524,8 @@ def cmd_dashboard(ctx: Ctx) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["daily", "demo", "mix", "long", "stats", "dashboard", "check", "fill", "research", "inspired"])
+    ap.add_argument("command", help="daily | demo | mix | long | stats | dashboard | check | fill | "
+                                     "research | inspired | fix-<post id>")
     ap.add_argument("--dry-run", action="store_true", help="render but do not post")
     ap.add_argument("--shorts", type=int, help="override shorts_per_day for this run")
     ap.add_argument("--platform", choices=["youtube", "instagram", "hindi", "both"],
@@ -512,6 +553,8 @@ def main() -> int:
             cmd_fill(ctx)
         elif a.command == "research":
             cmd_research(ctx)
+        elif a.command.startswith("fix-"):
+            cmd_fix(ctx, int(a.command.split("-", 1)[1]))
         elif a.command == "inspired":          # today's daily post, built from fresh research
             os.environ["FORCE_RESEARCH"] = "1"
             cmd_daily(ctx)
