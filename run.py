@@ -484,7 +484,7 @@ def cmd_dashboard(ctx: Ctx) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["daily", "demo", "mix", "long", "stats", "dashboard", "check", "fill", "research"])
+    ap.add_argument("command", choices=["daily", "demo", "mix", "long", "stats", "dashboard", "check", "fill", "research", "inspired"])
     ap.add_argument("--dry-run", action="store_true", help="render but do not post")
     ap.add_argument("--shorts", type=int, help="override shorts_per_day for this run")
     ap.add_argument("--platform", choices=["youtube", "instagram", "hindi", "both"],
@@ -512,6 +512,9 @@ def main() -> int:
             cmd_fill(ctx)
         elif a.command == "research":
             cmd_research(ctx)
+        elif a.command == "inspired":          # today's daily post, built from fresh research
+            os.environ["FORCE_RESEARCH"] = "1"
+            cmd_daily(ctx)
     cmd_dashboard(ctx)
     failed = [p for p in ctx.tracker.posts(20) if p["status"] == "failed"
               and p["created_at"][:10] == datetime.now(ZoneInfo("UTC")).strftime("%Y-%m-%d")]
