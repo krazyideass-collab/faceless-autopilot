@@ -90,7 +90,7 @@ def instagram_winners(ig_user_id: str, token: str, usernames: list[str], version
         if not u:
             continue
         fields = (f"business_discovery.username({u}){{username,followers_count,media.limit(50)"
-                  "{caption,like_count,comments_count,view_count,media_product_type,permalink,timestamp}}")
+                  "{caption,like_count,comments_count,view_count,media_product_type,media_url,permalink,timestamp}}")
         r = requests.get(base, params={"fields": fields, "access_token": token}, timeout=30)
         if r.status_code >= 400:
             log.warning("research: Instagram @%s not readable (%s) — personal account or renamed?",
@@ -116,6 +116,7 @@ def instagram_winners(ig_user_id: str, token: str, usernames: list[str], version
             out.append({"platform": "instagram", "title": cap.split("\n")[0][:120], "text": cap,
                         "views": views, "likes": likes, "comments": comments,
                         "creator": "@" + bd.get("username", u), "url": m.get("permalink", ""),
+                        "video_url": m.get("media_url", ""),
                         "score": _score(views, likes, comments) + 4 * math.log1p(rel * 100)
                                  + (100 if is_ref else 0), "reference": is_ref})
     out.sort(key=lambda x: x["score"], reverse=True)
@@ -144,6 +145,18 @@ def gather(ctx, cfg) -> list[dict]:
     except Exception as e:  # noqa: BLE001
         log.warning("research: Instagram failed: %s", e)
     found.sort(key=lambda x: x["score"], reverse=True)
+    # WATCH the top winners + any owner screen recordings, and grow the engine's playbook
+    try:
+        key = ctx.keys.get("GEMINI_API_KEY")
+        if key and (found or rc.get("analyse_owner_recordings", True)):
+            from . import intel
+            tok, uid = ctx.keys.get("IG_ACCESS_TOKEN"), ctx.keys.get("IG_USER_ID")
+            analyses = intel.analyse(cfg, key, found, tok, uid, int(rc.get("analyse_top", 3))) if found else []
+            analyses += intel.analyse_owner_recordings(
+                cfg, key, Path("assets/references"), Path(cfg.paths.data_dir) / "research" / "owner-refs-seen.json")
+            intel.update_playbook(cfg, key, analyses)
+    except Exception as e:  # noqa: BLE001
+        log.warning("research: video analysis failed: %s", e)
     if found:
         d = Path(cfg.paths.data_dir) / "research"
         d.mkdir(parents=True, exist_ok=True)

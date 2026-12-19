@@ -328,6 +328,11 @@ def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
             "India's untold stories, everyday things with crazy origins"),
         comparison_example=ch.get("comparison_example") or "\"that's like stacking 40\n   Qutub Minars\"",
     )
+    try:
+        from .intel import playbook_prompt
+        prompt += playbook_prompt(cfg)          # learned from watching top videos, used every post
+    except Exception as e:  # noqa: BLE001
+        log.warning("playbook not loaded: %s", e)
     if winners:
         prompt += WINNERS_BLOCK.format(winners="\n".join(
             f"- {w['views']:,} views / {w['likes']:,} likes / {w['comments']:,} comments — {w['creator']}: "
