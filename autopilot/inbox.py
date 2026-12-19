@@ -137,10 +137,12 @@ class Inbox:
             msg = upd.get("message") or {}
             chat = msg.get("chat", {}).get("id")
             text = (msg.get("text") or msg.get("caption") or "").strip()
-            if not self.state.get("owner"):
-                if text.startswith("/start"):
-                    self.state["owner"] = chat
-                    self._say("Iron Agora inbox connected ✓ Share any Reel or Short here and I'll learn from it.")
+            if not self.state.get("owner") and msg.get("chat", {}).get("type") == "private":
+                self.state["owner"] = chat          # first private chat to write = the owner
+                self._say("Iron Agora inbox connected ✓ Share any Reel or Short here and I'll learn from it.")
+                if text.startswith("/start") or not URL_RE.search(text):
+                    continue
+            if text.startswith("/start"):
                 continue
             if chat != self.state["owner"]:
                 continue                                   # strangers are ignored
