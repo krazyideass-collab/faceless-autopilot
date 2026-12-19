@@ -37,7 +37,7 @@ def enqueue(cfg, items: list[dict], dry: bool = False) -> None:
             continue
         name = cfg.deities[it["deity"]]["name_gu"]
         cap = (f"🙏 {name} — આજની reel ({it['format']}, {it['seconds']}s)\n\n"
-               f"{it['caption'][:700]}\n\nApprove to post on @{cfg.channel.handle}")
+               f"{it['caption'][:700]}\n\nApprove to post on @{core.handle(cfg)}")
         kb = {"inline_keyboard": [[{"text": "✅ Post", "callback_data": f"bk|post|{it['date']}|{it['deity']}"},
                                    {"text": "❌ Skip", "callback_data": f"bk|skip|{it['date']}|{it['deity']}"}]]}
         try:

@@ -68,17 +68,68 @@ def yt_token() -> str | None:
     return None
 
 
+def _discover(cfg, tok: str) -> dict:
+    """Find this handle's Instagram id + username from the token alone (Page or user token),
+    so only BK_IG_ACCESS_TOKEN has to be added. Cached in data/bhakti/account.json."""
+    cache = data(cfg, "account.json")
+    acc = read_json(cache, {})
+    if acc.get("token_tail") == tok[-6:] and acc.get("id"):
+        return acc
+    base = f"https://graph.facebook.com/{cfg.instagram.graph_api_version}"
+    found = []
+    try:   # user token: every Page it manages
+        r = requests.get(f"{base}/me/accounts", timeout=30, params={
+            "fields": "name,instagram_business_account{id,username}", "access_token": tok})
+        if r.status_code < 400:
+            found = [p["instagram_business_account"] for p in r.json().get("data", [])
+                     if p.get("instagram_business_account")]
+        if not found:   # Page token: the Page itself
+            r = requests.get(f"{base}/me", timeout=30, params={
+                "fields": "name,instagram_business_account{id,username}", "access_token": tok})
+            if r.status_code < 400 and r.json().get("instagram_business_account"):
+                found = [r.json()["instagram_business_account"]]
+    except Exception as e:  # noqa: BLE001
+        log.warning("Instagram account lookup failed: %s", e)
+    want = cfg.channel.handle.lower()
+    pick = next((a for a in found if a.get("username", "").lower() == want), None)
+    if not pick:   # prefer an account whose name looks like this page, never Iron Agora's
+        pick = next((a for a in found if any(w in a.get("username", "").lower() for w in ("meldi", "chamunda"))),
+                    None) or (found[0] if len(found) == 1 else None)
+    if pick:
+        acc = {"id": pick["id"], "username": pick.get("username", ""), "token_tail": tok[-6:]}
+        write_json(cache, acc)
+        log.info("Instagram: posting as @%s", acc["username"])
+    return acc if pick else {}
+
+
+def handle(cfg) -> str:
+    """The real Instagram username (from the API once the token is in), else bhakti.yaml's."""
+    acc = read_json(data(cfg, "account.json"), {})
+    return acc.get("username") or cfg.channel.handle
+
+
 def ig_for_posting(cfg):
     """This handle's own Instagram account (never the Iron Agora one)."""
     from autopilot.instagram import IG
-    uid, tok = env("BK_IG_USER_ID"), env("BK_IG_ACCESS_TOKEN")
-    return IG(uid, tok, cfg.instagram.graph_api_version) if uid and tok else None
+    tok = env("BK_IG_ACCESS_TOKEN")
+    if not tok:
+        return None
+    uid = env("BK_IG_USER_ID") or _discover(cfg, tok).get("id")
+    if not uid:
+        tell_owner("⚠️ BK_IG_ACCESS_TOKEN is set, but no Instagram account linked to it was found. "
+                   "Check the new account is a Creator account linked to its Facebook Page.")
+        return None
+    return IG(uid, tok, cfg.instagram.graph_api_version)
 
 
 def ig_for_research(cfg):
     """Business Discovery works from any Professional account: ours, else the existing one."""
     from autopilot.instagram import IG
-    for u, t in (("BK_IG_USER_ID", "BK_IG_ACCESS_TOKEN"), ("IG_USER_ID", "IG_ACCESS_TOKEN")):
+    if env("BK_IG_ACCESS_TOKEN"):
+        ig = ig_for_posting(cfg)
+        if ig:
+            return ig
+    for u, t in (("IG_USER_ID", "IG_ACCESS_TOKEN"),):
         if env(u) and env(t):
             try:
                 return IG(env(u), env(t), cfg.instagram.graph_api_version)

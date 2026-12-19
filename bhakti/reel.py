@@ -174,7 +174,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     ev.append(f"Dialogue: 1,{_t(es + 0.2)},{_t(total)},Small,,0,0,0,,"
               r"{\fad(200,0)\pos(540,960)}" + "કોમેન્ટમાં લખો અને પરિવારને મોકલો")
     ev.append(f"Dialogue: 1,{_t(es + 0.4)},{_t(total)},Small,,0,0,0,,"
-              r"{\fad(200,0)\pos(540,1050)}" + "Follow @" + cfg.channel.handle)
+              r"{\fad(200,0)\pos(540,1050)}" + "Follow @" + core.handle(cfg))
     return hdr + "\n".join(ev) + "\n"
 
 

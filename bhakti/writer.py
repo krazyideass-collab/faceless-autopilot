@@ -151,7 +151,7 @@ def write(cfg, deity: str, winners: list[dict], day_index: int) -> dict:
 def caption(cfg, script: dict) -> str:
     d = cfg.deities[script["deity"]]
     body = script.get("caption", "").strip() or d["jay"]
-    return (f"{body}\n\n🙏 {d['jay']} 🙏\n🔔 Follow @{cfg.channel.handle} — રોજ માં ના દર્શન\n\n"
+    return (f"{body}\n\n🙏 {d['jay']} 🙏\n🔔 Follow @{core.handle(cfg)} — રોજ માં ના દર્શન\n\n"
             + " ".join(script["hashtags"]))
 
 

@@ -18,6 +18,7 @@ def daily(cfg, deities, dry: bool) -> int:
     out = Path(cfg.paths.output_dir) / date
     day_index = today.toordinal()
     try:
+        core.ig_for_posting(cfg)        # learns the real @username before the end cards are drawn
         research.own_results(cfg)
     except Exception as e:  # noqa: BLE001
         log.warning("own results: %s", e)
