@@ -46,6 +46,11 @@ def instagram(cfg, deity: str, days: int = 10) -> list[dict]:
     since = datetime.now(timezone.utc) - timedelta(days=days)
     import re
     refs = core.read_json(core.data(cfg, "refs.json"), {"reels": [], "accounts": []})
+    for r in core.read_json(core.data(cfg, "inbox/references.json"), []):   # shared to @BhaktiReelsInbox_bot
+        if r.get("status") == "ready" and r.get("platform") == "instagram":
+            refs["reels"].append(r["url"])
+            if r.get("handle"):
+                refs["accounts"].append(r["handle"])
     pinned = {m.group(1) for u in list(cfg.get("reference_reels") or []) + refs["reels"]
               for m in [re.search(r"/(?:reel|p)/([A-Za-z0-9_-]+)", u)] if m}
     accounts = list(cfg.deities[deity]["instagram_accounts"]) + [

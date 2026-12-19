@@ -33,7 +33,7 @@ def enqueue(cfg, items: list[dict], dry: bool = False) -> None:
         vp = it.pop("video_path", None)
         it["status"] = "pending"
         q.append(it)
-        if dry or not (core.env("TG_BOT_TOKEN") and core.env("TG_OWNER_CHAT_ID")):
+        if dry or not (core.bot_token() and core.owner_chat(cfg)):
             continue
         name = cfg.deities[it["deity"]]["name_gu"]
         cap = (f"🙏 {name} — આજની reel ({it['format']}, {it['seconds']}s)\n\n"
@@ -42,7 +42,7 @@ def enqueue(cfg, items: list[dict], dry: bool = False) -> None:
                                    {"text": "❌ Skip", "callback_data": f"bk|skip|{it['date']}|{it['deity']}"}]]}
         try:
             with open(vp, "rb") as fh:
-                msg = core.tg("sendVideo", files={"video": fh}, chat_id=core.env("TG_OWNER_CHAT_ID"),
+                msg = core.tg("sendVideo", files={"video": fh}, chat_id=core.owner_chat(cfg),
                               caption=cap[:1000], reply_markup=kb, supports_streaming="true")
             it["tg_msg"] = msg["message_id"]
         except Exception as e:  # noqa: BLE001
@@ -50,26 +50,50 @@ def enqueue(cfg, items: list[dict], dry: bool = False) -> None:
     _save(cfg, q)
 
 
+def _inbox(cfg):
+    from autopilot.inbox import Inbox
+    ig = core.ig_for_research(cfg)
+    owner = core.env("TG_OWNER_CHAT_ID")
+    return Inbox(core.bot_token(), cfg.paths.data_dir, ig.uid if ig else None, ig.token if ig else None,
+                 cfg.instagram.graph_api_version, core.env("GEMINI_API_KEY"), name="bhakti", label="Bhakti",
+                 owner=owner if owner and owner.lstrip("-").isdigit() else None)
+
+
 def read_taps(cfg) -> None:
-    if not core.env("TG_BOT_TOKEN"):
+    """One pass over the Bhakti bot: ✅/❌ taps, shared reels/links/@handles/screenshots
+    (reference inbox) and screen recordings (watched by Gemini)."""
+    if not core.bot_token():
         return
-    off_file = core.data(cfg, "tg_offset.json")
-    off = core.read_json(off_file, {"offset": 0})["offset"]
+    ib = _inbox(cfg)
     try:
-        ups = core.tg("getUpdates", offset=off, timeout=0, allowed_updates=["callback_query", "message"])
+        if core.tg("getWebhookInfo").get("url"):
+            core.tg("deleteWebhook")
+        ups = core.tg("getUpdates", offset=ib.state.get("offset", 0), timeout=0,
+                      allowed_updates=["callback_query", "message"])
     except Exception as e:  # noqa: BLE001
         log.warning("getUpdates failed: %s", e)
         return
     q = _queue(cfg)
-    owner = str(core.env("TG_OWNER_CHAT_ID") or "")
+    watched = sorted({a for d in core.DEITIES for a in cfg.deities[d]["instagram_accounts"]})
     for u in ups:
-        off = max(off, u["update_id"] + 1)
+        ib.state["offset"] = u["update_id"] + 1
+        owner = str(ib.state.get("owner") or core.env("TG_OWNER_CHAT_ID") or "")
         msg = u.get("message")
-        if msg and str(msg.get("chat", {}).get("id")) == owner:
+        if msg:
+            is_video = msg.get("video") or str((msg.get("document") or {}).get("mime_type", "")).startswith("video")
             try:
-                _owner_reference(cfg, msg)
+                if is_video and str(msg.get("chat", {}).get("id")) == owner:
+                    _owner_reference(cfg, msg)
+                elif str(msg.get("text", "")).startswith("/start") and str(msg.get("chat", {}).get("id")) == owner:
+                    core.tg("sendMessage", chat_id=owner, text=(
+                        "🙏 Bhakti inbox connected ✓\n\n"
+                        "• Daily Meldi Maa + Chamunda Maa reels arrive here for ✅ Post / ❌ Skip.\n"
+                        "• Share any reel you like (Instagram → Share → this bot), or send a screen recording "
+                        "with “meldi” or “chamunda” in the caption — I'll learn from it."))
+                else:
+                    ib.handle(msg, watched)
             except Exception as e:  # noqa: BLE001
-                log.warning("reference from Telegram failed: %s", e)
+                log.warning("bot message failed: %s", e)
             continue
         cb = u.get("callback_query")
         if not cb or not str(cb.get("data", "")).startswith("bk|"):
@@ -89,7 +113,7 @@ def read_taps(cfg) -> None:
                         "text": "✅ Approved" if action == "post" else "❌ Skipped", "callback_data": "bk|noop|x|x"}]]})
         except Exception:  # noqa: BLE001
             pass
-    core.write_json(off_file, {"offset": off})
+    ib._save()
     _save(cfg, q)
 
 
@@ -107,7 +131,7 @@ def _owner_reference(cfg, msg: dict) -> None:
             return
         f = core.tg("getFile", file_id=vid["file_id"])
         import requests
-        data = requests.get(f"https://api.telegram.org/file/bot{core.env('TG_BOT_TOKEN')}/{f['file_path']}", timeout=120).content
+        data = requests.get(f"https://api.telegram.org/file/bot{core.bot_token()}/{f['file_path']}", timeout=120).content
         learned = [d for d in deities if research.learn_from_video(cfg, d, data, text)]
         core.tell_owner(("🙏 Learned from your reference for " + ", ".join(cfg.deities[d]["name_gu"] for d in learned)
                          + " — it shapes the next reels.") if learned else "⚠️ Couldn't analyse that video (Gemini busy?). Send it again later.")

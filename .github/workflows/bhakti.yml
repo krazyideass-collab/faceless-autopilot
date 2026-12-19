@@ -49,6 +49,7 @@ jobs:
       BK_IG_USER_ID: ${{ secrets.BK_IG_USER_ID }}
       BK_IG_ACCESS_TOKEN: ${{ secrets.BK_IG_ACCESS_TOKEN }}
       TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+      BK_INBOX_BOT_TOKEN: ${{ secrets.BK_INBOX_BOT_TOKEN }}
       TG_OWNER_CHAT_ID: ${{ secrets.TG_OWNER_CHAT_ID }}
     steps:
       - uses: actions/checkout@v4

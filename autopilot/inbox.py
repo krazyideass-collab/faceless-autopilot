@@ -52,8 +52,11 @@ def _clean(url: str) -> str:
 
 class Inbox:
     def __init__(self, token: str, data_dir: str, ig_uid: str | None = None, ig_token: str | None = None,
-                 graph_version: str = "v25.0", gemini_key: str | None = None, name: str = "instagram"):
+                 graph_version: str = "v25.0", gemini_key: str | None = None, name: str = "instagram",
+                 label: str = "Iron Agora", owner: int | str | None = None):
         self.token, self.ig_uid, self.ig_token, self.v, self.gkey = token, ig_uid, ig_token, graph_version, gemini_key
+        self.label = label
+        self.fixed_engine = None if label == "Iron Agora" else label
         self.dir = Path(data_dir) / "inbox"
         self.dir.mkdir(parents=True, exist_ok=True)
         # one state (owner + offset) per bot; all bots share one reference list
@@ -61,6 +64,8 @@ class Inbox:
         self.refs_file = self.dir / "references.json"
         self.state = json.loads(self.state_file.read_text()) if self.state_file.exists() else {}
         self.refs = json.loads(self.refs_file.read_text()) if self.refs_file.exists() else []
+        if owner and not self.state.get("owner"):
+            self.state["owner"] = int(owner)
 
     # ── storage ──
     def _save(self) -> None:
@@ -118,7 +123,8 @@ class Inbox:
             self._say(f"⚠️ I can't read @{handle} — it may be a personal account (only creator/business "
                       "accounts can be studied) or the name is misspelt. Try again or skip.")
             return
-        ref.update(handle=handle, status="ready", engine=self._lang(acct) if acct else "english",
+        eng = self.fixed_engine or (self._lang(acct) if acct else "english")
+        ref.update(handle=handle, status="ready", engine=eng,
                    resolved_at=datetime.now().isoformat(timespec="seconds"))
         self._say(f"Added ✓ @{handle} → {ref['engine'].title()} engine. It'll be studied on the next research day.")
 
@@ -136,45 +142,50 @@ class Inbox:
         new = 0
         for upd in res.get("result", []):
             self.state["offset"] = upd["update_id"] + 1
-            msg = upd.get("message") or {}
-            chat = msg.get("chat", {}).get("id")
-            text = (msg.get("text") or msg.get("caption") or "").strip()
-            if not self.state.get("owner") and msg.get("chat", {}).get("type") == "private":
-                self.state["owner"] = chat          # first private chat to write = the owner
-                self._say("Iron Agora inbox connected ✓ Share any Reel or Short here and I'll learn from it.")
-                if text.startswith("/start") or not URL_RE.search(text):
-                    continue
-            if text.startswith("/start"):
-                continue
-            if chat != self.state["owner"]:
-                continue                                   # strangers are ignored
-            pending = next((r for r in reversed(self.refs) if r["status"] == "needs_handle"), None)
-            urls = [_clean(u) for u in URL_RE.findall(text)]
-            if msg.get("photo") and pending:
-                h = self._handle_from_screenshot(msg["photo"][-1]["file_id"])
-                self._resolve(pending, h) if h else self._say("Couldn't read the account name — reply with @handle.")
-                continue
-            if not urls and pending and HANDLE_RE.match(text):
-                self._resolve(pending, HANDLE_RE.match(text).group(1))
-                continue
-            for u in urls:
-                if any(r["url"] == u for r in self.refs):
-                    self._say("Already in the inbox ✓")
-                    continue
-                ref = {"url": u, "platform": "youtube" if "youtube" in u else "instagram",
-                       "added_at": datetime.now().isoformat(timespec="seconds"), "status": "needs_handle"}
-                self.refs.append(ref)
-                new += 1
-                if ref["platform"] == "youtube":
-                    ref.update(status="ready", engine="both")     # YouTube links are watched directly
-                    self._say("Added ✓ YouTube Short — it'll be watched and studied on the next research day.")
-                    continue
-                known = self._match_known(_shortcode(u), watched)
-                if known:
-                    self._resolve(ref, known)
-                else:
-                    self._say("Got it 👍 Which account posted this? Reply with the @handle, or send a screenshot.")
+            new += self.handle(upd.get("message") or {}, watched)
         self._save()
+        return new
+
+    def handle(self, msg: dict, watched: list[str]) -> int:
+        """One incoming message from the bot: returns how many new references it added."""
+        new = 0
+        chat = msg.get("chat", {}).get("id")
+        text = (msg.get("text") or msg.get("caption") or "").strip()
+        if not self.state.get("owner") and msg.get("chat", {}).get("type") == "private":
+            self.state["owner"] = chat          # first private chat to write = the owner
+            self._say(f"{self.label} inbox connected ✓ Share any Reel or Short here and I'll learn from it.")
+            if text.startswith("/start") or not URL_RE.search(text):
+                return 0
+        if text.startswith("/start"):
+            return 0
+        if chat != self.state["owner"]:
+            return 0                                   # strangers are ignored
+        pending = next((r for r in reversed(self.refs) if r["status"] == "needs_handle"), None)
+        urls = [_clean(u) for u in URL_RE.findall(text)]
+        if msg.get("photo") and pending:
+            h = self._handle_from_screenshot(msg["photo"][-1]["file_id"])
+            self._resolve(pending, h) if h else self._say("Couldn't read the account name — reply with @handle.")
+            return 0
+        if not urls and pending and HANDLE_RE.match(text):
+            self._resolve(pending, HANDLE_RE.match(text).group(1))
+            return 0
+        for u in urls:
+            if any(r["url"] == u for r in self.refs):
+                self._say("Already in the inbox ✓")
+                continue
+            ref = {"url": u, "platform": "youtube" if "youtube" in u else "instagram",
+                   "added_at": datetime.now().isoformat(timespec="seconds"), "status": "needs_handle"}
+            self.refs.append(ref)
+            new += 1
+            if ref["platform"] == "youtube":
+                ref.update(status="ready", engine="both")     # YouTube links are watched directly
+                self._say("Added ✓ YouTube Short — it'll be watched and studied on the next research day.")
+                continue
+            known = self._match_known(_shortcode(u), watched)
+            if known:
+                self._resolve(ref, known)
+            else:
+                self._say("Got it 👍 Which account posted this? Reply with the @handle, or send a screenshot.")
         return new
 
     def for_engine(self, platform: str) -> tuple[list[str], list[str]]:

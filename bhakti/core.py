@@ -139,10 +139,25 @@ def ig_for_research(cfg):
 
 
 # ───────────── Telegram (owner chat) ─────────────
+def bot_token() -> str | None:
+    """@BhaktiReelsInbox_bot (BK_INBOX_BOT_TOKEN) — previews, approvals and references in one
+    place; falls back to the shared TG_BOT_TOKEN until it is added."""
+    return env("BK_INBOX_BOT_TOKEN") or env("TG_BOT_TOKEN")
+
+
+def owner_chat(cfg=None) -> str | None:
+    if env("TG_OWNER_CHAT_ID"):
+        return env("TG_OWNER_CHAT_ID")
+    if cfg is not None:   # set by the first private message to the Bhakti bot
+        o = read_json(data(cfg, "inbox/state-bhakti.json"), {}).get("owner")
+        return str(o) if o else None
+    return None
+
+
 def tg(method: str, files=None, **params):
-    tok = env("TG_BOT_TOKEN")
+    tok = bot_token()
     if not tok:
-        raise RuntimeError("TG_BOT_TOKEN not set")
+        raise RuntimeError("No Telegram bot token (BK_INBOX_BOT_TOKEN / TG_BOT_TOKEN)")
     for k, v in list(params.items()):
         if isinstance(v, (dict, list)):
             params[k] = json.dumps(v, ensure_ascii=False)
@@ -153,10 +168,11 @@ def tg(method: str, files=None, **params):
     return j["result"]
 
 
-def tell_owner(text: str) -> None:
+def tell_owner(text: str, cfg=None) -> None:
     try:
-        if env("TG_OWNER_CHAT_ID"):
-            tg("sendMessage", chat_id=env("TG_OWNER_CHAT_ID"), text=text[:4000],
+        chat = owner_chat(cfg or load())
+        if chat:
+            tg("sendMessage", chat_id=chat, text=text[:4000],
                disable_web_page_preview="true")
     except Exception as e:  # noqa: BLE001
         log.warning("Telegram message failed: %s", e)
