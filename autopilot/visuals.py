@@ -134,9 +134,26 @@ def _hex(c: str) -> str:
     return "0x" + c.lstrip("#")
 
 
+def _jumpcut_filter(secs: float, w: int, h: int, cut: float, offset: float, grade: str) -> tuple[str, int]:
+    """Fast-paced jump cuts inside one scene: different moments of the same footage with
+    alternating punch-in framing (top Shorts run 5-7 cuts per 10 s)."""
+    k = max(2, round(secs / cut))
+    seg = secs / k
+    framings = [(1.0, 0.5), (1.18, 0.35), (1.08, 0.65), (1.25, 0.5)]
+    parts, labels = [], []
+    for j in range(k):
+        z, fx = framings[j % len(framings)]
+        start = offset + j * seg * 1.6          # jump forward in the footage each cut
+        parts.append(f"[0:v]trim=start={start:.2f}:duration={seg + 0.05:.3f},setpts=PTS-STARTPTS,"
+                     f"scale={int(w * z)}:{int(h * z)}:force_original_aspect_ratio=increase,"
+                     f"crop={w}:{h}:(iw-{w})*{fx}:(ih-{h})/2,{grade}[v{j}]")
+        labels.append(f"[v{j}]")
+    return ";".join(parts) + f";{''.join(labels)}concat=n={k}:v=1:a=0[out]", k
+
+
 def scene_clip(out: Path, secs: float, w: int, h: int, fps: int, theme: dict,
                source: Path | None, crf: int = 18, idx: int = 0, is_photo: bool = False,
-               offset: float = 0.0) -> None:
+               offset: float = 0.0, cut_every: float = 0.0) -> None:
     """Render one silent, graded scene clip (normalised for xfade)."""
     common = ["-t", f"{secs:.3f}", "-r", str(fps), "-an", "-c:v", "libx264",
               "-preset", "fast", "-crf", str(max(14, crf - 3)), "-pix_fmt", "yuv420p"]
@@ -154,6 +171,10 @@ def scene_clip(out: Path, secs: float, w: int, h: int, fps: int, theme: dict,
     if source is not None and is_photo:
         ffmpeg("-loop", "1", "-framerate", str(fps), "-i", str(source), "-vf", motion + grade,
                *common, str(out))
+    elif source is not None and cut_every and secs >= 2 * cut_every:
+        fc, _ = _jumpcut_filter(secs, w, h, cut_every, 0.0, grade)
+        ffmpeg("-stream_loop", "-1", "-ss", f"{offset:.2f}", "-i", str(source),
+               "-filter_complex", fc, "-map", "[out]", *common, str(out))
     elif source is not None:
         ffmpeg("-stream_loop", "-1", "-ss", f"{offset:.2f}", "-i", str(source),
                "-vf", motion + grade, *common, str(out))
@@ -196,6 +217,7 @@ def build_scenes(scenes: list[dict], lengths: list[float], cfg, theme: dict,
             offset = 0.0 if is_photo else 3.0
             log.info("scene %d: reusing on-topic footage", i + 1)
         out = workdir / f"scene_{i:02d}.mp4"
-        scene_clip(out, d, w, h, fps, theme, src, cfg.render.crf, i, is_photo, offset)
+        scene_clip(out, d, w, h, fps, theme, src, cfg.render.crf, i, is_photo, offset,
+                   float(cfg.render.get("cut_every_seconds", 0) or 0) if h > w else 0.0)
         clips.append(out)
     return clips, credits

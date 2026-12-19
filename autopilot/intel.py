@@ -174,7 +174,7 @@ def playbook_prompt(cfg) -> str:
     lines = []
     for k, label in (("topics_that_win", "Topics that win"), ("hooks", "Hooks"), ("script_rules", "Script"),
                      ("language_rules", "Language"), ("storytelling", "Storytelling"),
-                     ("engagement", "Engagement"), ("visual_rules", "On-screen/visual"), ("avoid", "Avoid")):
+                     ("engagement", "Engagement"), ("engagement_devices", "Engagement"), ("visual_rules", "On-screen/visual"), ("avoid", "Avoid")):
         items = [str(x) for x in (pb.get(k) or [])][:6]
         if items:
             lines.append(f"{label}: " + " • ".join(items))
