@@ -129,7 +129,8 @@ class Inbox:
             log.warning("inbox: bot has a webhook set — removing it so updates can be polled")
             _tg(self.token, "deleteWebhook")
         offset = self.state.get("offset", 0)
-        res = _tg(self.token, "getUpdates", offset=offset, timeout=0, allowed_updates=["message"])
+        res = _tg(self.token, "getUpdates", offset=offset, timeout=0)
+        log.info("inbox: getUpdates ok=%s updates=%d (offset %s)", res.get("ok"), len(res.get("result", [])), offset)
         new = 0
         for upd in res.get("result", []):
             self.state["offset"] = upd["update_id"] + 1
