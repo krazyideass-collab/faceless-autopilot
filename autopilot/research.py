@@ -59,6 +59,9 @@ def youtube_winners(token: str, queries: list[str], region: str = "IN", language
             title, desc = sn.get("title", ""), sn.get("description", "")[:300]
             if sensitive_hit(f"{title} {desc}", "trend"):
                 continue
+            hindi_script = any("\u0900" <= ch <= "\u097f" for ch in title)
+            if language == "en" and hindi_script:
+                continue          # English engine: skip Devanagari-titled videos
             views, likes, comments = (int(st.get(k, 0) or 0) for k in ("viewCount", "likeCount", "commentCount"))
             out.append({"platform": "youtube", "title": title, "text": desc, "views": views,
                         "likes": likes, "comments": comments, "creator": sn.get("channelTitle", ""),
