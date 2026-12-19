@@ -29,7 +29,8 @@ no comparisons with other faiths or castes; legends are told as "manyata che ke"
 | 2 | Switch it to a **Creator** account and link it to a **new Facebook Page** "Meldi ane Chamunda no ghelo". |
 | 3 | In the existing Meta app (the one used for Iron Agora), generate a token that includes the new Page, then get the Page token + Instagram id (same steps as README → Instagram). |
 | 4 | Add GitHub secrets **`BK_IG_USER_ID`** and **`BK_IG_ACCESS_TOKEN`**. |
-| 5 | Telegram previews use the existing `TG_BOT_TOKEN` / `TG_OWNER_CHAT_ID`. Open the bot chat once so it can message you. |
+| 5 | **Human-like Gujarati voice:** sign up at dashboard.sarvam.ai (₹1,000 free credits), create an API key, add GitHub secret **`SARVAM_API_KEY`**. Voice per Maa: `voice.sarvam.speakers` in `bhakti.yaml` (shreya, ishita = female; ratan, manan, shubh = male). |
+| 6 | Telegram previews use the existing `TG_BOT_TOKEN` / `TG_OWNER_CHAT_ID`. Open the bot chat once so it can message you. |
 
 Until step 4 is done, reels are still made and previewed every morning; approved ones wait and
 post once the token is added.

@@ -53,13 +53,65 @@ def paint_hero(cfg, script: dict, out: Path) -> Path | None:
 
 
 # ───────────── voice ─────────────
+SARVAM = "https://api.sarvam.ai/text-to-speech"
+
+
+def _sarvam_line(text: str, v, key: str, out: Path) -> None:
+    body = {"text": text, "model": v.get("sarvam_model", "bulbul:v3"), "speaker": v["speaker"],
+            "pace": v.get("pace", 0.92), "temperature": v.get("temperature", 0.6),
+            "speech_sample_rate": 48000}
+    last = ""
+    for lang_field in ("target_language_code", "language_code"):
+        r = requests.post(SARVAM, timeout=120, headers={"api-subscription-key": key},
+                          json={**body, lang_field: "gu-IN"})
+        if r.status_code < 400:
+            out.write_bytes(base64.b64decode("".join(r.json()["audios"])))
+            return
+        last = f"{r.status_code} {r.text[:200]}"
+        if r.status_code not in (400, 422):
+            break
+    raise RuntimeError(f"Sarvam TTS {last}")
+
+
+def _sarvam(cfg, script: dict, work: Path):
+    """Natural Indian Gujarati voice (Sarvam Bulbul), one call per line for exact timing."""
+    from autopilot.voice import VOICE_MASTER
+    key = core.env("SARVAM_API_KEY")
+    sv = dict(cfg.voice.sarvam)
+    sv["speaker"] = (sv.get("speakers") or {}).get(script["deity"], sv.get("speaker", "shreya"))
+    gap = float(sv.get("gap", 0.38))
+    parts, durs = [], []
+    for i, ln in enumerate(script["lines"]):
+        raw = work / f"sv_{i:02d}.wav"
+        _sarvam_line(ln, sv, key, raw)
+        wav = work / f"svp_{i:02d}.wav"
+        # trim the model's leading/trailing silence, then add a natural breath between lines
+        ffmpeg("-i", str(raw), "-af", "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+               "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+               f"apad=pad_dur={gap}", "-ar", "48000", "-ac", "1", str(wav))
+        parts.append(wav)
+        durs.append(duration(str(wav)))
+    lst = work / "sv_list.txt"
+    lst.write_text("".join(f"file '{p.name}'\n" for p in parts))
+    track = work / "voice.wav"
+    ffmpeg("-f", "concat", "-safe", "0", "-i", str(lst), "-af", VOICE_MASTER, "-ar", "48000", str(track))
+    return track, durs
+
+
 def voice(cfg, script: dict, work: Path):
+    """Order: Sarvam (human-like Gujarati) → Gemini TTS → Edge. BK_VOICE_PROVIDER forces one."""
     from autopilot.voice import resolve_provider, synthesize
+    forced = core.env("BK_VOICE_PROVIDER")
+    if (forced in (None, "sarvam")) and core.env("SARVAM_API_KEY"):
+        try:
+            track, durs = _sarvam(cfg, script, work)
+            return track, durs, "sarvam:" + ((cfg.voice.sarvam.get("speakers") or {}).get(script["deity"], ""))
+        except Exception as e:  # noqa: BLE001
+            log.warning("Sarvam voice failed (%s) — falling back", e)
+            core.tell_owner(f"⚠️ Sarvam voice failed for {script['deity']} ({str(e)[:150]}); used the backup voice.")
     scenes = [{"narration": ln} for ln in script["lines"]]
     gem = core.env("GEMINI_API_KEY")
-    provider = resolve_provider(cfg, None, gem)
-    if core.env("BK_VOICE_PROVIDER"):
-        provider = core.env("BK_VOICE_PROVIDER")
+    provider = forced if forced and forced != "sarvam" else resolve_provider(cfg, None, gem)
     vname = cfg.voice.gemini_voices[0] if provider == "gemini" else cfg.voice.voices[0]
     track, durs, _ = synthesize(scenes, cfg, provider, vname, work, None, gem)
     return track, durs, provider

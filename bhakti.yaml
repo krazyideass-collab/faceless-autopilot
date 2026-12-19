@@ -88,7 +88,15 @@ llm:
   temperature: 0.9
 
 voice:
-  provider: "auto"                        # gemini (natural, free tier) → edge (gu-IN neural) fallback
+  # 1st choice: Sarvam Bulbul v3 — Indian-trained, natural human-like Gujarati (needs SARVAM_API_KEY).
+  # Backups if Sarvam fails: Gemini TTS, then Edge gu-IN voices.
+  sarvam:
+    sarvam_model: "bulbul:v3"
+    speakers: { meldi: "shreya", chamunda: "shreya" }   # Gujarati voices: shreya, ishita (female); ratan, manan, shubh (male)
+    pace: 0.92                              # a little slower = devotional feel
+    temperature: 0.7                        # more expressive
+    gap: 0.38                               # pause between lines (seconds)
+  provider: "auto"
   gemini_voices: ["Sulafat"]              # warm female storyteller
   gemini_models: ["gemini-3.8-flash-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]
   gemini_style: >
