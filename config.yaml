@@ -194,8 +194,9 @@ platforms:
     research:
       weekdays: ["Tue", "Fri"]
       days: 21
-      instagram_accounts: ["notcommonfacts", "fact", "scienceexplored", "interestingengineering",
-                           "sciencechannel"]
+      instagram_accounts: ["watchsquint", "deepinsidenatureofficial", "stivo.editz", "digitalchotoo",
+                           "notcommonfacts", "fact", "scienceexplored", "interestingengineering",
+                           "sciencechannel"]   # first four = owner's reference accounts
       reference_reels:          # hand-picked by the owner; add the account above for each one
         - "https://www.instagram.com/reel/DeURpuphQ85/"
         - "https://www.instagram.com/reel/DgtSiIPtRqP/"
@@ -266,7 +267,13 @@ platforms:
       days: 14
       youtube_queries: ["facts in hindi shorts", "science facts hindi", "amazing facts hindi",
                         "space facts hindi", "rochak tathya"]
-      instagram_accounts: ["rochaktathya", "gajabtathya_official", "factifiedhindi"]
+      instagram_accounts: ["knowledgeuniverse333", "explorenatureandmore", "digitalchotoo",
+                           "rochaktathya", "gajabtathya_official", "factifiedhindi"]   # first three = owner's references
+      reference_reels:
+        - "https://www.instagram.com/reel/DgtSiIPtRqP/"
+        - "https://www.instagram.com/reel/Dd8W0hlNzY8/"
+        - "https://www.instagram.com/reel/DeJApMnt5ua/"
+        - "https://www.instagram.com/reel/Dd_sVbYznyR/"
     platform_brief: >
       Hinglish YouTube Short + Instagram Reel for a young Indian audience. Open with the most
       shocking line in everyday Hinglish ("Tumhe pata hai...?" is banned; go straight to the claim).
