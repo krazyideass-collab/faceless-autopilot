@@ -1,55 +1,55 @@
 {
   "topics_that_win": [
     "Megaproject engineering marvels (sea bridges, underwater tunnels, artificial islands)",
-    "Everyday infrastructure mysteries (loose stones on rail tracks, highway disappearances)",
-    "Counter-intuitive physical phenomena where common-sense approaches fail disastrously",
-    "High-stakes engineering battles against natural forces (immense water pressure, earthquakes)"
+    "Everyday infrastructure and urban food mysteries (loose rail stones, hidden plastic in paper cups, MSG myths)",
+    "Counter-intuitive physical phenomena and hidden health hazards where common-sense approaches fail",
+    "High-stakes engineering battles against natural forces and sudden mechanical failures (car crashes, airbags)"
   ],
   "hooks": [
     "Open with conversational address: 'Kya aapne kabhi gaur kiya hai yaar...' or 'Zara socho yaar...'",
-    "Highlight an intuitive contradiction (e.g., solid concrete road vs. loose stones under heavy train)",
-    "Show a shocking visual paradox within 3 seconds (highway vanishing into deep ocean)",
-    "Pair first-frame aerial or macro footage with a high-stakes catastrophe setup"
+    "Shatter a universal habit or common belief instantly with physical evidence (e.g., peeling plastic film from a paper cup)",
+    "Show a shocking visual paradox or high-profile incident within the first 3 seconds (e.g., celebrity crash wreckage)",
+    "Pair first-frame aerial or macro footage with a high-stakes catastrophe setup or intuitive contradiction"
   ],
   "script_rules": [
     "Maintain high pacing of 3.0 to 3.5 words per second with dramatic tension pauses",
-    "Show 'what-if' catastrophic failure scenarios before unveiling the real engineering fix",
+    "Show 'what-if' catastrophic failure scenarios or common bad habits before unveiling the real truth",
     "Escalate problems in cycles: Macro challenge -> Failure danger -> Ingenious solution -> Hidden twist",
-    "End with an ironic twist or mega-machine resolution (e.g., ocean pressure acts as the seal)",
+    "End with an ironic twist, safety warning, or practical everyday alternative",
     "Keep sentence structures short, punchy, and structured logically from macro to micro"
   ],
   "language_rules": [
-    "Conversational Hindi base infused with punchy English tech keywords (Lego blocks, vacuum seal)",
-    "Deliver with high vocal modulation—shift smoothly from mysterious suspense to energetic awe",
-    "Emphasize massive numbers dynamically ('55 km', '130 foot', '15,000 haathi', '2 lakh ton')",
-    "Use everyday idioms and conversational rhetorical questions ('Par pehle ye samjho')"
+    "Conversational Hindi base infused with punchy English tech and science keywords (Lego blocks, vacuum seal, MSG)",
+    "Deliver with high vocal modulation—shift smoothly from mysterious suspense to energetic awe or authoritative calm",
+    "Emphasize massive numbers and quantities dynamically ('55 km', '25,000 microplastics', '15,000 haathi')",
+    "Use everyday idioms and conversational rhetorical questions ('Par pehle ye samjho', 'Kisme safe hai?')"
   ],
   "storytelling": [
-    "Frame natural forces (water pressure, vibration, mud) as deadly villains trying to crush the project",
-    "Translate abstract mass and metrics into absurd physical comparisons (elephants, pressure cookers)",
-    "Use household physical experiments (syringes, marbles on tiles) to explain complex physics",
-    "Structure as myth-busting: test intuitive bad ideas first, watch them fail, then reveal the truth"
+    "Classic subversion of conventional wisdom: setup of a 'safe' alternative -> shocking physical proof -> escalating horror/science",
+    "Translate abstract mass and metrics into absurd physical comparisons or dynamic visual counters (0 to 25,000 particles)",
+    "Use household physical experiments or 3D animations to explain complex physics and chemical processes",
+    "Take a balanced journalistic stance: dispel false panic while providing genuine scientific caution to build rock-solid trust"
   ],
   "engagement": [
-    "Direct viewer challenges that test everyday observations ('Zara socho')",
-    "Dramatic CGI crash and collapse simulations to spike emotional retention",
-    "Layer powerful cinematic sound design (whooshes, metal creaks, sub-bass impacts) under every cut",
+    "Direct viewer challenges that test everyday habits ('Din mein kitni chai bahar peete ho, aur kis cup mein?')",
+    "High-share health and safety alert triggers ('share this with tea lovers or people who don't wear seatbelts')",
+    "Layer powerful cinematic sound design and tactile foley effects (peeling sounds, whooshes, metal creaks, sub-bass impacts)",
     "Seamless verbal and visual channel subscribe CTA anchored to curiosity at the final payoff"
   ],
   "visual_rules": [
     "Maintain a fast cut rate of 4 to 6 dynamic cuts per 10 seconds",
-    "Seamlessly blend cinematic drone footage, 3D CGI cutaways, and real industrial machinery",
-    "Use dynamic 3D cross-sections and directional arrows to reveal invisible mechanics instantly",
+    "Seamlessly blend cinematic drone footage, 3D CGI cutaways, 2.5D layered cutout animations, and real macro B-roll",
+    "Use dynamic 3D cross-sections, directional arrows, and magnifying glass zoom-ins to reveal invisible mechanics instantly",
     "Feature bold, glowing on-screen data callouts and key metric highlights rather than full subtitle walls",
-    "Begin with an arresting top-down aerial shot or an extreme high-contrast visual hook"
+    "Begin with an arresting top-down aerial shot, high-contrast visual hook, or side-by-side product comparison"
   ],
   "avoid": [
     "Textbook academic jargon without immediate physical analogies or 3D visual proof",
     "Flat, monotone voiceover delivery lacking suspense and energy",
     "Static diagrams, slides, or slow talking-head footage",
     "Religious, political, or sensitive social topics",
-    "Revealing solutions immediately without first establishing the danger of catastrophic failure"
+    "Revealing solutions immediately without first establishing the danger or subverting the common myth"
   ],
-  "updated": "2026-12-19T14:23:03",
-  "based_on": 6
+  "updated": "2026-12-19T14:53:18",
+  "based_on": 9
 }
