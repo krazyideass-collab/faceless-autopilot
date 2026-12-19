@@ -102,8 +102,17 @@ def analyse(cfg, key: str, winners: list[dict], ig_token: str | None = None,
             ig_uid: str | None = None, top: int = 3) -> list[dict]:
     models = [cfg.llm.get("gemini_model", "gemini-flash-latest")] + list(cfg.llm.get("gemini_fallback_models") or [])
     out = []
+    seen = set()
+    log_file = Path(cfg.paths.data_dir) / "research" / f"analyses-{cfg.platform}.jsonl"
+    if log_file.exists():
+        for line in log_file.read_text(encoding="utf-8").splitlines():
+            try:
+                seen.add(json.loads(line)["source"]["url"])
+            except Exception:  # noqa: BLE001
+                pass
+    fresh = [w for w in winners if w["url"] not in seen]          # never watch the same video twice
     # owner-picked references first, then by score
-    for w in sorted(winners, key=lambda x: (not x.get("reference"), -x["score"]))[:top]:
+    for w in sorted(fresh, key=lambda x: (not x.get("reference"), -x["score"]))[:top]:
         part = _video_part(w, ig_token, ig_uid, cfg.publish.graph_api_version)
         prompt = ANALYSE.format(platform=w["platform"], views=w["views"], likes=w["likes"], comments=w["comments"])
         parts = ([part] if part else []) + [{"text": prompt + ("" if part else

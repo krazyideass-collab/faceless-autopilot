@@ -17,6 +17,28 @@ import requests
 log = logging.getLogger(__name__)
 
 
+def ig_ready(path: Path) -> Path:
+    """Instagram's upload server rejects heavy files ("ProcessingFailedError"). Make an
+    Instagram-spec copy: H.264 high, 30 fps, <= 8 Mbps, AAC 128 kbps 48 kHz stereo, faststart.
+    YouTube/Facebook keep the full-quality master."""
+    import subprocess
+    out = path.with_name(path.stem + "_ig.mp4")
+    if out.exists() and out.stat().st_mtime >= path.stat().st_mtime:
+        return out
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(path),
+           "-vf", "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,fps=30",
+           "-c:v", "libx264", "-profile:v", "high", "-preset", "medium", "-crf", "21",
+           "-maxrate", "8M", "-bufsize", "16M", "-pix_fmt", "yuv420p",
+           "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", str(out)]
+    try:
+        subprocess.run(cmd, check=True, timeout=900)
+        log.info("Instagram copy: %.1f MB → %.1f MB", path.stat().st_size / 1e6, out.stat().st_size / 1e6)
+        return out
+    except Exception as e:  # noqa: BLE001
+        log.warning("Instagram copy failed (%s) — uploading the master", e)
+        return path
+
+
 class IG:
     def __init__(self, ig_user_id: str, token: str, version: str = "v25.0"):
         self.uid, self.token, self.v = ig_user_id, token, version
@@ -54,6 +76,7 @@ class IG:
         if trial:
             data["trial_params"] = json.dumps({"graduation_strategy": trial})
             data.pop("share_to_feed")          # trial reels don't go to the feed/grid
+        path = ig_ready(Path(path))
         size = os.path.getsize(path)
         for attempt in range(3):   # rupload sometimes answers ProcessingFailedError: new container + retry
             try:
