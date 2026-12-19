@@ -141,7 +141,7 @@ TREND_BLOCK = re.compile(
     r"\b(god|gods|goddess|deity|minister|cm|pm|congress|vote\w*|pakistan|war|army|blast|bomb\w*|"
     r"murder\w*|rape|crime|arrest\w*|accident\w*|killed|death|dies|died|dead|suicide|disaster|"
     r"stampede|earthquake|flood\w*|cancer|covid|vaccine|disease|hospital|stock\w*|share price|"
-    r"sensex|nifty|crypto|bitcoin|loan|ipo|court|verdict|case|police|sharab|daru|alcohol|beer|whisky|cigarette|smoking|tobacco|drugs?|ganja|mytholog\w*)\b", re.I)
+    r"sensex|nifty|crypto|bitcoin|loan|ipo|court|verdict|case|police|sharab|daru|alcohol|beer|whisky|cigarette|smoking|tobacco|drugs?|ganja|mytholog\w*|russia\w*|ukrain\w*|israel\w*|gaza|palestin\w*|iran\w*|missile\w*|nuclear weapon\w*|military)\b", re.I)
 # Not allowed as the SUBJECT of a video (topic/title). Science words like "star dies" are fine.
 TOPIC_BLOCK = re.compile(
     r"\b(god|gods|goddess|deity|war|terror\w*|murder\w*|rape|crime|suicide|cancer|covid|vaccine|"

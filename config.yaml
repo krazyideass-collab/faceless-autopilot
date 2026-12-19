@@ -174,7 +174,7 @@ platforms:
       searchable (contain the subject's name) as well as intriguing. 45-55 seconds, a story arc
       with escalation, a seamless loop ending, and an engagement question that drives comments.
   instagram:
-    trend_sources: ["google_trends", "instagram_hashtags"]
+    trend_sources: ["google_trends"]
     trend_hashtags: ["facts", "science", "space", "history", "didyouknow"]   # max ~5 (Instagram allows 30 unique per week)
     publish: { youtube: false, instagram: true, facebook: true }   # Reels also cross-post to the Facebook Page
     schedule: { shorts_per_day: 1, long_music_mix_weekday: null }
