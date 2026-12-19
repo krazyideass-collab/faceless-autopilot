@@ -25,8 +25,8 @@ import requests
 
 log = logging.getLogger(__name__)
 TG = "https://api.telegram.org/bot{token}/{method}"
-URL_RE = re.compile(r"https?://(?:www\.)?(?:instagram\.com/(?:reel|reels|p)/[A-Za-z0-9_-]+|"
-                    r"youtube\.com/shorts/[A-Za-z0-9_-]+|youtu\.be/[A-Za-z0-9_-]+)[^\s]*")
+URL_RE = re.compile(r"https?://(?:www\.|m\.)?(?:instagram\.com/(?:reel|reels|p)/[A-Za-z0-9_-]+|"
+                    r"youtube\.com/(?:shorts/|watch\?v=|live/)[A-Za-z0-9_-]+|youtu\.be/[A-Za-z0-9_-]+)[^\s]*")
 HANDLE_RE = re.compile(r"^@?([A-Za-z0-9._]{2,30})$")
 
 
@@ -39,7 +39,8 @@ def _tg(token: str, method: str, **params) -> dict:
 
 
 def _shortcode(url: str) -> str:
-    m = re.search(r"/(?:reel|reels|p|shorts)/([A-Za-z0-9_-]+)", url) or re.search(r"youtu\.be/([A-Za-z0-9_-]+)", url)
+    m = (re.search(r"/(?:reel|reels|p|shorts|live)/([A-Za-z0-9_-]+)", url) or re.search(r"youtu\.be/([A-Za-z0-9_-]+)", url)
+         or re.search(r"[?&]v=([A-Za-z0-9_-]+)", url))
     return m.group(1) if m else ""
 
 
