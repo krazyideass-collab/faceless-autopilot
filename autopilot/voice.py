@@ -75,10 +75,35 @@ def tts_direction(cfg) -> str:
             f"### CONTEXT\n{prof.get('context', 'A 45-second vertical video story told to one friend.')}")
 
 
+def _wav_seconds(path: Path) -> float:
+    import subprocess
+    try:
+        return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                     "-of", "csv=p=0", str(path)], capture_output=True, text=True).stdout)
+    except Exception:  # noqa: BLE001
+        return 0.0
+
+
+def _too_long(path: Path, text: str) -> bool:
+    """A take far longer than the transcript needs means the model spoke something else too
+    (e.g. read the direction notes aloud, 19 Dec Hindi video: 93 s for 91 words)."""
+    words = len(TAG_RE.sub("", text).split())
+    limit = words / 1.6 + 6          # even slow, pausing speech stays above ~1.6 words/s
+    secs = _wav_seconds(path)
+    if secs > limit:
+        log.warning("TTS take is %.0fs for %d words (limit %.0fs) — model spoke extra content; retrying",
+                    secs, words, limit)
+        return True
+    return False
+
+
 def _gemini_tts(text: str, voice: str, style: str, key: str, models: list[str], out: Path) -> str:
     errors = []
     tagged = text
-    for model in [m for m in models for _ in range(2)]:   # preview TTS sometimes returns empty: retry once
+    attempts = [m for m in models for _ in range(2)]      # preview TTS sometimes returns empty: retry once
+    for i, model in enumerate(attempts + [models[0]]):
+        if i == len(attempts):             # last resort: plain transcript, no direction notes at all
+            style = ""
         # 2.5 models don't understand inline tags (they'd read them aloud)
         text = TAG_RE.sub("", tagged) if "2.5" in model else tagged
         # 1) current Interactions API
@@ -88,7 +113,8 @@ def _gemini_tts(text: str, voice: str, style: str, key: str, models: list[str], 
                               json={"model": model,
                                     "input": [{"type": "user_input", "content": [{
                                         "type": "text", "text": text,
-                                        "annotations": [{"type": "speech_metadata", "style": style}]}]}],
+                                        **({"annotations": [{"type": "speech_metadata", "style": style}]}
+                                           if style else {})}]}],
                                     "response_format": {"type": "audio"},
                                     "generation_config": {"speech_config": [{"voice": voice}]}},
                               timeout=300)
@@ -101,6 +127,9 @@ def _gemini_tts(text: str, voice: str, style: str, key: str, models: list[str], 
                                 out.write_bytes(raw)
                             else:
                                 _pcm_to_wav(raw, out)
+                            if _too_long(out, text):
+                                errors.append(f"{model}/interactions spoke extra content")
+                                break
                             return model
             errors.append(f"{model}/interactions {r.status_code}: {r.text[:160]}")
         except Exception as e:  # noqa: BLE001
@@ -110,7 +139,7 @@ def _gemini_tts(text: str, voice: str, style: str, key: str, models: list[str], 
             r = requests.post(f"{GEMINI_BASE}/models/{model}:generateContent", params={"key": key},
                               json={"contents": [{"parts": [{"text": (
                                   "Synthesize speech. Speak ONLY the transcript, never the notes above it.\n\n"
-                                  f"{style}\n\n#### TRANSCRIPT\n{text}")}]}],
+                                  f"{style}\n\n#### TRANSCRIPT\n{text}") if style else text}]}],
                                     "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
                                         "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}},
                               timeout=300)
@@ -124,6 +153,9 @@ def _gemini_tts(text: str, voice: str, style: str, key: str, models: list[str], 
                     out.write_bytes(raw)
                 else:
                     _pcm_to_wav(raw, out, rate)
+                if _too_long(out, text):
+                    errors.append(f"{model}/generateContent spoke extra content")
+                    continue
                 return model
             errors.append(f"{model}/generateContent {r.status_code}: {r.text[:160]}")
         except Exception as e:  # noqa: BLE001
