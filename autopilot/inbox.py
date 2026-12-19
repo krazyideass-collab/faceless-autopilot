@@ -32,7 +32,10 @@ HANDLE_RE = re.compile(r"^@?([A-Za-z0-9._]{2,30})$")
 
 def _tg(token: str, method: str, **params) -> dict:
     r = requests.post(TG.format(token=token, method=method), json=params, timeout=40)
-    return r.json() if r.ok else {}
+    if not r.ok:
+        log.warning("inbox: Telegram %s failed %s: %s", method, r.status_code, r.text[:200])
+        return {}
+    return r.json()
 
 
 def _shortcode(url: str) -> str:
@@ -119,6 +122,12 @@ class Inbox:
 
     # ── main ──
     def poll(self, watched: list[str]) -> int:
+        me = _tg(self.token, "getMe").get("result", {})
+        log.info("inbox: bot @%s", me.get("username"))
+        wh = _tg(self.token, "getWebhookInfo").get("result", {})
+        if wh.get("url"):
+            log.warning("inbox: bot has a webhook set — removing it so updates can be polled")
+            _tg(self.token, "deleteWebhook")
         offset = self.state.get("offset", 0)
         res = _tg(self.token, "getUpdates", offset=offset, timeout=0, allowed_updates=["message"])
         new = 0
