@@ -362,6 +362,14 @@ def make_long(ctx: Ctx, todays_trends: list[dict]) -> None:
 def cmd_check(ctx: Ctx) -> None:
     """Diagnose the Meta token without printing it: type, validity, scopes, linked Page/IG."""
     import requests
+    for name in ("GEMINI_API_KEY", "GEMINI_API_KEY_2"):
+        k = os.environ.get(name, "")
+        if not k:
+            log.info("CHECK %s: not set", name); continue
+        r = requests.post("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent",
+                          params={"key": k}, timeout=60,
+                          json={"contents": [{"parts": [{"text": "Reply with the single word OK."}]}]})
+        log.info("CHECK %s: HTTP %s %s", name, r.status_code, "" if r.status_code < 400 else r.text[:160])
     tok, v = ctx.keys["IG_ACCESS_TOKEN"], ctx.cfg.publish.graph_api_version
     if not tok:
         log.error("IG_ACCESS_TOKEN not set"); return
