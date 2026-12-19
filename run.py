@@ -21,7 +21,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from autopilot import brand, dashboard, music, render, seo, trends, writer
+from autopilot import brand, dashboard, music, render, research, seo, trends, writer
 from autopilot import youtube as yt
 from autopilot.config import for_platform, load_config, secret
 from autopilot.instagram import IG
@@ -213,8 +213,14 @@ def make_short(ctx: Ctx, todays_trends: list[dict], slot: int) -> None:
         if ctx.demo:
             script = writer.demo_script(fmt["id"])
         else:
+            winners = []
+            if research.is_research_day(cfg, cfg.channel.get("timezone", "Asia/Kolkata")) \
+                    or os.environ.get("FORCE_RESEARCH") == "1":
+                winners = research.gather(ctx, cfg)
+                if winners:
+                    log.info("research day: writing an original video inspired by %d winners", len(winners))
             script = writer.write_script(cfg, ctx.llm(), fmt,
-                                         todays_trends, tr.recent_topics())
+                                         todays_trends, tr.recent_topics(), winners)
         ctx._series = fmt["id"]
         tr.update(post_id, topic=script["topic"], trend_used=script.get("trend_used"),
                   title=script["title"], script_json=script)
@@ -370,6 +376,14 @@ def cmd_check(ctx: Ctx) -> None:
         log.info("CHECK IG user: %s", ig)
 
 
+def cmd_research(ctx: Ctx) -> None:
+    """Gather and log this engine's competitor winners (no writing, no posting)."""
+    for w in research.gather(ctx, ctx.cfg)[:10]:
+        log.info("WINNER %s | %s views, %s likes, %s comments | %s | %s%s", w["platform"], w["views"],
+                 w["likes"], w["comments"], w["creator"], w["title"][:90],
+                 " | REFERENCE" if w.get("reference") else "")
+
+
 def cmd_fill(ctx: Ctx) -> None:
     """Re-post for destinations that failed today: one fresh short, published ONLY to the
     platforms this engine missed today (so platforms that already got today's post don't get two)."""
@@ -470,7 +484,7 @@ def cmd_dashboard(ctx: Ctx) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["daily", "demo", "mix", "long", "stats", "dashboard", "check", "fill"])
+    ap.add_argument("command", choices=["daily", "demo", "mix", "long", "stats", "dashboard", "check", "fill", "research"])
     ap.add_argument("--dry-run", action="store_true", help="render but do not post")
     ap.add_argument("--shorts", type=int, help="override shorts_per_day for this run")
     ap.add_argument("--platform", choices=["youtube", "instagram", "hindi", "both"],
@@ -496,6 +510,8 @@ def main() -> int:
             cmd_check(ctx)
         elif a.command == "fill":
             cmd_fill(ctx)
+        elif a.command == "research":
+            cmd_research(ctx)
     cmd_dashboard(ctx)
     failed = [p for p in ctx.tracker.posts(20) if p["status"] == "failed"
               and p["created_at"][:10] == datetime.now(ZoneInfo("UTC")).strftime("%Y-%m-%d")]

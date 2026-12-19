@@ -291,8 +291,22 @@ class LLM:
         raise last
 
 
+WINNERS_BLOCK = """
+PROVEN WINNERS — the best-performing videos in our niche on this platform right now
+(views / likes / comments, creator, title or caption):
+{winners}
+
+LEARN FROM THEM, DON'T COPY THEM. Work out WHY the top ones won (topic angle, the curiosity gap
+in the hook, the title pattern, how surprising the payoff is, comparisons used). Then pick a topic
+CLOSELY RELATED to one of the top 3 (same subject area or the same kind of question) but with a
+fresh angle or a different example, and write a fully original video. Never reuse their wording,
+title, facts in the same order, or mention any creator. Put the winner you learned from in
+"trend_used" as "inspired by: <its title>".
+"""
+
+
 def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
-                 recent_topics: list[str]) -> dict:
+                 recent_topics: list[str], winners: list[dict] | None = None) -> dict:
     ch = cfg.channel
     seconds = int(fmt.get("seconds") or cfg.render.get("target_short_seconds", 50))
     trends = [t for t in trends if not sensitive_hit(t.get("title", "") + " " + " ".join(t.get("context", [])), "trend")]
@@ -314,6 +328,10 @@ def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
             "India's untold stories, everyday things with crazy origins"),
         comparison_example=ch.get("comparison_example") or "\"that's like stacking 40\n   Qutub Minars\"",
     )
+    if winners:
+        prompt += WINNERS_BLOCK.format(winners="\n".join(
+            f"- {w['views']:,} views / {w['likes']:,} likes / {w['comments']:,} comments — {w['creator']}: "
+            f"{w['title'][:140]}" for w in winners[:8]))
     last_err = None
     for attempt in range(3):
         try:
