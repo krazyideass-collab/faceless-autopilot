@@ -54,6 +54,12 @@ deities:
                          "jay___chamunda__maa__", "jay_chamunda_maa_chotila_", "chotila_chamundamaa_official"]
     hashtags_core: ["#chamundamaa", "#chotila", "#gujarati"]
 
+# Reels the owner likes: watched and learned from first (both Maa). The API can only read a Reel
+# through its account, so add the posting account's username to reference_accounts.
+reference_reels:
+  - "https://www.instagram.com/reel/DhHsbaINmII/"
+reference_accounts: []
+
 # Formats rotate per deity so the page never looks template-identical.
 formats:
   - id: shubh_savar

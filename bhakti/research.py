@@ -44,8 +44,13 @@ def instagram(cfg, deity: str, days: int = 10) -> list[dict]:
         log.info("research: no Instagram token yet — skipping Instagram for %s", deity)
         return []
     since = datetime.now(timezone.utc) - timedelta(days=days)
+    import re
+    pinned = {m.group(1) for u in (cfg.get("reference_reels") or [])
+              for m in [re.search(r"/(?:reel|p)/([A-Za-z0-9_-]+)", u)] if m}
+    accounts = list(cfg.deities[deity]["instagram_accounts"]) + [
+        a for a in (cfg.get("reference_accounts") or []) if a not in cfg.deities[deity]["instagram_accounts"]]
     out = []
-    for u in cfg.deities[deity]["instagram_accounts"]:
+    for u in accounts:
         fields = (f"business_discovery.username({u}){{username,followers_count,media.limit(40)"
                   "{caption,like_count,comments_count,view_count,media_product_type,media_url,permalink,timestamp}}")
         r = requests.get(f"{ig.base}/{ig.uid}", params={"fields": fields, "access_token": ig.token}, timeout=30)
@@ -57,8 +62,9 @@ def instagram(cfg, deity: str, days: int = 10) -> list[dict]:
         for m in bd.get("media", {}).get("data", []):
             if m.get("media_product_type") != "REELS":
                 continue
+            is_ref = any(f"/{c}" in (m.get("permalink") or "") for c in pinned)
             try:
-                if datetime.fromisoformat(m["timestamp"].replace("+0000", "+00:00")) < since:
+                if not is_ref and datetime.fromisoformat(m["timestamp"].replace("+0000", "+00:00")) < since:
                     continue
             except Exception:  # noqa: BLE001
                 pass
@@ -69,7 +75,9 @@ def instagram(cfg, deity: str, days: int = 10) -> list[dict]:
             out.append({"platform": "instagram", "deity": deity, "title": cap.split("\n")[0][:120], "text": cap,
                         "views": views, "likes": likes, "comments": comments, "creator": "@" + bd.get("username", u),
                         "url": m.get("permalink", ""), "video_url": m.get("media_url", ""),
-                        "score": _score(views, likes, comments, (likes + 3 * comments) / followers)})
+                        "reference": is_ref,
+                        "score": _score(views, likes, comments, (likes + 3 * comments) / followers)
+                                 + (100 if is_ref else 0)})
     return out
 
 
