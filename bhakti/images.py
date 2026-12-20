@@ -24,25 +24,36 @@ log = logging.getLogger("bhakti.images")
 
 SCENES = {
     "meldi": [
-        "seated on a white goat in a glowing village temple at sunrise",
-        "close portrait, serene compassionate eyes, golden crown and red chundadi, soft divine light",
-        "blessing devotees with raised right hand, marigold garlands, hundreds of diyas around",
-        "in a festive Navratri garba night setting with colourful lights behind",
-        "standing tall with golden trishul, red chundadi flowing, temple bells and flowers",
-        "riding a white goat across golden fields of Gujarat at dusk, divine aura",
+        "full figure, seated gracefully on her white goat, eight arms holding trishul, sword, damru, lotus, "
+        "conch and blessing hand, inside an ornate golden village temple shrine",
+        "close-up divine portrait, serene compassionate Indian face, big kind eyes, kumkum tilak, nose ring, "
+        "heavy gold temple jewellery and crown, red bandhani chundadi with gold zari border",
+        "standing on a lotus with her white goat beside her, eight arms, raised blessing hand, golden halo, "
+        "devotees offering coconut and red chundadi below, hundreds of diyas",
+        "seated on a golden throne in a Gujarati village temple at dawn, marigold garlands, brass bells, "
+        "incense smoke, white goat at her feet, eight arms with weapons",
+        "Navratri night, glowing garba lamps and colourful torans behind her, eight arms, white goat, "
+        "radiant golden aura, joyful divine smile",
+        "riding her white goat across golden fields of Saurashtra at sunset, eight arms, red chundadi "
+        "flowing, divine light rays, village temple flag in the distance",
     ],
     "chamunda": [
-        "on the Chotila hilltop temple at sunrise, red flag fluttering, golden sky",
-        "close portrait, powerful loving eyes, golden crown and red saree, divine glow",
-        "seated on a majestic lion, holding trishul, devotees climbing hill steps below",
-        "blessing with raised hand, surrounded by diyas and marigolds, temple interior",
-        "during Navratri aarti, lamps and incense smoke, rich red and gold",
-        "standing victorious, radiant golden aura, sacred hill and temple behind at dusk",
+        "full figure seated on a majestic lion, eight arms holding trishul, sword, khappar and lotus, "
+        "the Chotila hilltop temple glowing behind her at sunrise",
+        "close-up divine portrait, powerful yet loving Indian face, fierce kind eyes, kumkum tilak, "
+        "heavy gold crown and jewellery, deep red silk saree with gold zari",
+        "standing victorious with trishul raised, lion beside her, radiant golden aura, sacred hill with "
+        "hundreds of lit steps behind",
+        "inside the Chotila temple sanctum, silver chhatra above, red chundadi, garlands of red hibiscus, "
+        "aarti flames and brass lamps",
+        "Navratri aarti night, glowing lamps and incense smoke, eight arms, lion at her feet, rich red and gold",
+        "seated on a lion atop the Chotila hill at golden hour, red temple flag fluttering, devotees climbing steps",
     ],
 }
-STYLE = ("original devotional Indian painting, highly detailed, rich red saffron and gold, "
-         "reverent, beautiful, cinematic lighting, vertical composition, no text, no watermark, no logo")
-
+STYLE = ("traditional Indian devotional calendar art, classic Raja Ravi Varma style oil painting, "
+         "masterpiece, ultra detailed, sharp focus, correct anatomy, symmetrical face, rich saffron red "
+         "and gold palette, warm divine lighting, reverent, vertical portrait composition, "
+         "no text, no letters, no watermark, no logo, no frame")
 
 def _ok_image(b: bytes) -> bool:
     return len(b) > 30_000 and (b[:3] == b"\xff\xd8\xff" or b[:8] == b"\x89PNG\r\n\x1a\n" or b[8:12] == b"WEBP")
@@ -71,19 +82,46 @@ def _gemini(cfg, prompt: str) -> bytes | None:
     return None
 
 
+_last_call = [0.0]
+
+
 def _pollinations(prompt: str, seed: int) -> bytes | None:
+    """Free FLUX images. Anonymous use allows about one image every ~15 s, so calls are spaced."""
     url = f"https://image.pollinations.ai/prompt/{quote(prompt)}"
     for attempt in range(3):
+        wait = 18 - (time.time() - _last_call[0])
+        if wait > 0:
+            time.sleep(wait)
+        _last_call[0] = time.time()
         try:
-            r = requests.get(url, timeout=150, params={"width": 864, "height": 1080, "model": "flux",
-                                                       "seed": seed + attempt, "nologo": "true", "enhance": "true"})
+            r = requests.get(url, timeout=180, params={"width": 1080, "height": 1350, "model": "flux",
+                                                       "seed": seed + attempt, "nologo": "true",
+                                                       "private": "true", "referrer": "bhakti-reels"})
             if r.status_code < 400 and _ok_image(r.content):
                 return r.content
             log.info("images: pollinations %s (%d bytes)", r.status_code, len(r.content))
         except Exception as e:  # noqa: BLE001
             log.info("images: pollinations: %s", e)
-        time.sleep(8 * (attempt + 1))
+        time.sleep(15 * (attempt + 1))
     return None
+
+
+def _polish(b: bytes) -> bytes:
+    """Sharpen + gentle contrast/colour lift so the paintings look crisp on a phone."""
+    try:
+        import io
+        from PIL import Image, ImageEnhance, ImageFilter
+        im = Image.open(io.BytesIO(b)).convert("RGB")
+        if im.width < 1080:
+            im = im.resize((1080, int(im.height * 1080 / im.width)), Image.LANCZOS)
+        im = im.filter(ImageFilter.UnsharpMask(radius=2, percent=80, threshold=2))
+        im = ImageEnhance.Contrast(im).enhance(1.06)
+        im = ImageEnhance.Color(im).enhance(1.08)
+        out = io.BytesIO()
+        im.save(out, "JPEG", quality=93)
+        return out.getvalue()
+    except Exception:  # noqa: BLE001
+        return b
 
 
 FREE_LICENSES = ("cc0", "public domain", "pd", "cc by", "cc-by", "cc by-sa", "cc-by-sa")
@@ -186,12 +224,13 @@ def for_reel(cfg, script: dict, work: Path, n: int = 4, seed: int = 1) -> list[P
     for i, scene in enumerate(scenes):
         if len(picked) >= n:
             break
-        prompt = (f"{d['name_en']}, the Gujarati Hindu mother goddess, {scene}"
+        prompt = (f"{d['name_en']}, the Gujarati Hindu mother goddess (Mataji), {scene}"
                   + (f", {note}" if note and i == 0 else "") + f", {STYLE}")
         img = _gemini(cfg, prompt) or _pollinations(prompt, seed * 10 + i)
         if not img:
             continue
-        f = lib / f"{core.now(cfg).strftime('%Y%m%d')}-{seed}-{i}{_ext(img)}"
+        img = _polish(img)
+        f = lib / f"{core.now(cfg).strftime('%Y%m%d')}-{seed}-{i}.jpg"
         f.write_bytes(img)
         picked.append(f)
         fresh += 1

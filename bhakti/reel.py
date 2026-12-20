@@ -119,7 +119,7 @@ def voice(cfg, script: dict, work: Path):
     """Order: Sarvam (human-like Gujarati) → Gemini TTS → Edge. BK_VOICE_PROVIDER forces one."""
     from autopilot.voice import resolve_provider, synthesize
     forced = core.env("BK_VOICE_PROVIDER")
-    if (forced in (None, "sarvam")) and core.env("SARVAM_API_KEY"):
+    if (forced == "sarvam" or (forced is None and cfg.voice.sarvam.get("enabled", False))) and core.env("SARVAM_API_KEY"):
         try:
             track, durs = _sarvam(cfg, script, work)
             return track, durs, "sarvam:" + ((cfg.voice.sarvam.get("speakers") or {}).get(script["deity"], ""))
@@ -209,7 +209,7 @@ def make(cfg, script: dict, out_dir: Path, seed: int = 1, recent_music: list[str
         t += du
     total = min(t + cfg.render.end_card_seconds, cfg.render.max_seconds)
     from . import images
-    n_img = max(3, min(6, round(total / 6)))           # a new picture about every 6 seconds
+    n_img = max(4, min(7, round(total / 6)))           # a new picture about every 6 seconds
     hero_img = images.for_reel(cfg, script, work, n_img, seed) if hero else []
     bg = art.render(deity, total, work / "art.mp4", hero_img, seed, cfg.render.fps)
     ass = work / "text.ass"

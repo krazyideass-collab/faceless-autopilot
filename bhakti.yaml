@@ -99,6 +99,7 @@ voice:
   # 1st choice: Sarvam Bulbul v3 — Indian-trained, natural human-like Gujarati (needs SARVAM_API_KEY).
   # Backups if Sarvam fails: Gemini TTS, then Edge gu-IN voices.
   sarvam:
+    enabled: false                          # owner prefers the Gemini voice (19 Dec): Sarvam off
     sarvam_model: "bulbul:v3"
     speakers: { meldi: "shreya", chamunda: "shreya" }   # Gujarati voices: shreya, ishita (female); ratan, manan, shubh (male)
     pace: 0.92                              # a little slower = devotional feel
