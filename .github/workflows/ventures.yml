@@ -36,7 +36,7 @@ jobs:
       TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
       TG_OWNER_CHAT_ID: ${{ secrets.TG_OWNER_CHAT_ID }}
       TG_DEALS_CHANNEL: ${{ secrets.TG_DEALS_CHANNEL }}
-      AMAZON_IN_TAG: ${{ secrets.AMAZON_IN_TAG }}
+      AMAZON_IN_TAG: ${{ secrets.AMAZON_IN_TAG || 'krazyideass-21' }}
       FLIPKART_AFFILIATE_ID: ${{ secrets.FLIPKART_AFFILIATE_ID }}
       FLIPKART_AFFILIATE_TOKEN: ${{ secrets.FLIPKART_AFFILIATE_TOKEN }}
       AMAZON_US_TAG: ${{ secrets.AMAZON_US_TAG }}
