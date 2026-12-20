@@ -248,7 +248,9 @@ def publish_due(cfg, queue_dir: Path, dry: bool = False) -> None:
             posts.append({"date": it["date"], "deity": it["deity"], "format": it["format"],
                           "hook": it.get("hook", ""), "media_id": res["id"], "url": res.get("url", ""),
                           "posted_at": it["posted_at"]})
-            core.tell_owner(f"✅ Posted {cfg.deities[it['deity']]['name_gu']} reel: {res.get('url', '')}")
+            yt = _to_youtube(cfg, it, video)
+            core.tell_owner(f"✅ Posted {cfg.deities[it['deity']]['name_gu']} reel: {res.get('url', '')}"
+                            + (f"\n▶️ YouTube Short: {yt}" if yt else ""))
             log.info("posted %s → %s", it["deity"], res.get("url"))
         except Exception as e:  # noqa: BLE001
             it["error"] = str(e)[:300]
@@ -258,6 +260,27 @@ def publish_due(cfg, queue_dir: Path, dry: bool = False) -> None:
     # keep only the last 14 days of queue history
     cutoff = (now - timedelta(days=14)).strftime("%Y-%m-%d")
     _save(cfg, [x for x in q if x["date"] >= cutoff])
+
+
+def _to_youtube(cfg, it: dict, video: Path) -> str:
+    """Same reel as a YouTube Short on this page's own channel (BK_YT_REFRESH_TOKEN). Never Iron Agora."""
+    if not (core.env("BK_YT_REFRESH_TOKEN") and core.env("YT_CLIENT_ID") and core.env("YT_CLIENT_SECRET")):
+        return ""
+    try:
+        from autopilot import youtube
+        tok = youtube.access_token(core.env("YT_CLIENT_ID"), core.env("YT_CLIENT_SECRET"), core.env("BK_YT_REFRESH_TOKEN"))
+        d = cfg.deities[it["deity"]]
+        title = f"{it.get('hook', d['jay'])[:70]} | {d['name_en']} #shorts"
+        tags = [t.lstrip("#") for t in it["caption"].split() if t.startswith("#")] + [d["name_en"], "Gujarati", "bhakti"]
+        res = youtube.upload(tok, video, title, it["caption"].replace("@" + core.handle(cfg), cfg.channel.name),
+                             tags, "22", "public", False, True, "gu")
+        vid = res.get("id", "")
+        it["youtube"] = f"https://youtube.com/shorts/{vid}" if vid else ""
+        return it["youtube"]
+    except Exception as e:  # noqa: BLE001
+        log.warning("YouTube Short failed: %s", e)
+        core.tell_owner(f"⚠️ YouTube Short upload failed: {str(e)[:200]}", cfg)
+        return ""
 
 
 def item_from(cfg, script: dict, result: dict, date: str) -> dict:

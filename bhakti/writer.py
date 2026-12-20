@@ -29,11 +29,15 @@ DAY: {weekday}, {date}
 RULES
 - Spelling: Maa (mother) is "મા" — e.g. "મેલડી મા", "જય ચામુંડા મા", "માના આશીર્વાદ". Never write "માં"
   for Maa ("માં" means "in"). Write numbers in Gujarati words. No English words in the lines.
-- 5 to 7 lines of narration, each line 4-10 Gujarati words (each line is shown big on screen while
-  it is spoken). Total spoken length about {seconds} seconds. First line = the hook: it must stop
-  the scroll in 2 seconds (emotion, pride, a question, or a blessing aimed at "tame/tamara parivar").
-- The last line must be the call to action: ask viewers to write "{jay}" in the comments and
-  send the reel to family (a blessing, never a threat).
+- 4 to 5 lines of narration, each line 3-8 Gujarati words (each line is shown big on screen while
+  it is spoken). Total spoken length about {seconds} seconds: SHORT, so people watch it twice.
+  First line = the hook: it must stop the scroll in 1-2 seconds (strong emotion, pride, a question,
+  or a blessing aimed straight at the viewer and their family). No slow introduction.
+- Make it something people forward on WhatsApp: a blessing for the viewer's mother, father,
+  children or whole family, or a feeling every devotee shares.
+- The last line is the call to action: invite viewers to write "{jay}" in the comments AND send this
+  blessing to their family / mother on WhatsApp (a blessing, never a threat or "or else").
+- The last line should flow back into the first so the reel loops smoothly.
 - Respect and positivity only. NEVER: {never}
 - hook_text: max 4 Gujarati words shown at the top for the first 2.5 seconds (not the same as line 1).
 - caption: line 1 = searchable keywords in Roman script (e.g. "{name_en} status | Jay {name_en} Gujarati reel"),
@@ -122,7 +126,7 @@ def write(cfg, deity: str, winners: list[dict], day_index: int) -> dict:
     prompt = PROMPT.format(
         name_gu=d["name_gu"], name_en=d["name_en"], context=d["context"].strip(), fmt_id=fmt["id"],
         fmt_brief=fmt["brief"], weekday=today.strftime("%A"), date=today.strftime("%d %B %Y"),
-        playbook=_playbook(cfg, deity), winners=_winners(winners), own=_own(cfg, deity), seconds=28,
+        playbook=_playbook(cfg, deity), winners=_winners(winners), own=_own(cfg, deity), seconds=18,
         jay=d["jay"], never="; ".join(cfg.safety.never), n_tags=cfg.instagram.max_hashtags,
         core_tags=", ".join(d["hashtags_core"]))
     llm = core.llm(cfg)
@@ -132,12 +136,12 @@ def write(cfg, deity: str, winners: list[dict], day_index: int) -> dict:
             from autopilot.writer import _extract_json
             s = _extract_json(llm.complete(SYSTEM, prompt, cfg.llm.max_tokens, cfg.llm.temperature))
             lines = [str(x).strip() for x in s.get("lines", []) if str(x).strip()]
-            if not (4 <= len(lines) <= 9) or sum(bool(GU.search(x)) for x in lines) < len(lines) - 1:
+            if not (3 <= len(lines) <= 7) or sum(bool(GU.search(x)) for x in lines) < len(lines) - 1:
                 raise ValueError(f"bad lines: {lines[:2]}")
             bad = re.search(r"શેર નહીં કર|share nahi|નહીંતર|ખરાબ થશે|શ્રાપ|lottery|લોટરી", " ".join(lines), re.I)
             if bad:
                 raise ValueError(f"unsafe phrase: {bad.group(0)}")
-            s["lines"] = lines[:8]
+            s["lines"] = lines[:6]
             s["format"] = fmt["id"]
             s["deity"] = deity
             s["hashtags"] = _clean_tags(s.get("hashtags"), d["hashtags_core"], cfg.instagram.max_hashtags)
@@ -153,7 +157,8 @@ def write(cfg, deity: str, winners: list[dict], day_index: int) -> dict:
 def caption(cfg, script: dict) -> str:
     d = cfg.deities[script["deity"]]
     body = script.get("caption", "").strip() or d["jay"]
-    return (f"{body}\n\n🙏 {d['jay']} 🙏\n🔔 Follow @{core.handle(cfg)} — રોજ માં ના દર્શન\n\n"
+    return (f"{body}\n\n🙏 {d['jay']} 🙏\n📲 આ આશીર્વાદ તમારા પરિવારને WhatsApp પર મોકલો\n"
+            f"🔔 Follow @{core.handle(cfg)} — રોજ મા ના દર્શન\n\n"
             + " ".join(script["hashtags"]))
 
 

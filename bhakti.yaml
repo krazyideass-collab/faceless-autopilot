@@ -135,9 +135,9 @@ art:
 
 render:
   fps: 30
-  lead_in: 0.6                            # music before the first word
-  end_card_seconds: 2.6
-  max_seconds: 45
+  lead_in: 0.3                            # music before the first word
+  end_card_seconds: 2.2
+  max_seconds: 26                         # 15-25 s reels loop and get re-watched
   music_volume: 0.20
 
 instagram:
