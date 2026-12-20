@@ -86,6 +86,71 @@ def _pollinations(prompt: str, seed: int) -> bytes | None:
     return None
 
 
+FREE_LICENSES = ("cc0", "public domain", "pd", "cc by", "cc-by", "cc by-sa", "cc-by-sa")
+UA = {"User-Agent": "BhaktiReelsBot/1.0 (devotional Instagram page; contact via GitHub krazyideass-collab)"}
+
+
+def _credits(cfg) -> dict:
+    return core.read_json(core.data(cfg, "commons/credits.json"), {})
+
+
+def commons(cfg, deity: str, want: int, rnd: random.Random) -> list[Path]:
+    """Real photos of Maa / her temples from Wikimedia Commons with free licences only
+    (CC0, public domain, CC BY, CC BY-SA). Credits are kept for the caption."""
+    folder = core.data(cfg, f"commons/{deity}")
+    folder.mkdir(parents=True, exist_ok=True)
+    credits = _credits(cfg)
+    have = [p for p in folder.glob("*") if p.name in credits]
+    if len(have) < want * 2:                       # top up the local stock (searched at most once a day)
+        stamp = core.data(cfg, f"commons/{deity}.searched")
+        today = core.now(cfg).strftime("%Y-%m-%d")
+        if not stamp.exists() or stamp.read_text() != today:
+            stamp.write_text(today)
+            for q in cfg.deities[deity].get("commons_queries", []):
+                try:
+                    r = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=30, params={
+                        "action": "query", "format": "json", "generator": "search", "gsrsearch": q,
+                        "gsrnamespace": 6, "gsrlimit": 30, "prop": "imageinfo",
+                        "iiprop": "url|mime|size|extmetadata", "iiurlwidth": 1080})
+                    pages = (r.json().get("query") or {}).get("pages", {}).values()
+                except Exception as e:  # noqa: BLE001
+                    log.info("images: commons '%s': %s", q, e)
+                    continue
+                for pg in pages:
+                    ii = (pg.get("imageinfo") or [{}])[0]
+                    md = ii.get("extmetadata") or {}
+                    lic = (md.get("LicenseShortName", {}).get("value") or "").lower()
+                    if ii.get("mime") not in ("image/jpeg", "image/png") or ii.get("width", 0) < 600:
+                        continue
+                    if not any(lic.startswith(x) for x in FREE_LICENSES) or "nc" in lic or "nd" in lic:
+                        continue
+                    name = f"c{pg.get('pageid')}.jpg"
+                    if name in credits:
+                        continue
+                    try:
+                        img = requests.get(ii.get("thumburl") or ii["url"], headers=UA, timeout=60).content
+                    except Exception:  # noqa: BLE001
+                        continue
+                    if not _ok_image(img):
+                        continue
+                    (folder / name).write_bytes(img)
+                    import re as _re
+                    artist = _re.sub(r"<[^>]+>", "", md.get("Artist", {}).get("value") or "unknown").strip()[:60]
+                    credits[name] = {"artist": artist, "license": md.get("LicenseShortName", {}).get("value", ""),
+                                     "title": pg.get("title", ""), "page": ii.get("descriptionurl", ""), "deity": deity}
+            core.write_json(core.data(cfg, "commons/credits.json"), credits)
+            have = [p for p in folder.glob("*") if p.name in credits]
+    return rnd.sample(have, min(len(have), want))
+
+
+def credit_line(cfg, paths: list[Path]) -> str:
+    c = _credits(cfg)
+    used = [c[p.name] for p in paths if p.name in c]
+    if not used:
+        return ""
+    return "📷 Photos: " + "; ".join(f"{u['artist']} / Wikimedia Commons ({u['license']})" for u in used)
+
+
 def _ext(b: bytes) -> str:
     return ".png" if b[:4] == b"\x89PNG" else ".webp" if b[8:12] == b"WEBP" else ".jpg"
 
@@ -109,6 +174,11 @@ def for_reel(cfg, script: dict, work: Path, n: int = 4, seed: int = 1) -> list[P
     own = photos(cfg, deity)
     if own:
         picked += rnd.sample(own, min(len(own), max(1, n // 2)))
+    if cfg.art.get("real_photos", True) and len(picked) < n:     # real, freely licensed photos
+        try:
+            picked += commons(cfg, deity, min(n - len(picked), max(1, n - 1)), rnd)
+        except Exception as e:  # noqa: BLE001
+            log.info("images: commons failed: %s", e)
     scenes = rnd.sample(SCENES[deity], len(SCENES[deity]))
     note = script.get("image_note", "")
     lib = library(cfg, deity)
@@ -131,7 +201,7 @@ def for_reel(cfg, script: dict, work: Path, n: int = 4, seed: int = 1) -> list[P
     files = sorted(lib.glob("*"))
     for x in files[:-40]:                        # keep the newest 40
         x.unlink()
-    log.info("images %s: %d pictures (%d own, %d fresh AI)", deity, len(picked),
-             len([p for p in picked if p in own]), fresh)
+    log.info("images %s: %d pictures (%d own, %d Commons photos, %d fresh AI)", deity, len(picked),
+             len([p for p in picked if p in own]), len([p for p in picked if p.name in _credits(cfg)]), fresh)
     rnd.shuffle(picked)
     return picked

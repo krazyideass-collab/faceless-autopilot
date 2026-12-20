@@ -262,7 +262,8 @@ def publish_due(cfg, queue_dir: Path, dry: bool = False) -> None:
 
 def item_from(cfg, script: dict, result: dict, date: str) -> dict:
     return {"date": date, "deity": script["deity"], "format": script["format"], "hook": script["lines"][0],
-            "topic": script.get("topic", ""), "caption": writer.caption(cfg, script),
+            "topic": script.get("topic", ""),
+            "caption": writer.caption(cfg, script) + (("\n\n" + result["credits"]) if result.get("credits") else ""),
             "pinned_comment": script.get("pinned_comment", ""), "file": f"{date}/{script['deity']}.mp4",
             "video_path": result["video"],
             "seconds": result["seconds"], "music": result["music"],

@@ -29,6 +29,7 @@ deities:
       holding a golden trishul, divine golden halo, marigold garlands, glowing diyas, rich
       Mata-ni-Pachedi folk-art inspired background in maroon and gold, warm temple light,
       ultra detailed, reverent, beautiful, vertical composition, no text, no watermark, no logo
+    commons_queries: ["Meldi Mata", "Meldi Maa", "Meldi Mata temple", "Meldi Mataji"]
     youtube_queries: ["Meldi Maa status", "Jay Meldi Maa", "મેલડી માં", "Meldi Maa reels", "Malataj Meldi Maa"]
     instagram_accounts: ["jay_meldi_ma_malataj", "maa_meldi_9642", "meldima__001", "jay_meldi._.maa",
                          "jaymeldimaagarodiya"]
@@ -48,6 +49,7 @@ deities:
       majestic lion, a hilltop temple with a red flag glowing at sunrise behind her, divine golden
       aura, marigold flowers, diyas, rich Indian devotional art style in deep red, saffron and gold,
       ultra detailed, reverent, vertical composition, no text, no watermark, no logo
+    commons_queries: ["Chamunda Chotila", "Chotila temple", "Chamunda Mata Gujarat", "Chamunda Mata"]
     youtube_queries: ["Chamunda Maa status", "Chotila Chamunda Maa", "ચામુંડા માં", "Chamunda Maa reels",
                       "Jay Chamunda Maa"]
     instagram_accounts: ["chotilachamundamaaofficial", "chamunda_maa__chotila09", "chamundamaamadhchotila",
@@ -123,6 +125,7 @@ voice:
 
 art:
   ai_hero: true                           # pictures of Maa that change through the reel (bhakti/images.py)
+  real_photos: true                       # freely licensed real photos from Wikimedia Commons (credited in caption)
   gemini_images: true                     # try Gemini first (needs image quota), then free Pollinations FLUX
   image_models: ["gemini-2.5-flash-image", "gemini-3-pro-image-preview"]
   hero_every: 1                           # 1 = every reel; 2 = every other reel (drawn emblem otherwise)

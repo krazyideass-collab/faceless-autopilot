@@ -234,4 +234,5 @@ def make(cfg, script: dict, out_dir: Path, seed: int = 1, recent_music: list[str
     log.info("reel: %s %.1fs (voice: %s, hero: %s, music: %s)", final.name, total, provider,
              bool(hero_img), music.name)
     return {"video": str(final), "cover": str(cover), "seconds": round(total, 1), "voice": provider,
-            "hero": len(hero_img), "music": music.name}
+            "hero": len(hero_img), "music": music.name,
+            "credits": images.credit_line(cfg, hero_img) if hero else ""}
