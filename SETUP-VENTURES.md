@@ -49,7 +49,7 @@ summary every Sunday.
 2. Join **Amazon Associates US** (affiliate-program.amazon.com) and list the Pinterest profile as your
    site → secret `AMAZON_US_TAG` (ends in `-20`). Amazon closes accounts with fewer than 3 qualifying sales in the
    first 180 days, so you could start pinning a few weeks before you apply.
-3. developers.pinterest.com → My apps → Connect app. Redirect URI: `https://hisaab-tools.netlify.app/`
+3. developers.pinterest.com → My apps → Connect app. Redirect URI: `https://hisaabtools.in/`
    → secrets `PINTEREST_APP_ID`, `PINTEREST_APP_SECRET`. New apps start on **Trial access**; request
    **Standard access** from the same page so pins are published normally.
 4. Connect it from your phone: **Actions → Ventures autopilot → Run workflow**, task

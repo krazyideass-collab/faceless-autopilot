@@ -20,7 +20,7 @@ SCOPES = "boards:read,boards:write,pins:read,pins:write,user_accounts:read"
 
 
 def main():
-    redirect = env("PINTEREST_REDIRECT_URI") or "https://hisaab-tools.netlify.app/"
+    redirect = env("PINTEREST_REDIRECT_URI") or "https://hisaabtools.in/"
     app_id, secret = env("PINTEREST_APP_ID"), env("PINTEREST_APP_SECRET")
     if not (app_id and secret):
         sys.exit("Add PINTEREST_APP_ID and PINTEREST_APP_SECRET secrets first.")
