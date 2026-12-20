@@ -40,6 +40,14 @@ pinterest:                            # US audience, earns in $ (Amazon.com Asso
     - { name: "Desk Setup & Work From Home", description: "Desk setups, WFH gear and productivity finds." }
     - { name: "Gift Ideas For Everyone", description: "Thoughtful gift ideas for every budget and person." }
     - { name: "Small Space Organization", description: "Storage and organization ideas for small apartments." }
+    - name: "Free Money & Travel Calculators"           # links to our own free tools on hisaabtools.in (no affiliate link)
+      description: "Free calculators for tips and overtime deductions, kids' investment accounts, Schengen stays and tax residency."
+      tools:
+        - { name: "No tax on tips & overtime calculator", url: "https://hisaabtools.in/no-tax-on-tips-overtime-calculator/", about: "Works out the new US federal deductions for qualified tips (up to $25,000) and overtime premium (up to $12,500, $25,000 joint) for 2025-2028, with the income phase-out, and explains how to claim them on Schedule 1-A." }
+        - { name: "Trump Account calculator", url: "https://hisaabtools.in/trump-account-calculator/", about: "Estimates what a child's Trump Account could be worth at 18, including the $1,000 government deposit for babies born 2025-2028 and yearly contributions." }
+        - { name: "Schengen 90/180 day calculator", url: "https://hisaabtools.in/schengen-90-180-calculator/", about: "Shows how many of your 90 days in the Schengen area you have used in any 180-day period and how long you can still stay." }
+        - { name: "183-day rule calculator", url: "https://hisaabtools.in/183-day-tax-residency-calculator/", about: "Counts the days you spent in a country in each tax year for the 183-day tax residency test." }
+        - { name: "UK Making Tax Digital checker", url: "https://hisaabtools.in/making-tax-digital-checker/", about: "Checks if and when Making Tax Digital for Income Tax applies to a UK sole trader or landlord, with the income thresholds for 2026, 2027 and 2028." }
 
 x:                                    # global audience; revenue sharing needs X Premium
   enabled: true

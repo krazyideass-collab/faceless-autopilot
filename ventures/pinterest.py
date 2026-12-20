@@ -177,25 +177,54 @@ def render_pin(photo: Image.Image | None, overlay: str, kicker: str, brand: str,
 
 
 # ── main ──────────────────────────────────────────────────────────────────────
+TOOL_SYSTEM = ("You are a top Pinterest marketer for a US and UK audience. You write save-worthy, keyword-rich "
+               "pins for free online calculators. Honest: no invented figures, promises or tax advice. Return only JSON.")
+
+
+def tool_pin_idea(board: dict, tool: dict, recent: list[str]) -> dict:
+    """A pin that sends people to one of our free calculators (no affiliate link)."""
+    return ask_json(TOOL_SYSTEM, f"""Board: {board['name']} — {board.get('description', '')}
+Free calculator to promote: {tool['name']} — {tool['about']}
+Recent pins (do NOT repeat or closely resemble): {recent[:40]}
+
+Create ONE new pin for this calculator. Use only facts given above. JSON:
+{{"title": "max 90 chars, searchable phrase people type on Pinterest",
+  "description": "250-450 chars, natural sentences with 4-6 search keywords, says the calculator is free and needs no sign-up",
+  "overlay": "3-7 word headline printed on the image, Title Case",
+  "kicker": "2-4 word small line above the headline, e.g. 'FREE CALCULATOR'",
+  "photo_query": "2-4 word Pixabay photo search that fits the topic (no brand names)",
+  "alt_text": "max 400 chars describing the image"}}""", max_tokens=1200, temperature=0.9)
+
+
 def run(cfg: dict, dry: bool = False) -> int:
     c = cfg.get("pinterest", {})
     if not c.get("enabled", True):
         return 0
-    need = missing("AMAZON_US_TAG") + ([] if dry else missing(
-        "PINTEREST_APP_ID", "PINTEREST_APP_SECRET", "PINTEREST_REFRESH_TOKEN"))
+    need = [] if dry else missing("PINTEREST_APP_ID", "PINTEREST_APP_SECRET", "PINTEREST_REFRESH_TOKEN")
     if need:
         log.info("pinterest: skipped, missing %s", need)
         return 0
     st = State(NAME)
     if st.posted_today() >= int(c.get("max_pins_per_day", 5)) and not dry:
         return 0
-    boards = c["boards"]
+    boards = list(c["boards"])
+    if missing("AMAZON_US_TAG"):              # until the Amazon tag exists, only the calculator boards post
+        boards = [b for b in boards if b.get("tools")]
+        if not boards:
+            log.info("pinterest: skipped, missing ['AMAZON_US_TAG']")
+            return 0
     turn = st.get("turn", 0)
     board = boards[turn % len(boards)]
 
-    idea = pin_idea(board, st.get("recent", []), c)
-    domain = c.get("amazon_domain", "www.amazon.com")
-    link = f"https://{domain}/s?k={quote_plus(idea['amazon_search'])}&tag={env('AMAZON_US_TAG')}"
+    if board.get("tools"):                     # calculator board: link to one of our free tools
+        tool = board["tools"][st.get("tool_turn", 0) % len(board["tools"])]
+        idea = tool_pin_idea(board, tool, st.get("recent", []))
+        link = tool["url"] + ("&" if "?" in tool["url"] else "?") + "utm_source=pinterest&utm_medium=pin"
+        st.set("tool_turn", st.get("tool_turn", 0) + 1)
+    else:
+        idea = pin_idea(board, st.get("recent", []), c)
+        domain = c.get("amazon_domain", "www.amazon.com")
+        link = f"https://{domain}/s?k={quote_plus(idea['amazon_search'])}&tag={env('AMAZON_US_TAG')}"
     jpg = render_pin(pixabay_photo(idea["photo_query"]), idea["overlay"], idea.get("kicker", ""),
                      c.get("brand", ""), random.choice(c.get("accents", ["#FFD23F"])))
     out = ROOT / "output" / "pins"           # kept as a workflow artifact, not committed
