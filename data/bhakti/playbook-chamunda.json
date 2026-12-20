@@ -1,33 +1,33 @@
 {
   "formats_that_win": [
-    "Temple entrance and deity darshan reels",
-    "Auspicious daily blessing or holy day greetings",
-    "Emotional pilgrimage alternative connection"
+    "Famous temple entrance and shrine darshan reels",
+    "Auspicious daily blessing tied to specific calendar dates",
+    "Animated devotional art paired with local voiceovers"
   ],
   "hooks": [
-    "Famous Chamunda Maa temple entrance with golden bells",
-    "Bustling crowd shot paired with bold auspicious date text",
-    "Vibrant close-up of decorated idol with instant devotional greeting"
+    "Chotila temple gate view with bells and bold devotional text",
+    "Bustling crowd shot paired with auspicious date and 'Jay Maa' greeting",
+    "Vibrant close-up cinematic zoom on ornamented Chamunda Mata faces"
   ],
   "line_style": [
-    "Short, rhythmic, and devotional pride",
-    "Everyday spoken Kathiyawadi phrasing",
-    "Direct emotional appeals linking physical presence to digital engagement"
+    "Short, rhyming, and optimistic Gujarati phrasing",
+    "Everyday spoken Kathiyawadi devotional tone",
+    "Direct emotional appeals linking faith to daily peace"
   ],
   "voice_music": [
-    "Melodious female devotional vocals or calm narration",
-    "Traditional temple bell sound effects and aarti undertones",
-    "Soft, reverent temple-appropriate ambient background tracks"
+    "Melodious female folk bhajan vocals or calm narration",
+    "Traditional temple bell sound effects and aarti ambiance",
+    "Original soft, reverent instrumental background tracks"
   ],
   "visual_rules": [
     "Bright festive borders with red hibiscus flowers and bells",
-    "Bold red/white high-contrast text overlays at the top",
-    "Close-up shots of decorated idols against clean backgrounds"
+    "Bold high-contrast Gujarati text overlays with clean fonts",
+    "Close-up shots of animated or actual decorated idols against clean backgrounds"
   ],
   "engagement": [
-    "Comment prompts to type 'Jay Chamunda Maa' or 'Jay Maa'",
-    "Like and share triggers for family peace and positivity",
-    "Save triggers for daily devotional relevance"
+    "Comment prompts to type 'Jay Chamunda Maa'",
+    "Share triggers to send blessings to family and friends",
+    "Save triggers for daily devotional darshan"
   ],
   "best_length_seconds": 10,
   "avoid": [
@@ -35,6 +35,6 @@
     "Low-quality blurred footage or dim lighting",
     "Overcrowded text overlays and long introductory clips"
   ],
-  "updated": "2026-12-19T23:36:07",
-  "based_on": 3
+  "updated": "2026-12-20T01:54:13",
+  "based_on": 6
 }

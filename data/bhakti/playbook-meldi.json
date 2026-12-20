@@ -1,19 +1,21 @@
 {
   "formats_that_win": [
     "Everyday crisis resolving through miraculous divine intervention",
-    "Devotional vows (manta) tested by hardship before divine payoff",
-    "Direct personal prayers depicting total surrender to Meldi Maa",
-    "Animated manifestation reveals (ordinary presence morphing into the Goddess)"
+    "Relatable business or financial hardship solved by absolute faith",
+    "Devotional vows tested by sudden roadblocks before divine payoff",
+    "Animated manifestation reveals morphing ordinary presence into the Goddess",
+    "Direct personal prayers depicting total surrender to Meldi Maa"
   ],
   "hooks": [
     "High-stakes act of absolute faith or intense vow in the first 2 seconds",
-    "Relatable everyday crisis or sudden confrontation immediately halting the devotee",
+    "Relatable everyday crisis or sudden confrontation immediately halting the viewer",
+    "Devotee facing sudden obstacles like vehicle fines or business struggles",
     "Devotee at the edge of despair turning instantly toward Meldi Maa"
   ],
   "line_style": [
     "Authentic, colloquial Kathiyawadi phrasing and idioms",
     "Short, raw, and emotional first-person prayer dialogue",
-    "Dramatic progression from helplessness to empowered surrender",
+    "Direct conversation about rent, financial hardship, and life struggles",
     "Simple, heartfelt devotional vocabulary accessible to all ages"
   ],
   "voice_music": [
@@ -24,26 +26,26 @@
   ],
   "visual_rules": [
     "Warm, golden sanctuary lighting with glowing auras on deity artwork",
-    "Visual reveal of Meldi Maa in traditional red saree and golden crown",
-    "Sacred environmental anchors: diya, marigolds, trishul, and outdoor tree shrines",
-    "Large, legible Gujarati text overlays synchronized with narration",
+    "Magical glowing VFX reveal for the goddess in traditional red saree and crown",
+    "Sacred environmental anchors: diya, marigolds, trishul, and village shrines",
+    "Large, legible Gujarati text overlays synchronized at the top of the frame",
     "Smooth, cinematic camera pushes and expressive close-ups"
   ],
   "engagement": [
-    "Invite viewers to comment 'Jay Meldi Maa' for peace and protection",
-    "Auspicious Tuesday (Mangalwar) dedication prompts",
-    "Share trigger: 'Send this to someone fighting a silent battle'",
+    "Comment 'Jay Meldi Maa' to invoke peace, protection, and blessings",
+    "Auspicious Tuesday dedication and follow triggers",
+    "Share trigger: 'Send this to someone fighting a silent battle or facing tough times'",
     "Save trigger: 'Keep this prayer close when faith feels tested'"
   ],
-  "best_length_seconds": 85,
+  "best_length_seconds": 90,
   "avoid": [
     "Superstitious 'like to get rich' or fake instant miracle claims",
     "Manipulative chain-letter threats and fear-based CTAs",
     "Copyrighted audio or unauthorized third-party devotional tracks",
-    "Rapid cuts or chaotic motion that disrupts sacred contemplation",
-    "Harsh, cold digital lighting that ruins the warm devotional mood",
-    "Complex, formal Gujarati that feels distant from Kathiyawadi speech"
+    "Excessively long dialogue before the miracle reveal",
+    "Cluttered or oversized text overlays that cover characters",
+    "Harsh, cold digital lighting that ruins the warm devotional mood"
   ],
-  "updated": "2026-12-20T01:25:06",
-  "based_on": 6
+  "updated": "2026-12-20T01:54:01",
+  "based_on": 9
 }
