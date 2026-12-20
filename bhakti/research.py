@@ -88,6 +88,68 @@ def instagram(cfg, deity: str, days: int = 10) -> list[dict]:
     return out
 
 
+def hashtags(cfg, deity: str, days: int = 14) -> list[dict]:
+    """Top reels for the deity's hashtags via Instagram's official Hashtag Search
+    (ig_hashtag_search → top_media). Uses a Facebook-login token (Iron Agora's or ours).
+    Instagram allows 30 different hashtags per account per 7 days, so a few are used."""
+    from autopilot.instagram import IG
+    tags = cfg.deities[deity].get("research_hashtags") or []
+    creds = [(core.env("IG_USER_ID"), core.env("IG_ACCESS_TOKEN"))]
+    from .iglogin import is_ig_login_token
+    if core.env("BK_IG_ACCESS_TOKEN") and not is_ig_login_token(core.env("BK_IG_ACCESS_TOKEN")):
+        creds.insert(0, (cfg.instagram.get("user_id"), core.env("BK_IG_ACCESS_TOKEN")))
+    since = datetime.now(timezone.utc) - timedelta(days=days)
+    out = []
+    for uid, tok in creds:
+        if not (uid and tok):
+            continue
+        base = f"https://graph.facebook.com/{cfg.instagram.graph_api_version}"
+        ok = False
+        for tag in tags:
+            r = requests.get(f"{base}/ig_hashtag_search", timeout=30,
+                             params={"user_id": uid, "q": tag.lstrip("#"), "access_token": tok})
+            if r.status_code >= 400:
+                log.info("research: hashtag #%s not available with this token: %s", tag, r.text[:160])
+                break
+            hid = (r.json().get("data") or [{}])[0].get("id")
+            if not hid:
+                continue
+            for edge in ("top_media", "recent_media"):
+                m = requests.get(f"{base}/{hid}/{edge}", timeout=30, params={
+                    "user_id": uid, "limit": 50, "access_token": tok,
+                    "fields": "caption,media_type,media_product_type,like_count,comments_count,permalink,timestamp,media_url"})
+                if m.status_code >= 400:
+                    log.info("research: #%s %s: %s", tag, edge, m.text[:160])
+                    continue
+                ok = True
+                for it in m.json().get("data", []):
+                    if it.get("media_type") != "VIDEO":
+                        continue
+                    try:
+                        if datetime.fromisoformat(it["timestamp"].replace("+0000", "+00:00")) < since:
+                            continue
+                    except Exception:  # noqa: BLE001
+                        pass
+                    cap = (it.get("caption") or "")[:500]
+                    if not _ok(cap):
+                        continue
+                    likes, comments = int(it.get("like_count") or 0), int(it.get("comments_count") or 0)
+                    out.append({"platform": "instagram", "deity": deity, "title": cap.split("\n")[0][:120],
+                                "text": cap, "views": 0, "likes": likes, "comments": comments,
+                                "creator": f"#{tag.lstrip('#')}", "url": it.get("permalink", ""),
+                                "video_url": it.get("media_url", ""), "via": edge,
+                                "score": _score(0, likes, comments) + (1.0 if edge == "top_media" else 0)})
+        if ok:
+            break
+    seen, uniq = set(), []
+    for w in sorted(out, key=lambda x: -x["score"]):
+        if w["url"] not in seen:
+            seen.add(w["url"])
+            uniq.append(w)
+    log.info("research: hashtags %s → %d reels", deity, len(uniq))
+    return uniq
+
+
 def youtube(cfg, deity: str, days: int = 7) -> list[dict]:
     tok = core.yt_token()
     if not tok:
@@ -165,7 +227,10 @@ def learn(cfg, deity: str, winners: list[dict], top: int = 3) -> dict:
     ig = core.ig_for_research(cfg)
     name = cfg.deities[deity]["name_en"]
     analyses = []
-    for w in sorted(winners, key=lambda x: -x["score"])[:top]:
+    ranked = sorted(winners, key=lambda x: -x["score"])
+    ig = [w for w in ranked if w["platform"] == "instagram"]
+    pick = ig[:2] + [w for w in ranked if w not in ig[:2]][: top - len(ig[:2])]   # Instagram first
+    for w in pick:
         part = intel._video_part(w, ig.token if ig else None, ig.uid if ig else None, cfg.instagram.graph_api_version)
         prompt = ANALYSE.format(deity=name, platform=w["platform"], views=w["views"], likes=w["likes"],
                                 comments=w["comments"])
@@ -260,7 +325,7 @@ def own_results(cfg) -> None:
 
 def run(cfg, deity: str) -> list[dict]:
     found: list[dict] = []
-    for fn in (instagram, youtube):
+    for fn in (hashtags, instagram, youtube):
         try:
             found += fn(cfg, deity)
         except Exception as e:  # noqa: BLE001
