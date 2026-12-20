@@ -596,7 +596,7 @@ def cmd_stats(ctx: Ctx) -> None:
         try:
             fb = FBPage(ctx.keys["IG_ACCESS_TOKEN"], ctx.keys["FB_PAGE_ID"], ctx.cfg.publish.graph_api_version)
             for p in ctx.tracker.posts(500):
-                if "fb_id" in p.keys() and p["fb_id"]:
+                if "fb_id" in p.keys() and p["fb_id"] and p["status"] != "removed":
                     s = fb.video_stats(p["fb_id"])
                     if s:
                         ctx.tracker.add_stats(p["id"], "facebook", s.get("blue_reels_play_count", 0),

@@ -77,12 +77,13 @@ class FBPage:
     def video_stats(self, video_id: str) -> dict:
         try:
             r = requests.get(f"{self.base}/{video_id}/video_insights", params={
-                "metric": "blue_reels_play_count,post_video_likes_by_reaction_type",
+                "metric": "blue_reels_play_count,fb_reels_total_plays,post_video_likes_by_reaction_type",
                 "access_token": self.token}, timeout=30)
             out = {}
             for m in self._check(r, "insights").get("data", []):
                 v = (m.get("values") or [{}])[0].get("value", 0)
                 out[m["name"]] = sum(v.values()) if isinstance(v, dict) else v
+            out["blue_reels_play_count"] = max(out.get("blue_reels_play_count", 0), out.get("fb_reels_total_plays", 0))
             return out
         except Exception as e:  # noqa: BLE001
             log.warning("FB stats failed for %s: %s", video_id, e)
