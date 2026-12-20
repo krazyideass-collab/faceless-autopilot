@@ -47,6 +47,8 @@ class Tracker:
         self.db.commit()
 
     def _scope(self) -> tuple[str, list]:
+        if self.platform == "english":            # 2-week plan engine: remember EN topics too
+            return " AND platform IN (?,?,?)", ["english", "youtube", "instagram"]
         if self.platform and self.platform != "both":
             return " AND platform=?", [self.platform]
         return "", []

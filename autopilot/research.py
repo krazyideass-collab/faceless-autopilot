@@ -13,6 +13,7 @@ weekly report.
 from __future__ import annotations
 
 import json
+import os
 import logging
 import math
 from datetime import datetime, timedelta, timezone
@@ -127,6 +128,14 @@ def gather(ctx, cfg) -> list[dict]:
     """Collect this engine's winners per config `research:`; never raises."""
     rc = dict(cfg.get("research") or {})
     found: list[dict] = []
+    cached = Path(cfg.paths.data_dir) / "research" / f"{cfg.platform}-{datetime.now().strftime('%Y-%m-%d')}.json"
+    if cached.exists() and os.environ.get("RESEARCH_REFRESH") != "1":
+        try:                                     # research once a day per engine; reuse for later slots
+            found = json.loads(cached.read_text())
+            log.info("research: using today's cached winners (%d)", len(found))
+            return found
+        except Exception:  # noqa: BLE001
+            found = []
     # owner's phone-shared references (Telegram inbox) join this engine's references + watch-list
     try:
         from .inbox import Inbox

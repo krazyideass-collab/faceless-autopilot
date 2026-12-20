@@ -1,0 +1,101 @@
+name: Posting plan (8 a day, 2 weeks)
+
+on:
+  schedule:
+    # Slots 07,09,...,21 IST; each run starts ~20 min early (render time + GitHub delay).
+    # Outside 20 Dec 2026 - 3 Jan 2027 the script does nothing.
+    - cron: "10 1,3,5,7,9,11,13,15 * * *"   # 06:40, 08:40 ... 20:40 IST
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "plan (posts the due slot) | stats"
+        default: "plan"
+      dry_run:
+        description: "Render only, don't post (true/false)"
+        default: "false"
+
+permissions:
+  contents: write                 # lets the job commit the tracker back to the repo
+
+concurrency:
+  group: autopilot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main  # latest tracker, so a queued run sees today's posts
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg + fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-noto-core fonts-noto-color-emoji
+
+      - name: Install Python deps
+        run: pip install -r requirements.txt
+
+      - name: Run autopilot
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          INBOX_BOT_TOKEN: ${{ secrets.INBOX_BOT_TOKEN }}
+          YT_INBOX_BOT_TOKEN: ${{ secrets.YT_INBOX_BOT_TOKEN }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN || secrets.G_ACCESS_TOKEN }}
+        run: |
+          MODE="${{ github.event.inputs.mode || 'plan' }}"
+          FLAGS=""
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then FLAGS="--dry-run"; fi
+          python run.py "$MODE" $FLAGS || echo "::warning::some items failed - see tracker"
+          python run.py stats
+
+      - name: Keep rendered videos for 7 days
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: plan-videos-${{ github.run_id }}
+          path: |
+            output/**/*.mp4
+            output/**/*.json
+            output/**/*.jpg
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Commit tracker + dashboard
+        if: always()
+        run: |
+          git config user.name "autopilot-bot"
+          git config user.email "autopilot-bot@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet && exit 0
+          git commit -m "tracker: $(date -u +%F)"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1
+
+      - name: Share dry-run sample (samples branch)
+        if: github.event.inputs.dry_run == 'true'
+        run: |
+          mkdir -p /tmp/sample && cp output/*/*.mp4 output/*/*.json /tmp/sample/ 2>/dev/null || true
+          cd /tmp/sample && ls && [ -n "$(ls *.mp4 2>/dev/null)" ] || exit 0
+          git init -q && git checkout -q -b samples && git add . 
+          git -c user.name=autopilot-bot -c user.email=autopilot-bot@users.noreply.github.com commit -qm "sample ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" samples

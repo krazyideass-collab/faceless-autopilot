@@ -221,6 +221,9 @@ def make_short(ctx: Ctx, todays_trends: list[dict], slot: int, preset: dict | No
             if research.is_research_day(cfg, cfg.channel.get("timezone", "Asia/Kolkata")) \
                     or os.environ.get("FORCE_RESEARCH") == "1":
                 winners = research.gather(ctx, cfg)
+                if len(winners) > 3:             # rotate so each slot learns from different winners
+                    k = (tr.count("short") * 3) % len(winners)
+                    winners = winners[k:] + winners[:k]
                 if winners:
                     log.info("research day: writing an original video inspired by %d winners", len(winners))
             script = writer.write_script(cfg, ctx.llm(), fmt,
@@ -455,6 +458,46 @@ def cmd_fix(ctx: Ctx, pid: int) -> None:
     make_short(ctx, [], 0, preset)
 
 
+def plan_active(cfg) -> bool:
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    pl = cfg.get("plan") or {}
+    if not pl:
+        return False
+    today = datetime.now(ZoneInfo("Asia/Kolkata")).date().isoformat()
+    return pl["start"] <= today <= pl["end"]
+
+
+def plan_due(cfg) -> str | None:
+    """Engine whose slot is due now (slots up to 25 min ahead count, since GitHub starts
+    scheduled runs late), or None when nothing is due / plan inactive."""
+    from datetime import datetime, timedelta
+    from zoneinfo import ZoneInfo
+    if not plan_active(cfg):
+        return None
+    pl = cfg["plan"]
+    now = datetime.now(ZoneInfo("Asia/Kolkata")) + timedelta(minutes=25)
+    due = [i for i, hm in enumerate(pl["slots"]) if now.strftime("%H:%M") >= hm]
+    if not due:
+        return None
+    engines = list(pl["engines"])
+    # an engine is "behind" if it has fewer posts today than its slots so far
+    for i in sorted(due, reverse=True):             # newest slot first
+        eng = engines[i % len(engines)]
+        allowed = sum(1 for j in due if engines[j % len(engines)] == eng)
+        tr = Tracker(load_config()["paths"]["data_dir"])
+        tr.platform = eng
+        posted = tr.posted_today("short") if eng != "english" else sum(
+            1 for _ in tr.db.execute(
+                "SELECT created_at FROM posts WHERE kind='short' AND platform='english' "
+                "AND status IN ('posted','partial') AND date(created_at, '+330 minutes') = date('now', '+330 minutes')"))
+        if posted < allowed:
+            log.info("plan: slot %s → %s (%d/%d posted today)", pl["slots"][i], eng, posted, allowed)
+            return eng
+    log.info("plan: all due slots already posted")
+    return None
+
+
 def cmd_fill(ctx: Ctx) -> None:
     """Re-post for destinations that failed today: one fresh short, published ONLY to the
     platforms this engine missed today (so platforms that already got today's post don't get two)."""
@@ -482,6 +525,10 @@ def cmd_fill(ctx: Ctx) -> None:
 def cmd_daily(ctx: Ctx, force_mix: bool = False, shorts: int | None = None,
               force_long: bool = False) -> None:
     cfg = ctx.cfg
+    if (shorts is None and plan_active(cfg) and os.environ.get("GITHUB_EVENT_NAME") == "schedule"
+            and cfg.platform in ("youtube", "instagram", "hindi")):
+        log.info("2-week posting plan is running — regular daily Shorts/Reels paused")
+        shorts = 0                      # the Wednesday deep dive (long_video) still runs
     todays = []
     if not ctx.demo:
         token = None
@@ -559,7 +606,7 @@ def main() -> int:
                                      "research | inspired | fix-<post id>")
     ap.add_argument("--dry-run", action="store_true", help="render but do not post")
     ap.add_argument("--shorts", type=int, help="override shorts_per_day for this run")
-    ap.add_argument("--platform", choices=["youtube", "instagram", "hindi", "both"],
+    ap.add_argument("--platform", choices=["youtube", "instagram", "hindi", "english", "both"],
                     help="run one engine on its own (own trends, style, length, posting)")
     ap.add_argument("-v", "--verbose", action="store_true")
     a = ap.parse_args()
@@ -569,6 +616,11 @@ def main() -> int:
         ctx = Ctx(dry_run=True, demo=True, platform=a.platform)
         cmd_daily(ctx, shorts=a.shorts or 1)
     else:
+        if a.command == "plan":
+            eng = plan_due(load_config())
+            if not eng:
+                return
+            a.platform, a.command = eng, "plan-run"
         ctx = Ctx(dry_run=a.dry_run, platform=a.platform if a.command != "stats" else None)
         if a.platform in ("instagram", "hindi", "youtube") and a.command != "demo":
             poll_inbox(ctx)          # owner's phone-shared references (Telegram keeps them 24 h)
@@ -590,6 +642,9 @@ def main() -> int:
             cmd_research(ctx)
         elif a.command.startswith("fix-"):
             cmd_fix(ctx, int(a.command.split("-", 1)[1]))
+        elif a.command == "plan-run":           # one research-inspired post for the due slot
+            os.environ["FORCE_RESEARCH"] = "1"
+            cmd_daily(ctx, shorts=1)
         elif a.command == "inspired":          # today's daily post, built from fresh research
             os.environ["FORCE_RESEARCH"] = "1"
             cmd_daily(ctx)

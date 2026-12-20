@@ -74,6 +74,10 @@ def for_platform(cfg: Config, platform: str | None) -> Config:
     engines = cfg.get("platforms") or {}
     if platform not in engines:
         raise SystemExit(f"No 'platforms.{platform}' section in the config")
-    c = Config(_merge(dict(cfg), engines[platform]))
+    base = dict(cfg)
+    parent = engines[platform].get("extends")
+    if parent:                                   # e.g. english = youtube engine + its overrides
+        base = _merge(base, engines[parent])
+    c = Config(_merge(base, engines[platform]))
     c["platform"] = platform
     return c

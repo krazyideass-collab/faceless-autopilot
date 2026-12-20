@@ -124,7 +124,7 @@ render:
   fps: 30
   cut_every_seconds: 1.7   # jump cuts inside each Shorts scene (top videos: 5-7 cuts / 10 s); 0 = off
   crf: 18                                 # lower = sharper (17-20 is visually lossless territory)
-  preset: "slow"
+  preset: "medium"        # ~40% faster than slow at CRF 18, near-identical quality (saves build minutes)
   font: "DejaVu Sans"                     # any installed font; GitHub runner installs Noto + DejaVu
   target_short_seconds: 50                # what the writer aims for (best retention band)
   max_short_seconds: 59                   # voice is gently sped up (max 1.12x) if it runs longer
@@ -212,6 +212,18 @@ platforms:
       a specific kind of friend. The instagram_caption should be a mini-story: hook line, 2-3 short
       lines of extra value, a comment question, then 3-5 niche hashtags.
 
+  # ── English engine for the 2-week plan: the YouTube engine's content, posted to
+  # YouTube + Instagram + Facebook, always research-inspired.
+  english:
+    extends: youtube
+    publish: { youtube: true, instagram: true, facebook: true }
+    schedule: { shorts_per_day: 1, long_music_mix_weekday: null }
+    long_video: { enabled: false }
+    research:
+      weekdays: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+      instagram_accounts: ["watchsquint", "deepinsidenatureofficial", "stivo.editz", "digitalchotoo",
+                           "notcommonfacts", "fact", "scienceexplored", "interestingengineering"]
+
   # ── Hindi engine: one Hinglish Short + Reel a day on the same Iron Agora accounts.
   hindi:
     channel:
@@ -284,6 +296,16 @@ platforms:
 
 # YouTube series playlists (format id → playlist). Playlists turn one view into a binge
 # session and rank in YouTube search. Engines can override this.
+# ── 2-week posting plan (owner request 20 Dec 2026): 8 posts a day, every 2 hours 7 AM-9 PM IST,
+# alternating English / Hindi, each to YouTube + Instagram + Facebook, every post built from the
+# owner's shared references + fresh research. While it runs, the regular daily Shorts/Reels pause
+# (the Wednesday deep dive still runs). After `end`, the regular schedule resumes by itself.
+plan:
+  start: "2026-12-20"
+  end: "2027-01-03"
+  slots: ["07:00", "09:00", "11:00", "13:00", "15:00", "17:00", "19:00", "21:00"]
+  engines: ["english", "hindi"]          # slot 1 English, slot 2 Hindi, ...
+
 playlists:
   facts_list:   { title: "Mind-Blowing Facts in 40 Seconds | Iron Agora", description: "Quick, verified facts about science, space and history." }
   myth_vs_fact: { title: "Myth vs Fact | Iron Agora", description: "Popular myths, busted with real science." }
