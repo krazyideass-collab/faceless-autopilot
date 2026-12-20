@@ -18,7 +18,7 @@ import re
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 
-from .core import ROOT, State, ask_json, env, http, notify, now_ist
+from .core import DATA, ROOT, State, ask_json, env, http, notify, now_ist
 
 log = logging.getLogger("ventures.newsletter")
 NAME = "newsletter"
@@ -215,6 +215,9 @@ def run(cfg: dict, dry: bool = False) -> int:
     f = out / f"{week}.html"
     f.write_text(f"<!doctype html><meta charset=utf-8><title>{html.escape(issue['subject'])}</title>"
                  f"<p><em>Preview: {html.escape(issue['preview'])}</em></p>{body}", encoding="utf-8")
+    keep = DATA / "newsletter"                 # a copy in the repo, so past issues can be reused
+    keep.mkdir(parents=True, exist_ok=True)
+    (keep / f.name).write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
     if dry:
         log.info("[dry] newsletter %r → %s", issue["subject"], f)
         run_pro(c, items, issue["subject"], week, dry)
