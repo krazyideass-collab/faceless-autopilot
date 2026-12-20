@@ -16,5 +16,49 @@
     "handle": "lendijauhari27",
     "engine": "english",
     "resolved_at": "2026-12-19T23:00:00"
+  },
+  {
+    "url": "https://www.instagram.com/reel/DbtzRi4NqaU/",
+    "platform": "instagram",
+    "added_at": "2026-12-20T01:08:52",
+    "status": "needs_handle"
+  },
+  {
+    "url": "https://www.instagram.com/reel/Dg_FrHjtS9a/",
+    "platform": "instagram",
+    "added_at": "2026-12-20T01:09:08",
+    "status": "needs_handle"
+  },
+  {
+    "url": "https://www.instagram.com/reel/DepHD0JChdv/",
+    "platform": "instagram",
+    "added_at": "2026-12-20T01:09:23",
+    "status": "needs_handle"
+  },
+  {
+    "url": "https://www.instagram.com/reel/Ddlo2AwTvGw/",
+    "platform": "instagram",
+    "added_at": "2026-12-20T01:09:37",
+    "status": "needs_handle"
+  },
+  {
+    "url": "https://www.instagram.com/reel/DfQlWKIyt60/",
+    "platform": "instagram",
+    "added_at": "2026-12-20T01:09:52",
+    "status": "needs_handle"
+  },
+  {
+    "url": "https://www.youtube.com/shorts/cuN2GP-b0DE",
+    "platform": "youtube",
+    "added_at": "2026-12-20T01:10:08",
+    "status": "ready",
+    "engine": "both"
+  },
+  {
+    "url": "https://www.youtube.com/shorts/NJtRjtKidYQ",
+    "platform": "youtube",
+    "added_at": "2026-12-20T01:10:08",
+    "status": "ready",
+    "engine": "both"
   }
 ]
