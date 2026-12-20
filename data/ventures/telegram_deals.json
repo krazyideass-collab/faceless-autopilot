@@ -2,14 +2,22 @@
  "seen": {
   "pick:2026-12-20:room heater for home indoor": "2026-12-20T06:58:49+00:00",
   "pick:2026-12-20:electric kettle for boiling water": "2026-12-20T07:06:34+00:00",
-  "pick:2026-12-20:electric heating blanket for bed": "2026-12-20T08:56:12+00:00"
+  "pick:2026-12-20:electric heating blanket for bed": "2026-12-20T08:56:12+00:00",
+  "pick:2026-12-20:digital air fryer for home": "2026-12-20T10:45:50+00:00"
  },
  "recent": [
+  "🍟 Best air fryers for quick winter snacks",
   "🛏️ Best electric blankets for winter nights",
   "☕ Best electric kettles for winter",
   "🔥 Best room heaters for winter"
  ],
  "log": [
+  {
+   "at": "2026-12-20T10:45:50+00:00",
+   "key": "pick:2026-12-20:digital air fryer for home",
+   "title": "🍟 Best air fryers for quick winter snacks",
+   "url": "https://www.amazon.in/s?k=digital+air+fryer+for+home&tag=krazyideass-21"
+  },
   {
    "at": "2026-12-20T08:56:12+00:00",
    "key": "pick:2026-12-20:electric heating blanket for bed",
@@ -30,9 +38,9 @@
   }
  ],
  "counts": {
-  "2026-12-20": 3
+  "2026-12-20": 4
  },
  "pick_counts": {
-  "2026-12-20": 3
+  "2026-12-20": 4
  }
 }
