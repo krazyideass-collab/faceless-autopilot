@@ -1,51 +1,50 @@
 {
   "formats_that_win": [
-    "Everyday crisis resolving through miraculous divine intervention",
-    "Relatable business or financial hardship solved by absolute faith",
-    "Devotional vows tested by sudden roadblocks before divine payoff",
-    "Animated manifestation reveals morphing ordinary presence into the Goddess",
-    "Direct personal prayers depicting total surrender to Meldi Maa"
+    "Everyday business or financial hardship resolved through absolute faith and charity",
+    "Animated manifestation revealing the Goddess through sudden visual transformation",
+    "High-stakes emotional or dramatic scenarios like testing devotion through disguised visitors",
+    "Direct personal prayers depicting total surrender and maternal blessings from Meldi Maa",
+    "Quick, aesthetic close-up darshan loops with falling flower petals"
   ],
   "hooks": [
-    "High-stakes act of absolute faith or intense vow in the first 2 seconds",
-    "Relatable everyday crisis or sudden confrontation immediately halting the viewer",
-    "Devotee facing sudden obstacles like vehicle fines or business struggles",
-    "Devotee at the edge of despair turning instantly toward Meldi Maa"
+    "High-stakes act of absolute faith, dramatic setup, or blindfolded challenge in the first 2 seconds",
+    "Relatable everyday retail or personal crisis immediately halting the viewer",
+    "Close-up darshan of Meldi Maa with glowing oil lamp and falling petals",
+    "Devotee starting the day with humble shop worship and incense offering"
   ],
   "line_style": [
     "Authentic, colloquial Kathiyawadi phrasing and idioms",
     "Short, raw, and emotional first-person prayer dialogue",
-    "Direct conversation about rent, financial hardship, and life struggles",
+    "Maternal appeal addressing devotees directly as children with reassuring tones",
     "Simple, heartfelt devotional vocabulary accessible to all ages"
   ],
   "voice_music": [
-    "Warm, sincere Gujarati voice-over with natural emotional cadence",
-    "Tension-building intro resolving into serene flute and temple bells",
+    "Warm, sincere Gujarati voice-over with a soothing motherly cadence",
+    "Tension-building intro resolving into serene flute, strings, and temple bells",
     "Original acoustic devotional score with steady, contemplative tempo",
     "Subtle divine sparkle and bell sound FX during sacred reveals"
   ],
   "visual_rules": [
-    "Warm, golden sanctuary lighting with glowing auras on deity artwork",
-    "Magical glowing VFX reveal for the goddess in traditional red saree and crown",
-    "Sacred environmental anchors: diya, marigolds, trishul, and village shrines",
-    "Large, legible Gujarati text overlays synchronized at the top of the frame",
-    "Smooth, cinematic camera pushes and expressive close-ups"
+    "Warm golden sanctuary lighting with glowing auras and magical VFX reveals",
+    "Sacred environmental anchors: diya, marigolds, shop shrines, and village settings",
+    "Large, legible Gujarati text overlays synchronized securely at the top of the frame",
+    "Smooth cinematic camera pushes and expressive close-ups of animated art"
   ],
   "engagement": [
-    "Comment 'Jay Meldi Maa' to invoke peace, protection, and blessings",
-    "Auspicious Tuesday dedication and follow triggers",
-    "Share trigger: 'Send this to someone fighting a silent battle or facing tough times'",
-    "Save trigger: 'Keep this prayer close when faith feels tested'"
+    "Comment 'Jay Meldi Maa' or 'Jay Mataji' to invoke peace, protection, and blessings",
+    "Share trigger: Send this to someone fighting a silent battle or a fellow devotee",
+    "Save trigger: Keep this prayer close when faith feels tested",
+    "Auspicious follow and like triggers tied to heartfelt wishes"
   ],
-  "best_length_seconds": 90,
+  "best_length_seconds": 60,
   "avoid": [
     "Superstitious 'like to get rich' or fake instant miracle claims",
     "Manipulative chain-letter threats and fear-based CTAs",
     "Copyrighted audio or unauthorized third-party devotional tracks",
-    "Excessively long dialogue before the miracle reveal",
+    "Extended skits exceeding 90 seconds without tight pacing",
     "Cluttered or oversized text overlays that cover characters",
-    "Harsh, cold digital lighting that ruins the warm devotional mood"
+    "Low audio clarity during outdoor conversations"
   ],
-  "updated": "2026-12-20T01:54:01",
-  "based_on": 9
+  "updated": "2026-12-20T23:45:29",
+  "based_on": 12
 }

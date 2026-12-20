@@ -1,13 +1,13 @@
 {
   "formats_that_win": [
-    "Famous temple entrance and shrine darshan reels",
+    "Famous Chotila temple hill entrance and shrine darshan reels",
     "Auspicious daily blessing tied to specific calendar dates",
     "Animated devotional art paired with local voiceovers"
   ],
   "hooks": [
-    "Chotila temple gate view with bells and bold devotional text",
-    "Bustling crowd shot paired with auspicious date and 'Jay Maa' greeting",
-    "Vibrant close-up cinematic zoom on ornamented Chamunda Mata faces"
+    "Striking wide shot of Chotila hill with stairway and trishul",
+    "Bustling temple entrance view with bells and bold devotional text",
+    "Vibrant cinematic close-up zoom on ornamented Chamunda Mata faces"
   ],
   "line_style": [
     "Short, rhyming, and optimistic Gujarati phrasing",
@@ -15,7 +15,7 @@
     "Direct emotional appeals linking faith to daily peace"
   ],
   "voice_music": [
-    "Melodious female folk bhajan vocals or calm narration",
+    "Conversational warm male or melodic female folk vocals",
     "Traditional temple bell sound effects and aarti ambiance",
     "Original soft, reverent instrumental background tracks"
   ],
@@ -29,12 +29,12 @@
     "Share triggers to send blessings to family and friends",
     "Save triggers for daily devotional darshan"
   ],
-  "best_length_seconds": 10,
+  "best_length_seconds": 12,
   "avoid": [
     "Chain-letter threats or fake miracle claims",
     "Low-quality blurred footage or dim lighting",
-    "Overcrowded text overlays and long introductory clips"
+    "Overcrowded text overlays that block the main subject"
   ],
-  "updated": "2026-12-20T01:54:13",
-  "based_on": 6
+  "updated": "2026-12-20T23:49:57",
+  "based_on": 9
 }
