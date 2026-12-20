@@ -1,0 +1,44 @@
+{
+  "topics_that_win": [
+    "Unseen engineering marvels and structural mysteries",
+    "Counter-intuitive historical facts and physics explanations",
+    "Massive scale comparisons and extreme visual spectacles"
+  ],
+  "hooks": [
+    "Start with an impossible-looking visual combined with a scale or method question",
+    "Pose a puzzling physics or material mystery immediately in the first 3 seconds",
+    "Use high-action cinematic frames with an extreme size contrast (e.g., giant entity vs tiny boat)"
+  ],
+  "script_rules": [
+    "Keep the pacing fast with medium-fast delivery (~3.5 words per second)",
+    "Use short, punchy sentences and dramatic pauses for key reveals",
+    "Escalate stakes, size, or complexity rapidly every few seconds to maintain attention"
+  ],
+  "language_rules": [
+    "Use conversational, accessible language with clear voiceover delivery",
+    "Avoid complex technical jargon unless immediately explained through visuals",
+    "Keep narration engaging and directly focused on answering the hook's question"
+  ],
+  "storytelling": [
+    "Translate abstract measurements into vivid physical comparisons (e.g., weights to elephants)",
+    "Use recursive or step-by-step breakdowns to explain complex mechanisms",
+    "Build cognitive tension by asking a counter-intuitive question and paying it off with physics"
+  ],
+  "engagement": [
+    "End with a direct comment prompt asking what topic to cover next",
+    "Design visuals with high repeat watch value and shareable shock factor",
+    "Include subscription or channel branding cues naturally"
+  ],
+  "visual_rules": [
+    "Use high-quality 3D animations, simulated engineering breakdowns, and cross-section cutaways",
+    "Maintain 3 to 5 cuts per 10 seconds with dynamic camera angles, continuous zooms, and rotations",
+    "Use bold yellow and white sans-serif center-bottom subtitles with key words highlighted"
+  ],
+  "avoid": [
+    "Dry textbook historical narration without visual animations",
+    "Static or slow-moving frames that kill retention",
+    "Complex technical explanations unsupported by 3D visuals"
+  ],
+  "updated": "2026-12-20T01:27:17",
+  "based_on": 3
+}
