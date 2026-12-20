@@ -59,7 +59,7 @@ SARVAM = "https://api.sarvam.ai/text-to-speech"
 def _sarvam_line(text: str, v, key: str, out: Path) -> None:
     body = {"text": text, "model": v.get("sarvam_model", "bulbul:v3"), "speaker": v["speaker"],
             "pace": v.get("pace", 0.92), "temperature": v.get("temperature", 0.6),
-            "speech_sample_rate": 48000}
+            "speech_sample_rate": 48000, "enable_preprocessing": True}
     last = ""
     for lang_field in ("target_language_code", "language_code"):
         r = requests.post(SARVAM, timeout=120, headers={"api-subscription-key": key},
@@ -73,17 +73,34 @@ def _sarvam_line(text: str, v, key: str, out: Path) -> None:
     raise RuntimeError(f"Sarvam TTS {last}")
 
 
+import re as _re
+
+_MAA = _re.compile(r"(મેલડી|ચામુંડા|મોગલ|જય|મારી|તારી|મારા|આપણી|હે|ઓ)\s+માં(?=[\s,.!?]|$)")
+
+
+def speakable(text: str) -> str:
+    """Spoken Gujarati fixes: Maa (mother) is "મા"; "માં" is pronounced "maan" (= "in")."""
+    t = _MAA.sub(lambda m: m.group(1) + " મા", text)
+    t = _re.sub(r"^માં(?=[\s,!])", "મા", t)
+    t = t.replace("માં ના ", "માના ").replace("માં ની ", "માની ").replace("માં નો ", "માનો ")
+    t = _re.sub(r"[🙏🚩🔱🌺✨❤️🔔]", "", t)
+    return t.strip()
+
+
 def _sarvam(cfg, script: dict, work: Path):
     """Natural Indian Gujarati voice (Sarvam Bulbul), one call per line for exact timing."""
     from autopilot.voice import VOICE_MASTER
-    key = core.env("SARVAM_API_KEY")
+    key = (core.env("SARVAM_API_KEY") or "").strip()
+    if not key.isascii() or "•" in key or "*" in key or len(key) < 20:
+        raise RuntimeError("SARVAM_API_KEY looks wrong (masked or not the full key) — copy the full key "
+                           "from dashboard.sarvam.ai → API keys and update the GitHub secret")
     sv = dict(cfg.voice.sarvam)
     sv["speaker"] = (sv.get("speakers") or {}).get(script["deity"], sv.get("speaker", "shreya"))
     gap = float(sv.get("gap", 0.38))
     parts, durs = [], []
     for i, ln in enumerate(script["lines"]):
         raw = work / f"sv_{i:02d}.wav"
-        _sarvam_line(ln, sv, key, raw)
+        _sarvam_line(speakable(ln), sv, key, raw)
         wav = work / f"svp_{i:02d}.wav"
         # trim the model's leading/trailing silence, then add a natural breath between lines
         ffmpeg("-i", str(raw), "-af", "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
@@ -109,7 +126,7 @@ def voice(cfg, script: dict, work: Path):
         except Exception as e:  # noqa: BLE001
             log.warning("Sarvam voice failed (%s) — falling back", e)
             core.tell_owner(f"⚠️ Sarvam voice failed for {script['deity']} ({str(e)[:150]}); used the backup voice.")
-    scenes = [{"narration": ln} for ln in script["lines"]]
+    scenes = [{"narration": speakable(ln)} for ln in script["lines"]]
     gem = core.env("GEMINI_API_KEY")
     provider = forced if forced and forced != "sarvam" else resolve_provider(cfg, None, gem)
     vname = cfg.voice.gemini_voices[0] if provider == "gemini" else cfg.voice.voices[0]
@@ -191,7 +208,9 @@ def make(cfg, script: dict, out_dir: Path, seed: int = 1, recent_music: list[str
         starts.append(t)
         t += du
     total = min(t + cfg.render.end_card_seconds, cfg.render.max_seconds)
-    hero_img = paint_hero(cfg, script, work / "hero.png") if hero else None
+    from . import images
+    n_img = max(3, min(6, round(total / 6)))           # a new picture about every 6 seconds
+    hero_img = images.for_reel(cfg, script, work, n_img, seed) if hero else []
     bg = art.render(deity, total, work / "art.mp4", hero_img, seed, cfg.render.fps)
     ass = work / "text.ass"
     ass.write_text(build_ass(cfg, script, starts, durs, total), encoding="utf-8")
@@ -215,4 +234,4 @@ def make(cfg, script: dict, out_dir: Path, seed: int = 1, recent_music: list[str
     log.info("reel: %s %.1fs (voice: %s, hero: %s, music: %s)", final.name, total, provider,
              bool(hero_img), music.name)
     return {"video": str(final), "cover": str(cover), "seconds": round(total, 1), "voice": provider,
-            "hero": bool(hero_img), "music": music.name}
+            "hero": len(hero_img), "music": music.name}

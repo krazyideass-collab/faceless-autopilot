@@ -332,13 +332,24 @@ def _arch_path(c, x, y, w, h):
     c.close_path()
 
 
-def render(deity: str, seconds: float, out: Path, hero: Path | None = None, seed: int = 1,
+def render(deity: str, seconds: float, out: Path, hero=None, seed: int = 1,
            fps: int = FPS) -> Path:
+    """hero: one image path or a list — several images change through the reel (crossfade)."""
     th = THEMES[deity]
     bg = _background(th)
     mand = _mandala(th)
     parts = Particles(seed)
-    hero_s = _hero_surface(hero, 780, 1000, th) if hero and Path(hero).exists() else None
+    heroes = [hero] if isinstance(hero, (str, Path)) else list(hero or [])
+    hero_list = []
+    for h in heroes:
+        try:
+            if h and Path(h).exists():
+                hero_list.append(_hero_surface(h, 780, 1000, th))
+        except Exception:  # noqa: BLE001
+            pass
+    hero_s = hero_list[0] if hero_list else None
+    seg = seconds / max(len(hero_list), 1)
+    xf = 0.7
     ax, ay, aw, ah = (W - 780) / 2, 380, 780, 1000
     frame = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
     c = cairo.Context(frame)
@@ -370,15 +381,23 @@ def render(deity: str, seconds: float, out: Path, hero: Path | None = None, seed
         c.paint_with_alpha(0.9)
         c.restore()
         if hero_s:
-            zoom = 1.0 + 0.08 * (t / max(seconds, 1))
+            k = min(int(t // seg), len(hero_list) - 1)
+            local = t - k * seg
+            layers = [(hero_list[k], local, 1.0)]
+            if k > 0 and local < xf:                      # crossfade from the previous image
+                layers = [(hero_list[k - 1], local + seg, 1.0), (hero_list[k], local, local / xf)]
             c.save()
             _arch_path(c, ax, ay, aw, ah)
             c.clip()
-            iw, ih = hero_s.get_width(), hero_s.get_height()
-            c.translate(W / 2, ay + ah / 2)
-            c.scale(zoom / 1.1, zoom / 1.1)
-            c.set_source_surface(hero_s, -iw / 2, -ih / 2)
-            c.paint()
+            for idx, (surf, lt, alpha) in enumerate(layers):
+                zoom = 1.0 + 0.09 * min(lt / max(seg, 1), 1.15)   # slow Ken Burns per image
+                iw, ih = surf.get_width(), surf.get_height()
+                c.save()
+                c.translate(W / 2, ay + ah / 2)
+                c.scale(zoom / 1.1, zoom / 1.1)
+                c.set_source_surface(surf, -iw / 2, -ih / 2)
+                c.paint_with_alpha(alpha)
+                c.restore()
             c.restore()
             c.save()
             _arch_path(c, ax, ay, aw, ah)

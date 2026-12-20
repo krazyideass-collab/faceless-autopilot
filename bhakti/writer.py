@@ -27,6 +27,8 @@ DAY: {weekday}, {date}
 {winners}
 {own}
 RULES
+- Spelling: Maa (mother) is "મા" — e.g. "મેલડી મા", "જય ચામુંડા મા", "માના આશીર્વાદ". Never write "માં"
+  for Maa ("માં" means "in"). Write numbers in Gujarati words. No English words in the lines.
 - 5 to 7 lines of narration, each line 4-10 Gujarati words (each line is shown big on screen while
   it is spoken). Total spoken length about {seconds} seconds. First line = the hook: it must stop
   the scroll in 2 seconds (emotion, pride, a question, or a blessing aimed at "tame/tamara parivar").

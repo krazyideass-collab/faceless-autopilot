@@ -15,9 +15,9 @@ channel:
 
 deities:
   meldi:
-    name_gu: "મેલડી માં"
+    name_gu: "મેલડી મા"
     name_en: "Meldi Maa"
-    jay: "જય મેલડી માં"
+    jay: "જય મેલડી મા"
     context: >
       Meldi Maa, a much-loved Kuldevi of Gujarat, protector of devotees in Kaliyuga, shown seated on
       a goat (bakro). Famous dhams include Malataj (Anand district) and many village Meldi mandirs.
@@ -34,9 +34,9 @@ deities:
                          "jaymeldimaagarodiya"]
     hashtags_core: ["#meldimaa", "#jaymeldimaa", "#gujarati"]
   chamunda:
-    name_gu: "ચામુંડા માં"
+    name_gu: "ચામુંડા મા"
     name_en: "Chamunda Maa"
-    jay: "જય ચામુંડા માં"
+    jay: "જય ચામુંડા મા"
     context: >
       Chamunda Maa, the fierce yet loving form of Shakti who defeated the demons Chanda and Munda.
       Her most famous dham in Gujarat is the hilltop temple at Chotila (Surendranagar), reached by
@@ -122,7 +122,8 @@ voice:
   elevenlabs_voice_ids: []
 
 art:
-  ai_hero: true                           # paint an original hero image per reel with Gemini (falls back to drawn art)
+  ai_hero: true                           # pictures of Maa that change through the reel (bhakti/images.py)
+  gemini_images: true                     # try Gemini first (needs image quota), then free Pollinations FLUX
   image_models: ["gemini-2.5-flash-image", "gemini-3-pro-image-preview"]
   hero_every: 1                           # 1 = every reel; 2 = every other reel (drawn emblem otherwise)
 

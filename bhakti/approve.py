@@ -82,14 +82,19 @@ def read_taps(cfg) -> None:
         if msg:
             is_video = msg.get("video") or str((msg.get("document") or {}).get("mime_type", "")).startswith("video")
             try:
-                if is_video and str(msg.get("chat", {}).get("id")) == owner:
+                cap = (msg.get("caption") or "").lower()
+                is_photo = msg.get("photo") or str((msg.get("document") or {}).get("mime_type", "")).startswith("image")
+                if is_photo and str(msg.get("chat", {}).get("id")) == owner and any(d in cap for d in core.DEITIES):
+                    _owner_photo(cfg, msg, cap)
+                elif is_video and str(msg.get("chat", {}).get("id")) == owner:
                     _owner_reference(cfg, msg)
                 elif str(msg.get("text", "")).startswith("/start") and str(msg.get("chat", {}).get("id")) == owner:
                     core.tg("sendMessage", chat_id=owner, text=(
                         "🙏 Bhakti inbox connected ✓\n\n"
                         "• Daily Meldi Maa + Chamunda Maa reels arrive here for ✅ Post / ❌ Skip.\n"
                         "• Share any reel you like (Instagram → Share → this bot), or send a screen recording "
-                        "with “meldi” or “chamunda” in the caption — I'll learn from it."))
+                        "with “meldi” or “chamunda” in the caption — I'll learn from it.\n"
+                        "• Send Maa's photos with caption “meldi photo” or “chamunda photo” — they appear in the reels."))
                 else:
                     ib.handle(msg, watched)
             except Exception as e:  # noqa: BLE001
@@ -115,6 +120,23 @@ def read_taps(cfg) -> None:
             pass
     ib._save()
     _save(cfg, q)
+
+
+def _owner_photo(cfg, msg: dict, cap: str) -> None:
+    """A photo sent with "meldi" / "chamunda" in the caption joins that Maa's reel pictures."""
+    import requests
+    fid = msg["photo"][-1]["file_id"] if msg.get("photo") else msg["document"]["file_id"]
+    f = core.tg("getFile", file_id=fid)
+    data = requests.get(f"https://api.telegram.org/file/bot{core.bot_token()}/{f['file_path']}", timeout=120).content
+    ext = Path(f["file_path"]).suffix or ".jpg"
+    saved = []
+    for d in core.DEITIES:
+        if d in cap:
+            folder = core.data(cfg, f"photos/{d}")
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder / f"{msg.get('message_id', 0)}{ext}").write_bytes(data)
+            saved.append(cfg.deities[d]["name_gu"])
+    core.tell_owner("🖼 Photo saved for " + ", ".join(saved) + " — it will appear in the coming reels.", cfg)
 
 
 def _owner_reference(cfg, msg: dict) -> None:
