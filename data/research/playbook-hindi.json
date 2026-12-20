@@ -1,47 +1,47 @@
 {
   "topics_that_win": [
-    "Megaproject engineering marvels (sea bridges, underwater tunnels, artificial islands)",
-    "Everyday infrastructure and urban food mysteries (loose rail stones, hidden plastic in paper cups, MSG myths)",
+    "Megaproject engineering marvels (sea bridges, underwater tunnels, artificial islands, historical forts)",
+    "Everyday infrastructure and urban food mysteries (loose rail stones, hidden plastic, egg color myths)",
     "Counter-intuitive physical phenomena and hidden health hazards where common-sense approaches fail",
-    "High-stakes engineering battles against natural forces and sudden mechanical failures (car crashes, airbags)"
+    "High-stakes engineering battles against natural forces and mechanical puzzles (how skyscraper cranes come down)"
   ],
   "hooks": [
     "Open with conversational address: 'Kya aapne kabhi gaur kiya hai yaar...' or 'Zara socho yaar...'",
-    "Shatter a universal habit or common belief instantly with physical evidence (e.g., peeling plastic film from a paper cup)",
-    "Show a shocking visual paradox or high-profile incident within the first 3 seconds (e.g., celebrity crash wreckage)",
+    "Shatter a universal habit or consumer belief instantly with shocking physical evidence or a price-tag contradiction",
+    "Show a shocking visual paradox or high-stakes engineering puzzle within the first 3 seconds (e.g., skyscraper vertigo shot)",
     "Pair first-frame aerial or macro footage with a high-stakes catastrophe setup or intuitive contradiction"
   ],
   "script_rules": [
-    "Maintain high pacing of 3.0 to 3.5 words per second with dramatic tension pauses",
+    "Maintain high pacing of 3.0 to 4.0 words per second with dramatic tension pauses",
     "Show 'what-if' catastrophic failure scenarios or common bad habits before unveiling the real truth",
     "Escalate problems in cycles: Macro challenge -> Failure danger -> Ingenious solution -> Hidden twist",
-    "End with an ironic twist, safety warning, or practical everyday alternative",
+    "End with an ironic twist, safety warning, money-saving takeaway, or practical alternative",
     "Keep sentence structures short, punchy, and structured logically from macro to micro"
   ],
   "language_rules": [
-    "Conversational Hindi base infused with punchy English tech and science keywords (Lego blocks, vacuum seal, MSG)",
+    "Conversational Hindi base infused with punchy English tech and science keywords",
     "Deliver with high vocal modulation—shift smoothly from mysterious suspense to energetic awe or authoritative calm",
-    "Emphasize massive numbers and quantities dynamically ('55 km', '25,000 microplastics', '15,000 haathi')",
-    "Use everyday idioms and conversational rhetorical questions ('Par pehle ye samjho', 'Kisme safe hai?')"
+    "Emphasize massive numbers, metrics, and weights dynamically ('18 tons', '350+ years', '25,000 particles')",
+    "Use everyday idioms and conversational rhetorical questions ('Par pehle ye samjho', 'Kya aap extra paise de rahe ho?')"
   ],
   "storytelling": [
-    "Classic subversion of conventional wisdom: setup of a 'safe' alternative -> shocking physical proof -> escalating horror/science",
-    "Translate abstract mass and metrics into absurd physical comparisons or dynamic visual counters (0 to 25,000 particles)",
-    "Use household physical experiments or 3D animations to explain complex physics and chemical processes",
+    "Classic subversion of conventional wisdom: setup of a 'safe' or accepted alternative -> shocking physical proof -> escalating science",
+    "Translate abstract mass and metrics into absurd physical comparisons or dynamic visual counters (e.g., 18 tons = 4 elephants)",
+    "Use household physical experiments, nested systems, or 3D animations to explain complex physics and mechanics",
     "Take a balanced journalistic stance: dispel false panic while providing genuine scientific caution to build rock-solid trust"
   ],
   "engagement": [
-    "Direct viewer challenges that test everyday habits ('Din mein kitni chai bahar peete ho, aur kis cup mein?')",
-    "High-share health and safety alert triggers ('share this with tea lovers or people who don't wear seatbelts')",
-    "Layer powerful cinematic sound design and tactile foley effects (peeling sounds, whooshes, metal creaks, sub-bass impacts)",
+    "Direct viewer challenges that test everyday habits and purchasing choices",
+    "High-share health, savings, and safety alert triggers ('share this with friends or family')",
+    "Layer powerful cinematic sound design and tactile foley effects (whooshes, metal creaks, sub-bass impacts)",
     "Seamless verbal and visual channel subscribe CTA anchored to curiosity at the final payoff"
   ],
   "visual_rules": [
-    "Maintain a fast cut rate of 4 to 6 dynamic cuts per 10 seconds",
-    "Seamlessly blend cinematic drone footage, 3D CGI cutaways, 2.5D layered cutout animations, and real macro B-roll",
+    "Maintain a fast cut rate of 4 to 7 dynamic cuts per 10 seconds",
+    "Seamlessly blend cinematic drone footage, high-detail 3D architectural CGI cutaways, and real macro B-roll",
     "Use dynamic 3D cross-sections, directional arrows, and magnifying glass zoom-ins to reveal invisible mechanics instantly",
-    "Feature bold, glowing on-screen data callouts and key metric highlights rather than full subtitle walls",
-    "Begin with an arresting top-down aerial shot, high-contrast visual hook, or side-by-side product comparison"
+    "Feature bold, glowing yellow and white on-screen typography with keyword animations rather than full subtitle walls",
+    "Begin with an arresting top-down aerial shot, vertigo angle, high-contrast visual hook, or side-by-side product comparison"
   ],
   "avoid": [
     "Textbook academic jargon without immediate physical analogies or 3D visual proof",
@@ -50,6 +50,6 @@
     "Religious, political, or sensitive social topics",
     "Revealing solutions immediately without first establishing the danger or subverting the common myth"
   ],
-  "updated": "2026-12-19T14:53:18",
-  "based_on": 9
+  "updated": "2026-12-20T03:46:34",
+  "based_on": 12
 }
