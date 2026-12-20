@@ -61,6 +61,7 @@ class Inbox:
         self.dir = Path(data_dir) / "inbox"
         self.dir.mkdir(parents=True, exist_ok=True)
         # one state (owner + offset) per bot; all bots share one reference list
+        self.name = name
         self.state_file = self.dir / ("state.json" if name == "instagram" else f"state-{name}.json")
         self.refs_file = self.dir / "references.json"
         self.state = json.loads(self.state_file.read_text()) if self.state_file.exists() else {}
@@ -127,6 +128,7 @@ class Inbox:
         eng = self.fixed_engine or (self._lang(acct) if acct else "english")
         ref.update(handle=handle, status="ready", engine=eng,
                    resolved_at=datetime.now().isoformat(timespec="seconds"))
+        ref["told"] = True
         self._say(f"Added ✓ @{handle} → {ref['engine'].title()} engine. It'll be studied on the next research day.")
 
     # ── main ──
@@ -144,6 +146,16 @@ class Inbox:
         for upd in res.get("result", []):
             self.state["offset"] = upd["update_id"] + 1
             new += self.handle(upd.get("message") or {}, watched)
+        # confirm references that were matched outside the chat (e.g. looked up by Claude)
+        if self.state.get("owner"):
+            done = [r for r in self.refs if r["status"] == "ready" and r.get("handle") and not r.get("told")
+                    and r.get("added_at", "") >= self.state.get("since", "2026-12-20")]
+            if done and ((self.name == "instagram") or all("youtube" in r["url"] for r in done)):
+                self._say("All set ✓ No need to reply — I found the accounts myself:\n" +
+                          "\n".join(f"• @{r['handle']}" for r in done))
+            for r in self.refs:
+                if r["status"] == "ready":
+                    r["told"] = True
         self._save()
         return new
 
