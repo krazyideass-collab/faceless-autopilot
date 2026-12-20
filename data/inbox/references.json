@@ -6,7 +6,8 @@
     "status": "ready",
     "handle": "digitalchotoo",
     "engine": "english",
-    "resolved_at": "2026-12-19T22:52:00"
+    "resolved_at": "2026-12-19T22:52:00",
+    "told": true
   },
   {
     "url": "https://www.instagram.com/reel/DhGfYO3SLDF/",
@@ -15,7 +16,8 @@
     "status": "ready",
     "handle": "lendijauhari27",
     "engine": "english",
-    "resolved_at": "2026-12-19T23:00:00"
+    "resolved_at": "2026-12-19T23:00:00",
+    "told": true
   },
   {
     "url": "https://www.instagram.com/reel/DbtzRi4NqaU/",
@@ -24,7 +26,8 @@
     "status": "ready",
     "handle": "geology_iq",
     "engine": "english",
-    "resolved_at": "2026-12-20T06:45:00"
+    "resolved_at": "2026-12-20T06:45:00",
+    "told": true
   },
   {
     "url": "https://www.instagram.com/reel/Dg_FrHjtS9a/",
@@ -33,7 +36,8 @@
     "status": "ready",
     "handle": "intodeepabyss",
     "engine": "english",
-    "resolved_at": "2026-12-20T06:45:00"
+    "resolved_at": "2026-12-20T06:45:00",
+    "told": true
   },
   {
     "url": "https://www.instagram.com/reel/DepHD0JChdv/",
@@ -42,7 +46,8 @@
     "status": "ready",
     "handle": "duziano",
     "engine": "english",
-    "resolved_at": "2026-12-20T06:45:00"
+    "resolved_at": "2026-12-20T06:45:00",
+    "told": true
   },
   {
     "url": "https://www.instagram.com/reel/Ddlo2AwTvGw/",
@@ -51,7 +56,8 @@
     "status": "ready",
     "handle": "universe_wonders__",
     "engine": "english",
-    "resolved_at": "2026-12-20T06:45:00"
+    "resolved_at": "2026-12-20T06:45:00",
+    "told": true
   },
   {
     "url": "https://www.instagram.com/reel/DfQlWKIyt60/",
@@ -60,20 +66,23 @@
     "status": "ready",
     "handle": "animatedpage_ai",
     "engine": "english",
-    "resolved_at": "2026-12-20T06:45:00"
+    "resolved_at": "2026-12-20T06:45:00",
+    "told": true
   },
   {
     "url": "https://www.youtube.com/shorts/cuN2GP-b0DE",
     "platform": "youtube",
     "added_at": "2026-12-20T01:10:08",
     "status": "ready",
-    "engine": "both"
+    "engine": "both",
+    "told": true
   },
   {
     "url": "https://www.youtube.com/shorts/NJtRjtKidYQ",
     "platform": "youtube",
     "added_at": "2026-12-20T01:10:08",
     "status": "ready",
-    "engine": "both"
+    "engine": "both",
+    "told": true
   }
 ]
