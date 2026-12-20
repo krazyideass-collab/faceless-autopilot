@@ -1,41 +1,49 @@
 {
   "formats_that_win": [
-    "Emotional storytelling showing everyday struggles turning into faith",
-    "Devotional journeys depicting pure surrender and blind faith",
-    "Direct personal prayers addressed to Meldi Maa"
+    "Everyday crisis resolving through miraculous divine intervention",
+    "Devotional vows (manta) tested by hardship before divine payoff",
+    "Direct personal prayers depicting total surrender to Meldi Maa",
+    "Animated manifestation reveals (ordinary presence morphing into the Goddess)"
   ],
   "hooks": [
-    "A devotee facing extreme hardship or struggle instantly turning to the shrine",
-    "Showcasing a high-stakes act of absolute faith in the first 2 seconds"
+    "High-stakes act of absolute faith or intense vow in the first 2 seconds",
+    "Relatable everyday crisis or sudden confrontation immediately halting the devotee",
+    "Devotee at the edge of despair turning instantly toward Meldi Maa"
   ],
   "line_style": [
-    "Short, heartfelt, and emotional prayers",
-    "Everyday authentic Kathiyawadi phrasing",
-    "Expressions of absolute surrender and desperation"
+    "Authentic, colloquial Kathiyawadi phrasing and idioms",
+    "Short, raw, and emotional first-person prayer dialogue",
+    "Dramatic progression from helplessness to empowered surrender",
+    "Simple, heartfelt devotional vocabulary accessible to all ages"
   ],
   "voice_music": [
-    "Soft, soothing flute and temple bells",
-    "Gentle male voice-over narration",
-    "Slow, contemplative tempo with emotional devotional background score"
+    "Warm, sincere Gujarati voice-over with natural emotional cadence",
+    "Tension-building intro resolving into serene flute and temple bells",
+    "Original acoustic devotional score with steady, contemplative tempo",
+    "Subtle divine sparkle and bell sound FX during sacred reveals"
   ],
-  "visuals": [
-    "Warm lighting around shrines and sacred spaces",
-    "Large, bold Gujarati text overlays for readability",
-    "Steady camera movement with emotional close-ups",
-    "Glowing divine aura effects on animated artwork"
+  "visual_rules": [
+    "Warm, golden sanctuary lighting with glowing auras on deity artwork",
+    "Visual reveal of Meldi Maa in traditional red saree and golden crown",
+    "Sacred environmental anchors: diya, marigolds, trishul, and outdoor tree shrines",
+    "Large, legible Gujarati text overlays synchronized with narration",
+    "Smooth, cinematic camera pushes and expressive close-ups"
   ],
   "engagement": [
-    "Comment 'Jay Meldi Maa' for blessings",
-    "Share with someone going through hard times",
-    "Save this reel to keep faith alive"
+    "Invite viewers to comment 'Jay Meldi Maa' for peace and protection",
+    "Auspicious Tuesday (Mangalwar) dedication prompts",
+    "Share trigger: 'Send this to someone fighting a silent battle'",
+    "Save trigger: 'Keep this prayer close when faith feels tested'"
   ],
-  "best_length_seconds": 90,
+  "best_length_seconds": 85,
   "avoid": [
-    "Chain-letter threats and fake miracle claims",
-    "Copyright-dependent music tracks",
-    "Excessively fast cuts in emotional scenes",
-    "Harsh lighting that ruins the warm temple glow"
+    "Superstitious 'like to get rich' or fake instant miracle claims",
+    "Manipulative chain-letter threats and fear-based CTAs",
+    "Copyrighted audio or unauthorized third-party devotional tracks",
+    "Rapid cuts or chaotic motion that disrupts sacred contemplation",
+    "Harsh, cold digital lighting that ruins the warm devotional mood",
+    "Complex, formal Gujarati that feels distant from Kathiyawadi speech"
   ],
-  "updated": "2026-12-19T23:33:03",
-  "based_on": 3
+  "updated": "2026-12-20T01:25:06",
+  "based_on": 6
 }
