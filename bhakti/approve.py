@@ -75,6 +75,10 @@ def read_taps(cfg) -> None:
         return
     q = _queue(cfg)
     watched = sorted({a for d in core.DEITIES for a in cfg.deities[d]["instagram_accounts"]})
+    log.info("bot: %d update(s): %s", len(ups), ", ".join(
+        ("tap " + str(u["callback_query"].get("data"))) if u.get("callback_query") else
+        ("msg " + ("video" if (u.get("message") or {}).get("video") else "photo" if (u.get("message") or {}).get("photo")
+                   else repr(((u.get("message") or {}).get("text") or "")[:30]))) for u in ups))
     for u in ups:
         ib.state["offset"] = u["update_id"] + 1
         owner = str(ib.state.get("owner") or core.env("TG_OWNER_CHAT_ID") or "")
@@ -104,8 +108,10 @@ def read_taps(cfg) -> None:
         if not cb or not str(cb.get("data", "")).startswith("bk|"):
             continue
         if str(cb.get("from", {}).get("id")) != owner and str(cb.get("message", {}).get("chat", {}).get("id")) != owner:
+            log.warning("bot: tap from %s ignored (owner is %s)", cb.get("from", {}).get("id"), owner)
             continue                                     # only the owner can approve
         _, action, date, deity = cb["data"].split("|")
+        log.info("bot: %s %s %s", action, date, deity)
         for it in q:
             if it["date"] == date and it["deity"] == deity and it["status"] in ("pending", "approved"):
                 it["status"] = "approved" if action == "post" else "skipped"
