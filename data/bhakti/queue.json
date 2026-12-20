@@ -26,7 +26,11 @@
     "seconds": 28.6,
     "music": "shakti_malkauns.mp3",
     "made_at": "2026-12-20T05:08:52+05:30",
-    "status": "pending",
-    "tg_msg": 13
+    "status": "posted",
+    "tg_msg": 13,
+    "decided_at": "2026-12-20T06:37:44+05:30",
+    "media_id": "18132325168893370",
+    "url": "https://www.instagram.com/reel/DhJr-Jqij1R/",
+    "posted_at": "2026-12-20T06:37:44+05:30"
   }
 ]
