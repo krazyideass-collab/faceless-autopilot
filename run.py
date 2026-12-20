@@ -383,6 +383,19 @@ def cmd_check(ctx: Ctx) -> None:
              data.get("type"), data.get("is_valid"), data.get("application"),
              data.get("expires_at"), data.get("profile_id"))
     log.info("CHECK scopes: %s", ",".join(data.get("scopes", [])))
+    try:                                   # raw Facebook Reel metrics for the newest post
+        fbp = FBPage(tok, ctx.keys["FB_PAGE_ID"], v)
+        row = ctx.tracker.db.execute("SELECT fb_id FROM posts WHERE fb_id IS NOT NULL AND status!='removed' "
+                                     "ORDER BY id DESC LIMIT 3").fetchall()
+        for (vid,) in row:
+            for metric in ("blue_reels_play_count", "fb_reels_total_plays", "fb_reels_replay_count",
+                           "post_impressions_unique", "post_video_views"):
+                r = requests.get(f"{g}/{vid}/video_insights", params={"metric": metric, "access_token": fbp.token}, timeout=30)
+                log.info("CHECK fb %s %s: %s %s", vid, metric, r.status_code, r.text[:140])
+            r = requests.get(f"{g}/{vid}", params={"fields": "views,length,status,permalink_url", "access_token": fbp.token}, timeout=30)
+            log.info("CHECK fb %s fields: %s %s", vid, r.status_code, r.text[:200])
+    except Exception as e:  # noqa: BLE001
+        log.info("CHECK fb failed: %s", e)
     me = requests.get(f"{g}/me", params={"fields": "id,name", "access_token": tok}, timeout=30).json()
     log.info("CHECK /me: %s", me)
     if ctx.keys["IG_USER_ID"]:
