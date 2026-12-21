@@ -1,6 +1,7 @@
 id,created_at,platform,kind,format,topic,title,status,duration_s,yt_url,yt_views,yt_likes,ig_url,ig_views,ig_likes,error
-44,2026-12-21T11:51:38+00:00,hindi,short,hi_facts,Cashew Nut Harvesting Science,Kaju Ka Zehreela Sach! 😱,posted,28.03,https://www.youtube.com/watch?v=pY-kAKwuesg,38,0,https://www.instagram.com/reel/DhNbn4WAK-r/,10,0,
-43,2026-12-21T10:02:27+00:00,hindi,short,hi_kya_hoga,Makhana Harvesting Science,Makhana kaise banta hai? Paani ke andar ka raaz,posted,26.9,https://www.youtube.com/watch?v=6QDUcMfJF9s,608,7,https://www.instagram.com/reel/DhNPm-PMfcR/,73,0,
+45,2026-12-21T14:07:17+00:00,english,short,mini_story,Star-nosed mole sensory speed,The Animal That Eats Before You Can Blink,posted,36.77,https://www.youtube.com/watch?v=PFreUHKa_3E,0,0,https://www.instagram.com/reel/DhNrpnLStsp/,0,0,
+44,2026-12-21T11:51:38+00:00,hindi,short,hi_facts,Cashew Nut Harvesting Science,Kaju Ka Zehreela Sach! 😱,posted,28.03,https://www.youtube.com/watch?v=pY-kAKwuesg,710,4,https://www.instagram.com/reel/DhNbn4WAK-r/,141,0,
+43,2026-12-21T10:02:27+00:00,hindi,short,hi_kya_hoga,Makhana Harvesting Science,Makhana kaise banta hai? Paani ke andar ka raaz,posted,26.9,https://www.youtube.com/watch?v=6QDUcMfJF9s,979,8,https://www.instagram.com/reel/DhNPm-PMfcR/,82,0,
 42,2026-12-21T08:27:53+00:00,english,short,myth_vs_fact,Human Liver Regeneration,Can your liver really grow back?,posted,28.53,https://www.youtube.com/watch?v=DcVzUm9N5q0,1053,5,https://www.instagram.com/reel/DhNFAtSTUEE/,2,0,
 41,2026-12-21T06:00:53+00:00,hindi,short,hi_kaise,Airbag Deployment Science,Aapki Gaadi Ka Airbag Asal Mein Ek Bomb Hai! 🚗💥,posted,26.4,https://www.youtube.com/watch?v=Cn9QLLFG4es,903,1,https://www.instagram.com/reel/DhMzh6TCfUc/,110,1,
 40,2026-12-21T03:57:49+00:00,english,short,mini_story,Saturn rings composition,What are Saturn's rings actually made of?,posted,31.3,https://www.youtube.com/watch?v=rNz_y3g_m0U,819,3,https://www.instagram.com/reel/DhMlb0yo4tJ/,2,0,
@@ -40,7 +41,7 @@ id,created_at,platform,kind,format,topic,title,status,duration_s,yt_url,yt_views
 }
 "
 34,2026-12-20T07:53:35+00:00,english,short,mini_story,Colossal squid eye size,Why the Colossal Squid Has Basketball-Sized Eyes,posted,32.87,https://www.youtube.com/watch?v=1QOd6gQGC7s,1127,22,https://www.instagram.com/reel/DhKbp5NPDRg/,132,1,
-33,2026-12-20T05:40:37+00:00,hindi,short,hi_kaise,how vanilla grows and why it is so expensive,Vanilla itni mehngi kyun hoti hai? Asli sach,posted,30.53,https://www.youtube.com/watch?v=b8O1PNN6u_w,1108,3,https://www.instagram.com/reel/DhKMQ_6xmDT/,130,0,
+33,2026-12-20T05:40:37+00:00,hindi,short,hi_kaise,how vanilla grows and why it is so expensive,Vanilla itni mehngi kyun hoti hai? Asli sach,posted,30.53,https://www.youtube.com/watch?v=b8O1PNN6u_w,1109,3,https://www.instagram.com/reel/DhKMQ_6xmDT/,130,0,
 32,2026-12-20T03:46:06+00:00,hindi,short,hi_facts,Ajinomoto production science,Ajinomoto Kaise Banta Hai? Sach Jankar Chonk Jaoge!,posted,23.83,https://www.youtube.com/watch?v=M7DReE7GThc,987,2,https://www.instagram.com/reel/DhJ-_ccziLA/,144,1,
 31,2026-12-20T01:20:28+00:00,english,short,myth_vs_fact,Citrus Tree Grafting Mechanics,How Farmers Turn Citrus Thorns Into Fruit Buds,posted,33.47,https://www.youtube.com/watch?v=LwGshjO2dRc,1020,1,https://www.instagram.com/reel/DhJvBOayiDW/,127,0,
 30,2026-12-19T15:53:41+00:00,hindi,short,hi_myth,Underwater Immersed Tube Tunnels,Samandar Ke Neeche Tunnel Khodi Hi Nahi Jaati? 🌊,posted,31.37,https://www.youtube.com/watch?v=33JNhQW_Ef4,1168,8,,,,
