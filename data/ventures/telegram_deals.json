@@ -9,9 +9,11 @@
   "pick:2026-12-21:laptops for students and work": "2026-12-21T01:43:44+00:00",
   "pick:2026-12-21:portable bluetooth party speaker": "2026-12-21T03:03:56+00:00",
   "pick:2026-12-21:rechargeable lint remover for clothes": "2026-12-21T05:12:17+00:00",
-  "pick:2026-12-21:study table lamps for students": "2026-12-21T07:41:41+00:00"
+  "pick:2026-12-21:study table lamps for students": "2026-12-21T07:41:41+00:00",
+  "pick:2026-12-21:sandwich maker for kitchen": "2026-12-21T09:18:37+00:00"
  },
  "recent": [
+  "🥪 Best sandwich makers for hot breakfast",
   "📚 Best study table lamps for year-end exams",
   "🧥 Best electric lint removers for winter wear",
   "🔊 Best party speakers for year-end celebrations",
@@ -24,6 +26,12 @@
   "🔥 Best room heaters for winter"
  ],
  "log": [
+  {
+   "at": "2026-12-21T09:18:37+00:00",
+   "key": "pick:2026-12-21:sandwich maker for kitchen",
+   "title": "🥪 Best sandwich makers for hot breakfast",
+   "url": "https://www.amazon.in/s?k=sandwich+maker+for+kitchen&tag=krazyideass-21"
+  },
   {
    "at": "2026-12-21T07:41:41+00:00",
    "key": "pick:2026-12-21:study table lamps for students",
@@ -87,10 +95,10 @@
  ],
  "counts": {
   "2026-12-20": 6,
-  "2026-12-21": 4
+  "2026-12-21": 5
  },
  "pick_counts": {
   "2026-12-20": 6,
-  "2026-12-21": 4
+  "2026-12-21": 5
  }
 }
