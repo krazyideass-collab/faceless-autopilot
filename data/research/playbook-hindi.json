@@ -1,20 +1,21 @@
 {
   "topics_that_win": [
+    "Everyday household food and grocery origins and unseen processes (makhana harvesting, ginger root subterranean growth)",
+    "Biological scale contrasts and survival underdog journeys (embryonic newborn kangaroos vs. cashew nuts)",
     "Megaproject engineering marvels (sea bridges, underwater tunnels, artificial islands, historical forts)",
-    "Everyday infrastructure and urban food mysteries (loose rail stones, hidden plastic, egg color myths)",
     "Counter-intuitive physical phenomena and hidden health hazards where common-sense approaches fail",
     "High-stakes engineering battles against natural forces and mechanical puzzles (how skyscraper cranes come down)"
   ],
   "hooks": [
     "Open with conversational address: 'Kya aapne kabhi gaur kiya hai yaar...' or 'Zara socho yaar...'",
     "Shatter a universal habit or consumer belief instantly with shocking physical evidence or a price-tag contradiction",
-    "Show a shocking visual paradox or high-stakes engineering puzzle within the first 3 seconds (e.g., skyscraper vertigo shot)",
+    "Display a split-view cross-section or extreme macro scale comparison (e.g., 'काजू जितना छोटा!') within the first 3 seconds",
     "Pair first-frame aerial or macro footage with a high-stakes catastrophe setup or intuitive contradiction"
   ],
   "script_rules": [
-    "Maintain high pacing of 3.0 to 4.0 words per second with dramatic tension pauses",
+    "Maintain high pacing of 2.5 to 4.0 words per second with dramatic tension pauses",
     "Show 'what-if' catastrophic failure scenarios or common bad habits before unveiling the real truth",
-    "Escalate problems in cycles: Macro challenge -> Failure danger -> Ingenious solution -> Hidden twist",
+    "Structure content chronologically from raw material to finished product or macro challenge to hidden twist",
     "End with an ironic twist, safety warning, money-saving takeaway, or practical alternative",
     "Keep sentence structures short, punchy, and structured logically from macro to micro"
   ],
@@ -26,30 +27,29 @@
   ],
   "storytelling": [
     "Classic subversion of conventional wisdom: setup of a 'safe' or accepted alternative -> shocking physical proof -> escalating science",
-    "Translate abstract mass and metrics into absurd physical comparisons or dynamic visual counters (e.g., 18 tons = 4 elephants)",
+    "Translate abstract mass and metrics into absurd physical comparisons or dynamic visual counters (e.g., newborn joey size of a cashew)",
     "Use household physical experiments, nested systems, or 3D animations to explain complex physics and mechanics",
     "Take a balanced journalistic stance: dispel false panic while providing genuine scientific caution to build rock-solid trust"
   ],
   "engagement": [
+    "High-share health, savings, and safety alert triggers or family WhatsApp sharing prompts ('Dekho ye kaise banta hai')",
+    "Layer powerful cinematic sound design and tactile foley effects (whooshes, metal creaks, sizzling sand, sub-bass impacts)",
     "Direct viewer challenges that test everyday habits and purchasing choices",
-    "High-share health, savings, and safety alert triggers ('share this with friends or family')",
-    "Layer powerful cinematic sound design and tactile foley effects (whooshes, metal creaks, sub-bass impacts)",
     "Seamless verbal and visual channel subscribe CTA anchored to curiosity at the final payoff"
   ],
   "visual_rules": [
-    "Maintain a fast cut rate of 4 to 7 dynamic cuts per 10 seconds",
-    "Seamlessly blend cinematic drone footage, high-detail 3D architectural CGI cutaways, and real macro B-roll",
-    "Use dynamic 3D cross-sections, directional arrows, and magnifying glass zoom-ins to reveal invisible mechanics instantly",
-    "Feature bold, glowing yellow and white on-screen typography with keyword animations rather than full subtitle walls",
-    "Begin with an arresting top-down aerial shot, vertigo angle, high-contrast visual hook, or side-by-side product comparison"
+    "Maintain a fast cut rate of 2 to 7 dynamic cuts per 10 seconds",
+    "Seamlessly blend cinematic drone footage, high-detail 3D architectural CGI cutaways, and real macro B-roll or time-lapses",
+    "Use dynamic 3D cross-sections, directional arrows, and day counters (Day 1 to Day 180) to reveal invisible mechanics instantly",
+    "Feature bold, glowing yellow and white on-screen typography with keyword animations rather than full subtitle walls"
   ],
   "avoid": [
     "Textbook academic jargon without immediate physical analogies or 3D visual proof",
     "Flat, monotone voiceover delivery lacking suspense and energy",
-    "Static diagrams, slides, or slow talking-head footage",
+    "Static diagrams, slides, or slow talking-head footage that delays the core visual payoff",
     "Religious, political, or sensitive social topics",
     "Revealing solutions immediately without first establishing the danger or subverting the common myth"
   ],
-  "updated": "2026-12-20T03:46:34",
-  "based_on": 12
+  "updated": "2026-12-21T02:17:26",
+  "based_on": 15
 }
