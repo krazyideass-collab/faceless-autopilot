@@ -1,50 +1,54 @@
 {
   "formats_that_win": [
-    "Everyday business or financial hardship resolved through absolute faith and charity",
+    "Relatable business or financial hardship resolved through unconditional faith and charity",
     "Animated manifestation revealing the Goddess through sudden visual transformation",
-    "High-stakes emotional or dramatic scenarios like testing devotion through disguised visitors",
-    "Direct personal prayers depicting total surrender and maternal blessings from Meldi Maa",
-    "Quick, aesthetic close-up darshan loops with falling flower petals"
+    "Direct personal blessing where Meldi Maa comforts a devotee in total surrender",
+    "High-contrast narrative setups (e.g., struggling shopkeeper) resolving into divine grace",
+    "Hypnotic close-up darshan loops with falling rose petals and glowing oil lamps",
+    "Maternal reassurance addressing life challenges, debt, and silent struggles"
   ],
   "hooks": [
-    "High-stakes act of absolute faith, dramatic setup, or blindfolded challenge in the first 2 seconds",
-    "Relatable everyday retail or personal crisis immediately halting the viewer",
-    "Close-up darshan of Meldi Maa with glowing oil lamp and falling petals",
-    "Devotee starting the day with humble shop worship and incense offering"
+    "High-contrast visual hook: luxury contrast vs. everyday struggle within the first 2 seconds",
+    "Direct maternal fourth-wall callout: 'Ubho re dikra, video scroll na karto' (Wait, my child)",
+    "Macro close-up darshan of Meldi Maa with glowing diya flame and falling flower petals",
+    "High-stakes act of absolute faith or dramatic devotee surrender in an emotional crisis",
+    "Humble daily ritual hook: Devotee opening shop shutters with morning agarbatti offering"
   ],
   "line_style": [
-    "Authentic, colloquial Kathiyawadi phrasing and idioms",
-    "Short, raw, and emotional first-person prayer dialogue",
-    "Maternal appeal addressing devotees directly as children with reassuring tones",
-    "Simple, heartfelt devotional vocabulary accessible to all ages"
+    "Authentic, colloquial Kathiyawadi phrasing and respectful idioms ('Maa', 'Madi', 'Barkat')",
+    "Emotional motherly address speaking directly to devotees as 'dikra' or 'dikri'",
+    "Raw, first-person prayer dialogues shifting from helplessness to profound relief",
+    "Unconditional promises of sanctuary, peace, and protection accessible to all ages",
+    "Concise, heartfelt Gujarati script optimized for quick reading and deep emotional resonance"
   ],
   "voice_music": [
-    "Warm, sincere Gujarati voice-over with a soothing motherly cadence",
-    "Tension-building intro resolving into serene flute, strings, and temple bells",
-    "Original acoustic devotional score with steady, contemplative tempo",
-    "Subtle divine sparkle and bell sound FX during sacred reveals"
+    "Warm, empathetic maternal Gujarati voiceover with a soothing, tender cadence",
+    "Tension-building narrative intro resolving into uplifting devotional flute and acoustic strings",
+    "Subtle temple bell rings, shankh soundscapes, and divine chime accents during sacred reveals",
+    "Original ambient instrumental backing with contemplative tempos and peaceful beats"
   ],
   "visual_rules": [
-    "Warm golden sanctuary lighting with glowing auras and magical VFX reveals",
-    "Sacred environmental anchors: diya, marigolds, shop shrines, and village settings",
-    "Large, legible Gujarati text overlays synchronized securely at the top of the frame",
-    "Smooth cinematic camera pushes and expressive close-ups of animated art"
+    "Warm golden sanctuary lighting featuring radiant halos, bokeh, and divine sparkle VFX",
+    "Prominent sacred anchors: glowing diya, marigold/rose petals, silver mukut, and mandir backdrops",
+    "Large, high-contrast Gujarati text overlays placed securely across the upper frame",
+    "Smooth cinematic camera pushes focusing on expressive eyes and blessing hand gestures",
+    "Consistent vertical 9:16 framing with vibrant traditional red, green, and gold color palettes"
   ],
   "engagement": [
-    "Comment 'Jay Meldi Maa' or 'Jay Mataji' to invoke peace, protection, and blessings",
-    "Share trigger: Send this to someone fighting a silent battle or a fellow devotee",
-    "Save trigger: Keep this prayer close when faith feels tested",
-    "Auspicious follow and like triggers tied to heartfelt wishes"
+    "Comment trigger: Type 'Jay Meldi Maa' or 'Jay Mataji' to claim maternal peace and protection",
+    "Share trigger: Send this blessing to someone enduring a silent battle or needing strength",
+    "Save trigger: Keep this sacred darshan close whenever faith feels tested",
+    "Gentle follow CTA: Follow for daily darshan and divine blessings from Meldi Maa"
   ],
-  "best_length_seconds": 60,
+  "best_length_seconds": 30,
   "avoid": [
-    "Superstitious 'like to get rich' or fake instant miracle claims",
-    "Manipulative chain-letter threats and fear-based CTAs",
-    "Copyrighted audio or unauthorized third-party devotional tracks",
-    "Extended skits exceeding 90 seconds without tight pacing",
-    "Cluttered or oversized text overlays that cover characters",
-    "Low audio clarity during outdoor conversations"
+    "Manipulative chain-letter spam, forced quotas ('share to 5 people'), or fear curses",
+    "Superstitious 'like to become a millionaire' or fake instant miracle claims",
+    "Copyrighted commercial audio or unauthorized third-party devotional tracks",
+    "Overly long dialogues exceeding 60 seconds that drag pacing without emotional action",
+    "Cluttered fonts or oversized captions that obscure the Goddess's face or sacred details",
+    "Casual, unpolished backdrops or poor lighting that diminishes sacred temple sanctity"
   ],
-  "updated": "2026-12-20T23:45:29",
-  "based_on": 12
+  "updated": "2026-12-21T23:41:38",
+  "based_on": 15
 }

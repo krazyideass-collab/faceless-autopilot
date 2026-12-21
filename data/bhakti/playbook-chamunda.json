@@ -1,40 +1,42 @@
 {
   "formats_that_win": [
-    "Famous Chotila temple hill entrance and shrine darshan reels",
-    "Auspicious daily blessing tied to specific calendar dates",
-    "Animated devotional art paired with local voiceovers"
+    "Animated devotional art paired with local Gujarati voiceovers",
+    "High-definition close-up darshan of ornamented Chamunda Mata faces and shrines",
+    "Auspicious daily blessings tied to specific calendar dates and sacred days",
+    "Dynamic introductory movement like traditional spinning dance near temple gates"
   ],
   "hooks": [
     "Striking wide shot of Chotila hill with stairway and trishul",
-    "Bustling temple entrance view with bells and bold devotional text",
-    "Vibrant cinematic close-up zoom on ornamented Chamunda Mata faces"
+    "Vibrant close-up zoom on glowing golden crowns and aarti lamp-lighting in the first 2 seconds",
+    "Traditional dance movement near temple gate under a bold devotional text overlay"
   ],
   "line_style": [
-    "Short, rhyming, and optimistic Gujarati phrasing",
-    "Everyday spoken Kathiyawadi devotional tone",
-    "Direct emotional appeals linking faith to daily peace"
+    "Short, rhyming, and optimistic Kathiyawadi phrasing",
+    "Everyday spoken devotional tone invoking direct personal faith and family well-being",
+    "Direct references to sacred days and specific calendar dates"
   ],
   "voice_music": [
-    "Conversational warm male or melodic female folk vocals",
+    "Conversational warm male or melodic female folk vocals with strong regional accents",
     "Traditional temple bell sound effects and aarti ambiance",
-    "Original soft, reverent instrumental background tracks"
+    "Original soft reverent instrumental background tracks or high-energy garba beats"
   ],
   "visual_rules": [
-    "Bright festive borders with red hibiscus flowers and bells",
-    "Bold high-contrast Gujarati text overlays with clean fonts",
-    "Close-up shots of animated or actual decorated idols against clean backgrounds"
+    "Bright festive borders with red hibiscus flowers, bells, and flag emojis",
+    "Bold, high-contrast, clean Gujarati text overlays positioned at the top",
+    "Clear, steady close-up shots of decorated idols against clean backgrounds"
   ],
   "engagement": [
-    "Comment prompts to type 'Jay Chamunda Maa'",
-    "Share triggers to send blessings to family and friends",
+    "Comment prompts to type 'Jay Chamunda Maa' or 'Jay Maa lakho'",
+    "Share triggers to send blessings and family welfare to loved ones",
     "Save triggers for daily devotional darshan"
   ],
   "best_length_seconds": 12,
   "avoid": [
-    "Chain-letter threats or fake miracle claims",
-    "Low-quality blurred footage or dim lighting",
-    "Overcrowded text overlays that block the main subject"
+    "Chain-letter threats or fear-mongering miracle claims",
+    "Low-quality blurred footage, shaky initial frames, or dim lighting",
+    "Overcrowded or hard-to-read text fonts that block the main subject",
+    "Overly long introductory chatter before the main darshan"
   ],
-  "updated": "2026-12-20T23:49:57",
-  "based_on": 9
+  "updated": "2026-12-21T23:46:35",
+  "based_on": 12
 }
