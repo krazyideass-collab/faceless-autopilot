@@ -1,44 +1,44 @@
 {
   "topics_that_win": [
-    "Unseen engineering marvels and structural mysteries",
-    "Counter-intuitive historical facts and physics explanations",
+    "Unseen engineering marvels, hidden anatomical processes, and structural mysteries",
+    "Counter-intuitive historical facts, physics explanations, and bizarre animal survival adaptations",
     "Massive scale comparisons and extreme visual spectacles"
   ],
   "hooks": [
-    "Start with an impossible-looking visual combined with a scale or method question",
-    "Pose a puzzling physics or material mystery immediately in the first 3 seconds",
-    "Use high-action cinematic frames with an extreme size contrast (e.g., giant entity vs tiny boat)"
+    "Start with an impossible-looking visual combined with a scale, method, or internal X-ray reveal",
+    "Pose a puzzling physics, material, or biological mystery immediately in the first 3 seconds",
+    "Use high-action cinematic frames, ASMR snips, or extreme size contrast right out of the gate"
   ],
   "script_rules": [
-    "Keep the pacing fast with medium-fast delivery (~3.5 words per second)",
+    "Keep the pacing fast with medium-fast delivery (~3 words per second)",
     "Use short, punchy sentences and dramatic pauses for key reveals",
-    "Escalate stakes, size, or complexity rapidly every few seconds to maintain attention"
+    "Organize educational scripts chronologically from raw material to finished product or step-by-step assembly"
   ],
   "language_rules": [
-    "Use conversational, accessible language with clear voiceover delivery",
-    "Avoid complex technical jargon unless immediately explained through visuals",
+    "Use conversational, accessible English with clear voiceover delivery",
+    "Avoid complex technical jargon or academic terminology unless immediately explained through visuals",
     "Keep narration engaging and directly focused on answering the hook's question"
   ],
   "storytelling": [
-    "Translate abstract measurements into vivid physical comparisons (e.g., weights to elephants)",
-    "Use recursive or step-by-step breakdowns to explain complex mechanisms",
-    "Build cognitive tension by asking a counter-intuitive question and paying it off with physics"
+    "Translate abstract measurements or biological stages into vivid physical transformations and step-by-step breakdowns",
+    "Build cognitive tension by contrasting extreme environments or asking a counter-intuitive question with a rewarding payoff",
+    "Frame processes as a mechanical or biological assembly line to drive curiosity"
   ],
   "engagement": [
-    "End with a direct comment prompt asking what topic to cover next",
-    "Design visuals with high repeat watch value and shareable shock factor",
-    "Include subscription or channel branding cues naturally"
+    "End with a direct comment prompt asking what topic or animal to cover next",
+    "Include automation triggers or comment keywords to drive comment velocity naturally",
+    "Design visuals with high repeat watch value, seamless looping, and shareable shock factor"
   ],
   "visual_rules": [
-    "Use high-quality 3D animations, simulated engineering breakdowns, and cross-section cutaways",
-    "Maintain 3 to 5 cuts per 10 seconds with dynamic camera angles, continuous zooms, and rotations",
+    "Use high-quality 3D animations, simulated X-rays, cross-section cutaways, and macro-focused footage",
+    "Maintain 3 to 6 cuts per 10 seconds with dynamic camera angles, continuous zooms, and rotations",
     "Use bold yellow and white sans-serif center-bottom subtitles with key words highlighted"
   ],
   "avoid": [
-    "Dry textbook historical narration without visual animations",
-    "Static or slow-moving frames that kill retention",
-    "Complex technical explanations unsupported by 3D visuals"
+    "Dry textbook historical narration or scientific terminology without visual animations",
+    "Static or slow-moving frames, unedited introductions, and talking heads that kill retention",
+    "Burying the lead by introducing brand logos before showing the visual transformation"
   ],
-  "updated": "2026-12-20T01:27:17",
-  "based_on": 3
+  "updated": "2026-12-21T03:59:43",
+  "based_on": 6
 }
