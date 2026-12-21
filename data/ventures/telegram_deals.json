@@ -5,9 +5,11 @@
   "pick:2026-12-20:electric heating blanket for bed": "2026-12-20T08:56:12+00:00",
   "pick:2026-12-20:digital air fryer for home": "2026-12-20T10:45:50+00:00",
   "pick:2026-12-20:storage water geyser for bathroom": "2026-12-20T13:03:56+00:00",
-  "pick:2026-12-20:air purifier for room true hepa": "2026-12-20T17:05:05+00:00"
+  "pick:2026-12-20:air purifier for room true hepa": "2026-12-20T17:05:05+00:00",
+  "pick:2026-12-21:laptops for students and work": "2026-12-21T01:43:44+00:00"
  },
  "recent": [
+  "💻 Best laptops for year end projects",
   "💨 Best air purifiers for winter pollution",
   "🚿 Best water geysers for winter baths",
   "🍟 Best air fryers for quick winter snacks",
@@ -16,6 +18,12 @@
   "🔥 Best room heaters for winter"
  ],
  "log": [
+  {
+   "at": "2026-12-21T01:43:44+00:00",
+   "key": "pick:2026-12-21:laptops for students and work",
+   "title": "💻 Best laptops for year end projects",
+   "url": "https://www.amazon.in/s?k=laptops+for+students+and+work&tag=krazyideass-21"
+  },
   {
    "at": "2026-12-20T17:05:05+00:00",
    "key": "pick:2026-12-20:air purifier for room true hepa",
@@ -54,9 +62,11 @@
   }
  ],
  "counts": {
-  "2026-12-20": 6
+  "2026-12-20": 6,
+  "2026-12-21": 1
  },
  "pick_counts": {
-  "2026-12-20": 6
+  "2026-12-20": 6,
+  "2026-12-21": 1
  }
 }
