@@ -1,6 +1,7 @@
 id,created_at,platform,kind,format,topic,title,status,duration_s,yt_url,yt_views,yt_likes,ig_url,ig_views,ig_likes,error
-52,2026-12-22T11:48:13+00:00,hindi,short,hi_kahani,Deep sea oil rig engineering,5000 Feet Gehre Samandar Mein Oil Rig Kaise Tikta Hai?,posted,39.87,https://www.youtube.com/watch?v=1TjGWTW6P6U,1,0,https://www.instagram.com/reel/DhQAlI0szgN/,63,1,
-51,2026-12-22T09:54:37+00:00,hindi,short,hi_kya_hoga,Pressure Cooker Science,Kitchen ka yeh chota cooker kisi bomb se kam nahi hai yaar!,partial,26.1,,,,https://www.instagram.com/reel/DhPzx_dIy8u/,7,0,"YouTube: YouTube upload init 400: {
+53,2026-12-22T14:05:48+00:00,english,short,what_if,Antennae biology,Why do insects have antennae?,posted,28.4,https://www.youtube.com/watch?v=jWIvVSMzFN8,0,0,https://www.instagram.com/reel/DhQQcQsApJh/,0,0,
+52,2026-12-22T11:48:13+00:00,hindi,short,hi_kahani,Deep sea oil rig engineering,5000 Feet Gehre Samandar Mein Oil Rig Kaise Tikta Hai?,posted,39.87,https://www.youtube.com/watch?v=1TjGWTW6P6U,449,3,https://www.instagram.com/reel/DhQAlI0szgN/,134,1,
+51,2026-12-22T09:54:37+00:00,hindi,short,hi_kya_hoga,Pressure Cooker Science,Kitchen ka yeh chota cooker kisi bomb se kam nahi hai yaar!,partial,26.1,,,,https://www.instagram.com/reel/DhPzx_dIy8u/,8,0,"YouTube: YouTube upload init 400: {
   ""error"": {
     ""code"": 400,
     ""message"": ""The request metadata specifies invalid video keywords."",
@@ -16,8 +17,8 @@ id,created_at,platform,kind,format,topic,title,status,duration_s,yt_url,yt_views
   }
 }
 "
-50,2026-12-22T08:48:54+00:00,english,short,myth_vs_fact,Colossal squid eye size,Why the Colossal Squid Has Basketball Eyes,posted,35.93,https://www.youtube.com/watch?v=JlfsKCxXUJg,831,6,https://www.instagram.com/reel/DhPrwSjhlse/,32,0,
-49,2026-12-22T05:53:47+00:00,hindi,short,hi_kahani,Crude Oil Refining Science,400°C par ubalta tel aag kyun nahi pakadta?,posted,29.93,https://www.youtube.com/watch?v=kEt-_D3ffT0,910,2,https://www.instagram.com/reel/DhPXeRBpi0b/,4,0,
+50,2026-12-22T08:48:54+00:00,english,short,myth_vs_fact,Colossal squid eye size,Why the Colossal Squid Has Basketball Eyes,posted,35.93,https://www.youtube.com/watch?v=JlfsKCxXUJg,750,7,https://www.instagram.com/reel/DhPrwSjhlse/,33,0,
+49,2026-12-22T05:53:47+00:00,hindi,short,hi_kahani,Crude Oil Refining Science,400°C par ubalta tel aag kyun nahi pakadta?,posted,29.93,https://www.youtube.com/watch?v=kEt-_D3ffT0,913,2,https://www.instagram.com/reel/DhPXeRBpi0b/,4,0,
 48,2026-12-22T03:54:15+00:00,english,short,facts_list,how a cat's purr heals bones,The Hidden Medical Power of a Cat's Purr,partial,34.0,,,,https://www.instagram.com/reel/DhPJ_IPvV0z/,2,0,"YouTube: YouTube upload init 400: {
   ""error"": {
     ""code"": 400,
@@ -34,14 +35,14 @@ id,created_at,platform,kind,format,topic,title,status,duration_s,yt_url,yt_views
   }
 }
 "
-47,2026-12-22T02:05:49+00:00,hindi,short,hi_kya_hoga,Airplane cabin air science,Flight mein saans kahan se aati hai?,posted,39.9,https://www.youtube.com/watch?v=wkPfFoVMYH0,753,1,https://www.instagram.com/reel/DhO9zHsx4cM/,34,0,
+47,2026-12-22T02:05:49+00:00,hindi,short,hi_kya_hoga,Airplane cabin air science,Flight mein saans kahan se aati hai?,posted,39.9,https://www.youtube.com/watch?v=wkPfFoVMYH0,815,1,https://www.instagram.com/reel/DhO9zHsx4cM/,35,0,
 46,2026-12-21T15:53:31+00:00,hindi,short,hi_kaise,Ginger underground growth science,Adrak zameen ke andar kaise ugta hai?,posted,34.0,https://www.youtube.com/watch?v=1iSRvvVICL0,1003,6,https://www.instagram.com/reel/DhN3y8juOC9/,133,1,
 45,2026-12-21T14:07:17+00:00,english,short,mini_story,Star-nosed mole sensory speed,The Animal That Eats Before You Can Blink,posted,36.77,https://www.youtube.com/watch?v=PFreUHKa_3E,967,2,https://www.instagram.com/reel/DhNrpnLStsp/,4,0,
-44,2026-12-21T11:51:38+00:00,hindi,short,hi_facts,Cashew Nut Harvesting Science,Kaju Ka Zehreela Sach! 😱,posted,28.03,https://www.youtube.com/watch?v=pY-kAKwuesg,1009,4,https://www.instagram.com/reel/DhNbn4WAK-r/,152,0,
+44,2026-12-21T11:51:38+00:00,hindi,short,hi_facts,Cashew Nut Harvesting Science,Kaju Ka Zehreela Sach! 😱,posted,28.03,https://www.youtube.com/watch?v=pY-kAKwuesg,1010,4,https://www.instagram.com/reel/DhNbn4WAK-r/,152,0,
 43,2026-12-21T10:02:27+00:00,hindi,short,hi_kya_hoga,Makhana Harvesting Science,Makhana kaise banta hai? Paani ke andar ka raaz,posted,26.9,https://www.youtube.com/watch?v=6QDUcMfJF9s,1038,8,https://www.instagram.com/reel/DhNPm-PMfcR/,122,0,
 42,2026-12-21T08:27:53+00:00,english,short,myth_vs_fact,Human Liver Regeneration,Can your liver really grow back?,posted,28.53,https://www.youtube.com/watch?v=DcVzUm9N5q0,1076,5,https://www.instagram.com/reel/DhNFAtSTUEE/,4,0,
 41,2026-12-21T06:00:53+00:00,hindi,short,hi_kaise,Airbag Deployment Science,Aapki Gaadi Ka Airbag Asal Mein Ek Bomb Hai! 🚗💥,posted,26.4,https://www.youtube.com/watch?v=Cn9QLLFG4es,1018,1,https://www.instagram.com/reel/DhMzh6TCfUc/,110,2,
-40,2026-12-21T03:57:49+00:00,english,short,mini_story,Saturn rings composition,What are Saturn's rings actually made of?,posted,31.3,https://www.youtube.com/watch?v=rNz_y3g_m0U,1008,3,https://www.instagram.com/reel/DhMlb0yo4tJ/,4,0,
+40,2026-12-21T03:57:49+00:00,english,short,mini_story,Saturn rings composition,What are Saturn's rings actually made of?,posted,31.3,https://www.youtube.com/watch?v=rNz_y3g_m0U,1014,3,https://www.instagram.com/reel/DhMlb0yo4tJ/,4,0,
 39,2026-12-21T02:16:30+00:00,hindi,short,hi_kya_hoga,how underwater tunnels withstand water pressure,Samundar ke niche train kaise chalti hai? 🌊,posted,30.87,https://www.youtube.com/watch?v=jwrlHZLNrEg,1053,8,https://www.instagram.com/reel/DhMZyugzgy4/,53,0,
 38,2026-12-20T15:41:46+00:00,hindi,short,hi_kaise,how underwater railway tunnels withstand water pressure,Samandar ke niche train tunnel kyun nahi doobti?,posted,41.23,https://www.youtube.com/watch?v=Z69J4H7Og_w,1019,4,https://www.instagram.com/reel/DhLSDWYgStc/,119,1,
 37,2026-12-20T13:57:37+00:00,english,short,facts_list,Megafauna egg incubation,The Bird That Incubates Eggs with Volcano Heat,partial,38.33,,,,,,,"YouTube: YouTube upload init 400: {
@@ -77,7 +78,7 @@ id,created_at,platform,kind,format,topic,title,status,duration_s,yt_url,yt_views
   }
 }
 "
-34,2026-12-20T07:53:35+00:00,english,short,mini_story,Colossal squid eye size,Why the Colossal Squid Has Basketball-Sized Eyes,posted,32.87,https://www.youtube.com/watch?v=1QOd6gQGC7s,1137,22,https://www.instagram.com/reel/DhKbp5NPDRg/,132,1,
+34,2026-12-20T07:53:35+00:00,english,short,mini_story,Colossal squid eye size,Why the Colossal Squid Has Basketball-Sized Eyes,posted,32.87,https://www.youtube.com/watch?v=1QOd6gQGC7s,1138,22,https://www.instagram.com/reel/DhKbp5NPDRg/,132,1,
 33,2026-12-20T05:40:37+00:00,hindi,short,hi_kaise,how vanilla grows and why it is so expensive,Vanilla itni mehngi kyun hoti hai? Asli sach,posted,30.53,https://www.youtube.com/watch?v=b8O1PNN6u_w,1113,3,https://www.instagram.com/reel/DhKMQ_6xmDT/,130,0,
 32,2026-12-20T03:46:06+00:00,hindi,short,hi_facts,Ajinomoto production science,Ajinomoto Kaise Banta Hai? Sach Jankar Chonk Jaoge!,posted,23.83,https://www.youtube.com/watch?v=M7DReE7GThc,984,2,https://www.instagram.com/reel/DhJ-_ccziLA/,144,1,
 31,2026-12-20T01:20:28+00:00,english,short,myth_vs_fact,Citrus Tree Grafting Mechanics,How Farmers Turn Citrus Thorns Into Fruit Buds,posted,33.47,https://www.youtube.com/watch?v=LwGshjO2dRc,1021,1,https://www.instagram.com/reel/DhJvBOayiDW/,127,0,
