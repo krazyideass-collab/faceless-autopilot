@@ -12,9 +12,11 @@
   "pick:2026-12-21:study table lamps for students": "2026-12-21T07:41:41+00:00",
   "pick:2026-12-21:sandwich maker for kitchen": "2026-12-21T09:18:37+00:00",
   "pick:2026-12-21:non stick cookware set induction base": "2026-12-21T11:04:45+00:00",
-  "pick:2026-12-22:insulated travel coffee mug stainless steel": "2026-12-22T03:03:02+00:00"
+  "pick:2026-12-22:insulated travel coffee mug stainless steel": "2026-12-22T03:03:02+00:00",
+  "pick:2026-12-22:best insulated flasks for hot water": "2026-12-22T05:04:44+00:00"
  },
  "recent": [
+  "☕ Best insulated flasks for hot water",
   "☕ Best insulated travel mugs for winter outings",
   "🍳 Best non-stick cookware sets for winter cooking",
   "🥪 Best sandwich makers for hot breakfast",
@@ -30,6 +32,12 @@
   "🔥 Best room heaters for winter"
  ],
  "log": [
+  {
+   "at": "2026-12-22T05:04:44+00:00",
+   "key": "pick:2026-12-22:best insulated flasks for hot water",
+   "title": "☕ Best insulated flasks for hot water",
+   "url": "https://www.amazon.in/s?k=best+insulated+flasks+for+hot+water&tag=krazyideass-21"
+  },
   {
    "at": "2026-12-22T03:03:02+00:00",
    "key": "pick:2026-12-22:insulated travel coffee mug stainless steel",
@@ -112,11 +120,11 @@
  "counts": {
   "2026-12-20": 6,
   "2026-12-21": 6,
-  "2026-12-22": 1
+  "2026-12-22": 2
  },
  "pick_counts": {
   "2026-12-20": 6,
   "2026-12-21": 6,
-  "2026-12-22": 1
+  "2026-12-22": 2
  }
 }
