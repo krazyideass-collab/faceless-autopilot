@@ -1,7 +1,7 @@
 id,created_at,platform,kind,format,topic,title,status,duration_s,yt_url,yt_views,yt_likes,ig_url,ig_views,ig_likes,error
-53,2026-12-22T14:05:48+00:00,english,short,what_if,Antennae biology,Why do insects have antennae?,posted,28.4,https://www.youtube.com/watch?v=jWIvVSMzFN8,0,0,https://www.instagram.com/reel/DhQQcQsApJh/,0,0,
-52,2026-12-22T11:48:13+00:00,hindi,short,hi_kahani,Deep sea oil rig engineering,5000 Feet Gehre Samandar Mein Oil Rig Kaise Tikta Hai?,posted,39.87,https://www.youtube.com/watch?v=1TjGWTW6P6U,449,3,https://www.instagram.com/reel/DhQAlI0szgN/,134,1,
-51,2026-12-22T09:54:37+00:00,hindi,short,hi_kya_hoga,Pressure Cooker Science,Kitchen ka yeh chota cooker kisi bomb se kam nahi hai yaar!,partial,26.1,,,,https://www.instagram.com/reel/DhPzx_dIy8u/,8,0,"YouTube: YouTube upload init 400: {
+53,2026-12-22T14:05:48+00:00,english,short,what_if,Antennae biology,Why do insects have antennae?,posted,28.4,https://www.youtube.com/watch?v=jWIvVSMzFN8,719,4,https://www.instagram.com/reel/DhQQcQsApJh/,21,0,
+52,2026-12-22T11:48:13+00:00,hindi,short,hi_kahani,Deep sea oil rig engineering,5000 Feet Gehre Samandar Mein Oil Rig Kaise Tikta Hai?,posted,39.87,https://www.youtube.com/watch?v=1TjGWTW6P6U,602,6,https://www.instagram.com/reel/DhQAlI0szgN/,135,1,
+51,2026-12-22T09:54:37+00:00,hindi,short,hi_kya_hoga,Pressure Cooker Science,Kitchen ka yeh chota cooker kisi bomb se kam nahi hai yaar!,partial,26.1,,,,https://www.instagram.com/reel/DhPzx_dIy8u/,12,0,"YouTube: YouTube upload init 400: {
   ""error"": {
     ""code"": 400,
     ""message"": ""The request metadata specifies invalid video keywords."",
@@ -35,7 +35,7 @@ id,created_at,platform,kind,format,topic,title,status,duration_s,yt_url,yt_views
   }
 }
 "
-47,2026-12-22T02:05:49+00:00,hindi,short,hi_kya_hoga,Airplane cabin air science,Flight mein saans kahan se aati hai?,posted,39.9,https://www.youtube.com/watch?v=wkPfFoVMYH0,815,1,https://www.instagram.com/reel/DhO9zHsx4cM/,35,0,
+47,2026-12-22T02:05:49+00:00,hindi,short,hi_kya_hoga,Airplane cabin air science,Flight mein saans kahan se aati hai?,posted,39.9,https://www.youtube.com/watch?v=wkPfFoVMYH0,815,1,https://www.instagram.com/reel/DhO9zHsx4cM/,36,0,
 46,2026-12-21T15:53:31+00:00,hindi,short,hi_kaise,Ginger underground growth science,Adrak zameen ke andar kaise ugta hai?,posted,34.0,https://www.youtube.com/watch?v=1iSRvvVICL0,1003,6,https://www.instagram.com/reel/DhN3y8juOC9/,133,1,
 45,2026-12-21T14:07:17+00:00,english,short,mini_story,Star-nosed mole sensory speed,The Animal That Eats Before You Can Blink,posted,36.77,https://www.youtube.com/watch?v=PFreUHKa_3E,967,2,https://www.instagram.com/reel/DhNrpnLStsp/,4,0,
 44,2026-12-21T11:51:38+00:00,hindi,short,hi_facts,Cashew Nut Harvesting Science,Kaju Ka Zehreela Sach! 😱,posted,28.03,https://www.youtube.com/watch?v=pY-kAKwuesg,1010,4,https://www.instagram.com/reel/DhNbn4WAK-r/,152,0,
