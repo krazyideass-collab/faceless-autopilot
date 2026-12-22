@@ -11,9 +11,11 @@
   "pick:2026-12-21:rechargeable lint remover for clothes": "2026-12-21T05:12:17+00:00",
   "pick:2026-12-21:study table lamps for students": "2026-12-21T07:41:41+00:00",
   "pick:2026-12-21:sandwich maker for kitchen": "2026-12-21T09:18:37+00:00",
-  "pick:2026-12-21:non stick cookware set induction base": "2026-12-21T11:04:45+00:00"
+  "pick:2026-12-21:non stick cookware set induction base": "2026-12-21T11:04:45+00:00",
+  "pick:2026-12-22:insulated travel coffee mug stainless steel": "2026-12-22T03:03:02+00:00"
  },
  "recent": [
+  "☕ Best insulated travel mugs for winter outings",
   "🍳 Best non-stick cookware sets for winter cooking",
   "🥪 Best sandwich makers for hot breakfast",
   "📚 Best study table lamps for year-end exams",
@@ -28,6 +30,12 @@
   "🔥 Best room heaters for winter"
  ],
  "log": [
+  {
+   "at": "2026-12-22T03:03:02+00:00",
+   "key": "pick:2026-12-22:insulated travel coffee mug stainless steel",
+   "title": "☕ Best insulated travel mugs for winter outings",
+   "url": "https://www.amazon.in/s?k=insulated+travel+coffee+mug+stainless+steel&tag=krazyideass-21"
+  },
   {
    "at": "2026-12-21T11:04:45+00:00",
    "key": "pick:2026-12-21:non stick cookware set induction base",
@@ -103,10 +111,12 @@
  ],
  "counts": {
   "2026-12-20": 6,
-  "2026-12-21": 6
+  "2026-12-21": 6,
+  "2026-12-22": 1
  },
  "pick_counts": {
   "2026-12-20": 6,
-  "2026-12-21": 6
+  "2026-12-21": 6,
+  "2026-12-22": 1
  }
 }
