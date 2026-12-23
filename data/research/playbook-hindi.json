@@ -1,22 +1,22 @@
 {
   "topics_that_win": [
-    "Everyday food/grocery origins and hidden biological processes",
-    "High-stakes health mysteries that subvert common habits",
+    "Everyday food, grocery, and agricultural origins with hidden biological processes",
+    "High-stakes health mysteries and silent lifestyle hazards that subvert common habits",
     "Megaproject engineering marvels and mechanical puzzles",
     "Global existential threats (AI/Tech) framed as urgent news",
-    "Counter-intuitive physical phenomena or hidden health hazards"
+    "Counter-intuitive physical phenomena or hidden health dangers"
   ],
   "hooks": [
+    "Debunk a casual visual assumption or universal belief in the very first sentence",
     "Open with a direct, ego-challenging riddle ('Fark bata sakte ho?')",
-    "Shatter a universal belief with a shocking physical comparison",
-    "Pivot from trivial pop culture to a heavy, urgent reality",
+    "Pivot from trivial pop culture or everyday items to a heavy, urgent reality",
     "Use a split-view or macro scale comparison in the first 3 seconds",
     "Start with a conversational 'Kya aapne kabhi gaur kiya hai...'"
   ],
   "script_rules": [
     "Maintain a fast pace of 3.5 to 5 words per second",
     "Structure: Hook -> Mystery/Danger -> Data/Evidence -> Actionable Takeaway",
-    "Use local institutional backing (AIIMS, IIT) to build instant authority",
+    "Use local institutional or global scientific backing (AIIMS, IIT, IARC) to build instant authority",
     "Keep sentences short, punchy, and logically sequenced",
     "End with a low-friction, habit-based comment prompt"
   ],
@@ -27,32 +27,32 @@
     "Use rhetorical questions to maintain conversational flow"
   ],
   "storytelling": [
-    "Subvert conventional wisdom: safe habit -> shocking proof -> science",
+    "Subvert conventional wisdom: safe everyday habit -> shocking scientific proof -> solution",
     "Translate abstract data into absurd, relatable physical comparisons",
-    "Build exponential tension through escalating case studies",
-    "Bridge a 'villainous' substance to an unexpected everyday habit",
-    "Provide a practical reversal timeline or solution to avoid panic"
+    "Bridge traditional Indian kitchen or cultural wisdom with modern science",
+    "Provide a practical reversal timeline or solution to avoid panic",
+    "Build exponential tension through escalating case studies or hidden facts"
   ],
   "engagement": [
-    "Direct comment prompts based on personal viewer habits",
+    "Direct comment prompts based on personal viewer habits and family sharing loops",
     "High-share health/safety alerts and 'did you know' triggers",
     "Layer cinematic sound design and tactile foley effects",
     "Use numbered countdowns to break up complex narratives"
   ],
   "visual_rules": [
     "Fast cut rate of 3 to 7 dynamic cuts per 10 seconds",
-    "Blend cinematic drone, 3D CGI, and macro B-roll",
+    "Blend cinematic drone, macro nature/agricultural footage, and 3D CGI",
     "Use bold, glowing yellow/red typography for keyword emphasis",
     "Use high-contrast PIP (Picture-in-Picture) for personal connection",
     "Dynamic 3D cross-sections and directional arrows for clarity"
   ],
   "avoid": [
-    "Academic jargon without 3D visual metaphors",
+    "Academic jargon without 3D visual metaphors or simple analogies",
     "Scaring the audience without offering a practical solution",
-    "Static diagrams or slow talking-head footage",
+    "Static diagrams or slow talking-head footage without immediate visual payoff",
     "Religious, political, or sensitive social topics",
-    "Revealing the solution before establishing the danger"
+    "Revealing the solution before establishing the danger or curiosity gap"
   ],
-  "updated": "2026-12-22T02:06:36",
-  "based_on": 18
+  "updated": "2026-12-23T02:04:24",
+  "based_on": 21
 }
