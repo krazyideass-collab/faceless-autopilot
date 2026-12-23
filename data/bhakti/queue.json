@@ -79,7 +79,7 @@
     "seconds": 16.7,
     "music": "shakti_malkauns.mp3",
     "made_at": "2026-12-22T05:16:10+05:30",
-    "status": "pending",
+    "status": "expired",
     "tg_msg": 23
   },
   {
@@ -94,7 +94,7 @@
     "seconds": 17.8,
     "music": "shakti_malkauns.mp3",
     "made_at": "2026-12-22T05:18:50+05:30",
-    "status": "pending",
+    "status": "expired",
     "tg_msg": 24
   },
   {
