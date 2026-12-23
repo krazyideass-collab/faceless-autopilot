@@ -1,28 +1,27 @@
 {
   "formats_that_win": [
-    "Relatable business or financial hardship resolved through unconditional faith and charity",
-    "Animated manifestation revealing the Goddess through sudden visual transformation",
-    "Direct personal blessing where Meldi Maa comforts a devotee in total surrender",
-    "High-contrast narrative setups (e.g., struggling shopkeeper) resolving into divine grace",
+    "Relatable business or financial struggle resolved through sudden divine intervention",
+    "High-stakes everyday dramatic skits (e.g., highway police stops) transitioning to grace",
+    "Animated manifestation and regional folklore storytelling addressing the Goddess's origins",
     "Hypnotic close-up darshan loops with falling rose petals and glowing oil lamps",
     "Maternal reassurance addressing life challenges, debt, and silent struggles"
   ],
   "hooks": [
-    "High-contrast visual hook: luxury contrast vs. everyday struggle within the first 2 seconds",
-    "Direct maternal fourth-wall callout: 'Ubho re dikra, video scroll na karto' (Wait, my child)",
-    "Macro close-up darshan of Meldi Maa with glowing diya flame and falling flower petals",
-    "High-stakes act of absolute faith or dramatic devotee surrender in an emotional crisis",
-    "Humble daily ritual hook: Devotee opening shop shutters with morning agarbatti offering"
+    "High-contrast visual hook: modern success symbols (Thar) paired with immediate shrine devotion",
+    "High-tension scenario hook: traffic fine or shop rent debt creating instant curiosity",
+    "Direct maternal fourth-wall callout: 'Ubho re dikra, video scroll na karto'",
+    "Curiosity-driven mythological or regional legend question about the Goddess",
+    "Macro close-up darshan of Meldi Maa with glowing diya flame and falling flower petals"
   ],
   "line_style": [
     "Authentic, colloquial Kathiyawadi phrasing and respectful idioms ('Maa', 'Madi', 'Barkat')",
     "Emotional motherly address speaking directly to devotees as 'dikra' or 'dikri'",
-    "Raw, first-person prayer dialogues shifting from helplessness to profound relief",
-    "Unconditional promises of sanctuary, peace, and protection accessible to all ages",
+    "Short, punchy conversational dialogues about real life pressures (rent, debt)",
+    "Cultural folk references (lokvakyaka) and regional protector pride",
     "Concise, heartfelt Gujarati script optimized for quick reading and deep emotional resonance"
   ],
   "voice_music": [
-    "Warm, empathetic maternal Gujarati voiceover with a soothing, tender cadence",
+    "Warm, empathetic maternal voiceover mixed with dramatic dialogue delivery",
     "Tension-building narrative intro resolving into uplifting devotional flute and acoustic strings",
     "Subtle temple bell rings, shankh soundscapes, and divine chime accents during sacred reveals",
     "Original ambient instrumental backing with contemplative tempos and peaceful beats"
@@ -35,20 +34,20 @@
     "Consistent vertical 9:16 framing with vibrant traditional red, green, and gold color palettes"
   ],
   "engagement": [
-    "Comment trigger: Type 'Jay Meldi Maa' or 'Jay Mataji' to claim maternal peace and protection",
-    "Share trigger: Send this blessing to someone enduring a silent battle or needing strength",
+    "Comment trigger: Type 'Jay Meldi Maa' to seek blessings and claim maternal protection",
+    "Share trigger: Send this reel to friends facing tough financial times or silent battles",
     "Save trigger: Keep this sacred darshan close whenever faith feels tested",
-    "Gentle follow CTA: Follow for daily darshan and divine blessings from Meldi Maa"
+    "Community trigger: Ask viewers if their village has a Meldi Maa temple"
   ],
   "best_length_seconds": 30,
   "avoid": [
-    "Manipulative chain-letter spam, forced quotas ('share to 5 people'), or fear curses",
-    "Superstitious 'like to become a millionaire' or fake instant miracle claims",
+    "Manipulative chain-letter spam, forced quotas, or fear-based curses",
+    "Superstitious instant miracle claims or extortionist blessings",
     "Copyrighted commercial audio or unauthorized third-party devotional tracks",
-    "Overly long dialogues exceeding 60 seconds that drag pacing without emotional action",
-    "Cluttered fonts or oversized captions that obscure the Goddess's face or sacred details",
-    "Casual, unpolished backdrops or poor lighting that diminishes sacred temple sanctity"
+    "Overly long unedited scenes or slow narrative pacing",
+    "Cluttered fonts or oversized captions that obscure sacred details",
+    "Complex literary language that disconnects from village folklore"
   ],
-  "updated": "2026-12-21T23:41:38",
-  "based_on": 15
+  "updated": "2026-12-22T23:41:40",
+  "based_on": 18
 }

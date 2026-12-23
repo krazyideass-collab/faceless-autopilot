@@ -1,42 +1,51 @@
 {
   "formats_that_win": [
-    "Animated devotional art paired with local Gujarati voiceovers",
-    "High-definition close-up darshan of ornamented Chamunda Mata faces and shrines",
-    "Auspicious daily blessings tied to specific calendar dates and sacred days",
-    "Dynamic introductory movement like traditional spinning dance near temple gates"
+    "Animated devotional art darshan with glowing golden crowns and ornaments",
+    "Auspicious daily morning darshan tied to specific calendar dates and sacred days",
+    "Aarti sequences featuring swaying diya flames and falling flower petal overlays",
+    "Dynamic introductory movement like traditional spinning dance or trishul effects",
+    "Multi-shrine thematic tributes honoring sacred seats like Chotila and Sundhagad"
   ],
   "hooks": [
-    "Striking wide shot of Chotila hill with stairway and trishul",
-    "Vibrant close-up zoom on glowing golden crowns and aarti lamp-lighting in the first 2 seconds",
-    "Traditional dance movement near temple gate under a bold devotional text overlay"
+    "Immediate close-up of lit aarti thali, flickering diya flames, and temple bells",
+    "Rapid zoom on Chamunda Maa's glowing crown, eyes, and trishul in first 2 seconds",
+    "Dynamic spinning motion or entrance visual near Chotila temple gate",
+    "Bold date and day overlay ('આજે બુધવાર...') anchored at the top of radiant darshan"
   ],
   "line_style": [
-    "Short, rhyming, and optimistic Kathiyawadi phrasing",
-    "Everyday spoken devotional tone invoking direct personal faith and family well-being",
-    "Direct references to sacred days and specific calendar dates"
+    "Short, rhythmic, and poetic Kathiyawadi phrasing invoking Mataji's grace",
+    "Warm everyday spoken Gujarati blessing family well-being, peace, and protection",
+    "Explicit calendar date and auspicious weekday mentions",
+    "Traditional sacred chants and devotional aarti praise"
   ],
   "voice_music": [
-    "Conversational warm male or melodic female folk vocals with strong regional accents",
-    "Traditional temple bell sound effects and aarti ambiance",
-    "Original soft reverent instrumental background tracks or high-energy garba beats"
+    "Reverent, warm Kathiyawadi voiceover delivered with authentic regional tone",
+    "Melodic female devotional singing or chanting in traditional folk style",
+    "Original soft temple instrumentals blending flute, harmonium, and sitar",
+    "Subtle temple bell chimes and aarti percussion layered into the background"
   ],
   "visual_rules": [
-    "Bright festive borders with red hibiscus flowers, bells, and flag emojis",
-    "Bold, high-contrast, clean Gujarati text overlays positioned at the top",
-    "Clear, steady close-up shots of decorated idols against clean backgrounds"
+    "High-definition animated deity artwork with radiant golden lighting and divine glow",
+    "Falling flower petals and soft diya light particle overlays",
+    "Bold, legible Gujarati text overlays positioned cleanly at the top",
+    "Festive framing with red vermilion tones, trishul motifs, and sacred accents",
+    "Smooth crossfades between deity close-ups, shrines, and sacred Chotila imagery"
   ],
   "engagement": [
-    "Comment prompts to type 'Jay Chamunda Maa' or 'Jay Maa lakho'",
-    "Share triggers to send blessings and family welfare to loved ones",
-    "Save triggers for daily devotional darshan"
+    "Prompt viewers to comment 'જય ચામુંડા મા' (Jay Chamunda Maa) to receive blessings",
+    "Encourage sharing with family and friends for morning peace and welfare",
+    "Save trigger for daily morning darshan and prayer routine",
+    "Interactive call to comment personal prayers for family protection"
   ],
-  "best_length_seconds": 12,
+  "best_length_seconds": 13,
   "avoid": [
-    "Chain-letter threats or fear-mongering miracle claims",
-    "Low-quality blurred footage, shaky initial frames, or dim lighting",
-    "Overcrowded or hard-to-read text fonts that block the main subject",
-    "Overly long introductory chatter before the main darshan"
+    "Fear-mongering chain-letter threats or fake miracle claims",
+    "Low-resolution, blurry, or distorted AI deity generation",
+    "Cluttered or hard-to-read text overlays covering the deity's face",
+    "Slow intro chatter delaying darshan beyond the first 2 seconds",
+    "Mismatched dates, incorrect tithi, or inaccurate weekday text",
+    "Harsh, abrupt audio cuts and copyright-dependent tracks"
   ],
-  "updated": "2026-12-21T23:46:35",
-  "based_on": 12
+  "updated": "2026-12-22T23:48:14",
+  "based_on": 15
 }
