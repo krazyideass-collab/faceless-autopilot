@@ -3,21 +3,21 @@
     "Unseen engineering marvels, hidden anatomical processes, and structural mysteries",
     "Counter-intuitive historical facts, physics explanations, and bizarre animal survival adaptations",
     "Massive scale comparisons and extreme visual spectacles",
-    "High-stakes subjective ranking formats that force audience participation and debate",
-    "Unusual animal sounds combined with countdown structures"
+    "Universal pain points and historical villain origin stories framed as a criminal lineup",
+    "Health anxiety topics featuring counter-intuitive revelations backed by data or authority figures"
   ],
   "hooks": [
     "Start with an impossible-looking visual combined with a scale, method, or internal X-ray reveal",
     "Pose a puzzling physics, material, or biological mystery immediately in the first 3 seconds",
     "Use high-action cinematic frames, ASMR snips, or extreme size contrast right out of the gate",
-    "Present a binary, impossible choice or polarizing question that triggers an immediate internal opinion",
-    "Show a bizarre creature opening its mouth wide with an unsettling audio reveal"
+    "Present a visual riddle or counter-intuitive setup that challenges common beliefs instantly",
+    "Point at the camera and call out a shared frustration or enemy to trigger immediate emotional investment"
   ],
   "script_rules": [
-    "Keep the pacing fast with medium-fast delivery (~3 words per second)",
-    "Use short, punchy sentences and dramatic pauses for key reveals",
-    "Organize educational scripts chronologically or into tight countdown structures (4 to 1)",
-    "Place the most controversial opinion or choice at the very end to maximize comment engagement",
+    "Keep the pacing fast with medium-fast delivery (~3 to 3.5 words per second)",
+    "Use short, punchy sentences and dramatic pauses for key reveals and comedic effect",
+    "Organize educational scripts chronologically, into tight countdown structures, or numbered rules",
+    "Place the most controversial opinion or quantifiable comment prompt at the very end",
     "Keep justifications and individual items under 3 seconds to maintain high retention"
   ],
   "language_rules": [
@@ -29,18 +29,18 @@
   "storytelling": [
     "Translate abstract measurements or biological stages into vivid physical transformations and step-by-step breakdowns",
     "Build cognitive tension by contrasting extreme environments or asking a counter-intuitive question with a rewarding payoff",
-    "Frame processes as a mechanical assembly line or a survival countdown narrative",
+    "Frame processes as a mechanical assembly line, a survival countdown, or a progressive villain roast",
     "Drive curiosity by challenging common perceptions and providing concrete visual proof"
   ],
   "engagement": [
-    "End with a direct comment prompt asking what topic or animal to cover next",
-    "Embed high-stakes interactive choice prompts (e.g., A vs B options, asking users to disagree)",
+    "End with a direct comment prompt asking viewers to share personal habits, numbers, or vent",
+    "Embed high-stakes interactive choice prompts or visual quizzes to force immediate participation",
     "Design visuals with high repeat watch value, seamless looping, and shareable shock factor",
-    "Use polarizing ranking logic to force viewers to defend their favorites in the comment section"
+    "Use polarizing ranking or lineup logic to force viewers to defend their views in the comment section"
   ],
   "visual_rules": [
     "Use high-quality 3D animations, simulated X-rays, cross-section cutaways, and macro-focused footage",
-    "Maintain 3 to 6 cuts per 10 seconds with dynamic camera angles, continuous zooms, and rotations",
+    "Maintain 3 to 7 cuts per 10 seconds with dynamic camera angles, continuous zooms, and rotations",
     "Use bold yellow and white sans-serif center-bottom subtitles with key words highlighted",
     "Incorporate simple graphic overlays, countdown timers, and visual impact shakes"
   ],
@@ -50,6 +50,6 @@
     "Burying the lead by introducing brand logos before showing the visual transformation",
     "Over-explaining the science or being too agreeable when a polarizing take drives more engagement"
   ],
-  "updated": "2026-12-22T03:55:20",
-  "based_on": 9
+  "updated": "2026-12-23T03:55:32",
+  "based_on": 12
 }
