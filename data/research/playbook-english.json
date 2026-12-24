@@ -2,54 +2,54 @@
   "topics_that_win": [
     "Unseen engineering marvels, hidden anatomical processes, and structural mysteries",
     "Counter-intuitive historical facts, physics explanations, and bizarre animal survival adaptations",
-    "Massive scale comparisons and extreme visual spectacles",
-    "Universal pain points and historical villain origin stories framed as a criminal lineup",
-    "Health anxiety topics featuring counter-intuitive revelations backed by data or authority figures"
+    "Personality quiz matching name letters or zodiac traits to inner animal speeds and ego-validating archetypes",
+    "Scariest-sounding animals and eerie creatures presented via countdown formats with audio payoffs",
+    "Massive scale comparisons, extreme visual spectacles, and uncanny-valley animal close-ups"
   ],
   "hooks": [
-    "Start with an impossible-looking visual combined with a scale, method, or internal X-ray reveal",
+    "Start with an impossible-looking visual or grotesque animal close-up combined with a shocking scale or sound reveal",
+    "Top text banner quiz setup paired with a high-energy transformation clip and voiceover provoking curiosity about identity",
     "Pose a puzzling physics, material, or biological mystery immediately in the first 3 seconds",
-    "Use high-action cinematic frames, ASMR snips, or extreme size contrast right out of the gate",
-    "Present a visual riddle or counter-intuitive setup that challenges common beliefs instantly",
-    "Point at the camera and call out a shared frustration or enemy to trigger immediate emotional investment"
+    "Point at the camera and call out a shared frustration, curiosity, or emotional trigger to drive immediate investment",
+    "Use high-action cinematic frames, ASMR snips, or extreme size contrast right out of the gate"
   ],
   "script_rules": [
-    "Keep the pacing fast with medium-fast delivery (~3 to 3.5 words per second)",
-    "Use short, punchy sentences and dramatic pauses for key reveals and comedic effect",
-    "Organize educational scripts chronologically, into tight countdown structures, or numbered rules",
-    "Place the most controversial opinion or quantifiable comment prompt at the very end",
+    "Keep the pacing fast with medium-fast delivery (~3 to 3.5 words per second) and dramatic pauses",
+    "Organize educational or listicle scripts chronologically into tight countdown structures or numbered rules",
+    "Integrate a genuine creator goal or milestone right between list items so viewers subscribe without breaking flow",
+    "Place the most controversial opinion, quantifiable comment prompt, or interactive choice at the very end",
     "Keep justifications and individual items under 3 seconds to maintain high retention"
   ],
   "language_rules": [
-    "Use conversational, accessible English with clear voiceover delivery",
+    "Use conversational, accessible language (or bilingual Hinglish mix) with clear voiceover delivery",
     "Avoid complex technical jargon or academic terminology unless immediately explained through visuals",
-    "Keep narration engaging and directly focused on answering the hook's question",
+    "Flatter the viewer's ego by assigning powerful, aspirational animal qualities and flattering psychological traits",
     "Use high energy, slightly provocative tones to encourage debate and minimal filler words"
   ],
   "storytelling": [
-    "Translate abstract measurements or biological stages into vivid physical transformations and step-by-step breakdowns",
-    "Build cognitive tension by contrasting extreme environments or asking a counter-intuitive question with a rewarding payoff",
+    "Segmented listicle gamification where each tier or letter gets an avatar paired with flattering or aggressive traits",
+    "Build cognitive tension by contrasting extreme environments, uncanny audio, or asking a counter-intuitive question",
     "Frame processes as a mechanical assembly line, a survival countdown, or a progressive villain roast",
-    "Drive curiosity by challenging common perceptions and providing concrete visual proof"
+    "Drive curiosity by challenging common perceptions and providing concrete visual or auditory proof"
   ],
   "engagement": [
-    "End with a direct comment prompt asking viewers to share personal habits, numbers, or vent",
-    "Embed high-stakes interactive choice prompts or visual quizzes to force immediate participation",
-    "Design visuals with high repeat watch value, seamless looping, and shareable shock factor",
-    "Use polarizing ranking or lineup logic to force viewers to defend their views in the comment section"
+    "Explicit open loop comment bait at the end (e.g., asking viewers to type their name's first letter for part 2)",
+    "Embed polarizing moral or aesthetic choice prompts (such as Angel vs Devil or A vs B options)",
+    "Mid-roll subscribe prompts tied directly to emotional creator milestones",
+    "Design visuals with high repeat watch value, seamless looping, and shareable shock factor"
   ],
   "visual_rules": [
-    "Use high-quality 3D animations, simulated X-rays, cross-section cutaways, and macro-focused footage",
+    "Use high-quality wildlife B-roll, 3D animations, simulated X-rays, and pop-culture Sigma/action movie clips",
     "Maintain 3 to 7 cuts per 10 seconds with dynamic camera angles, continuous zooms, and rotations",
     "Use bold yellow and white sans-serif center-bottom subtitles with key words highlighted",
-    "Incorporate simple graphic overlays, countdown timers, and visual impact shakes"
+    "Incorporate simple graphic overlays, countdown timers, and animated numbered badge counters"
   ],
   "avoid": [
     "Dry textbook historical narration or scientific terminology without visual animations",
     "Static or slow-moving frames, unedited introductions, and talking heads that kill retention",
-    "Burying the lead by introducing brand logos before showing the visual transformation",
-    "Over-explaining the science or being too agreeable when a polarizing take drives more engagement"
+    "Insulting or assigning negative traits to any group or letter, which causes drop-off and dislikes",
+    "Forgetting to deliver a direct question or comment prompt at the end"
   ],
-  "updated": "2026-12-23T03:55:32",
-  "based_on": 12
+  "updated": "2026-12-24T03:55:49",
+  "based_on": 15
 }
