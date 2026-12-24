@@ -27,9 +27,11 @@
   "pick:2026-12-24:wireless gaming controllers for pc": "2026-12-24T05:05:51+00:00",
   "pick:2026-12-24:steam iron for clothes": "2026-12-24T07:24:36+00:00",
   "pick:2026-12-24:electric barbecue grill for home": "2026-12-24T09:05:14+00:00",
-  "pick:2026-12-24:hand blender stainless steel stem": "2026-12-24T11:02:51+00:00"
+  "pick:2026-12-24:hand blender stainless steel stem": "2026-12-24T11:02:51+00:00",
+  "pick:2026-12-24:dehumidifier for home india": "2026-12-24T13:17:07+00:00"
  },
  "recent": [
+  "💨 Best dehumidifiers for damp winter air",
   "🍲 Best hand blenders for winter soups",
   "🍢 Best electric barbecue grills for winter parties",
   "🧥 Best steam irons for winter clothes",
@@ -61,6 +63,12 @@
   "🔥 Best room heaters for winter"
  ],
  "log": [
+  {
+   "at": "2026-12-24T13:17:07+00:00",
+   "key": "pick:2026-12-24:dehumidifier for home india",
+   "title": "💨 Best dehumidifiers for damp winter air",
+   "url": "https://www.amazon.in/s?k=dehumidifier+for+home+india&tag=krazyideass-21"
+  },
   {
    "at": "2026-12-24T11:02:51+00:00",
    "key": "pick:2026-12-24:hand blender stainless steel stem",
@@ -241,13 +249,13 @@
   "2026-12-21": 6,
   "2026-12-22": 6,
   "2026-12-23": 6,
-  "2026-12-24": 5
+  "2026-12-24": 6
  },
  "pick_counts": {
   "2026-12-20": 6,
   "2026-12-21": 6,
   "2026-12-22": 6,
   "2026-12-23": 6,
-  "2026-12-24": 5
+  "2026-12-24": 6
  }
 }
