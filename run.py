@@ -47,6 +47,13 @@ class Ctx:
             "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "PEXELS_API_KEY", "PIXABAY_API_KEY", "ELEVENLABS_API_KEY",
             "YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "YOUTUBE_API_KEY",
             "IG_USER_ID", "IG_ACCESS_TOKEN", "FB_PAGE_ID")}
+        sealed_yt = Path(self.cfg.paths.data_dir) / "yt_refresh.sealed"
+        if sealed_yt.exists() and self.keys["YT_CLIENT_SECRET"]:   # renewed sign-in (adds watch-time access)
+            try:
+                from autopilot.sealed import unseal
+                self.keys["YT_REFRESH_TOKEN"] = unseal(sealed_yt.read_text(), self.keys["YT_CLIENT_SECRET"])
+            except Exception as e:  # noqa: BLE001
+                log.warning("renewed YouTube sign-in could not be opened (%s) — using the old one", e)
         self._yt_token = None
         self._llm = None
 
@@ -708,6 +715,32 @@ def cmd_collab_lookup(ctx: Ctx) -> None:
     log.info("collab: %d readable, %d fit (5k-50k followers, active)", len(out), len(fit))
 
 
+def cmd_yt_reauth(ctx: Ctx, code: str) -> None:
+    """Exchange a YouTube sign-in code (redirect http://127.0.0.1:8765/) for a new refresh token and
+    store it sealed in the repo; the token itself is never printed."""
+    import requests as rq
+    from autopilot.sealed import seal
+    r = rq.post(yt.TOKEN_URL, data={"code": code.strip(), "client_id": ctx.keys["YT_CLIENT_ID"],
+                                    "client_secret": ctx.keys["YT_CLIENT_SECRET"],
+                                    "redirect_uri": "http://127.0.0.1:8765/",
+                                    "grant_type": "authorization_code"}, timeout=30)
+    if r.status_code >= 400:
+        raise SystemExit(f"sign-in code rejected: {r.json().get('error')} {r.json().get('error_description', '')}")
+    tok = r.json()
+    if "refresh_token" not in tok:
+        raise SystemExit("no refresh token returned (sign in again with the consent screen)")
+    log.info("granted scopes: %s", tok.get("scope"))
+    ch = rq.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "snippet", "mine": "true"},
+                headers={"Authorization": f"Bearer {tok['access_token']}"}, timeout=30).json()
+    title = ((ch.get("items") or [{}])[0].get("snippet") or {}).get("title")
+    log.info("signed-in channel: %s", title)
+    if not title:
+        raise SystemExit("this Google account has no YouTube channel — sign in with the Iron Agora one")
+    (Path(ctx.cfg.paths.data_dir) / "yt_refresh.sealed").write_text(
+        seal(tok["refresh_token"], ctx.keys["YT_CLIENT_SECRET"]))
+    log.info("renewed YouTube sign-in stored (sealed)")
+
+
 def cmd_retention() -> None:
     """Watch-time learning for each posting engine (its own file, read by its writer)."""
     from autopilot import retention
@@ -845,6 +878,9 @@ def main() -> int:
             cmd_stats(ctx)
             cmd_retention()
         elif a.command == "retention":
+            cmd_retention()
+        elif a.command.startswith("yt-reauth:"):
+            cmd_yt_reauth(ctx, a.command.split(":", 1)[1])
             cmd_retention()
         elif a.command == "collab-lookup":
             cmd_collab_lookup(ctx)
