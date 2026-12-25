@@ -1,0 +1,36 @@
+name: AI automation idea (daily carousel)
+# One carousel a day on @theironagora, between the reels. Slides come from hisaabtools.in/ig/. Code: ideas/post.py
+on:
+  schedule:
+    - cron: "7 14 * * *"         # 19:37 IST
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "Check everything without posting"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: ai-ideas
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python -m ideas.test_post
+      - name: Post
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN || secrets.G_ACCESS_TOKEN }}
+        run: python -m ideas.post ${{ inputs.dry && '--dry' || '' }}
+      - name: Save what was posted
+        run: |
+          git add data/ai_ideas.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git config user.name autopilot-bot; git config user.email autopilot-bot@users.noreply.github.com
+          git commit -qm "ai idea: $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 5; done
+          exit 1
