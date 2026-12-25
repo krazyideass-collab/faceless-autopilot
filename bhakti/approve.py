@@ -223,6 +223,12 @@ def publish_due(cfg, queue_dir: Path, dry: bool = False) -> None:
             continue
         if it["status"] != "approved":
             continue
+        if now - made > timedelta(hours=36):
+            # A late tap on an old preview (e.g. made before an image-policy change) never posts.
+            it["status"] = "expired"
+            core.tell_owner(f"⌛ That {it['deity']} preview from {it['date']} is too old to post. "
+                            "Approve one of the new previews instead.", cfg)
+            continue
         video = queue_dir / it["file"]
         if not video.exists():
             log.warning("approved reel missing on disk: %s", video)
