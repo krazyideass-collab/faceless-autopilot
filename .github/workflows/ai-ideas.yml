@@ -1,5 +1,5 @@
-name: AI automation idea (daily carousel)
-# One carousel a day on @theironagora, between the reels. Slides come from hisaabtools.in/ig/. Code: ideas/post.py
+name: AI automation idea (daily reel)
+# One reel a day on @theironagora. Reels come from hisaabtools.in/ig/. Code: ideas/post.py
 on:
   schedule:
     - cron: "7 14 * * *"         # 19:37 IST
@@ -20,6 +20,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -qq -y ffmpeg)
       - run: pip install -q requests && python -m ideas.test_post
       - name: Post
         env:
