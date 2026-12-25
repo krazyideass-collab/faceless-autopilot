@@ -30,7 +30,7 @@ telegram_deals:                       # India, earns in ₹ (Amazon.in + Flipkar
 pinterest:                            # US audience, earns in $ (Amazon.com Associates)
   enabled: true
   amazon_domain: "www.amazon.com"
-  brand: "@cozyfinds"                 # small footer text on every pin: change to your handle
+  brand: "@krazyideass"               # small footer text on every pin (Pinterest handle)
   max_pins_per_day: 5
   accents: ["#FFD23F", "#FFB4A2", "#B9FBC0", "#A0C4FF"]
   season_hint: "use the current season and the next US holiday or shopping event"
