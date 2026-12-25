@@ -14,6 +14,7 @@ Secrets: PINTEREST_APP_ID, PINTEREST_APP_SECRET, PINTEREST_REFRESH_TOKEN, AMAZON
 from __future__ import annotations
 
 import base64
+import html
 import os
 import io
 import logging
@@ -66,6 +67,10 @@ def api(tok: str, method: str, path: str, **kw):
     return r.json() if r.text else {}
 
 
+def _norm(name: str) -> str:
+    return html.unescape(name).strip().casefold()
+
+
 def ensure_boards(tok: str, boards_cfg: list[dict], st: State) -> dict:
     ids = st.get("boards", {})
     if all(b["name"] in ids for b in boards_cfg):
@@ -73,18 +78,26 @@ def ensure_boards(tok: str, boards_cfg: list[dict], st: State) -> dict:
     existing, bookmark = {}, None
     while True:
         res = api(tok, "GET", "/boards", params={"page_size": 100, **({"bookmark": bookmark} if bookmark else {})})
-        existing.update({b["name"]: b["id"] for b in res.get("items", [])})
+        existing.update({_norm(b["name"]): b["id"] for b in res.get("items", [])})
         bookmark = res.get("bookmark")
         if not bookmark:
             break
     for b in boards_cfg:
-        if b["name"] in existing:
-            ids[b["name"]] = existing[b["name"]]
+        if _norm(b["name"]) in existing:
+            ids[b["name"]] = existing[_norm(b["name"])]
         elif b["name"] not in ids:
-            made = api(tok, "POST", "/boards", json={"name": b["name"], "description": b.get("description", ""),
-                                                      "privacy": "PUBLIC"})
+            name = b["name"]
+            for attempt in range(2):
+                try:
+                    made = api(tok, "POST", "/boards", json={"name": name, "description": b.get("description", ""),
+                                                              "privacy": "PUBLIC"})
+                    break
+                except RuntimeError as e:   # board exists but wasn't listed (seen in the sandbox)
+                    if '"code":58' not in str(e) or attempt:
+                        raise
+                    name = f"{b['name']} ({'demo' if SANDBOX else 'pins'})"
             ids[b["name"]] = made["id"]
-            log.info("created board %s", b["name"])
+            log.info("created board %s", name)
     st.set("boards", ids)
     return ids
 
