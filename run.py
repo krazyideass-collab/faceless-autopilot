@@ -741,6 +741,37 @@ def cmd_yt_reauth(ctx: Ctx, code: str) -> None:
     log.info("renewed YouTube sign-in stored (sealed)")
 
 
+def cmd_yt_report(ctx: Ctx) -> None:
+    """Channel diagnosis from YouTube Analytics: traffic sources, subscriber sources, per-video conversion."""
+    import requests as rq
+    from datetime import date, timedelta
+    tok = ctx.yt_token()
+    h = {"Authorization": f"Bearer {tok}"}
+    start, end = (date.today() - timedelta(days=30)).isoformat(), date.today().isoformat()
+    def q(**p):
+        p.update({"ids": "channel==MINE", "startDate": start, "endDate": end})
+        r = rq.get("https://youtubeanalytics.googleapis.com/v2/reports", params=p, headers=h, timeout=30)
+        if r.status_code >= 400:
+            log.warning("YTREPORT query failed %s: %s", p.get("dimensions"), r.text[:200]); return []
+        j = r.json(); cols = [c["name"] for c in j.get("columnHeaders", [])]
+        return [dict(zip(cols, row)) for row in j.get("rows", [])]
+    for row in q(metrics="views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,subscribersGained,subscribersLost,likes,comments,shares"):
+        log.info("YTREPORT totals: %s", row)
+    for row in q(dimensions="insightTrafficSourceType", metrics="views,estimatedMinutesWatched", sort="-views"):
+        log.info("YTREPORT traffic: %s", row)
+    for row in q(dimensions="creatorContentType", metrics="views,averageViewPercentage,subscribersGained"):
+        log.info("YTREPORT content type: %s", row)
+    for row in q(dimensions="country", metrics="views,subscribersGained", sort="-views", maxResults=8):
+        log.info("YTREPORT country: %s", row)
+    for row in q(dimensions="video", metrics="views,averageViewPercentage,subscribersGained,likes,shares,comments",
+                 sort="-subscribersGained", maxResults=15):
+        t = ctx.tracker.db.execute("SELECT title, platform FROM posts WHERE yt_id=?", (row["video"],)).fetchone()
+        log.info("YTREPORT video: %s | %s | %s", t["title"] if t else row["video"], t["platform"] if t else "", row)
+    for row in q(dimensions="insightTrafficSourceDetail", filters="insightTrafficSourceType==YT_SEARCH",
+                 metrics="views", sort="-views", maxResults=15):
+        log.info("YTREPORT search term: %s", row)
+
+
 def cmd_retention() -> None:
     """Watch-time learning for each posting engine (its own file, read by its writer)."""
     from autopilot import retention
@@ -882,6 +913,8 @@ def main() -> int:
         elif a.command.startswith("yt-reauth:"):
             cmd_yt_reauth(ctx, a.command.split(":", 1)[1])
             cmd_retention()
+        elif a.command == "yt-report":
+            cmd_yt_report(ctx)
         elif a.command == "collab-lookup":
             cmd_collab_lookup(ctx)
         elif a.command == "check":
