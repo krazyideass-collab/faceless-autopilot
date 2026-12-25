@@ -479,6 +479,17 @@ and the mention that part 1 is on the profile.
 """
 
 
+def _check_part(script: dict) -> None:
+    """Reject broken series scripts: too few scenes, a scene cut off mid-sentence, a repeated scene."""
+    sc = [x["narration"].strip() for x in script["scenes"]]
+    if len(sc) < 5:
+        raise ValueError(f"only {len(sc)} scenes")
+    if any(t.endswith(("...", "…")) for t in sc[:-1]):
+        raise ValueError("a scene is cut off mid-sentence")
+    if len(set(t[:40] for t in sc)) < len(sc):
+        raise ValueError("a scene is repeated")
+
+
 def write_part2(cfg, llm: "LLM", fmt: dict, part1: dict) -> dict:
     """The second half of a two-part story: quick recap hook, then the payoff part 1 held back."""
     seconds = int(fmt.get("seconds") or cfg.render.get("target_short_seconds", 34))
@@ -507,6 +518,7 @@ def write_part2(cfg, llm: "LLM", fmt: dict, part1: dict) -> dict:
                 raise ValueError(f"part 2 is not in {cfg.channel.language}")
             if cfg.llm.get("polish_pass", True):
                 script = polish(cfg, llm, script)
+            _check_part(script)
             if "(Part 2)" not in script["title"]:
                 script["title"] = script["title"].replace("(Part 1)", "").strip() + " (Part 2)"
             wps = 2.9 if str(cfg.channel.get('language', '')).lower().startswith(('hi', 'hinglish')) else 2.5

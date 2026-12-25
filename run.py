@@ -297,6 +297,8 @@ def make_short(ctx: Ctx, todays_trends: list[dict], slot: int, preset: dict | No
             elif _series_due(cfg):
                 script = writer.write_script(cfg, ctx.llm(), fmt, todays_trends, tr.recent_topics(),
                                              winners, extra=writer.SERIES_PART1, series_part=1)
+                if "(Part 1)" not in script["title"]:
+                    script["title"] = script["title"].strip() + " (Part 1)"
                 try:
                     part2 = writer.write_part2(cfg, ctx.llm(), fmt, script)
                     _series_queue(cfg, script, part2, post_id)
