@@ -1,0 +1,32 @@
+name: Automation ideas on Telegram
+# Started by Claude's daily jobs. The bot and its key live on hisaabtools.in (hisaab-tools repo, lib/topics-core.mjs); no key is used here.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "send = send today's ideas to the owner; plan = save his picks; setup = connect the bot"
+        type: choice
+        options: [plan, send, setup]
+        default: plan
+permissions:
+  contents: write
+concurrency:
+  group: topic-bot
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - if: inputs.mode == 'setup'
+        run: curl -fsS https://hisaabtools.in/api/topics/setup | jq -c '{ready,linked}'
+      - if: inputs.mode == 'send'
+        run: curl -fsS -X POST https://hisaabtools.in/api/topics/send
+      - if: inputs.mode == 'plan'
+        run: |
+          curl -fsS https://hisaabtools.in/api/topics/plan > /tmp/p.json
+          jq -e '.plan | type == "array"' /tmp/p.json && jq --arg t "$(date -u +%FT%TZ)" '{read: $t, linked, plan}' /tmp/p.json > data/topic_plan.json
+          git config user.name autopilot-bot; git config user.email autopilot-bot@users.noreply.github.com
+          git add data/topic_plan.json; git commit -qm "topic plan: $(date -u +%FT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 5; done; exit 1

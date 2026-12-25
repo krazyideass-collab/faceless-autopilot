@@ -2,7 +2,7 @@ name: AI automation idea (daily reel)
 # One reel a day on @theironagora. Reels come from hisaabtools.in/ig/. Code: ideas/post.py
 on:
   schedule:
-    - cron: "7 14 * * *"         # 19:37 IST
+    - cron: "27 11 * * *"        # 16:57 IST: the owner wants it at 5 pm
   workflow_dispatch:
     inputs:
       dry:
