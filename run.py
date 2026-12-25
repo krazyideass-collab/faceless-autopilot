@@ -48,6 +48,8 @@ class Ctx:
             "YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "YOUTUBE_API_KEY",
             "IG_USER_ID", "IG_ACCESS_TOKEN", "FB_PAGE_ID")}
         sealed_yt = Path(self.cfg.paths.data_dir) / "yt_refresh.sealed"
+        if self.cfg.platform == "hindi" and (Path(self.cfg.paths.data_dir) / "yt_refresh_hindi.sealed").exists():
+            sealed_yt = Path(self.cfg.paths.data_dir) / "yt_refresh_hindi.sealed"   # Iron Agora Hindi channel
         if sealed_yt.exists() and self.keys["YT_CLIENT_SECRET"]:   # renewed sign-in (adds watch-time access)
             try:
                 from autopilot.sealed import unseal
@@ -175,7 +177,7 @@ def _publish(ctx: Ctx, post_id: int, video: Path, title: str, description: str,
             series = (cfg.get("playlists") or {}).get(getattr(ctx, "_series", None) or "")
             if series:
                 yt.add_to_playlist(token, series["title"], r["id"],
-                                   Path(cfg.paths.data_dir) / "playlists.json", series.get("description", ""))
+                                   Path(cfg.paths.data_dir) / ("playlists-hindi.json" if cfg.platform == "hindi" else "playlists.json"), series.get("description", ""))
             ctx.tracker.update(post_id, yt_id=r["id"], yt_url=r["url"])
             results["youtube"] = r
             log.info("YouTube ✓ %s", r["url"])
@@ -715,7 +717,7 @@ def cmd_collab_lookup(ctx: Ctx) -> None:
     log.info("collab: %d readable, %d fit (5k-50k followers, active)", len(out), len(fit))
 
 
-def cmd_yt_reauth(ctx: Ctx, code: str) -> None:
+def cmd_yt_reauth(ctx: Ctx, code: str, target: str = "main") -> None:
     """Exchange a YouTube sign-in code (redirect http://127.0.0.1:8765/) for a new refresh token and
     store it sealed in the repo; the token itself is never printed."""
     import requests as rq
@@ -736,7 +738,10 @@ def cmd_yt_reauth(ctx: Ctx, code: str) -> None:
     log.info("signed-in channel: %s", title)
     if not title:
         raise SystemExit("this Google account has no YouTube channel — sign in with the Iron Agora one")
-    (Path(ctx.cfg.paths.data_dir) / "yt_refresh.sealed").write_text(
+    if target == "hindi" and "hindi" not in title.lower():
+        raise SystemExit(f"signed in as '{title}', not the Iron Agora Hindi channel — nothing stored")
+    fname = "yt_refresh_hindi.sealed" if target == "hindi" else "yt_refresh.sealed"
+    (Path(ctx.cfg.paths.data_dir) / fname).write_text(
         seal(tok["refresh_token"], ctx.keys["YT_CLIENT_SECRET"]))
     log.info("renewed YouTube sign-in stored (sealed)")
 
@@ -955,6 +960,9 @@ def main() -> int:
             cmd_retention()
         elif a.command == "retention":
             cmd_retention()
+        elif a.command.startswith("yt-reauth-hindi:"):
+            cmd_yt_reauth(Ctx(dry_run=True, platform="hindi"), a.command.split(":", 1)[1], "hindi")
+            cmd_yt_channel_seo(Ctx(dry_run=True, platform="hindi"), "hindi")
         elif a.command.startswith("yt-reauth:"):
             cmd_yt_reauth(ctx, a.command.split(":", 1)[1])
             cmd_retention()
