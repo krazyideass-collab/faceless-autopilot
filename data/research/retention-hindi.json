@@ -180,9 +180,9 @@
   "hook_text": "MARNE KE BAAD BHI!",
   "format": "hi_kaise",
   "seconds": 26.2,
-  "ig_avg_seconds": 11.4,
-  "ig_watch_pct": 43.4,
-  "score": 43.4
+  "ig_avg_seconds": 11.3,
+  "ig_watch_pct": 43.1,
+  "score": 43.1
  },
  {
   "title": "10000 mAh Power Bank, Phone Ko Sirf 6000? 😳 #shorts",
@@ -191,8 +191,8 @@
   "format": "premium_xray",
   "seconds": 24.6,
   "ig_avg_seconds": 10.0,
-  "ig_watch_pct": 40.8,
-  "score": 40.8
+  "ig_watch_pct": 40.7,
+  "score": 40.7
  },
  {
   "title": "Ajinomoto Kaise Banta Hai? Sach Jankar Chonk Jaoge!",
@@ -218,16 +218,6 @@
   "score": 40.3
  },
  {
-  "title": "Space mein body phategi?",
-  "hook": "Socho, agar tum bina spacesuit ke space mein fek diye gaye, toh tumhari body ka kya hoga?",
-  "hook_text": "Space mein body phategi?",
-  "format": "hi_kya_hoga",
-  "seconds": 32.5,
-  "ig_avg_seconds": 13.0,
-  "ig_watch_pct": 40.1,
-  "score": 40.1
- },
- {
   "title": "Cooker Itni Jaldi Khana Kaise Pakata Hai?",
   "hook": "Flame wahi hai, par cooker daal aadhi der mein kaise gala deta hai?",
   "hook_text": "Cooker itna fast kyun hai?",
@@ -239,6 +229,16 @@
   "ig_avg_seconds": 7.4,
   "ig_watch_pct": 23.5,
   "score": 40.1
+ },
+ {
+  "title": "Space mein body phategi?",
+  "hook": "Socho, agar tum bina spacesuit ke space mein fek diye gaye, toh tumhari body ka kya hoga?",
+  "hook_text": "Space mein body phategi?",
+  "format": "hi_kya_hoga",
+  "seconds": 32.5,
+  "ig_avg_seconds": 13.0,
+  "ig_watch_pct": 39.9,
+  "score": 39.9
  },
  {
   "title": "5000 Feet Gehre Samandar Mein Oil Rig Kaise Tikta Hai?",
@@ -259,9 +259,9 @@
   "hook_text": "MALE GIVES BIRTH",
   "format": "hi_myth",
   "seconds": 28.83,
-  "ig_avg_seconds": 10.3,
-  "ig_watch_pct": 35.6,
-  "score": 35.6
+  "ig_avg_seconds": 10.4,
+  "ig_watch_pct": 36.1,
+  "score": 36.1
  },
  {
   "title": "Vanilla Asli Hai Ya Chemical? Asli Sach",
@@ -329,9 +329,9 @@
   "hook_text": "Ek akela garlic clove zameen ke andar jaakar gayab ho jata hai, par...",
   "format": "hi_facts",
   "seconds": 29.63,
-  "ig_avg_seconds": 8.6,
-  "ig_watch_pct": 29.0,
-  "score": 29.0
+  "ig_avg_seconds": 8.5,
+  "ig_watch_pct": 28.6,
+  "score": 28.6
  },
  {
   "title": "Chai ki patti cup mein jaate hi 5 guna kyun phool jaati hai?",
@@ -342,8 +342,8 @@
   "yt_views": 397,
   "yt_avg_seconds": 8,
   "yt_view_pct": 27.05,
-  "ig_avg_seconds": 6.2,
-  "ig_watch_pct": 19.1,
+  "ig_avg_seconds": 5.8,
+  "ig_watch_pct": 17.9,
   "score": 27.1
  },
  {
@@ -362,9 +362,9 @@
   "hook_text": "Tumhare bathtub ki white line sirf mail nahi hai!",
   "format": "hi_kahani",
   "seconds": 33.43,
-  "ig_avg_seconds": 7.7,
-  "ig_watch_pct": 23.1,
-  "score": 23.1
+  "ig_avg_seconds": 7.6,
+  "ig_watch_pct": 22.9,
+  "score": 22.9
  },
  {
   "title": "Roz kitna plastic peete ho?",
