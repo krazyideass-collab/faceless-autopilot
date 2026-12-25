@@ -128,7 +128,7 @@ def render_short(script: dict, cfg, theme: dict, provider: str, voice_name: str,
 
     kinds = random.choice(TRANSITION_SETS)
     vgraph, vlast = _xfade_graph(n, durs, kinds)
-    fc = [vgraph, f"{vlast}ass={ass},fade=t=in:st=0:d=0.2[vc]"]
+    fc = [vgraph, f"{vlast}ass={ass}[vc]"]
     if li is not None:
         fc.append(f"[{li}:v]{logo_chain(w)}[lg]")
         fc.append(f"[vc][lg]{logo_overlay(w)},format=yuv420p[v]")

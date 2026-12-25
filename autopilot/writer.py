@@ -357,7 +357,7 @@ def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
                 raise ValueError(f"script is not in {cfg.channel.language}")
             if cfg.llm.get("polish_pass", True):
                 script = polish(cfg, llm, script)
-            wps = 2.2 if str(cfg.channel.get('language', '')).lower().startswith(('hi', 'hinglish')) else 2.5
+            wps = 2.9 if str(cfg.channel.get('language', '')).lower().startswith(('hi', 'hinglish')) else 2.5
             return enforce_length(llm, script, int(seconds * wps), cfg)
         except Exception as e:  # noqa: BLE001
             last_err = e
