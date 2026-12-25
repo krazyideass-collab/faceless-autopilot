@@ -128,6 +128,7 @@ voice:
 
 art:
   ai_hero: true                           # pictures of Maa that change through the reel (bhakti/images.py)
+  ai_images: false                        # OFF (owner, 25 Dec): AI paintings of Maa looked vulgar — never generate deity images
   real_photos: true                       # freely licensed real photos from Wikimedia Commons (credited in caption)
   gemini_images: true                     # try Gemini first (needs image quota), then free Pollinations FLUX
   image_models: ["gemini-2.5-flash-image", "gemini-3-pro-image-preview"]

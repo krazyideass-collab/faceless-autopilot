@@ -217,6 +217,12 @@ def for_reel(cfg, script: dict, work: Path, n: int = 4, seed: int = 1) -> list[P
             picked += commons(cfg, deity, min(n - len(picked), max(1, n - 1)), rnd)
         except Exception as e:  # noqa: BLE001
             log.info("images: commons failed: %s", e)
+    if not cfg.art.get("ai_images", False):
+        # No AI images of Maa: only the owner's photos and freely licensed real temple photos.
+        # With none, the reel uses the drawn symbolic art (trishul / Chotila shrine, diyas, mandala).
+        rnd.shuffle(picked)
+        log.info("images %s: %d pictures (AI images off)", deity, len(picked))
+        return picked
     scenes = rnd.sample(SCENES[deity], len(SCENES[deity]))
     note = script.get("image_note", "")
     lib = library(cfg, deity)
