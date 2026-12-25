@@ -131,7 +131,12 @@ def _compose_description(cfg, script: dict, extra_credits: str) -> str:
     else:
         tags = " ".join(dict.fromkeys(list(script.get("hashtags", [])) + list(cfg.channel.hashtags)))
     engage = "\n".join(cfg.channel.get("engagement_lines", []))
-    parts = [script["description"].strip(), "", engage, "", cfg.channel.call_to_action, "", tags]
+    lead = []
+    if script.get("series_part") == 2 and script.get("series_part1_url"):
+        lead = [f"▶ Part 1: {script['series_part1_url']}", ""]
+    elif script.get("series_part") == 1:
+        lead = ["▶ Part 2 is next on the channel — subscribe so you don't miss it.", ""]
+    parts = [*lead, script["description"].strip(), "", engage, "", cfg.channel.call_to_action, "", tags]
     if extra_credits:
         parts.append(extra_credits)
     return "\n".join(parts).strip()
@@ -201,6 +206,60 @@ def _publish(ctx: Ctx, post_id: int, video: Path, title: str, description: str,
     ctx.tracker.update(post_id, status=status, error=" | ".join(errors) or None)
 
 
+# ---- two-part series: one pair a day per engine (part 1 in its first slot, part 2 in the next) ----
+def _series_path(cfg) -> Path:
+    d = Path(cfg.paths.data_dir) / "series"
+    d.mkdir(parents=True, exist_ok=True)
+    return d / f"{cfg.platform}.json"
+
+
+def _series_state(cfg) -> dict:
+    try:
+        return json.loads(_series_path(cfg).read_text())
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _today(cfg) -> str:
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    return datetime.now(ZoneInfo(cfg.channel.get("timezone", "Asia/Kolkata"))).date().isoformat()
+
+
+def _series_due(cfg) -> bool:
+    sc = cfg.get("series") or {}
+    if not sc.get("enabled", False) or cfg.platform not in (sc.get("engines") or []):
+        return False
+    st = _series_state(cfg)
+    return st.get("last_date") != _today(cfg) and not st.get("pending")
+
+
+def _series_queue(cfg, part1: dict, part2: dict, post_id: int) -> None:
+    _series_path(cfg).write_text(json.dumps({
+        "last_date": _today(cfg), "pending": True, "part1_post": post_id,
+        "part1_title": part1["title"], "part2": part2}, ensure_ascii=False, indent=1))
+
+
+def _series_take(cfg) -> dict | None:
+    st = _series_state(cfg)
+    if not st.get("pending"):
+        return None
+    try:                                          # link part 1 wherever it went live
+        row = Tracker(cfg.paths.data_dir).db.execute(
+            "SELECT yt_url, ig_url, status FROM posts WHERE id=?", (st.get("part1_post"),)).fetchone()
+        if not row or row["status"] not in ("posted", "partial"):
+            log.info("series: part 1 did not go live — dropping its part 2")
+            st["pending"] = False
+            _series_path(cfg).write_text(json.dumps(st, ensure_ascii=False, indent=1))
+            return None
+        st["part1_url"] = row["yt_url"] or row["ig_url"] or ""
+    except Exception:  # noqa: BLE001
+        pass
+    st["pending"] = False
+    _series_path(cfg).write_text(json.dumps(st, ensure_ascii=False, indent=1))
+    return st
+
+
 def make_short(ctx: Ctx, todays_trends: list[dict], slot: int, preset: dict | None = None) -> None:
     cfg, tr = ctx.cfg, ctx.tracker
     n = tr.count("short")
@@ -229,8 +288,24 @@ def make_short(ctx: Ctx, todays_trends: list[dict], slot: int, preset: dict | No
                     winners = winners[k:] + winners[:k]
                 if winners:
                     log.info("research day: writing an original video inspired by %d winners", len(winners))
-            script = writer.write_script(cfg, ctx.llm(), fmt,
-                                         todays_trends, tr.recent_topics(), winners)
+            queued = _series_take(cfg)
+            if queued:                                   # part 2 of today's two-part story
+                fmt = next((f for f in cfg.formats if f["id"] == queued["part2"].get("format")), fmt)
+                script = queued["part2"]
+                script["series_part1_url"] = queued.get("part1_url", "")
+                log.info("series: posting part 2 of '%s'", queued.get("part1_title"))
+            elif _series_due(cfg):
+                script = writer.write_script(cfg, ctx.llm(), fmt, todays_trends, tr.recent_topics(),
+                                             winners, extra=writer.SERIES_PART1, series_part=1)
+                try:
+                    part2 = writer.write_part2(cfg, ctx.llm(), fmt, script)
+                    _series_queue(cfg, script, part2, post_id)
+                except Exception as e:  # noqa: BLE001
+                    log.warning("series: part 2 failed (%s) — posting part 1 as a normal video", e)
+                    script.pop("series_part", None)
+            else:
+                script = writer.write_script(cfg, ctx.llm(), fmt,
+                                             todays_trends, tr.recent_topics(), winners)
         ctx._series = fmt["id"]
         tr.update(post_id, topic=script["topic"], trend_used=script.get("trend_used"),
                   title=script["title"], script_json=script)

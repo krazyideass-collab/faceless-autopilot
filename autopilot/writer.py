@@ -316,7 +316,8 @@ title, facts in the same order, or mention any creator. Put the winner you learn
 
 
 def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
-                 recent_topics: list[str], winners: list[dict] | None = None) -> dict:
+                 recent_topics: list[str], winners: list[dict] | None = None,
+                 extra: str = "", series_part: int | None = None) -> dict:
     ch = cfg.channel
     seconds = int(fmt.get("seconds") or cfg.render.get("target_short_seconds", 50))
     trends = [t for t in trends if not sensitive_hit(t.get("title", "") + " " + " ".join(t.get("context", [])), "trend")]
@@ -347,12 +348,15 @@ def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
         prompt += WINNERS_BLOCK.format(winners="\n".join(
             f"- {w['views']:,} views / {w['likes']:,} likes / {w['comments']:,} comments — {w['creator']}: "
             f"{w['title'][:140]}" for w in winners[:8]))
+    prompt += extra
     last_err = None
     for attempt in range(3):
         try:
             raw = llm.complete(SYSTEM, prompt, cfg.llm.max_tokens, cfg.llm.temperature)
             script = _validate(_extract_json(raw))
             script["format"] = fmt["id"]
+            if series_part:
+                script["series_part"] = series_part
             if not language_ok(cfg, script):
                 raise ValueError(f"script is not in {cfg.channel.language}")
             if cfg.llm.get("polish_pass", True):
@@ -430,6 +434,9 @@ def enforce_length(llm: "LLM", script: dict, max_words: int, cfg=None) -> dict:
                 + json.dumps(script, ensure_ascii=False)), 4000, 0.4)
             shorter = _validate(_extract_json(raw))
             shorter["format"] = script["format"]
+            for k in ("series_part", "series_id"):
+                if k in script:
+                    shorter[k] = script[k]
             if _words(shorter) < n and (cfg is None or language_ok(cfg, shorter)):
                 script = shorter
         except Exception as e:  # noqa: BLE001
@@ -445,13 +452,80 @@ def enforce_length(llm: "LLM", script: dict, max_words: int, cfg=None) -> dict:
     return script
 
 
+SERIES_PART1 = """
+
+TWO-PART SERIES — THIS IS PART 1:
+Pick a topic big enough for two videos. Build the story up to its most gripping unanswered
+question and STOP right there: do not reveal the answer/payoff. The final scene is the cliffhanger
+plus a short, natural line sending viewers to part 2, e.g. "Part 2 mein asli raaz — follow karo
+taaki miss na ho" (Hindi/Hinglish) or "Part 2 drops next — follow so you don't miss it" (English).
+No loop ending for this part. Title ends with " (Part 1)". The engagement line asks viewers to
+guess the answer in the comments. hook_text works as usual.
+"""
+
+SERIES_POLISH_1 = """
+This script is PART 1 of a two-part series: keep the unrevealed cliffhanger ending and the
+line sending viewers to part 2. Do not add a loop ending and do not reveal the payoff.
+"""
+
+SERIES_POLISH_2 = """
+This script is PART 2 of a two-part series: keep the one-line recap at the start, the payoff
+and the mention that part 1 is on the profile.
+"""
+
+
+def write_part2(cfg, llm: "LLM", fmt: dict, part1: dict) -> dict:
+    """The second half of a two-part story: quick recap hook, then the payoff part 1 held back."""
+    seconds = int(fmt.get("seconds") or cfg.render.get("target_short_seconds", 34))
+    prompt = (
+        "Write PART 2 of this two-part short-video series. Part 1 (below) ended on a cliffhanger "
+        "without revealing the answer.\n"
+        "- Scene 1 is the hook: one punchy recap line of the cliffhanger question (max 9 words, "
+        "mid-action), so new viewers are hooked too.\n"
+        "- Then escalate fast and REVEAL the full, true payoff part 1 held back, plus one extra "
+        "surprising detail.\n"
+        "- Mention once, naturally, that part 1 is on the profile.\n"
+        "- End with the engagement line and a line that loops into the first line.\n"
+        f"- Same language and style ({_lang_rule(cfg)}), {int(seconds * 2.2)}-{int(seconds * 2.5)} "
+        "words, 6-9 scenes, same JSON schema as part 1, each scene with visual_query, delivery tag "
+        "and the share_text field. Scene 1's visual_query is the most striking shot of the payoff.\n"
+        "- Title is the same story ending with \" (Part 2)\"; fresh hook_text.\n"
+        "Return only JSON.\n\nPART 1:\n" + json.dumps(part1, ensure_ascii=False))
+    last_err = None
+    for attempt in range(3):
+        try:
+            raw = llm.complete(SYSTEM, prompt, cfg.llm.max_tokens, cfg.llm.temperature)
+            script = _validate(_extract_json(raw))
+            script["format"] = part1["format"]
+            script["series_part"] = 2
+            if not language_ok(cfg, script):
+                raise ValueError(f"part 2 is not in {cfg.channel.language}")
+            if cfg.llm.get("polish_pass", True):
+                script = polish(cfg, llm, script)
+            if "(Part 2)" not in script["title"]:
+                script["title"] = script["title"].replace("(Part 1)", "").strip() + " (Part 2)"
+            wps = 2.9 if str(cfg.channel.get('language', '')).lower().startswith(('hi', 'hinglish')) else 2.5
+            return enforce_length(llm, script, int(seconds * wps), cfg)
+        except Exception as e:  # noqa: BLE001
+            last_err = e
+            log.warning("part 2 attempt %d failed: %s", attempt + 1, e)
+    raise RuntimeError(f"Part 2 generation failed: {last_err}")
+
+
 def polish(cfg, llm: "LLM", script: dict) -> dict:
     try:
-        raw = llm.complete(SYSTEM, POLISH.format(script=json.dumps(script, ensure_ascii=False),
-                                                 language_rule=_lang_rule(cfg)),
-                             cfg.llm.max_tokens, 0.5)
+        prompt = POLISH.format(script=json.dumps(script, ensure_ascii=False),
+                               language_rule=_lang_rule(cfg))
+        if script.get("series_part") == 1:
+            prompt += SERIES_POLISH_1
+        elif script.get("series_part") == 2:
+            prompt += SERIES_POLISH_2
+        raw = llm.complete(SYSTEM, prompt, cfg.llm.max_tokens, 0.5)
         better = _validate(_extract_json(raw))
         better["format"] = script["format"]
+        for k in ("series_part", "series_id"):
+            if k in script:
+                better[k] = script[k]
         if not language_ok(cfg, better):
             log.warning("polish pass changed the language — keeping the first draft")
             return script

@@ -300,6 +300,12 @@ platforms:
 # alternating English / Hindi, each to YouTube + Instagram + Facebook, every post built from the
 # owner's shared references + fresh research. While it runs, the regular daily Shorts/Reels pause
 # (the Wednesday deep dive still runs). After `end`, the regular schedule resumes by itself.
+# Two-part series: once a day per engine, part 1 stops on a cliffhanger ("Part 2 next — follow"),
+# part 2 (recap hook + payoff, links part 1) goes out in that engine's next slot.
+series:
+  enabled: true
+  engines: [hindi, english]
+
 plan:
   start: "2026-12-20"
   end: "2027-01-03"
