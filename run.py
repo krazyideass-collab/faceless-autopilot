@@ -772,6 +772,51 @@ def cmd_yt_report(ctx: Ctx) -> None:
         log.info("YTREPORT search term: %s", row)
 
 
+CHANNEL_SEO = {
+    "english": {
+        "description": (
+            "Mind-blowing science, nature and engineering facts in under 35 seconds. 🌍🔬\n\n"
+            "Every day: the weirdest animals, how giant machines work, space mysteries and everyday "
+            "things with crazy science behind them, explained fast and accurately.\n\n"
+            "New Shorts every day, plus 2-part stories. Subscribe so you never miss Part 2.\n\n"
+            "Topics: science facts, animal facts, space facts, engineering explained, how things work, "
+            "nature documentary shorts, amazing facts, did you know."),
+        "keywords": ('"science facts" "amazing facts" "animal facts" "space facts" "how things work" '
+                     '"engineering explained" "nature facts" "science shorts" "fun facts" "iron agora"'),
+    },
+    "hindi": {
+        "description": (
+            "Roz ke shocking facts, Hindi mein, 35 second se kam mein! 🤯\n\n"
+            "Science, nature, engineering aur roz ki cheezon ke peeche ka asli raaz: makhana kaise "
+            "banta hai, samandar ke neeche tunnel kaise banti hai, jaanwaron ke ajeeb facts aur bahut kuch.\n\n"
+            "Roz naye Shorts + 2-part kahaniyan. Subscribe karo taaki Part 2 miss na ho!\n\n"
+            "Topics: rochak tathya, amazing facts in hindi, science facts hindi, kaise banta hai, "
+            "kaise kaam karta hai, gyan ki baatein, hindi facts shorts."),
+        "keywords": ('"facts in hindi" "rochak tathya" "amazing facts hindi" "science facts hindi" '
+                     '"kaise banta hai" "kaise kaam karta hai" "hindi facts" "gyan" "iron agora hindi"'),
+    },
+}
+
+
+def cmd_yt_channel_seo(ctx: Ctx, which: str) -> None:
+    """Rewrite the channel's description and keywords (brandingSettings) for search."""
+    import requests as rq
+    tok = ctx.yt_token()
+    h = {"Authorization": f"Bearer {tok}"}
+    ch = rq.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "brandingSettings,snippet", "mine": "true"},
+                headers=h, timeout=30).json()["items"][0]
+    bs = ch.get("brandingSettings", {})
+    bs.setdefault("channel", {})
+    bs["channel"]["description"] = CHANNEL_SEO[which]["description"]
+    bs["channel"]["keywords"] = CHANNEL_SEO[which]["keywords"]
+    bs["channel"]["defaultLanguage"] = "hi" if which == "hindi" else "en"
+    r = rq.put("https://www.googleapis.com/youtube/v3/channels", params={"part": "brandingSettings"},
+               headers={**h, "Content-Type": "application/json"},
+               json={"id": ch["id"], "brandingSettings": {"channel": bs["channel"], **({"image": bs["image"]} if "image" in bs else {})}},
+               timeout=30)
+    log.info("channel SEO (%s) on '%s': %s %s", which, ch["snippet"]["title"], r.status_code, r.text[:200] if r.status_code >= 400 else "ok")
+
+
 def cmd_retention() -> None:
     """Watch-time learning for each posting engine (its own file, read by its writer)."""
     from autopilot import retention
@@ -913,6 +958,8 @@ def main() -> int:
         elif a.command.startswith("yt-reauth:"):
             cmd_yt_reauth(ctx, a.command.split(":", 1)[1])
             cmd_retention()
+        elif a.command.startswith("yt-channel-seo"):
+            cmd_yt_channel_seo(ctx, a.command.split(":", 1)[1] if ":" in a.command else "english")
         elif a.command == "yt-report":
             cmd_yt_report(ctx)
         elif a.command == "collab-lookup":

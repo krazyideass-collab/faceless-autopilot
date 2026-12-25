@@ -53,7 +53,7 @@ def _end_card(total: float, theme: dict, w: int, h: int, size: int) -> list[str]
 
 def build_ass(timings: list[list[tuple[str, float, float]]], scene_durs: list[float],
               hook: str, theme: dict, w: int, h: int, font: str, out: Path,
-              end_card: bool = False, share: str = "") -> Path:
+              end_card: bool = False, share: str = "", end_cta: str = "") -> Path:
     """Karaoke-style captions: 1-3 word groups, the spoken word highlighted + enlarged."""
     primary = _ass_color(theme["primary"])
     accent = _ass_color(theme["accent"])
@@ -113,6 +113,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         lines.append(f"Dialogue: 2,{_ts(t0)},{_ts(min(total - 3.5, t0 + 2.8))},Pill,,0,0,0,,"
                      f"{{\\an5\\pos({w // 2},{int(h * 0.30)})\\fscx60\\fscy60\\t(0,160,\\fscx108\\fscy108)"
                      f"\\t(160,260,\\fscx100\\fscy100)\\fad(0,250)}}{_esc(share.upper()[:40])} ➜")
+    if end_cta and h > w:
+        # last 3 seconds, while the either/or question is spoken: tell viewers exactly what to do
+        # (comments and DM shares are what push a Short past its first ~1,000 viewers)
+        total = sum(scene_durs)
+        t0 = max(0.0, total - 3.2)
+        lines.append(f"Dialogue: 2,{_ts(t0)},{_ts(total)},Pill,,0,0,0,,"
+                     f"{{\\an5\\pos({w // 2},{int(h * 0.30)})\\fscx60\\fscy60\\t(0,160,\\fscx108\\fscy108)"
+                     f"\\t(160,260,\\fscx100\\fscy100)\\fad(150,0)}}" + "\\N".join(_esc(x.strip().upper()[:30]) for x in end_cta.split("|")))
     if end_card:
         lines += _end_card(sum(scene_durs), theme, w, h, size)
     out.write_text(header + "\n".join(lines) + "\n", encoding="utf-8")

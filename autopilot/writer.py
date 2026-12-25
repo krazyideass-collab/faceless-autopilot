@@ -64,6 +64,9 @@ Write a {seconds}-second vertical short — {min_words}-{max_words} spoken words
    plus a nudge to send it to a SPECIFIC kind of friend — in the storyteller's own voice, e.g.
    "Would you take that trip, yes or no? And send this to your space-nerd friend." DM shares are
    the #1 reach signal on Reels and Shorts. Never generic ("like and subscribe"), never begging.
+   The friend must be specific to THIS topic (the foodie friend, the one who drives, the space
+   nerd, the friend who always says "fact check karo") so the line itself makes people think of
+   someone and hit send.
 7. LOOP LINE. The final sentence must flow naturally back into the first sentence so a replay
    feels seamless (Shorts auto-loop; rewatches are gold).
 
@@ -105,11 +108,11 @@ Return JSON exactly in this shape:
 {{
   "topic": "short topic label",
   "trend_used": "the trend title you used, or null",
-  "title": "max 60 characters, curiosity-driven but honest",
+  "title": "max 60 characters. START with the 2-4 words people actually type into YouTube search for this subject (e.g. 'Colossal squid eyes: ...', 'Makhana kaise banta hai? ...', 'Pressure cooker science: ...'), then the curiosity hook. Honest, no clickbait lies",
   "visual_topic": "1-2 word main subject",
   "hook_text": "2-4 words on screen from frame one: a number, an extreme or a contradiction (e.g. '1 SPOON = 1 CAR', 'NOT A MOUNTAIN') — adds to the spoken hook, never repeats it",
   "scenes": [{{"narration": "...", "delivery": "", "visual_query": "...", "alt_query": "..."}}],
-  "share_text": "max 6 words shown on screen mid-video naming who to send it to, e.g. 'Send this to your gym buddy'",
+  "share_text": "max 6 words shown on screen mid-video naming the SPECIFIC friend to send it to, e.g. 'Send this to your gym buddy' / 'Foodie dost ko bhejo'",
   "music_mood": "one of: upbeat, curious, epic, calm, mysterious, playful",
   "description": "2-3 sentence YouTube description that adds one extra fact",
   "tags": ["8-15 lowercase youtube tags"],

@@ -88,8 +88,9 @@ def render_short(script: dict, cfg, theme: dict, provider: str, voice_name: str,
                                                 script.get("visual_topic", ""), gemini_key)
     ass = captions.build_ass(timings, durs, script.get("hook_text", ""), theme, w, h,
                              cfg.render.font, workdir / "captions.ass",
-                             end_card=bool(cfg.render.get("end_card", True)),
-                             share=script.get("share_text", ""))
+                             end_card=bool(cfg.render.get("end_card", True)) and not cfg.channel.get("end_cta"),
+                             share=script.get("share_text", ""),
+                             end_cta=cfg.channel.get("end_cta", ""))
 
     # ── inputs: clips..., voice, [music], sfx...
     args: list[str] = []

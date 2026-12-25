@@ -12,6 +12,7 @@ channel:
     history, geography and India GK. Curious, upbeat, family-friendly.
   audience: "Indian and global English-speaking viewers aged 16-35"
   language: "en"                          # "en" = English, "hi" = Hindi, "hinglish"
+  end_cta: "Answer in the comments | Send it to a friend ➜"   # on screen in the last 3 s
   region: "IN"                            # trend region (ISO country code)
   timezone: "Asia/Kolkata"
   hashtags: ["#facts", "#shorts", "#didyouknow", "#science", "#gk"]
@@ -231,6 +232,7 @@ platforms:
   hindi:
     channel:
       language: "hinglish"
+      end_cta: "Jawab comment karo | Dost ko bhejo ➜"
       audience: "Hindi-speaking Indian viewers aged 16-35 who love quick, surprising facts"
       hashtags: ["#factsinhindi", "#hindifacts", "#shorts", "#gyaan", "#ironagora"]
       call_to_action: "Iron Agora ko follow karo — roz ek naya mind-blowing fact, Hinglish mein."
