@@ -139,16 +139,6 @@
   "score": 45.5
  },
  {
-  "title": "Agar Sahara Desert Jungle Ban Jaye Toh?",
-  "hook": "Sahara desert agar galti se bhi hara-bhara jungle ban gaya na, toh Amazon rainforest sookh ke khatam ho jayega.",
-  "hook_text": "Sahara Green Hua Toh Amazon Khatam?",
-  "format": "hi_kya_hoga",
-  "seconds": 38.73,
-  "ig_avg_seconds": 17.3,
-  "ig_watch_pct": 44.7,
-  "score": 44.7
- },
- {
   "title": "Samandar ke niche train tunnel kyun nahi doobti?",
   "hook": "Socho, agar 100 feet gehre paani ke niche train chalani ho, toh woh tunnel dabkar pichak kyun nahi jaati?",
   "hook_text": "Samandar ke niche train chal rahi hai, par paani andar kyun nahi aata yaar?",
@@ -160,6 +150,16 @@
   "ig_avg_seconds": 6.8,
   "ig_watch_pct": 16.6,
   "score": 44.5
+ },
+ {
+  "title": "Agar Sahara Desert Jungle Ban Jaye Toh?",
+  "hook": "Sahara desert agar galti se bhi hara-bhara jungle ban gaya na, toh Amazon rainforest sookh ke khatam ho jayega.",
+  "hook_text": "Sahara Green Hua Toh Amazon Khatam?",
+  "format": "hi_kya_hoga",
+  "seconds": 38.73,
+  "ig_avg_seconds": 17.2,
+  "ig_watch_pct": 44.4,
+  "score": 44.4
  },
  {
   "title": "Aapki Gaadi Ka Airbag Asal Mein Ek Bomb Hai! 🚗💥",
@@ -213,9 +213,9 @@
   "hook_text": "MITTI SE NAHI!",
   "format": "hi_kya_hoga",
   "seconds": 27.27,
-  "ig_avg_seconds": 11.0,
-  "ig_watch_pct": 40.3,
-  "score": 40.3
+  "ig_avg_seconds": 10.9,
+  "ig_watch_pct": 40.1,
+  "score": 40.1
  },
  {
   "title": "Cooker Itni Jaldi Khana Kaise Pakata Hai?",
@@ -269,9 +269,9 @@
   "hook_text": "Tum jo vanilla ice cream khaate ho, wo 99% fake hai!",
   "format": "hi_kahani",
   "seconds": 25.6,
-  "ig_avg_seconds": 9.1,
-  "ig_watch_pct": 35.6,
-  "score": 35.6
+  "ig_avg_seconds": 9.0,
+  "ig_watch_pct": 35.3,
+  "score": 35.3
  },
  {
   "title": "Chintiyan tumhare ghar ki nahi, duniya ki malik hain",
@@ -319,9 +319,9 @@
   "hook_text": "Quicksand tumhe andar nahi kheechega, sach suno.",
   "format": "hi_myth",
   "seconds": 25.97,
-  "ig_avg_seconds": 7.6,
-  "ig_watch_pct": 29.1,
-  "score": 29.1
+  "ig_avg_seconds": 7.5,
+  "ig_watch_pct": 28.8,
+  "score": 28.8
  },
  {
   "title": "Ek garlic clove zameen ke andar jaakar poora bulb kaise banta hai?",
@@ -385,8 +385,8 @@
   "yt_views": 1,
   "yt_avg_seconds": 4,
   "yt_view_pct": 19.19,
-  "ig_avg_seconds": 11.6,
-  "ig_watch_pct": 45.9,
+  "ig_avg_seconds": 10.9,
+  "ig_watch_pct": 43.2,
   "score": 19.2
  },
  {
