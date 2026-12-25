@@ -151,6 +151,7 @@ def commons(cfg, deity: str, want: int, rnd: random.Random) -> list[Path]:
                         "gsrnamespace": 6, "gsrlimit": 30, "prop": "imageinfo",
                         "iiprop": "url|mime|size|extmetadata", "iiurlwidth": 1080})
                     pages = (r.json().get("query") or {}).get("pages", {}).values()
+                    log.info("images: commons '%s': HTTP %s, %d results", q, r.status_code, len(pages))
                 except Exception as e:  # noqa: BLE001
                     log.info("images: commons '%s': %s", q, e)
                     continue
@@ -172,6 +173,7 @@ def commons(cfg, deity: str, want: int, rnd: random.Random) -> list[Path]:
                     except Exception:  # noqa: BLE001
                         continue
                     if not _ok_image(img):
+                        log.info("images: commons skip %s (download %d bytes)", name, len(img))
                         continue
                     (folder / name).write_bytes(img)
                     import re as _re
@@ -180,6 +182,7 @@ def commons(cfg, deity: str, want: int, rnd: random.Random) -> list[Path]:
                                      "title": pg.get("title", ""), "page": ii.get("descriptionurl", ""), "deity": deity}
             core.write_json(core.data(cfg, "commons/credits.json"), credits)
             have = [p for p in folder.glob("*") if p.name in credits]
+    log.info("images: commons %s: %d usable in stock", deity, len(have))
     return rnd.sample(have, min(len(have), want))
 
 
@@ -202,6 +205,7 @@ def openverse(cfg, deity: str, want: int, rnd: random.Random) -> list[Path]:
                 r = requests.get("https://api.openverse.org/v1/images/", headers=UA, timeout=30, params={
                     "q": q, "license_type": "commercial", "page_size": 20, "mature": "false"})
                 results = r.json().get("results", []) if r.status_code < 400 else []
+                log.info("images: openverse '%s': HTTP %s, %d results", q, r.status_code, len(results))
             except Exception as e:  # noqa: BLE001
                 log.info("images: openverse '%s': %s", q, e)
                 continue
@@ -220,6 +224,7 @@ def openverse(cfg, deity: str, want: int, rnd: random.Random) -> list[Path]:
                 except Exception:  # noqa: BLE001
                     continue
                 if not _ok_image(img):
+                    log.info("images: openverse skip %s (download %d bytes)", name, len(img))
                     continue
                 (folder / name).write_bytes(_polish(img))
                 credits[name] = {"artist": (it.get("creator") or "unknown")[:60],
@@ -228,6 +233,7 @@ def openverse(cfg, deity: str, want: int, rnd: random.Random) -> list[Path]:
                                  "deity": deity, "source": it.get("source", "")}
         core.write_json(core.data(cfg, "commons/credits.json"), credits)
     have = [p for p in folder.glob("o*") if p.name in credits]
+    log.info("images: openverse %s: %d usable in stock", deity, len(have))
     return rnd.sample(have, min(len(have), want))
 
 
@@ -264,6 +270,8 @@ def for_reel(cfg, script: dict, work: Path, n: int = 4, seed: int = 1) -> list[P
     if own:
         picked += rnd.sample(own, min(len(own), max(1, n // 2)))
     symbols_only = rnd.random() < float(cfg.art.get("symbol_only_share", 0.3)) and not own
+    if symbols_only:
+        log.info("images %s: symbol-only reel this time (by design, ~30%%)", deity)
     if cfg.art.get("real_photos", True) and len(picked) < n and not symbols_only:
         for fn in (commons, openverse):           # museum / temple art + Creative Commons images
             if len(picked) >= n:
