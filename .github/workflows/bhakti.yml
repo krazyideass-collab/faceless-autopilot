@@ -70,6 +70,7 @@ jobs:
           cache: pip
 
       - name: Install ffmpeg (render modes)
+        timeout-minutes: 10
         if: steps.m.outputs.mode == 'daily' || steps.m.outputs.mode == 'demo'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2
 
@@ -111,6 +112,7 @@ jobs:
       - name: Keep rendered reels for 7 days
         if: always() && (steps.m.outputs.mode == 'daily' || steps.m.outputs.mode == 'demo')
         uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: bhakti-${{ github.run_id }}
           path: |
