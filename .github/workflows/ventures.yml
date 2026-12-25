@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: "auto | deals | pinterest | x | newsletter | stock | report | pinterest_auth_url | pinterest_auth"
+        description: "auto | deals | pinterest | pinterest_demo | x | newsletter | stock | report | pinterest_auth_url | pinterest_auth"
         default: "auto"
       dry_run:
         description: "Write everything but don't post (true/false)"
@@ -71,6 +71,7 @@ jobs:
           case "$TASK" in
             pinterest_auth_url) python tools/pinterest_auth.py ;;
             pinterest_auth)     python tools/pinterest_auth.py "$AUTH_CODE" ;;
+            pinterest_demo)     PINTEREST_SANDBOX=1 python -m ventures pinterest ;;
             *)
               FLAGS=""
               if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then FLAGS="--dry-run"; fi

@@ -14,6 +14,7 @@ Secrets: PINTEREST_APP_ID, PINTEREST_APP_SECRET, PINTEREST_REFRESH_TOKEN, AMAZON
 from __future__ import annotations
 
 import base64
+import os
 import io
 import logging
 import random
@@ -26,8 +27,12 @@ from .core import (now_ist, ROOT, State, ask_json, env, http, missing, notify,
                    update_github_secret)
 
 log = logging.getLogger("ventures.pinterest")
-NAME = "pinterest"
+NAME = "pinterest_sandbox" if os.environ.get("PINTEREST_SANDBOX") == "1" else "pinterest"
 API = "https://api.pinterest.com/v5"
+# Demo mode for Pinterest's Standard access review: boards and pins go to Pinterest's
+# sandbox (allowed on Trial access), and the pin is also sent to the owner's Telegram.
+SANDBOX = os.environ.get("PINTEREST_SANDBOX") == "1"
+PIN_API = "https://api-sandbox.pinterest.com/v5" if SANDBOX else API
 W, H = 1000, 1500
 FONT_B = ROOT / "assets/fonts/Poppins-Bold.ttf"
 FONT_M = ROOT / "assets/fonts/Poppins-Medium.ttf"
@@ -55,7 +60,7 @@ def access_token() -> str:
 
 
 def api(tok: str, method: str, path: str, **kw):
-    r = http(method, f"{API}{path}", headers={"Authorization": f"Bearer {tok}"}, **kw)
+    r = http(method, f"{PIN_API}{path}", headers={"Authorization": f"Bearer {tok}"}, **kw)
     if r.status_code >= 400:
         raise RuntimeError(f"Pinterest {method} {path} → {r.status_code}: {r.text[:400]}")
     return r.json() if r.text else {}
@@ -216,7 +221,7 @@ def run(cfg: dict, dry: bool = False) -> int:
     if st.posted_today() >= int(c.get("max_pins_per_day", 5)) and not dry:
         return 0
     today = now_ist().strftime("%Y-%m-%d")
-    if st.get("trial_notified") and st.get("trial_checked") == today and not dry:
+    if st.get("trial_notified") and st.get("trial_checked") == today and not dry and not SANDBOX:
         return 0                               # still on Trial access: check again tomorrow
     boards = list(c["boards"])
     if missing("AMAZON_US_TAG"):              # until the Amazon tag exists, only the calculator boards post
@@ -267,7 +272,10 @@ def run(cfg: dict, dry: bool = False) -> int:
     st.mark(f"pin:{pin.get('id')}", idea["title"], link, {"board": board["name"]})
     st.set("turn", turn + 1)
     st.save()
-    log.info("pinned %s on %s", pin.get("id"), board["name"])
+    log.info("pinned %s on %s%s", pin.get("id"), board["name"], " (sandbox)" if SANDBOX else "")
+    if SANDBOX:
+        notify(f"📌 Demo pin created on Pinterest (sandbox)\nBoard: {board['name']}\nTitle: {idea['title']}\n"
+               f"Link: {link}\nPin ID: {pin.get('id')}", document=out / f"pin-{turn}.jpg")
     return 1
 
 
