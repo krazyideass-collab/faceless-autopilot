@@ -3,31 +3,31 @@
     "Animated devotional art darshan with glowing golden crowns and ornaments",
     "Auspicious daily morning darshan tied to specific calendar dates and sacred days",
     "Aarti sequences featuring swaying diya flames and falling flower petal overlays",
-    "Dynamic introductory movement like traditional spinning dance or trishul effects",
+    "Scenic Chotila hill temple entrance cut to close-up shringar of Maa Chamunda",
     "Multi-shrine thematic tributes honoring sacred seats like Chotila and Sundhagad"
   ],
   "hooks": [
     "Immediate close-up of lit aarti thali, flickering diya flames, and temple bells",
     "Rapid zoom on Chamunda Maa's glowing crown, eyes, and trishul in first 2 seconds",
-    "Dynamic spinning motion or entrance visual near Chotila temple gate",
+    "Chotila temple entrance gate with sacred tithi, Poonam, or festival text overlay",
     "Bold date and day overlay ('આજે બુધવાર...') anchored at the top of radiant darshan"
   ],
   "line_style": [
     "Short, rhythmic, and poetic Kathiyawadi phrasing invoking Mataji's grace",
     "Warm everyday spoken Gujarati blessing family well-being, peace, and protection",
-    "Explicit calendar date and auspicious weekday mentions",
-    "Traditional sacred chants and devotional aarti praise"
+    "Explicit calendar date, festival mentions, and auspicious weekday references",
+    "High-emotion devotional words like 'Poonam' and 'Krupa' in bold styled text"
   ],
   "voice_music": [
     "Reverent, warm Kathiyawadi voiceover delivered with authentic regional tone",
-    "Melodic female devotional singing or chanting in traditional folk style",
     "Original soft temple instrumentals blending flute, harmonium, and sitar",
+    "Traditional dhol beats, brass bells, and folk garba devotional tunes",
     "Subtle temple bell chimes and aarti percussion layered into the background"
   ],
   "visual_rules": [
     "High-definition animated deity artwork with radiant golden lighting and divine glow",
     "Falling flower petals and soft diya light particle overlays",
-    "Bold, legible Gujarati text overlays positioned cleanly at the top",
+    "Bold, legible Gujarati text overlays with contrasting outlines positioned cleanly at the top",
     "Festive framing with red vermilion tones, trishul motifs, and sacred accents",
     "Smooth crossfades between deity close-ups, shrines, and sacred Chotila imagery"
   ],
@@ -35,7 +35,7 @@
     "Prompt viewers to comment 'જય ચામુંડા મા' (Jay Chamunda Maa) to receive blessings",
     "Encourage sharing with family and friends for morning peace and welfare",
     "Save trigger for daily morning darshan and prayer routine",
-    "Interactive call to comment personal prayers for family protection"
+    "Interactive call to comment personal prayers and Kuldevi names for family protection"
   ],
   "best_length_seconds": 13,
   "avoid": [
@@ -43,9 +43,8 @@
     "Low-resolution, blurry, or distorted AI deity generation",
     "Cluttered or hard-to-read text overlays covering the deity's face",
     "Slow intro chatter delaying darshan beyond the first 2 seconds",
-    "Mismatched dates, incorrect tithi, or inaccurate weekday text",
     "Harsh, abrupt audio cuts and copyright-dependent tracks"
   ],
-  "updated": "2026-12-22T23:48:14",
-  "based_on": 15
+  "updated": "2026-12-25T23:41:11",
+  "based_on": 18
 }

@@ -1,53 +1,50 @@
 {
   "formats_that_win": [
-    "Relatable business or financial struggle resolved through sudden divine intervention",
-    "High-stakes everyday dramatic skits (e.g., highway police stops) transitioning to grace",
-    "Animated manifestation and regional folklore storytelling addressing the Goddess's origins",
-    "Hypnotic close-up darshan loops with falling rose petals and glowing oil lamps",
-    "Maternal reassurance addressing life challenges, debt, and silent struggles"
+    "High-stakes everyday dramatic skits transitioning to divine grace",
+    "Animated manifestation and regional folklore storytelling",
+    "Hypnotic close-up darshan loops with glowing oil lamps and lighting",
+    "Emotional father-son or life struggle narratives resolving through faith",
+    "Fierce protective regional pride and maternal reassurance"
   ],
   "hooks": [
-    "High-contrast visual hook: modern success symbols (Thar) paired with immediate shrine devotion",
-    "High-tension scenario hook: traffic fine or shop rent debt creating instant curiosity",
-    "Direct maternal fourth-wall callout: 'Ubho re dikra, video scroll na karto'",
-    "Curiosity-driven mythological or regional legend question about the Goddess",
-    "Macro close-up darshan of Meldi Maa with glowing diya flame and falling flower petals"
+    "High-tension scenario hook like a traffic stop creating instant curiosity",
+    "Direct maternal fourth-wall callout stopping the scroll instantly",
+    "Macro close-up darshan with glowing diya flame and atmospheric ambiance",
+    "Glowing halo and traditional artwork creating immediate divine presence"
   ],
   "line_style": [
-    "Authentic, colloquial Kathiyawadi phrasing and respectful idioms ('Maa', 'Madi', 'Barkat')",
-    "Emotional motherly address speaking directly to devotees as 'dikra' or 'dikri'",
-    "Short, punchy conversational dialogues about real life pressures (rent, debt)",
-    "Cultural folk references (lokvakyaka) and regional protector pride",
-    "Concise, heartfelt Gujarati script optimized for quick reading and deep emotional resonance"
+    "Authentic, colloquial Kathiyawadi phrasing and respectful idioms",
+    "Emotional maternal address speaking directly as 'dikra' or 'dikri'",
+    "Short, punchy conversational dialogues about real-life pressures",
+    "Bold, pride-filled protective statements with deep emotional resonance"
   ],
   "voice_music": [
-    "Warm, empathetic maternal voiceover mixed with dramatic dialogue delivery",
-    "Tension-building narrative intro resolving into uplifting devotional flute and acoustic strings",
-    "Subtle temple bell rings, shankh soundscapes, and divine chime accents during sacred reveals",
-    "Original ambient instrumental backing with contemplative tempos and peaceful beats"
+    "Deep authoritative or warm maternal voiceover with original instrumental backing",
+    "Ambient street or tension-building intros resolving into soft devotional tracks",
+    "Subtle temple bell rings, shankh soundscapes, and divine chime accents",
+    "Cinematic devotional beats with contemplative tempos"
   ],
   "visual_rules": [
-    "Warm golden sanctuary lighting featuring radiant halos, bokeh, and divine sparkle VFX",
-    "Prominent sacred anchors: glowing diya, marigold/rose petals, silver mukut, and mandir backdrops",
-    "Large, high-contrast Gujarati text overlays placed securely across the upper frame",
-    "Smooth cinematic camera pushes focusing on expressive eyes and blessing hand gestures",
-    "Consistent vertical 9:16 framing with vibrant traditional red, green, and gold color palettes"
+    "Warm golden sanctuary lighting featuring radiant halos and bokeh",
+    "Prominent sacred anchors like glowing diyas and traditional frames",
+    "Clear, high-contrast Gujarati text overlays securely placed",
+    "Smooth cinematic camera moves and zoom-out transitions",
+    "Consistent vertical 9:16 framing with vibrant traditional color palettes"
   ],
   "engagement": [
-    "Comment trigger: Type 'Jay Meldi Maa' to seek blessings and claim maternal protection",
-    "Share trigger: Send this reel to friends facing tough financial times or silent battles",
+    "Comment trigger: Type 'Jay Meldi Maa' or 'Jay Maa' to seek blessings",
+    "Share trigger: Send this reel to family members or friends facing tough times",
     "Save trigger: Keep this sacred darshan close whenever faith feels tested",
-    "Community trigger: Ask viewers if their village has a Meldi Maa temple"
+    "Follow trigger: Follow for more original devotional content"
   ],
-  "best_length_seconds": 30,
+  "best_length_seconds": 25,
   "avoid": [
-    "Manipulative chain-letter spam, forced quotas, or fear-based curses",
-    "Superstitious instant miracle claims or extortionist blessings",
-    "Copyrighted commercial audio or unauthorized third-party devotional tracks",
-    "Overly long unedited scenes or slow narrative pacing",
-    "Cluttered fonts or oversized captions that obscure sacred details",
-    "Complex literary language that disconnects from village folklore"
+    "Manipulative chain-letter spam or fear-based curses",
+    "Copyrighted commercial audio or unauthorized tracks",
+    "Blurry photo frames without good lighting",
+    "Low contrast subtitles and cluttered backgrounds",
+    "Overly long introductory music before the hook"
   ],
-  "updated": "2026-12-22T23:41:40",
-  "based_on": 18
+  "updated": "2026-12-25T23:37:48",
+  "based_on": 21
 }
