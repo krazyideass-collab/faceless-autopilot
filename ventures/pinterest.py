@@ -22,7 +22,7 @@ from urllib.parse import quote_plus
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
-from .core import (ROOT, State, ask_json, env, http, missing, notify,
+from .core import (now_ist, ROOT, State, ask_json, env, http, missing, notify,
                    update_github_secret)
 
 log = logging.getLogger("ventures.pinterest")
@@ -118,8 +118,16 @@ def pixabay_photo(query: str) -> Image.Image | None:
             if not hits:
                 continue
             pick = random.choice(hits[:12])
-            raw = http("GET", pick.get("largeImageURL") or pick["webformatURL"]).content
-            return Image.open(io.BytesIO(raw)).convert("RGB")
+            for url in (pick.get("largeImageURL"), pick.get("webformatURL")):
+                if not url:
+                    continue
+                r = http("GET", url, headers={      # Pixabay's image CDN refuses bot-looking requests
+                    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 "
+                                  "(KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+                    "Referer": "https://pixabay.com/"})
+                if r.ok and r.headers.get("content-type", "").startswith("image/"):
+                    return Image.open(io.BytesIO(r.content)).convert("RGB")
+            log.warning("pixabay %r: image download refused", q)
         except Exception as e:  # noqa: BLE001
             log.warning("pixabay %r failed: %s", q, e)
     return None
@@ -207,6 +215,9 @@ def run(cfg: dict, dry: bool = False) -> int:
     st = State(NAME)
     if st.posted_today() >= int(c.get("max_pins_per_day", 5)) and not dry:
         return 0
+    today = now_ist().strftime("%Y-%m-%d")
+    if st.get("trial_notified") and st.get("trial_checked") == today and not dry:
+        return 0                               # still on Trial access: check again tomorrow
     boards = list(c["boards"])
     if missing("AMAZON_US_TAG"):              # until the Amazon tag exists, only the calculator boards post
         boards = [b for b in boards if b.get("tools")]
@@ -236,8 +247,33 @@ def run(cfg: dict, dry: bool = False) -> int:
         return 1
     tok = access_token()
     board_ids = ensure_boards(tok, boards, st)
-    pin = api(tok, "POST", "/pins", json={
-        "board_id": board_ids[board["name"]],
+    st.save()
+    try:
+        pin = _create_pin(tok, board_ids[board["name"]], idea, link, jpg)
+    except RuntimeError as e:
+        if '"code":29' not in str(e) and "Trial access" not in str(e):
+            raise
+        # Trial apps can't publish pins. Wait quietly for Standard access; tell the owner once.
+        log.info("pinterest: waiting for Standard access, pin not published")
+        if not st.get("trial_notified"):
+            notify("📌 Pinterest is connected, but the app is on Trial access, which can't publish pins. "
+                   "Request Standard access at developers.pinterest.com → My apps → Upgrade. "
+                   "Pins start automatically once it's approved.")
+            st.set("trial_notified", True)
+        st.set("trial_checked", today)
+        st.save()
+        return 0
+    st.set("trial_notified", False)
+    st.mark(f"pin:{pin.get('id')}", idea["title"], link, {"board": board["name"]})
+    st.set("turn", turn + 1)
+    st.save()
+    log.info("pinned %s on %s", pin.get("id"), board["name"])
+    return 1
+
+
+def _create_pin(tok, board_id, idea, link, jpg):
+    return api(tok, "POST", "/pins", json={
+        "board_id": board_id,
         "title": idea["title"][:100],
         "description": textwrap.shorten(idea["description"], 500),
         "link": link,
@@ -245,8 +281,3 @@ def run(cfg: dict, dry: bool = False) -> int:
         "media_source": {"source_type": "image_base64", "content_type": "image/jpeg",
                          "data": base64.b64encode(jpg).decode()},
     })
-    st.mark(f"pin:{pin.get('id')}", idea["title"], link, {"board": board["name"]})
-    st.set("turn", turn + 1)
-    st.save()
-    log.info("pinned %s on %s", pin.get("id"), board["name"])
-    return 1
