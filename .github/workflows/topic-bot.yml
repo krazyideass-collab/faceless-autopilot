@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - if: inputs.mode == 'setup'
-        run: curl -fsS https://hisaabtools.in/api/topics/setup | jq -c '{ready,linked}'
+        run: curl -fsS https://hisaabtools.in/api/topics/setup | jq -c '{ready,linked,bot,pending,error,errorAt}'
       - if: inputs.mode == 'send'
         run: curl -fsS -X POST https://hisaabtools.in/api/topics/send
       - if: inputs.mode == 'plan'
