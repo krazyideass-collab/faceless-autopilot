@@ -102,9 +102,13 @@ def render_short(script: dict, cfg, theme: dict, provider: str, voice_name: str,
         args += ["-i", str(whooshes[k % len(whooshes)])]
         sfx_inputs.append((idx, max(0.0, ct - 0.25), 0.28))
         idx += 1
+    # first-frame impact: a sub-boom lands with the snap-zoom and the hook text
+    args += ["-i", str(sfx.get("impact")[0])]
+    sfx_inputs.append((idx, 0.0, 0.55))
+    idx += 1
     if script.get("hook_text"):
         args += ["-i", str(sfx.get("pop")[0])]
-        sfx_inputs.append((idx, 0.05, 0.35))
+        sfx_inputs.append((idx, 0.0, 0.3))
         idx += 1
 
     li = None

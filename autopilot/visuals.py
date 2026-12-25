@@ -151,6 +151,14 @@ def _jumpcut_filter(secs: float, w: int, h: int, cut: float, offset: float, grad
     return ";".join(parts) + f";{''.join(labels)}concat=n={k}:v=1:a=0[out]", k
 
 
+def _snap(w: int, h: int, secs: float = 0.45, amount: float = 0.35) -> str:
+    """Opening snap-zoom: frame one starts punched-in and snaps out to full frame (ease-out),
+    a motion pattern-interrupt for the swipe decision in the first second."""
+    z = f"(1+{amount}*pow(max(0,1-t/{secs}),2))"
+    return (f"scale=w='trunc({w}*{z}/2)*2':h='trunc({h}*{z}/2)*2':eval=frame,"
+            f"crop={w}:{h}:(iw-{w})/2:(ih-{h})/2,setsar=1")
+
+
 def scene_clip(out: Path, secs: float, w: int, h: int, fps: int, theme: dict,
                source: Path | None, crf: int = 18, idx: int = 0, is_photo: bool = False,
                offset: float = 0.0, cut_every: float = 0.0) -> None:
@@ -168,16 +176,19 @@ def scene_clip(out: Path, secs: float, w: int, h: int, fps: int, theme: dict,
                   f":'(iw-ow)/2':'(ih-oh)/2',scale={w}:{h},")
     grade = ("setsar=1,eq=contrast=1.06:brightness=-0.04:saturation=1.15,"
              "unsharp=5:5:0.6:5:5:0.0,vignette=PI/5")
+    snap = ("," + _snap(w, h)) if idx == 0 else ""
     if source is not None and is_photo:
-        ffmpeg("-loop", "1", "-framerate", str(fps), "-i", str(source), "-vf", motion + grade,
+        ffmpeg("-loop", "1", "-framerate", str(fps), "-i", str(source), "-vf", motion + grade + snap,
                *common, str(out))
     elif source is not None and cut_every and secs >= 2 * cut_every:
         fc, _ = _jumpcut_filter(secs, w, h, cut_every, 0.0, grade)
+        if snap:
+            fc = fc[:-len("[out]")] + "[pre];[pre]" + snap[1:] + "[out]"
         ffmpeg("-stream_loop", "-1", "-ss", f"{offset:.2f}", "-i", str(source),
                "-filter_complex", fc, "-map", "[out]", *common, str(out))
     elif source is not None:
         ffmpeg("-stream_loop", "-1", "-ss", f"{offset:.2f}", "-i", str(source),
-               "-vf", motion + grade, *common, str(out))
+               "-vf", motion + grade + snap, *common, str(out))
     else:
         src = (f"gradients=s={w}x{h}:c0={_hex(theme['bg1'])}:c1={_hex(theme['bg2'])}"
                f":c2={_hex(theme['accent'])}:nb_colors=3:x0=0:y0=0:x1={w}:y1={h}"

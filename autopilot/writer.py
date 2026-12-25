@@ -45,8 +45,14 @@ NEVER cover: {avoid}
 Write a {seconds}-second vertical short — {min_words}-{max_words} spoken words — engineered for
 100% retention. Follow this structure exactly:
 
-1. HOOK (first sentence, under 12 words). A bold, concrete, visual claim or question that opens
-   a curiosity gap the viewer NEEDS closed. No "Did you know", no greetings, no setup.
+1. HOOK (first sentence, max 9 words, spoken in under 2 seconds). Viewers decide to swipe in
+   the first second, so start MID-ACTION on the most shocking fact, never with context. Use one
+   of these proven shapes:
+   - "This [thing on screen] can [impossible feat]." (points at what they're seeing)
+   - a hard number with contrast: "One spoonful of this weighs more than a car."
+   - a flat contradiction of what everyone believes: "Bananas are radioactive. Seriously."
+   No "Did you know", no "Have you ever", no greetings, no "Today we...", no question that can be
+   answered "no", no setup. The hook must be TRUE and fully paid off later.
 2. STAKES (next 1-2 sentences). Why this matters to "you" personally or why it seems impossible.
 3. ESCALATION (3-4 beats). Each beat reveals something more surprising than the last and ends
    with a pull-forward line ("But that's not the strangest part." / "And then it got worse.").
@@ -60,6 +66,10 @@ Write a {seconds}-second vertical short — {min_words}-{max_words} spoken words
    the #1 reach signal on Reels and Shorts. Never generic ("like and subscribe"), never begging.
 7. LOOP LINE. The final sentence must flow naturally back into the first sentence so a replay
    feels seamless (Shorts auto-loop; rewatches are gold).
+
+FIRST FRAME = BEST SHOT: scene 1's visual_query must be the single most striking, dramatic image
+of the whole topic (the payoff visual — the giant thing, the explosion, the impossible view),
+filmed close and in motion. Never a generic establishing shot, a person talking, text or a map.
 
 SOUND HUMAN, NOT AI (the voice is read by TTS, so the TEXT must carry the humanity):
 - Write exactly how a real person talks to a friend: contractions, natural asides, the odd
@@ -97,7 +107,7 @@ Return JSON exactly in this shape:
   "trend_used": "the trend title you used, or null",
   "title": "max 60 characters, curiosity-driven but honest",
   "visual_topic": "1-2 word main subject",
-  "hook_text": "max 5 punchy words shown on screen in the first 2 seconds (not the same as the first sentence)",
+  "hook_text": "2-4 words on screen from frame one: a number, an extreme or a contradiction (e.g. '1 SPOON = 1 CAR', 'NOT A MOUNTAIN') — adds to the spoken hook, never repeats it",
   "scenes": [{{"narration": "...", "delivery": "", "visual_query": "...", "alt_query": "..."}}],
   "share_text": "max 6 words shown on screen mid-video naming who to send it to, e.g. 'Send this to your gym buddy'",
   "music_mood": "one of: upbeat, curious, epic, calm, mysterious, playful",

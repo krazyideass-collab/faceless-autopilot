@@ -76,9 +76,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     lines = []
     if hook:
-        hook_end = min(2.8, scene_durs[0])
-        lines.append(f"Dialogue: 1,{_ts(0.05)},{_ts(hook_end)},Hook,,0,0,0,,"
-                     f"{{\\fad(100,220)\\fscx70\\fscy70\\t(0,140,\\fscx100\\fscy100)}}{_esc(hook.upper())}")
+        # on screen from frame one (no fade-in): starts oversized and slams to size with the impact
+        hook_end = min(2.6, scene_durs[0])
+        lines.append(f"Dialogue: 1,{_ts(0.0)},{_ts(hook_end)},Hook,,0,0,0,,"
+                     f"{{\\fad(0,200)\\fscx135\\fscy135\\t(0,120,\\fscx100\\fscy100)}}{_esc(hook.upper())}")
     cy = int(h * 0.64) if h > w else int(h * 0.83)
     scene_end, t_acc = [], 0.0
     for d in scene_durs:

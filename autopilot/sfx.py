@@ -73,8 +73,23 @@ def _riser(path: Path, secs: float = 1.2) -> None:
     _write(path, left, right)
 
 
+def _impact(path: Path, secs: float = 0.7) -> None:
+    """Cinematic sub-boom + short noise transient: a 'hit' that lands on frame one."""
+    rnd = random.Random(3)
+    n = int(SR * secs)
+    out, lp = [], 0.0
+    for i in range(n):
+        t = i / SR
+        f = 38 + 90 * math.exp(-t * 14)
+        boom = math.sin(2 * math.pi * f * t) * math.exp(-t * 5.5)
+        lp += 0.35 * (rnd.uniform(-1, 1) - lp)
+        click = lp * math.exp(-t * 60) * 0.6
+        out.append(boom + click)
+    _write(path, out, out)
+
+
 def get(kind: str) -> list[Path]:
-    """Return available files for a kind ('whoosh', 'pop', 'riser')."""
+    """Return available files for a kind ('whoosh', 'pop', 'riser', 'impact')."""
     SFX_DIR.mkdir(parents=True, exist_ok=True)
     user = sorted(p for p in SFX_DIR.glob(f"{kind}*") if p.suffix.lower() in {".wav", ".mp3"}
                   and not p.name.startswith("_gen_"))
@@ -88,5 +103,5 @@ def get(kind: str) -> list[Path]:
                 _whoosh(p, secs=0.65 + 0.1 * i, seed=i)
         return gens
     if not gen.exists():
-        {"pop": _pop, "riser": _riser}[kind](gen)
+        {"pop": _pop, "riser": _riser, "impact": _impact}[kind](gen)
     return [gen]
