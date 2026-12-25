@@ -1,5 +1,18 @@
 [
  {
+  "title": "Why the Colossal Squid Has Basketball Eyes",
+  "hook": "Your entire head is smaller than the eye of the animal waiting two thousand meters below you.",
+  "hook_text": "Eyes the size of basketballs",
+  "format": "myth_vs_fact",
+  "seconds": 35.93,
+  "yt_views": 911,
+  "yt_avg_seconds": 66,
+  "yt_view_pct": 185.93,
+  "ig_avg_seconds": 3.9,
+  "ig_watch_pct": 10.9,
+  "score": 150.0
+ },
+ {
   "title": "You vs. A Living Glass Frog",
   "hook": "You need a machine to see your heartbeat, but this tiny glass frog is totally transparent.",
   "hook_text": "You can watch this animal's heart beat right through its chest.",
@@ -7,7 +20,83 @@
   "seconds": 26.97,
   "ig_avg_seconds": 67.0,
   "ig_watch_pct": 248.4,
-  "score": 248.4
+  "score": 150.0
+ },
+ {
+  "title": "Venus: The Planet That Spins Backwards",
+  "hook": "Venus takes longer to complete a single spin than to orbit the Sun.",
+  "hook_text": "The Planet Where Time Breaks",
+  "format": "facts_list",
+  "seconds": 34.43,
+  "yt_views": 434,
+  "yt_avg_seconds": 26,
+  "yt_view_pct": 74.95,
+  "score": 75.0
+ },
+ {
+  "title": "Why the Colossal Squid Has Basketball-Sized Eyes",
+  "hook": "Your skull would fit entirely inside one eyeball of a colossal squid,",
+  "hook_text": "Your skull would fit entirely inside one of its eyeballs",
+  "format": "mini_story",
+  "seconds": 32.87,
+  "yt_views": 1130,
+  "yt_avg_seconds": 17,
+  "yt_view_pct": 52.849999999999994,
+  "ig_avg_seconds": 8.3,
+  "ig_watch_pct": 25.4,
+  "score": 52.8
+ },
+ {
+  "title": "The Animal That Eats Before You Can Blink",
+  "hook": "You cannot even process what you are looking at before this animal has already eaten its dinner,",
+  "hook_text": "You cannot even process what you are looking at before this animal has already eaten it",
+  "format": "mini_story",
+  "seconds": 36.77,
+  "yt_views": 992,
+  "yt_avg_seconds": 19,
+  "yt_view_pct": 52.07999999999999,
+  "ig_avg_seconds": 3.3,
+  "ig_watch_pct": 9.1,
+  "score": 52.1
+ },
+ {
+  "title": "How Farmers Turn Citrus Thorns Into Fruit Buds",
+  "hook": "Your lemon tree is hiding free fruit right inside its sharpest spikes.",
+  "hook_text": "Your lemon tree is hiding free fruit right inside its sharpest spikes.",
+  "format": "myth_vs_fact",
+  "seconds": 33.47,
+  "yt_views": 1020,
+  "yt_avg_seconds": 17,
+  "yt_view_pct": 51.15,
+  "ig_avg_seconds": 9.0,
+  "ig_watch_pct": 27.0,
+  "score": 51.1
+ },
+ {
+  "title": "Why Uranus rolls on its side like a bowling ball",
+  "hook": "Most planets spin like upright tops, but Uranus rolls through space completely sideways.",
+  "hook_text": "Most planets spin like tops, but Uranus is rolling through space completely sideways.",
+  "format": "mini_story",
+  "seconds": 34.0,
+  "yt_views": 709,
+  "yt_avg_seconds": 16,
+  "yt_view_pct": 48.35,
+  "ig_avg_seconds": 4.4,
+  "ig_watch_pct": 12.9,
+  "score": 48.4
+ },
+ {
+  "title": "What are Saturn's rings actually made of?",
+  "hook": "Those glowing rings look solid, but fly close and you are dodging a trillion floating ice cubes.",
+  "hook_text": "Saturn's rings are basically a cosmic slushie",
+  "format": "mini_story",
+  "seconds": 31.3,
+  "yt_views": 1013,
+  "yt_avg_seconds": 15,
+  "yt_view_pct": 47.63,
+  "ig_avg_seconds": 3.5,
+  "ig_watch_pct": 11.1,
+  "score": 47.6
  },
  {
   "title": "Ants Invented Farming 60 Million Years Ago",
@@ -30,14 +119,63 @@
   "score": 42.6
  },
  {
-  "title": "How Farmers Turn Citrus Thorns Into Fruit Buds",
-  "hook": "Your lemon tree is hiding free fruit right inside its sharpest spikes.",
-  "hook_text": "Your lemon tree is hiding free fruit right inside its sharpest spikes.",
+  "title": "Why do insects have antennae?",
+  "hook": "Your nose is stuck in the middle of your face like an amateur, but insects wear theirs on their forehead.",
+  "hook_text": "Your nose is stuck in the middle of your face like an amateur, but insects wear theirs on their forehead.",
+  "format": "what_if",
+  "seconds": 28.4,
+  "yt_views": 839,
+  "yt_avg_seconds": 11,
+  "yt_view_pct": 40.83,
+  "ig_avg_seconds": 5.8,
+  "ig_watch_pct": 20.4,
+  "score": 40.8
+ },
+ {
+  "title": "Can your liver really grow back?",
+  "hook": "Doctors can slice out seventy percent of your liver, and it just grows back.",
+  "hook_text": "Doctors can cut out most of your liver",
   "format": "myth_vs_fact",
-  "seconds": 33.47,
-  "ig_avg_seconds": 9.0,
-  "ig_watch_pct": 27.0,
-  "score": 27.0
+  "seconds": 28.53,
+  "yt_views": 1076,
+  "yt_avg_seconds": 11,
+  "yt_view_pct": 39.29,
+  "ig_avg_seconds": 1.9,
+  "ig_watch_pct": 6.8,
+  "score": 39.3
+ },
+ {
+  "title": "What If Earth Had Rings Like Saturn?",
+  "hook": "If Earth had giant rings like Saturn, looking up at night would break your brain,",
+  "hook_text": "Earth with giant rings",
+  "format": "what_if",
+  "seconds": 51.37,
+  "yt_views": 1070,
+  "yt_avg_seconds": 19,
+  "yt_view_pct": 38.43,
+  "score": 38.4
+ },
+ {
+  "title": "How Do Noise-Cancelling Headphones Actually Work?",
+  "hook": "Your headphones aren't actually blocking the noise around you.",
+  "hook_text": "Sound destroys sound.",
+  "format": "how_it_works",
+  "seconds": 39.93,
+  "yt_views": 27,
+  "yt_avg_seconds": 14,
+  "yt_view_pct": 37.04,
+  "score": 37.0
+ },
+ {
+  "title": "How Touchscreens ACTUALLY Detect Your Finger",
+  "hook": "Your phone screen doesn't feel your touch. It catches you stealing.",
+  "hook_text": "Screens Don't Feel Touch",
+  "format": "how_it_works",
+  "seconds": 57.04,
+  "yt_views": 776,
+  "yt_avg_seconds": 20,
+  "yt_view_pct": 35.49,
+  "score": 35.5
  },
  {
   "title": "This shark lives for 400 years!",
@@ -70,16 +208,6 @@
   "score": 25.7
  },
  {
-  "title": "Why the Colossal Squid Has Basketball-Sized Eyes",
-  "hook": "Your skull would fit entirely inside one eyeball of a colossal squid,",
-  "hook_text": "Your skull would fit entirely inside one of its eyeballs",
-  "format": "mini_story",
-  "seconds": 32.87,
-  "ig_avg_seconds": 8.3,
-  "ig_watch_pct": 25.4,
-  "score": 25.4
- },
- {
   "title": "Why Dragonfly Wings Never Snap",
   "hook": "A dragonfly wing can bend in half and snap right back like nothing happened.",
   "hook_text": "Your bones can heal, but can they bend in half?",
@@ -100,24 +228,25 @@
   "score": 20.8
  },
  {
-  "title": "Why do insects have antennae?",
-  "hook": "Your nose is stuck in the middle of your face like an amateur, but insects wear theirs on their forehead.",
-  "hook_text": "Your nose is stuck in the middle of your face like an amateur, but insects wear theirs on their forehead.",
-  "format": "what_if",
-  "seconds": 28.4,
-  "ig_avg_seconds": 5.8,
-  "ig_watch_pct": 20.4,
-  "score": 20.4
- },
- {
   "title": "Why Barn Owls Make Zero Sound When Flying",
   "hook": "Barn owls hunt in dead silence,",
   "hook_text": "0 DECIBEL FLIGHT",
   "format": "myth_vs_fact",
   "seconds": 34.0,
   "ig_avg_seconds": 6.4,
-  "ig_watch_pct": 19.0,
-  "score": 19.0
+  "ig_watch_pct": 18.7,
+  "score": 18.7
+ },
+ {
+  "title": "What If Earth Stopped for 5 Seconds?",
+  "hook": "If Earth slammed on the brakes right now, your body would instantly launch sideways at over a thousand miles an hour.",
+  "hook_text": "Earth Stops for 5 Seconds",
+  "format": "what_if",
+  "seconds": 59.0,
+  "yt_views": 71,
+  "yt_avg_seconds": 11,
+  "yt_view_pct": 18.4,
+  "score": 18.4
  },
  {
   "title": "Why This Bird Boils Its Own Eggs",
@@ -140,16 +269,6 @@
   "score": 13.6
  },
  {
-  "title": "Why Uranus rolls on its side like a bowling ball",
-  "hook": "Most planets spin like upright tops, but Uranus rolls through space completely sideways.",
-  "hook_text": "Most planets spin like tops, but Uranus is rolling through space completely sideways.",
-  "format": "mini_story",
-  "seconds": 34.0,
-  "ig_avg_seconds": 4.4,
-  "ig_watch_pct": 12.9,
-  "score": 12.9
- },
- {
   "title": "We Sent Earth's Soundtrack to Deep Space",
   "hook": "Aliens are going to be so confused by Chuck Berry because hurtling through space is a gold-plated mixtape.",
   "hook_text": "Aliens are going to be so confused by Chuck Berry.",
@@ -158,16 +277,6 @@
   "ig_avg_seconds": 4.9,
   "ig_watch_pct": 12.2,
   "score": 12.2
- },
- {
-  "title": "What are Saturn's rings actually made of?",
-  "hook": "Those glowing rings look solid, but fly close and you are dodging a trillion floating ice cubes.",
-  "hook_text": "Saturn's rings are basically a cosmic slushie",
-  "format": "mini_story",
-  "seconds": 31.3,
-  "ig_avg_seconds": 3.5,
-  "ig_watch_pct": 11.1,
-  "score": 11.1
  },
  {
   "title": "The Hidden Medical Power of a Cat's Purr",
@@ -180,26 +289,6 @@
   "score": 11.0
  },
  {
-  "title": "Why the Colossal Squid Has Basketball Eyes",
-  "hook": "Your entire head is smaller than the eye of the animal waiting two thousand meters below you.",
-  "hook_text": "Eyes the size of basketballs",
-  "format": "myth_vs_fact",
-  "seconds": 35.93,
-  "ig_avg_seconds": 3.9,
-  "ig_watch_pct": 10.9,
-  "score": 10.9
- },
- {
-  "title": "The Animal That Eats Before You Can Blink",
-  "hook": "You cannot even process what you are looking at before this animal has already eaten its dinner,",
-  "hook_text": "You cannot even process what you are looking at before this animal has already eaten it",
-  "format": "mini_story",
-  "seconds": 36.77,
-  "ig_avg_seconds": 3.3,
-  "ig_watch_pct": 9.1,
-  "score": 9.1
- },
- {
   "title": "What If Earth's Oxygen Doubled Overnight?",
   "hook": "Your lungs would feel amazing if Earth's oxygen doubled overnight, but humanity wouldn't last the month.",
   "hook_text": "YOUR LUNGS WOULD FEEL AMAZING",
@@ -208,15 +297,5 @@
   "ig_avg_seconds": 2.6,
   "ig_watch_pct": 7.8,
   "score": 7.8
- },
- {
-  "title": "Can your liver really grow back?",
-  "hook": "Doctors can slice out seventy percent of your liver, and it just grows back.",
-  "hook_text": "Doctors can cut out most of your liver",
-  "format": "myth_vs_fact",
-  "seconds": 28.53,
-  "ig_avg_seconds": 1.9,
-  "ig_watch_pct": 6.8,
-  "score": 6.8
  }
 ]
