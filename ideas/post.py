@@ -67,7 +67,7 @@ def main(dry: bool) -> None:
     r = requests.get(f"{SITE}/posts.json", timeout=30)
     r.raise_for_status()
     today = dt.datetime.now(IST).date()
-    ig = IG(os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"])
+    ig = IG(os.environ["IG_USER_ID"].strip(), os.environ["IG_ACCESS_TOKEN"].strip())   # the saved key has stray whitespace
     name = ig._check(requests.get(f"{ig.base}/{ig.uid}", params={"fields": "username", "access_token": ig.token}, timeout=30), "account")["username"]
     if name != ACCOUNT:
         raise SystemExit(f"The key belongs to @{name}, not @{ACCOUNT}. Nothing posted.")
