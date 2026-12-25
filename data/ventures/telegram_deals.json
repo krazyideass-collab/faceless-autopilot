@@ -31,9 +31,11 @@
   "pick:2026-12-24:dehumidifier for home india": "2026-12-24T13:17:07+00:00",
   "pick:2026-12-25:ergonomic laptop stand for desk": "2026-12-25T03:01:28+00:00",
   "pick:2026-12-25:electric egg boiler auto shut off": "2026-12-25T05:09:40+00:00",
-  "pick:2026-12-25:mini refrigerators for home": "2026-12-25T07:26:02+00:00"
+  "pick:2026-12-25:mini refrigerators for home": "2026-12-25T07:26:02+00:00",
+  "pick:2026-12-25:popcorn maker for home movie night": "2026-12-25T09:02:24+00:00"
  },
  "recent": [
+  "🍿 Best popcorn makers for movie nights",
   "🧊 Best mini refrigerators for year-end hosting",
   "🥚 Best electric egg boilers for winter mornings",
   "💻 Best ergonomic laptop stands for year-end work",
@@ -69,6 +71,12 @@
   "🔥 Best room heaters for winter"
  ],
  "log": [
+  {
+   "at": "2026-12-25T09:02:24+00:00",
+   "key": "pick:2026-12-25:popcorn maker for home movie night",
+   "title": "🍿 Best popcorn makers for movie nights",
+   "url": "https://www.amazon.in/s?k=popcorn+maker+for+home+movie+night&tag=krazyideass-21"
+  },
   {
    "at": "2026-12-25T07:26:02+00:00",
    "key": "pick:2026-12-25:mini refrigerators for home",
@@ -274,7 +282,7 @@
   "2026-12-22": 6,
   "2026-12-23": 6,
   "2026-12-24": 6,
-  "2026-12-25": 3
+  "2026-12-25": 4
  },
  "pick_counts": {
   "2026-12-20": 6,
@@ -282,6 +290,6 @@
   "2026-12-22": 6,
   "2026-12-23": 6,
   "2026-12-24": 6,
-  "2026-12-25": 3
+  "2026-12-25": 4
  }
 }
