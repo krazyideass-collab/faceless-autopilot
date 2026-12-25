@@ -607,10 +607,11 @@ def plan_due(cfg) -> str | None:
         allowed = sum(1 for j in due if engines[j % len(engines)] == eng)
         tr = Tracker(load_config()["paths"]["data_dir"])
         tr.platform = eng
-        posted = tr.posted_today("short") if eng != "english" else sum(
-            1 for _ in tr.db.execute(
-                "SELECT created_at FROM posts WHERE kind='short' AND platform='english' "
-                "AND status IN ('posted','partial') AND date(created_at, '+330 minutes') = date('now', '+330 minutes')"))
+        # posts made before 06:00 IST (manual extras at night) don't use up a plan slot
+        posted = sum(1 for _ in tr.db.execute(
+            "SELECT created_at FROM posts WHERE kind='short' AND platform=? "
+            "AND status IN ('posted','partial') AND date(created_at, '+330 minutes') = date('now', '+330 minutes') "
+            "AND time(created_at, '+330 minutes') >= '06:00:00'", (eng,)))
         if posted < allowed:
             log.info("plan: slot %s → %s (%d/%d posted today)", pl["slots"][i], eng, posted, allowed)
             return eng
