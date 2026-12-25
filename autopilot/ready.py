@@ -77,3 +77,23 @@ def load(folder: Path, rid: str, approved_sha: str) -> tuple[Path, dict, dict]:
 
 def missing(row) -> list[str]:
     return [p for p, col in PLATFORMS if not (row and row[col])]
+
+
+def wanted(post: dict) -> list[str]:
+    """Platforms this reel goes to. post.json may name them, e.g. when Instagram is posted elsewhere."""
+    names = [p for p, _ in PLATFORMS]
+    chosen = post.get("platforms") or names
+    bad = [p for p in chosen if p not in names]
+    if bad:
+        raise ValueError(f"post.json: unknown platforms {bad}")
+    return chosen
+
+
+def due(queue: list[dict], posted: set[str], now) -> dict | None:
+    """The approved reel whose time has come today and is not fully posted yet (one per run)."""
+    from datetime import datetime
+    for item in sorted(queue, key=lambda x: x["at"]):
+        at = datetime.fromisoformat(item["at"])
+        if at <= now and at.date() == now.astimezone(at.tzinfo).date() and f"ready/{item['id']}" not in posted:
+            return item
+    return None

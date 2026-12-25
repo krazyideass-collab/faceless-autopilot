@@ -639,13 +639,14 @@ def cmd_ready(ctx: Ctx, folder: Path, rid: str, approved_sha: str) -> int:
     cfg, tr = ctx.cfg, ctx.tracker
     try:
         video, post, facts = ready.load(folder, rid, approved_sha)
+        chosen = ready.wanted(post)
     except Exception as e:  # noqa: BLE001
         log.error("ready: %s not posted: %s", rid, e)
         return 1
     key = f"ready/{rid}"
     row = tr.db.execute("SELECT * FROM posts WHERE video_file=?", (key,)).fetchone()
     pub = cfg["publish"]
-    todo = [k for k in ready.missing(row) if pub.get(k)]
+    todo = [k for k in ready.missing(row) if pub.get(k) and k in chosen]
     log.info("ready: %s %.1fs %dx%d -> %s", rid, facts["seconds"], facts["w"], facts["h"],
              ", ".join(todo) or "nothing left to post")
     if not todo:

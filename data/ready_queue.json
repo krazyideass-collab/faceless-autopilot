@@ -1,0 +1,32 @@
+[
+ {
+  "id": "atm-note",
+  "sha": "05bf143445f72c4feda7cb387d65cf3d74cfc7e8e2f2d68268811211d48c80c9",
+  "at": "2026-12-26T19:00:00+05:30",
+  "platform": "hindi"
+ },
+ {
+  "id": "mall-tag",
+  "sha": "e5f801bd464d26041f399a82711ac20d37137be0d811b135f6081b6cb690bb8c",
+  "at": "2026-12-27T19:00:00+05:30",
+  "platform": "hindi"
+ },
+ {
+  "id": "claw-machine",
+  "sha": "a9e33f0f4ecd69713949b8450cd0aedc9f8e5977de4d72dea3f3fcf64a901206",
+  "at": "2026-12-28T19:00:00+05:30",
+  "platform": "hindi"
+ },
+ {
+  "id": "microwave",
+  "sha": "37b7769b808ab816bd6245e34e3318177bc3ab139a0c3fd54760161c400f94de",
+  "at": "2026-12-29T19:00:00+05:30",
+  "platform": "hindi"
+ },
+ {
+  "id": "silai-machine",
+  "sha": "32fce33aa3533a0da4728242bbf8ecece892beb2acba5664ebfb9dd39974d2ad",
+  "at": "2026-12-30T19:00:00+05:30",
+  "platform": "hindi"
+ }
+]

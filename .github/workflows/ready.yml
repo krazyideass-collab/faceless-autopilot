@@ -1,8 +1,14 @@
 name: Post a finished reel
 
 # Posts one finished, owner-approved video from the branch ready/<id> (video.mp4 + post.json).
-# Never runs by itself: it only starts when someone starts it with the approved fingerprint.
+# Two ways in, both need the owner's approval first:
+#   - started by hand with the approved fingerprint
+#   - dated entries in data/ready_queue.json (id, fingerprint, time); the later crons are retries
 on:
+  schedule:
+    - cron: "33 13 * * *"        # 19:03 IST
+    - cron: "4 14 * * *"         # 19:34 IST (retry)
+    - cron: "36 14 * * *"        # 20:06 IST (retry)
   workflow_dispatch:
     inputs:
       id:
@@ -24,19 +30,41 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: autopilot
-  cancel-in-progress: false
-
 jobs:
+  gate:                              # cheap check, so quiet days never hold up the posting plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      id: ${{ steps.pick.outputs.id }}
+      sha: ${{ steps.pick.outputs.sha }}
+      platform: ${{ steps.pick.outputs.platform }}
+      dry: ${{ steps.pick.outputs.dry }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: pick
+        env:
+          EVENT: ${{ github.event_name }}
+          IN_ID: ${{ inputs.id }}
+          IN_SHA: ${{ inputs.sha }}
+          IN_PLATFORM: ${{ inputs.platform }}
+          IN_DRY: ${{ inputs.dry_run }}
+        run: python3 -m autopilot.ready_gate >> "$GITHUB_OUTPUT"
+
   post:
+    needs: gate
+    if: needs.gate.outputs.id != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    concurrency:
+      group: autopilot
+      cancel-in-progress: false
     env:
-      REEL_ID: ${{ inputs.id }}
-      REEL_SHA: ${{ inputs.sha }}
-      REEL_PLATFORM: ${{ inputs.platform }}
-      DRY: ${{ inputs.dry_run }}
+      REEL_ID: ${{ needs.gate.outputs.id }}
+      REEL_SHA: ${{ needs.gate.outputs.sha }}
+      REEL_PLATFORM: ${{ needs.gate.outputs.platform }}
+      DRY: ${{ needs.gate.outputs.dry }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -75,7 +103,7 @@ jobs:
             --ready-id "$REEL_ID" --ready-sha "$REEL_SHA" "${FLAGS[@]}"
 
       - name: Commit tracker + dashboard
-        if: always() && inputs.dry_run != true
+        if: always() && env.DRY != 'true'
         run: |
           git config user.name "autopilot-bot"
           git config user.email "autopilot-bot@users.noreply.github.com"
@@ -89,5 +117,5 @@ jobs:
           exit 1
 
       - name: Remove the reel's branch once it is posted everywhere
-        if: success() && inputs.dry_run != true
+        if: success() && env.DRY != 'true'
         run: git push -q origin --delete "ready/$REEL_ID" || true
