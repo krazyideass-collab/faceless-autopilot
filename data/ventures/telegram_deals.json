@@ -30,9 +30,11 @@
   "pick:2026-12-24:hand blender stainless steel stem": "2026-12-24T11:02:51+00:00",
   "pick:2026-12-24:dehumidifier for home india": "2026-12-24T13:17:07+00:00",
   "pick:2026-12-25:ergonomic laptop stand for desk": "2026-12-25T03:01:28+00:00",
-  "pick:2026-12-25:electric egg boiler auto shut off": "2026-12-25T05:09:40+00:00"
+  "pick:2026-12-25:electric egg boiler auto shut off": "2026-12-25T05:09:40+00:00",
+  "pick:2026-12-25:mini refrigerators for home": "2026-12-25T07:26:02+00:00"
  },
  "recent": [
+  "🧊 Best mini refrigerators for year-end hosting",
   "🥚 Best electric egg boilers for winter mornings",
   "💻 Best ergonomic laptop stands for year-end work",
   "💨 Best dehumidifiers for damp winter air",
@@ -67,6 +69,12 @@
   "🔥 Best room heaters for winter"
  ],
  "log": [
+  {
+   "at": "2026-12-25T07:26:02+00:00",
+   "key": "pick:2026-12-25:mini refrigerators for home",
+   "title": "🧊 Best mini refrigerators for year-end hosting",
+   "url": "https://www.amazon.in/s?k=mini+refrigerators+for+home&tag=krazyideass-21"
+  },
   {
    "at": "2026-12-25T05:09:40+00:00",
    "key": "pick:2026-12-25:electric egg boiler auto shut off",
@@ -266,7 +274,7 @@
   "2026-12-22": 6,
   "2026-12-23": 6,
   "2026-12-24": 6,
-  "2026-12-25": 2
+  "2026-12-25": 3
  },
  "pick_counts": {
   "2026-12-20": 6,
@@ -274,6 +282,6 @@
   "2026-12-22": 6,
   "2026-12-23": 6,
   "2026-12-24": 6,
-  "2026-12-25": 2
+  "2026-12-25": 3
  }
 }
