@@ -33,9 +33,11 @@
   "pick:2026-12-25:electric egg boiler auto shut off": "2026-12-25T05:09:40+00:00",
   "pick:2026-12-25:mini refrigerators for home": "2026-12-25T07:26:02+00:00",
   "pick:2026-12-25:popcorn maker for home movie night": "2026-12-25T09:02:24+00:00",
-  "pick:2026-12-25:electric heated lunch box office": "2026-12-25T10:57:57+00:00"
+  "pick:2026-12-25:electric heated lunch box office": "2026-12-25T10:57:57+00:00",
+  "pick:2026-12-25:digital infrared thermometer": "2026-12-25T13:09:24+00:00"
  },
  "recent": [
+  "🌡️ Best digital thermometers for winter health",
   "🍱 Best electric lunch boxes for hot office meals",
   "🍿 Best popcorn makers for movie nights",
   "🧊 Best mini refrigerators for year-end hosting",
@@ -73,6 +75,12 @@
   "🔥 Best room heaters for winter"
  ],
  "log": [
+  {
+   "at": "2026-12-25T13:09:24+00:00",
+   "key": "pick:2026-12-25:digital infrared thermometer",
+   "title": "🌡️ Best digital thermometers for winter health",
+   "url": "https://www.amazon.in/s?k=digital+infrared+thermometer&tag=krazyideass-21"
+  },
   {
    "at": "2026-12-25T10:57:57+00:00",
    "key": "pick:2026-12-25:electric heated lunch box office",
@@ -290,7 +298,7 @@
   "2026-12-22": 6,
   "2026-12-23": 6,
   "2026-12-24": 6,
-  "2026-12-25": 5
+  "2026-12-25": 6
  },
  "pick_counts": {
   "2026-12-20": 6,
@@ -298,6 +306,6 @@
   "2026-12-22": 6,
   "2026-12-23": 6,
   "2026-12-24": 6,
-  "2026-12-25": 5
+  "2026-12-25": 6
  }
 }
