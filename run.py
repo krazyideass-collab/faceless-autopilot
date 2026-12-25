@@ -7,6 +7,7 @@
   python run.py mix [--dry-run]    # force a long-form music mix today
   python run.py stats              # refresh views/likes for posted videos
   python run.py dashboard          # rebuild data/dashboard.html + data/tracker.csv
+  python run.py ready --ready-id X --ready-sha S   # post one finished, approved video (autopilot/ready.py)
 """
 from __future__ import annotations
 
@@ -153,6 +154,8 @@ def _publish(ctx: Ctx, post_id: int, video: Path, title: str, description: str,
                           os.environ.get("YT_PRIVACY_OVERRIDE") or cfg.publish.youtube_privacy, cfg.safety.made_for_kids,
                           cfg.safety.disclose_synthetic_media,
                           "hi" if cfg.channel.language in ("hi", "hinglish") else "en")
+            # save the id at once: a hiccup in the extras below must never lead to a second upload
+            ctx.tracker.update(post_id, yt_id=r["id"], yt_url=r["url"])
             if thumbnail and thumbnail.exists():
                 yt.set_thumbnail(token, r["id"], thumbnail)
             if first_comment:
@@ -630,18 +633,67 @@ def cmd_dashboard(ctx: Ctx) -> None:
     log.info("dashboard → %s", d / "dashboard.html")
 
 
+def cmd_ready(ctx: Ctx, folder: Path, rid: str, approved_sha: str) -> int:
+    """Post one finished, approved video. Returns a process exit code."""
+    from autopilot import ready
+    cfg, tr = ctx.cfg, ctx.tracker
+    try:
+        video, post, facts = ready.load(folder, rid, approved_sha)
+    except Exception as e:  # noqa: BLE001
+        log.error("ready: %s not posted: %s", rid, e)
+        return 1
+    key = f"ready/{rid}"
+    row = tr.db.execute("SELECT * FROM posts WHERE video_file=?", (key,)).fetchone()
+    pub = cfg["publish"]
+    todo = [k for k in ready.missing(row) if pub.get(k)]
+    log.info("ready: %s %.1fs %dx%d -> %s", rid, facts["seconds"], facts["w"], facts["h"],
+             ", ".join(todo) or "nothing left to post")
+    if not todo:
+        return 0
+    if ctx.dry:                            # prove the logins work; publish and record nothing
+        ok = bool(ctx.yt_token())
+        ig = ctx.ig()
+        log.info("ready dry run: YouTube login %s", "OK" if ok else "MISSING")
+        log.info("ready dry run: Instagram quota %s", ig.publish_limit() if ig else "login MISSING")
+        fb = FBPage(ctx.keys["IG_ACCESS_TOKEN"], ctx.keys["FB_PAGE_ID"], cfg.publish.graph_api_version) \
+            if ctx.keys["IG_ACCESS_TOKEN"] else None
+        log.info("ready dry run: Facebook page %s", "OK" if fb and fb.page_id else "login MISSING")
+        return 0 if ok and ig and fb else 1
+    for k in ("youtube", "instagram", "facebook"):
+        pub[k] = k in todo
+    pid = row["id"] if row else tr.new_post(
+        kind="short", format=post.get("format") or "premium_reel", topic=post["topic"], title=post["title"],
+        duration=facts["seconds"], video_file=key, voice="external",
+        script_json=json.dumps(post, ensure_ascii=False))
+    ctx._series = post.get("series")
+    _publish(ctx, pid, video, post["title"], post["description"], post.get("tags") or [],
+             post["ig_caption"], str(post.get("category") or cfg.publish.youtube_category_id),
+             first_comment=post.get("first_comment"))
+    done = tr.db.execute("SELECT status, error FROM posts WHERE id=?", (pid,)).fetchone()
+    log.info("ready: %s %s %s", rid, done["status"], done["error"] or "")
+    return 0 if done["status"] == "posted" else 1
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", help="daily | demo | mix | long | stats | dashboard | check | fill | "
-                                     "research | inspired | fix-<post id>")
+                                     "research | inspired | ready | fix-<post id>")
     ap.add_argument("--dry-run", action="store_true", help="render but do not post")
     ap.add_argument("--shorts", type=int, help="override shorts_per_day for this run")
     ap.add_argument("--platform", choices=["youtube", "instagram", "hindi", "english", "both"],
                     help="run one engine on its own (own trends, style, length, posting)")
+    ap.add_argument("--ready-dir", default="ready", help="folder with video.mp4 + post.json (ready)")
+    ap.add_argument("--ready-id", default="", help="name of the finished video (ready)")
+    ap.add_argument("--ready-sha", default="", help="first 12+ characters of the approved video's SHA-256")
     ap.add_argument("-v", "--verbose", action="store_true")
     a = ap.parse_args()
     logging.basicConfig(level=logging.DEBUG if a.verbose else logging.INFO,
                         format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    if a.command == "ready":               # finished video, approved by the owner
+        ctx = Ctx(dry_run=a.dry_run, platform=a.platform or "hindi")
+        code = cmd_ready(ctx, Path(a.ready_dir), a.ready_id, a.ready_sha)
+        cmd_dashboard(ctx)
+        return code
     if a.command == "demo":
         ctx = Ctx(dry_run=True, demo=True, platform=a.platform)
         cmd_daily(ctx, shorts=a.shorts or 1)

@@ -1,0 +1,92 @@
+name: Post a finished reel
+
+# Posts one finished, owner-approved video from the branch ready/<id> (video.mp4 + post.json).
+# Never runs by itself: it only starts when someone starts it with the approved fingerprint.
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "Reel id (branch ready/<id>)"
+        required: true
+      sha:
+        description: "First 12+ characters of the approved video's SHA-256"
+        required: true
+      platform:
+        description: "Whose daily slot it takes"
+        type: choice
+        options: [hindi, english]
+        default: hindi
+      dry_run:
+        description: "Check everything, post nothing"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: autopilot
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      REEL_ID: ${{ inputs.id }}
+      REEL_SHA: ${{ inputs.sha }}
+      REEL_PLATFORM: ${{ inputs.platform }}
+      DRY: ${{ inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg + Python deps
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt
+
+      - name: Fetch the finished reel
+        run: |
+          [[ "$REEL_ID" =~ ^[a-z0-9][a-z0-9-]{2,60}$ ]] || { echo "::error::bad reel id"; exit 1; }
+          git fetch -q --depth 1 origin "refs/heads/ready/$REEL_ID"
+          mkdir -p "$RUNNER_TEMP/ready"
+          git show FETCH_HEAD:video.mp4 > "$RUNNER_TEMP/ready/video.mp4"
+          git show FETCH_HEAD:post.json > "$RUNNER_TEMP/ready/post.json"
+
+      - name: Check and post
+        id: post
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN || secrets.G_ACCESS_TOKEN }}
+        run: |
+          FLAGS=(); [ "$DRY" = "true" ] && FLAGS+=(--dry-run)
+          python run.py ready --platform "$REEL_PLATFORM" --ready-dir "$RUNNER_TEMP/ready" \
+            --ready-id "$REEL_ID" --ready-sha "$REEL_SHA" "${FLAGS[@]}"
+
+      - name: Commit tracker + dashboard
+        if: always() && inputs.dry_run != true
+        run: |
+          git config user.name "autopilot-bot"
+          git config user.email "autopilot-bot@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet && exit 0
+          git commit -q -m "tracker: ready reel $REEL_ID"
+          for i in 1 2 3; do
+            git pull -q --rebase -X theirs origin main && git push -q && exit 0
+            sleep 5
+          done
+          exit 1
+
+      - name: Remove the reel's branch once it is posted everywhere
+        if: success() && inputs.dry_run != true
+        run: git push -q origin --delete "ready/$REEL_ID" || true
