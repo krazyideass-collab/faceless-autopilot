@@ -269,7 +269,11 @@ def for_reel(cfg, script: dict, work: Path, n: int = 4, seed: int = 1) -> list[P
     own = photos(cfg, deity)
     if own:
         picked += rnd.sample(own, min(len(own), max(1, n // 2)))
-    symbols_only = rnd.random() < float(cfg.art.get("symbol_only_share", 0.3)) and not own
+    # ~30% of reels are symbol-only, but never both Maa on the same day: one shared roll per day,
+    # Meldi takes the low end, Chamunda the high end.
+    share = float(cfg.art.get("symbol_only_share", 0.3))
+    roll = random.Random("sym-" + core.now(cfg).strftime("%Y-%m-%d")).random()
+    symbols_only = (roll < share if deity == "meldi" else roll > 1 - share) and not own
     if symbols_only:
         log.info("images %s: symbol-only reel this time (by design, ~30%%)", deity)
     if cfg.art.get("real_photos", True) and len(picked) < n and not symbols_only:
