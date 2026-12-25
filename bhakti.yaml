@@ -30,7 +30,8 @@ deities:
       Mata-ni-Pachedi folk-art inspired background in maroon and gold, warm temple light,
       ultra detailed, reverent, beautiful, vertical composition, no text, no watermark, no logo
     research_hashtags: ["meldimaa", "jaymeldimaa", "meldima", "malatajmeldima"]
-    commons_queries: ["Meldi Mata", "Meldi Maa", "Meldi Mata temple", "Meldi Mataji"]
+    commons_queries: ["Meldi Mata", "Meldi Maa", "Meldi Mata temple", "Meldi Mataji", "Gujarat Mataji temple"]
+    openverse_queries: ["Meldi Mata", "Meldi Maa temple", "Gujarat Mataji temple", "Navratri Gujarat aarti", "diya temple Gujarat"]
     youtube_queries: ["Meldi Maa status", "Jay Meldi Maa", "મેલડી માં", "Meldi Maa reels", "Malataj Meldi Maa"]
     instagram_accounts: ["jay_meldi_ma_malataj", "maa_meldi_9642", "meldima__001", "jay_meldi._.maa",
                          "jaymeldimaagarodiya"]
@@ -51,7 +52,8 @@ deities:
       aura, marigold flowers, diyas, rich Indian devotional art style in deep red, saffron and gold,
       ultra detailed, reverent, vertical composition, no text, no watermark, no logo
     research_hashtags: ["chamundamaa", "chotila", "jaychamundamaa", "chotilachamunda"]
-    commons_queries: ["Chamunda Chotila", "Chotila temple", "Chamunda Mata Gujarat", "Chamunda Mata"]
+    commons_queries: ["Chamunda Chotila", "Chotila temple", "Chamunda Mata Gujarat", "Chamunda Mata", "Chamunda sculpture"]
+    openverse_queries: ["Chotila temple", "Chamunda temple", "Chamunda Mata", "Chamunda sculpture", "Navratri aarti Gujarat"]
     youtube_queries: ["Chamunda Maa status", "Chotila Chamunda Maa", "ચામુંડા માં", "Chamunda Maa reels",
                       "Jay Chamunda Maa"]
     instagram_accounts: ["chotilachamundamaaofficial", "chamunda_maa__chotila09", "chamundamaamadhchotila",
@@ -129,6 +131,7 @@ voice:
 art:
   ai_hero: true                           # pictures of Maa that change through the reel (bhakti/images.py)
   ai_images: false                        # OFF (owner, 25 Dec): AI paintings of Maa looked vulgar — never generate deity images
+  symbol_only_share: 0.3                  # ~30% of reels: drawn trishul/shrine/diyas + big Gujarati text only
   real_photos: true                       # freely licensed real photos from Wikimedia Commons (credited in caption)
   gemini_images: true                     # try Gemini first (needs image quota), then free Pollinations FLUX
   image_models: ["gemini-2.5-flash-image", "gemini-3-pro-image-preview"]

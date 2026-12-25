@@ -162,6 +162,8 @@ def commons(cfg, deity: str, want: int, rnd: random.Random) -> list[Path]:
                         continue
                     if not any(lic.startswith(x) for x in FREE_LICENSES) or "nc" in lic or "nd" in lic:
                         continue
+                    if any(b in (pg.get("title", "")).lower() for b in BAD_WORDS):
+                        continue
                     name = f"c{pg.get('pageid')}.jpg"
                     if name in credits:
                         continue
@@ -181,12 +183,61 @@ def commons(cfg, deity: str, want: int, rnd: random.Random) -> list[Path]:
     return rnd.sample(have, min(len(have), want))
 
 
+BAD_WORDS = ("nude", "naked", "erotic", "bare", "breast", "topless", "sexy", "bikini", "kiss", "tantra", "blood",
+             "sacrifice", "bali", "skull", "corpse", "cremation")
+
+
+def openverse(cfg, deity: str, want: int, rnd: random.Random) -> list[Path]:
+    """Creative Commons images that allow commercial use, via Openverse (free, no key) — the automatic
+    equivalent of Google Images → Tools → Usage rights → Creative Commons. Credits kept for captions."""
+    folder = core.data(cfg, f"commons/{deity}")
+    folder.mkdir(parents=True, exist_ok=True)
+    credits = _credits(cfg)
+    stamp = core.data(cfg, f"commons/{deity}.openverse")
+    today = core.now(cfg).strftime("%Y-%m-%d")
+    if not stamp.exists() or stamp.read_text() != today:
+        stamp.write_text(today)
+        for q in cfg.deities[deity].get("openverse_queries", []):
+            try:
+                r = requests.get("https://api.openverse.org/v1/images/", headers=UA, timeout=30, params={
+                    "q": q, "license_type": "commercial", "page_size": 20, "mature": "false"})
+                results = r.json().get("results", []) if r.status_code < 400 else []
+            except Exception as e:  # noqa: BLE001
+                log.info("images: openverse '%s': %s", q, e)
+                continue
+            for it in results:
+                text = f"{it.get('title', '')} {' '.join(t.get('name', '') for t in it.get('tags') or [])}".lower()
+                lic = (it.get("license") or "").lower()
+                if any(b in text for b in BAD_WORDS) or "nc" in lic or "nd" in lic:
+                    continue
+                if (it.get("width") or 0) and it["width"] < 600:
+                    continue
+                name = f"o{it['id'][:12]}.jpg"
+                if name in credits:
+                    continue
+                try:
+                    img = requests.get(it["url"], headers=UA, timeout=60).content
+                except Exception:  # noqa: BLE001
+                    continue
+                if not _ok_image(img):
+                    continue
+                (folder / name).write_bytes(_polish(img))
+                credits[name] = {"artist": (it.get("creator") or "unknown")[:60],
+                                 "license": f"CC {it.get('license', '').upper()} {it.get('license_version', '')}".strip(),
+                                 "title": it.get("title", ""), "page": it.get("foreign_landing_url", ""),
+                                 "deity": deity, "source": it.get("source", "")}
+        core.write_json(core.data(cfg, "commons/credits.json"), credits)
+    have = [p for p in folder.glob("o*") if p.name in credits]
+    return rnd.sample(have, min(len(have), want))
+
+
 def credit_line(cfg, paths: list[Path]) -> str:
     c = _credits(cfg)
     used = [c[p.name] for p in paths if p.name in c]
     if not used:
         return ""
-    return "📷 Photos: " + "; ".join(f"{u['artist']} / Wikimedia Commons ({u['license']})" for u in used)
+    return "📷 Photos: " + "; ".join(
+        f"{u['artist']} / {u.get('source') or 'Wikimedia Commons'} ({u['license']})" for u in used)
 
 
 def _ext(b: bytes) -> str:
@@ -212,11 +263,17 @@ def for_reel(cfg, script: dict, work: Path, n: int = 4, seed: int = 1) -> list[P
     own = photos(cfg, deity)
     if own:
         picked += rnd.sample(own, min(len(own), max(1, n // 2)))
-    if cfg.art.get("real_photos", True) and len(picked) < n:     # real, freely licensed photos
-        try:
-            picked += commons(cfg, deity, min(n - len(picked), max(1, n - 1)), rnd)
-        except Exception as e:  # noqa: BLE001
-            log.info("images: commons failed: %s", e)
+    symbols_only = rnd.random() < float(cfg.art.get("symbol_only_share", 0.3)) and not own
+    if cfg.art.get("real_photos", True) and len(picked) < n and not symbols_only:
+        for fn in (commons, openverse):           # museum / temple art + Creative Commons images
+            if len(picked) >= n:
+                break
+            try:
+                picked += [p for p in fn(cfg, deity, n - len(picked), rnd) if p not in picked]
+            except Exception as e:  # noqa: BLE001
+                log.info("images: %s failed: %s", fn.__name__, e)
+    if len(picked) < 2 and not own:
+        picked = []                               # too few real images: use the drawn symbolic art
     if not cfg.art.get("ai_images", False):
         # No AI images of Maa: only the owner's photos and freely licensed real temple photos.
         # With none, the reel uses the drawn symbolic art (trishul / Chotila shrine, diyas, mandala).
