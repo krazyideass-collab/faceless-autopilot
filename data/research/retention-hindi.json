@@ -1,155 +1,13 @@
 [
  {
-  "title": "Flight mein saans kahan se aati hai?",
-  "hook": "Socho, agar 35,000 feet upar plane ka darwaza khul jaye toh behosh ho jaoge, par ye andar wali saans wali hawa aati kahan se hai, yaar?",
-  "hook_text": "35,000 feet upar saans kahan se milti hai?",
-  "format": "hi_kya_hoga",
-  "seconds": 39.9,
-  "yt_views": 882,
-  "yt_avg_seconds": 27,
-  "yt_view_pct": 67.93,
-  "ig_avg_seconds": 8.8,
-  "ig_watch_pct": 22.1,
-  "score": 67.9
- },
- {
-  "title": "Asli Honey kabhi kharab kyun nahi hota?",
-  "hook": "Pyramid ke andar hazar saal purana shehad mila hai, jo aaj bhi bilkul theek hai yaar.",
-  "hook_text": "Pyramid ke andar hazar saal purana shehad mila hai, aur woh aaj bhi khane layak hai yaar!",
-  "format": "hi_myth",
-  "seconds": 21.0,
-  "yt_views": 75,
-  "yt_avg_seconds": 13,
-  "yt_view_pct": 61.36000000000001,
-  "ig_avg_seconds": 7.1,
-  "ig_watch_pct": 33.9,
-  "score": 61.4
- },
- {
-  "title": "Makhana kaise banta hai? Paani ke andar ka raaz",
-  "hook": "Socho, agar tumhein ek expensive dry fruit ke liye daldal mein utarna pade, toh kya hoga?",
-  "hook_text": "Jo makhana tum khaate ho, vo paani ke andar se kaise nikalta hai?",
-  "format": "hi_kya_hoga",
-  "seconds": 26.9,
-  "yt_views": 1042,
-  "yt_avg_seconds": 15,
-  "yt_view_pct": 57.45,
-  "ig_avg_seconds": 9.6,
-  "ig_watch_pct": 35.7,
-  "score": 57.5
- },
- {
-  "title": "Vanilla itni mehngi kyun hoti hai? Asli sach",
-  "hook": "Tumne socha hai vanilla itni mehngi kyun hai, yaar?",
-  "hook_text": "Asli vanilla itni mehngi kyun?",
-  "format": "hi_kaise",
-  "seconds": 30.53,
-  "yt_views": 1117,
-  "yt_avg_seconds": 17,
-  "yt_view_pct": 56.169999999999995,
-  "ig_avg_seconds": 8.1,
-  "ig_watch_pct": 26.5,
-  "score": 56.2
- },
- {
-  "title": "Samundar ke niche train kaise chalti hai? 🌊",
-  "hook": "Socho, agar sau foot gehre samundar ke neeche train chalani pade, toh kya hoga?",
-  "hook_text": "Samundar ke niche train!",
-  "format": "hi_kya_hoga",
-  "seconds": 30.87,
-  "yt_views": 1053,
-  "yt_avg_seconds": 16,
-  "yt_view_pct": 54.09,
-  "ig_avg_seconds": 9.3,
-  "ig_watch_pct": 30.2,
-  "score": 54.1
- },
- {
-  "title": "Space me 24 billion km door kya chal raha hai?",
-  "hook": "Socho, agar koi alien Voyager 1 ko rok le, toh unhe sabse pehle ek Indian classical track sunai dega.",
-  "hook_text": "Space me Earth ki ek aisi cheez hai jo...",
-  "format": "hi_kahani",
-  "seconds": 42.27,
-  "yt_views": 142,
-  "yt_avg_seconds": 22,
-  "yt_view_pct": 51.78,
-  "score": 51.8
- },
- {
-  "title": "Samandar Ke Neeche Tunnel Khodi Hi Nahi Jaati? 🌊",
-  "hook": "Samandar ke neeche aisi highways wahan khodi hi nahi jaati!",
-  "hook_text": "Underwater Tunnel Ka Asli Sach 🌊",
-  "format": "hi_myth",
-  "seconds": 31.37,
-  "yt_views": 1170,
-  "yt_avg_seconds": 15,
-  "yt_view_pct": 49.96,
-  "score": 50.0
- },
- {
   "title": "Bamboo Itna Fast Kaise Badhta Hai?",
   "hook": "Duniya mein aisi ghaas hai jo ek din mein pure teen feet badh sakti hai!",
   "hook_text": "1 din mein 3 feet?",
   "format": "hi_kya_hoga",
   "seconds": 27.34,
-  "yt_views": 1077,
-  "yt_avg_seconds": 13,
-  "yt_view_pct": 49.74,
   "ig_avg_seconds": 12.6,
   "ig_watch_pct": 46.0,
-  "score": 49.7
- },
- {
-  "title": "400°C par ubalta tel aag kyun nahi pakadta?",
-  "hook": "Char sau degree par ubalta crude oil blast kyun nahi hota, yaar?",
-  "hook_text": "Char sau degree par ubalta crude oil blast kyun nahi hota?",
-  "format": "hi_kahani",
-  "seconds": 29.93,
-  "yt_views": 914,
-  "yt_avg_seconds": 13,
-  "yt_view_pct": 46.45,
-  "ig_avg_seconds": 4.2,
-  "ig_watch_pct": 14.0,
-  "score": 46.5
- },
- {
-  "title": "Kaju Ka Zehreela Sach! 😱",
-  "hook": "Tum jo kaju maje se khaate ho, uska raw shell skin jala sakta hai!",
-  "hook_text": "Kaju Khane Se Pehle Ye Jaan Lo",
-  "format": "hi_facts",
-  "seconds": 28.03,
-  "yt_views": 1018,
-  "yt_avg_seconds": 13,
-  "yt_view_pct": 45.6,
-  "ig_avg_seconds": 10.7,
-  "ig_watch_pct": 38.2,
-  "score": 45.6
- },
- {
-  "title": "Adrak zameen ke andar kaise ugta hai?",
-  "hook": "Adrak ko dekhkar lagta hai na ki ye zameen se nikla koi patthar hai, par...",
-  "hook_text": "Adrak asal mein zameen ke andar kaise banta hai?",
-  "format": "hi_kaise",
-  "seconds": 34.0,
-  "yt_views": 1007,
-  "yt_avg_seconds": 15,
-  "yt_view_pct": 45.52,
-  "ig_avg_seconds": 11.5,
-  "ig_watch_pct": 33.8,
-  "score": 45.5
- },
- {
-  "title": "Samandar ke niche train tunnel kyun nahi doobti?",
-  "hook": "Socho, agar 100 feet gehre paani ke niche train chalani ho, toh woh tunnel dabkar pichak kyun nahi jaati?",
-  "hook_text": "Samandar ke niche train chal rahi hai, par paani andar kyun nahi aata yaar?",
-  "format": "hi_kaise",
-  "seconds": 41.23,
-  "yt_views": 1020,
-  "yt_avg_seconds": 18,
-  "yt_view_pct": 44.46,
-  "ig_avg_seconds": 6.8,
-  "ig_watch_pct": 16.6,
-  "score": 44.5
+  "score": 46.0
  },
  {
   "title": "Agar Sahara Desert Jungle Ban Jaye Toh?",
@@ -162,17 +20,14 @@
   "score": 44.4
  },
  {
-  "title": "Aapki Gaadi Ka Airbag Asal Mein Ek Bomb Hai! 🚗💥",
-  "hook": "Crash ke waqt hawa bharne ka time nahi hota, isliye andar ek chemical bomb phodna padta hai.",
-  "hook_text": "Tumhara airbag ek controlled bomb hai!",
-  "format": "hi_kaise",
-  "seconds": 26.4,
-  "yt_views": 1016,
-  "yt_avg_seconds": 11,
-  "yt_view_pct": 44.26,
-  "ig_avg_seconds": 5.0,
-  "ig_watch_pct": 18.8,
-  "score": 44.3
+  "title": "Pineapple Tumhe Kha Raha Hai?",
+  "hook": "Socho, tum pineapple kha rahe ho, aur wo ulta tumhe digest kar raha hai!",
+  "hook_text": "Pineapple tumhari jeebh kha raha hai!",
+  "format": "hi_facts",
+  "seconds": 25.34,
+  "ig_avg_seconds": 10.9,
+  "ig_watch_pct": 43.2,
+  "score": 43.2
  },
  {
   "title": "Chamakadad marne ke baad bhi latke rehte hain!",
@@ -195,19 +50,6 @@
   "score": 40.7
  },
  {
-  "title": "Ajinomoto Kaise Banta Hai? Sach Jankar Chonk Jaoge!",
-  "hook": "Tum apne maggi ya momos mein MSG dabake dalte ho yaar.",
-  "hook_text": "Ajinomoto asli mein kisse banta hai, kabhi socha hai?",
-  "format": "hi_facts",
-  "seconds": 23.83,
-  "yt_views": 983,
-  "yt_avg_seconds": 9,
-  "yt_view_pct": 40.68,
-  "ig_avg_seconds": 8.8,
-  "ig_watch_pct": 37.0,
-  "score": 40.7
- },
- {
   "title": "Ganne me sugar mitti se nahi aati, yaar!",
   "hook": "Ganne mein mitti se ek gram sugar nahi aati!",
   "hook_text": "MITTI SE NAHI!",
@@ -215,19 +57,6 @@
   "seconds": 27.27,
   "ig_avg_seconds": 10.9,
   "ig_watch_pct": 40.1,
-  "score": 40.1
- },
- {
-  "title": "Cooker Itni Jaldi Khana Kaise Pakata Hai?",
-  "hook": "Flame wahi hai, par cooker daal aadhi der mein kaise gala deta hai?",
-  "hook_text": "Cooker itna fast kyun hai?",
-  "format": "hi_kaise",
-  "seconds": 31.37,
-  "yt_views": 1061,
-  "yt_avg_seconds": 12,
-  "yt_view_pct": 40.12,
-  "ig_avg_seconds": 7.4,
-  "ig_watch_pct": 23.5,
   "score": 40.1
  },
  {
@@ -241,17 +70,24 @@
   "score": 39.9
  },
  {
-  "title": "5000 Feet Gehre Samandar Mein Oil Rig Kaise Tikta Hai?",
-  "hook": "Yeh lohe ka pahaad kisi pillar par nahi, samandar par tair raha hai, matlab neeche 5,000 foot gehra paani hai!",
-  "hook_text": "Yeh lohe ka pahaad bina zameen ke khada hai!",
-  "format": "hi_kahani",
-  "seconds": 39.87,
-  "yt_views": 910,
-  "yt_avg_seconds": 14,
-  "yt_view_pct": 36.87,
-  "ig_avg_seconds": 11.3,
-  "ig_watch_pct": 28.4,
-  "score": 36.9
+  "title": "Kaju Ka Zehreela Sach! 😱",
+  "hook": "Tum jo kaju maje se khaate ho, uska raw shell skin jala sakta hai!",
+  "hook_text": "Kaju Khane Se Pehle Ye Jaan Lo",
+  "format": "hi_facts",
+  "seconds": 28.03,
+  "ig_avg_seconds": 10.7,
+  "ig_watch_pct": 38.2,
+  "score": 38.2
+ },
+ {
+  "title": "Ajinomoto Kaise Banta Hai? Sach Jankar Chonk Jaoge!",
+  "hook": "Tum apne maggi ya momos mein MSG dabake dalte ho yaar.",
+  "hook_text": "Ajinomoto asli mein kisse banta hai, kabhi socha hai?",
+  "format": "hi_facts",
+  "seconds": 23.83,
+  "ig_avg_seconds": 8.8,
+  "ig_watch_pct": 37.0,
+  "score": 37.0
  },
  {
   "title": "Jab baap bana maa: The Seahorse truth!",
@@ -259,9 +95,19 @@
   "hook_text": "MALE GIVES BIRTH",
   "format": "hi_myth",
   "seconds": 28.83,
-  "ig_avg_seconds": 10.4,
-  "ig_watch_pct": 36.1,
-  "score": 36.1
+  "ig_avg_seconds": 10.3,
+  "ig_watch_pct": 35.9,
+  "score": 35.9
+ },
+ {
+  "title": "Makhana kaise banta hai? Paani ke andar ka raaz",
+  "hook": "Socho, agar tumhein ek expensive dry fruit ke liye daldal mein utarna pade, toh kya hoga?",
+  "hook_text": "Jo makhana tum khaate ho, vo paani ke andar se kaise nikalta hai?",
+  "format": "hi_kya_hoga",
+  "seconds": 26.9,
+  "ig_avg_seconds": 9.6,
+  "ig_watch_pct": 35.7,
+  "score": 35.7
  },
  {
   "title": "Vanilla Asli Hai Ya Chemical? Asli Sach",
@@ -294,14 +140,34 @@
   "score": 34.3
  },
  {
+  "title": "Adrak zameen ke andar kaise ugta hai?",
+  "hook": "Adrak ko dekhkar lagta hai na ki ye zameen se nikla koi patthar hai, par...",
+  "hook_text": "Adrak asal mein zameen ke andar kaise banta hai?",
+  "format": "hi_kaise",
+  "seconds": 34.0,
+  "ig_avg_seconds": 11.5,
+  "ig_watch_pct": 33.8,
+  "score": 33.8
+ },
+ {
+  "title": "Asli Honey kabhi kharab kyun nahi hota?",
+  "hook": "Pyramid ke andar hazar saal purana shehad mila hai, jo aaj bhi bilkul theek hai yaar.",
+  "hook_text": "Pyramid ke andar hazar saal purana shehad mila hai, aur woh aaj bhi khane layak hai yaar!",
+  "format": "hi_myth",
+  "seconds": 21.0,
+  "ig_avg_seconds": 6.9,
+  "ig_watch_pct": 33.1,
+  "score": 33.1
+ },
+ {
   "title": "Doobti Car Se Kaise Bachein? 🚗🌊",
   "hook": "Doobti car ka darwaza aath log nahi hila sakte,",
   "hook_text": "600 KG WATER TRAP",
   "format": "hi_facts",
   "seconds": 27.47,
-  "ig_avg_seconds": 9.1,
-  "ig_watch_pct": 33.1,
-  "score": 33.1
+  "ig_avg_seconds": 9.0,
+  "ig_watch_pct": 32.9,
+  "score": 32.9
  },
  {
   "title": "Kitchen ka yeh chota cooker kisi bomb se kam nahi hai yaar!",
@@ -312,6 +178,16 @@
   "ig_avg_seconds": 8.5,
   "ig_watch_pct": 32.6,
   "score": 32.6
+ },
+ {
+  "title": "Samundar ke niche train kaise chalti hai? 🌊",
+  "hook": "Socho, agar sau foot gehre samundar ke neeche train chalani pade, toh kya hoga?",
+  "hook_text": "Samundar ke niche train!",
+  "format": "hi_kya_hoga",
+  "seconds": 30.87,
+  "ig_avg_seconds": 9.3,
+  "ig_watch_pct": 30.2,
+  "score": 30.2
  },
  {
   "title": "Quicksand mein phas gaye toh kya hoga?",
@@ -334,17 +210,24 @@
   "score": 28.6
  },
  {
-  "title": "Chai ki patti cup mein jaate hi 5 guna kyun phool jaati hai?",
-  "hook": "Tumne kabhi notice kiya hai ki woh sukdi si chai ki patti, garam paani milte hi achanak 5 guna kaise phool jaati hai?",
-  "hook_text": "Woh sookhi patti cup mein jaate hi itni badi kaise ho jati hai?",
+  "title": "5000 Feet Gehre Samandar Mein Oil Rig Kaise Tikta Hai?",
+  "hook": "Yeh lohe ka pahaad kisi pillar par nahi, samandar par tair raha hai, matlab neeche 5,000 foot gehra paani hai!",
+  "hook_text": "Yeh lohe ka pahaad bina zameen ke khada hai!",
+  "format": "hi_kahani",
+  "seconds": 39.87,
+  "ig_avg_seconds": 11.3,
+  "ig_watch_pct": 28.4,
+  "score": 28.4
+ },
+ {
+  "title": "Vanilla itni mehngi kyun hoti hai? Asli sach",
+  "hook": "Tumne socha hai vanilla itni mehngi kyun hai, yaar?",
+  "hook_text": "Asli vanilla itni mehngi kyun?",
   "format": "hi_kaise",
-  "seconds": 32.57,
-  "yt_views": 397,
-  "yt_avg_seconds": 8,
-  "yt_view_pct": 27.05,
-  "ig_avg_seconds": 5.8,
-  "ig_watch_pct": 17.9,
-  "score": 27.1
+  "seconds": 30.53,
+  "ig_avg_seconds": 8.1,
+  "ig_watch_pct": 26.5,
+  "score": 26.5
  },
  {
   "title": "Brown eggs vs white eggs: Sach kya hai?",
@@ -352,9 +235,19 @@
   "hook_text": "Woh mehnge brown eggs health ke liye behtar nahi hote, yaar...",
   "format": "hi_kaise",
   "seconds": 28.77,
-  "ig_avg_seconds": 7.3,
-  "ig_watch_pct": 25.4,
-  "score": 25.4
+  "ig_avg_seconds": 7.2,
+  "ig_watch_pct": 25.1,
+  "score": 25.1
+ },
+ {
+  "title": "Cooker Itni Jaldi Khana Kaise Pakata Hai?",
+  "hook": "Flame wahi hai, par cooker daal aadhi der mein kaise gala deta hai?",
+  "hook_text": "Cooker itna fast kyun hai?",
+  "format": "hi_kaise",
+  "seconds": 31.37,
+  "ig_avg_seconds": 7.4,
+  "ig_watch_pct": 23.5,
+  "score": 23.5
  },
  {
   "title": "Bathroom ki white line sirf mail nahi hai!",
@@ -367,27 +260,24 @@
   "score": 22.9
  },
  {
+  "title": "Flight mein saans kahan se aati hai?",
+  "hook": "Socho, agar 35,000 feet upar plane ka darwaza khul jaye toh behosh ho jaoge, par ye andar wali saans wali hawa aati kahan se hai, yaar?",
+  "hook_text": "35,000 feet upar saans kahan se milti hai?",
+  "format": "hi_kya_hoga",
+  "seconds": 39.9,
+  "ig_avg_seconds": 8.8,
+  "ig_watch_pct": 22.1,
+  "score": 22.1
+ },
+ {
   "title": "Roz kitna plastic peete ho?",
   "hook": "Tum jo daily bottled paani pite ho, sach mein pata hai uske andar kya hai?",
   "hook_text": "Ek bottle paani mein lakhon plastic ke tukde!",
   "format": "hi_kya_hoga",
   "seconds": 32.13,
   "ig_avg_seconds": 6.6,
-  "ig_watch_pct": 20.6,
-  "score": 20.6
- },
- {
-  "title": "Pineapple Tumhe Kha Raha Hai?",
-  "hook": "Socho, tum pineapple kha rahe ho, aur wo ulta tumhe digest kar raha hai!",
-  "hook_text": "Pineapple tumhari jeebh kha raha hai!",
-  "format": "hi_facts",
-  "seconds": 25.34,
-  "yt_views": 1,
-  "yt_avg_seconds": 4,
-  "yt_view_pct": 19.19,
-  "ig_avg_seconds": 10.9,
-  "ig_watch_pct": 43.2,
-  "score": 19.2
+  "ig_watch_pct": 20.5,
+  "score": 20.5
  },
  {
   "title": "Ek Student Ne New York Ko Girne Se Kaise Bachaya?",
@@ -398,5 +288,45 @@
   "ig_avg_seconds": 9.0,
   "ig_watch_pct": 19.1,
   "score": 19.1
+ },
+ {
+  "title": "Aapki Gaadi Ka Airbag Asal Mein Ek Bomb Hai! 🚗💥",
+  "hook": "Crash ke waqt hawa bharne ka time nahi hota, isliye andar ek chemical bomb phodna padta hai.",
+  "hook_text": "Tumhara airbag ek controlled bomb hai!",
+  "format": "hi_kaise",
+  "seconds": 26.4,
+  "ig_avg_seconds": 5.0,
+  "ig_watch_pct": 18.8,
+  "score": 18.8
+ },
+ {
+  "title": "Chai ki patti cup mein jaate hi 5 guna kyun phool jaati hai?",
+  "hook": "Tumne kabhi notice kiya hai ki woh sukdi si chai ki patti, garam paani milte hi achanak 5 guna kaise phool jaati hai?",
+  "hook_text": "Woh sookhi patti cup mein jaate hi itni badi kaise ho jati hai?",
+  "format": "hi_kaise",
+  "seconds": 32.57,
+  "ig_avg_seconds": 5.8,
+  "ig_watch_pct": 17.9,
+  "score": 17.9
+ },
+ {
+  "title": "Samandar ke niche train tunnel kyun nahi doobti?",
+  "hook": "Socho, agar 100 feet gehre paani ke niche train chalani ho, toh woh tunnel dabkar pichak kyun nahi jaati?",
+  "hook_text": "Samandar ke niche train chal rahi hai, par paani andar kyun nahi aata yaar?",
+  "format": "hi_kaise",
+  "seconds": 41.23,
+  "ig_avg_seconds": 6.8,
+  "ig_watch_pct": 16.6,
+  "score": 16.6
+ },
+ {
+  "title": "400°C par ubalta tel aag kyun nahi pakadta?",
+  "hook": "Char sau degree par ubalta crude oil blast kyun nahi hota, yaar?",
+  "hook_text": "Char sau degree par ubalta crude oil blast kyun nahi hota?",
+  "format": "hi_kahani",
+  "seconds": 29.93,
+  "ig_avg_seconds": 4.2,
+  "ig_watch_pct": 14.0,
+  "score": 14.0
  }
 ]
