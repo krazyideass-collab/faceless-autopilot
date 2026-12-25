@@ -1,0 +1,72 @@
+{
+ "last_date": "2026-12-26",
+ "pending": true,
+ "part1_post": 84,
+ "part1_title": "Quicksand tumhe sach mein nahi duboti, yaar! (Part 1)",
+ "part2": {
+  "evaluation": {
+   "hook_strength": 10,
+   "curiosity_loops": 10,
+   "escalation": 10,
+   "humour_personality": 10,
+   "payoff": 10,
+   "loop_ending": 10,
+   "accuracy": 10
+  },
+  "topic": "how quicksand actually traps you",
+  "trend_used": "inspired by: डूबने के लिए नदी नहीं चाहिए, एक बाल्टी काफी है",
+  "title": "Quicksand tumhe sach mein nahi duboti, yaar! (Part 2)",
+  "visual_topic": "quicksand trap",
+  "hook_text": "QUICKSAND KA ASLI SACH",
+  "scenes": [
+   {
+    "narration": "Socho, quicksand se bahar aane ke liye car jitna force kyun chahiye?",
+    "delivery": "",
+    "visual_query": "person sinking in mud",
+    "alt_query": "quicksand struggle"
+   },
+   {
+    "narration": "Matlab, panic karke pair hilate hi wet sand solid cement jaisi tight grip bana leti hai.",
+    "delivery": "",
+    "visual_query": "mud liquefaction experiment",
+    "alt_query": "sand and water mix"
+   },
+   {
+    "narration": "Toh bachein kaise? Seedhe peeth ke bal let jao aur weight spread karte hi float karne lago.",
+    "delivery": "",
+    "visual_query": "person floating calmly",
+    "alt_query": "floating in mud"
+   },
+   {
+    "narration": "Kyunki tumhari body density sand se kam hai, isliye...",
+    "delivery": "",
+    "visual_query": "close up sinking boots",
+    "alt_query": "boots in sand"
+   }
+  ],
+  "share_text": "Us dost ko bhejo jo jungle me hero banne ki koshish karta hai",
+  "music_mood": "upbeat curious",
+  "description": "Quicksand se kaise bachein? Part 2 mein dekho asli trick aur physics.",
+  "tags": [
+   "quicksand survival",
+   "science facts",
+   "hinglish shorts",
+   "physics facts",
+   "survival tips",
+   "amazing facts"
+  ],
+  "hashtags": [
+   "#quicksand",
+   "#science",
+   "#facts",
+   "#hinglish",
+   "#shorts",
+   "#survival"
+  ],
+  "instagram_caption": "Quicksand se bachne ka asli tareeqa kya hai? Part 2 aa gaya, yaar! \nPeeth ke bal let jao aur jaan bachao. \nShare karo isko!",
+  "pinned_comment": "Float ya sink? Comment me sirf ek word batao! 👇",
+  "confidence_notes": "Liquefaction and the need for high tensile force to extract a foot from thixotropic mud are scientifically accurate.",
+  "format": "hi_kahani",
+  "series_part": 2
+ }
+}
