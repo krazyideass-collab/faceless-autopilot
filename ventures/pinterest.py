@@ -250,7 +250,10 @@ def run(cfg: dict, dry: bool = False) -> int:
     if dry:
         log.info("[dry] pin %r → %s (image: output/pins/pin-%d.jpg)", idea["title"], link, turn)
         return 1
-    tok = access_token()
+    tok = env("PINTEREST_SANDBOX_TOKEN") if SANDBOX else access_token()
+    if not tok:
+        log.info("pinterest demo: PINTEREST_SANDBOX_TOKEN is not saved yet")
+        return 0
     board_ids = ensure_boards(tok, boards, st)
     st.save()
     try:
