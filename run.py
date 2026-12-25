@@ -396,6 +396,12 @@ def cmd_check(ctx: Ctx) -> None:
             log.info("CHECK fb %s fields: %s %s", vid, r.status_code, r.text[:200])
     except Exception as e:  # noqa: BLE001
         log.info("CHECK fb failed: %s", e)
+    try:
+        yr = requests.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "statistics", "mine": "true"},
+                          headers={"Authorization": f"Bearer {ctx.yt_token()}"}, timeout=30).json()
+        log.info("CHECK yt channel: %s", (yr.get("items") or [{}])[0].get("statistics"))
+    except Exception as e:  # noqa: BLE001
+        log.info("CHECK yt channel failed: %s", e)
     me = requests.get(f"{g}/me", params={"fields": "id,name", "access_token": tok}, timeout=30).json()
     log.info("CHECK /me: %s", me)
     if ctx.keys["IG_USER_ID"]:

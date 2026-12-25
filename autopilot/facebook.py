@@ -61,8 +61,12 @@ class FBPage:
             "reel finish")
         deadline = time.time() + timeout_s
         while time.time() < deadline:
-            st = self._check(requests.get(f"{self.base}/{vid}", params={
-                "fields": "status,permalink_url", "access_token": self.token}, timeout=30), "status")
+            r = requests.get(f"{self.base}/{vid}", params={
+                "fields": "status,permalink_url", "access_token": self.token}, timeout=30)
+            if r.status_code == 400 and '"error_subcode":33' in r.text:
+                time.sleep(10)          # not visible yet right after "finish" — keep waiting
+                continue
+            st = self._check(r, "status")
             s = st.get("status", {})
             if s.get("video_status") == "ready" or s.get("publishing_phase", {}).get("status") == "complete":
                 link = st.get("permalink_url", "")

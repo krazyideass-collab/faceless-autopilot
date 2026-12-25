@@ -27,12 +27,29 @@ def access_token(client_id: str, client_secret: str, refresh_token: str) -> str:
     return r.json()["access_token"]
 
 
+def clean_tags(tags: list[str]) -> list[str]:
+    """YouTube rejects the WHOLE upload for one bad tag ("invalidTags"): no < > , quotes or #,
+    each tag <= 30 chars, and <= 500 chars in total (a tag with spaces counts its quotes)."""
+    import re as _re
+    out, total, seen = [], 0, set()
+    for t in tags or []:
+        t = _re.sub(r'[<>,"#\n\r\t]', " ", str(t))
+        t = _re.sub(r"\s+", " ", t).strip()[:30].strip()
+        if len(t) < 2 or t.lower() in seen:
+            continue
+        cost = len(t) + (2 if " " in t else 0) + (1 if out else 0)
+        if total + cost > 480:
+            break
+        out.append(t); seen.add(t.lower()); total += cost
+    return out
+
+
 def upload(token: str, path: Path, title: str, description: str, tags: list[str],
            category_id: str, privacy: str, made_for_kids: bool,
            synthetic: bool, language: str = "en") -> dict:
     meta = {
         "snippet": {"title": title[:100], "description": description[:4900],
-                    "tags": tags[:30], "categoryId": category_id,
+                    "tags": clean_tags(tags), "categoryId": category_id,
                     "defaultLanguage": language, "defaultAudioLanguage": language},
         "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": made_for_kids,
                    "containsSyntheticMedia": synthetic, "embeddable": True},
