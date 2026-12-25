@@ -368,7 +368,10 @@ def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
 POLISH = """You are a ruthless short-form editor whose videos average 90%+ retention.
 Score this script 1-10 on: hook strength, curiosity loops, escalation, humour/personality,
 payoff, loop ending, accuracy. Then REWRITE it so every score is 9+:
-- The first sentence must stop the scroll within 1.5 seconds.
+- The first sentence must stop the scroll within 1.5 seconds: max 9 words, mid-action, the most
+  shocking true fact first (no context, no question answerable with 'no').
+- Scene 1's visual_query must be the most striking shot of the whole topic, close and in motion.
+- hook_text: 2-4 on-screen words with a number, an extreme or a contradiction.
 - Every scene must make the viewer need the next one; cut anything that doesn't.
 - Make it sound like a witty human storyteller, not an AI. Kill clichés and filler.
 - Keep one natural, topic-specific engagement line after the payoff (an either/or question to
@@ -420,7 +423,8 @@ def enforce_length(llm: "LLM", script: dict, max_words: int, cfg=None) -> dict:
                 f"This short-video script is {n} words; it must be at most {max_words} words "
                 "(HARD limit, count them). Cut words, not ideas: keep the hook, the strongest "
                 "escalation beats, the payoff, the engagement line and the final loop line; merge "
-                "or drop the weakest middle beats. Keep the same language and style ("
+                "or drop the weakest middle beats. The first sentence (the hook) must stay max 9 "
+                "words, starting mid-action on the most shocking fact. Keep the same language and style ("
                 + (_lang_rule(cfg) if cfg is not None else "same as the input") + "), each scene's "
                 "'delivery' tag and the share_text. Keep the same JSON schema. Return only JSON.\n\n"
                 + json.dumps(script, ensure_ascii=False)), 4000, 0.4)
