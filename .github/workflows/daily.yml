@@ -70,6 +70,7 @@ jobs:
       - name: Keep rendered videos for 7 days
         if: always()
         uses: actions/upload-artifact@v4
+        continue-on-error: true   # storage quota must never fail a posting run
         with:
           name: videos-${{ github.run_id }}
           path: |
