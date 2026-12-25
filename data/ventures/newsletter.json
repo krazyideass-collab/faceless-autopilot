@@ -1,11 +1,19 @@
 {
  "seen": {
-  "2026-W51": "2026-12-18T05:02:58+00:00"
+  "2026-W51": "2026-12-18T05:02:58+00:00",
+  "2026-W52": "2026-12-25T05:11:09+00:00"
  },
  "recent": [
+  "AI agents take the wheel, and hardware gets weird",
   "AI app building gets native, Adobe steps back, and more"
  ],
  "log": [
+  {
+   "at": "2026-12-25T05:11:09+00:00",
+   "key": "2026-W52",
+   "title": "AI agents take the wheel, and hardware gets weird",
+   "url": ""
+  },
   {
    "at": "2026-12-18T05:02:58+00:00",
    "key": "2026-W51",
@@ -14,6 +22,7 @@
   }
  ],
  "counts": {
-  "2026-12-18": 1
+  "2026-12-18": 1,
+  "2026-12-25": 1
  }
 }
