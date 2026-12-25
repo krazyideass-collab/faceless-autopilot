@@ -181,7 +181,8 @@ def _publish(ctx: Ctx, post_id: int, video: Path, title: str, description: str,
             if not ig:
                 raise RuntimeError("Instagram credentials not set")
             r = ig.publish_reel(video, ig_caption, cfg.publish.instagram_share_to_feed,
-                                trial=cfg.publish.get("instagram_trial") or None)
+                                trial=cfg.publish.get("instagram_trial") or None,
+                                collaborators=cfg.publish.get("instagram_collaborators") or None)
             ctx.tracker.update(post_id, ig_id=r["id"], ig_url=r["url"])
             results["instagram"] = r
             log.info("Instagram ✓ %s", r["url"] or r["id"])

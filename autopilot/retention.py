@@ -87,7 +87,7 @@ def collect(ctx) -> list[dict]:
         # one score: YouTube % viewed if we have it, else Instagram % watched
         score = item.get("yt_view_pct") or item.get("ig_watch_pct")
         if score:
-            item["score"] = round(float(score), 1)
+            item["score"] = round(min(float(score), 150.0), 1)   # >100% = rewatched/looped
             items.append(item)
     items.sort(key=lambda x: x["score"], reverse=True)
     _path(cfg).write_text(json.dumps(items, ensure_ascii=False, indent=1))

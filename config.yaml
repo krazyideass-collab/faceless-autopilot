@@ -136,6 +136,9 @@ publish:
   youtube_privacy: "public"               # public | unlisted | private
   youtube_category_id: "27"               # 27 = Education, 28 = Science & Tech, 10 = Music
   instagram_share_to_feed: true
+  # Collab partners who agreed (max 3 usernames): every Reel is sent to them as a Collab invite;
+  # once they accept it shows on their profile too. Empty = no invites.
+  instagram_collaborators: []
   graph_api_version: "v25.0"
 
 # ─────────────────────────────────────────────────────────────

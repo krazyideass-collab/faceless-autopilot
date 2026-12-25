@@ -68,11 +68,14 @@ class IG:
         return r.json()
 
     def publish_reel(self, path: Path, caption: str, share_to_feed: bool = True,
-                     timeout_s: int = 900, trial: str | None = None) -> dict:
+                     timeout_s: int = 900, trial: str | None = None,
+                     collaborators: list[str] | None = None) -> dict:
         """trial = 'SS_PERFORMANCE' posts a Trial Reel: shown to non-followers first and moved to
         the profile automatically if it performs (MANUAL = you graduate it in the app)."""
         data = {"media_type": "REELS", "upload_type": "resumable", "caption": caption[:2200],
                 "share_to_feed": str(share_to_feed).lower(), "access_token": self.token}
+        if collaborators:                      # Collab invite: the Reel shows on their profile too once accepted
+            data["collaborators"] = json.dumps([c.lstrip("@") for c in collaborators][:3])
         if trial:
             data["trial_params"] = json.dumps({"graduation_strategy": trial})
             data.pop("share_to_feed")          # trial reels don't go to the feed/grid
@@ -82,11 +85,15 @@ class IG:
             try:
                 c = self._check(requests.post(f"{self.base}/{self.uid}/media", data=data, timeout=60), "container")
             except RuntimeError as e:
-                if "trial_params" not in data:
+                if "collaborators" in data:
+                    log.warning("Collab invite refused (%s) — posting without collaborators", e)
+                    data.pop("collaborators")
+                elif "trial_params" in data:
+                    log.warning("Trial Reel not available for this account (%s) — posting a normal Reel", e)
+                    data.pop("trial_params")
+                    data["share_to_feed"] = str(share_to_feed).lower()
+                else:
                     raise
-                log.warning("Trial Reel not available for this account (%s) — posting a normal Reel", e)
-                data.pop("trial_params")
-                data["share_to_feed"] = str(share_to_feed).lower()
                 c = self._check(requests.post(f"{self.base}/{self.uid}/media", data=data, timeout=60), "container")
             cid = c["id"]
             upload_uri = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{self.v}/{cid}"
