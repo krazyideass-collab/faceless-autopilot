@@ -13,7 +13,8 @@ log = logging.getLogger(__name__)
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload",
           "https://www.googleapis.com/auth/youtube.readonly",
-          "https://www.googleapis.com/auth/youtube.force-ssl"]
+          "https://www.googleapis.com/auth/youtube.force-ssl",
+          "https://www.googleapis.com/auth/yt-analytics.readonly"]   # watch-time learning
 
 
 def access_token(client_id: str, client_secret: str, refresh_token: str) -> str:

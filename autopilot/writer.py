@@ -344,6 +344,11 @@ def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
         prompt += playbook_prompt(cfg)          # learned from watching top videos, used every post
     except Exception as e:  # noqa: BLE001
         log.warning("playbook not loaded: %s", e)
+    try:
+        from .retention import prompt_block
+        prompt += prompt_block(cfg)             # what kept OUR viewers watching, from real watch time
+    except Exception as e:  # noqa: BLE001
+        log.warning("retention data not loaded: %s", e)
     if winners:
         prompt += WINNERS_BLOCK.format(winners="\n".join(
             f"- {w['views']:,} views / {w['likes']:,} likes / {w['comments']:,} comments — {w['creator']}: "

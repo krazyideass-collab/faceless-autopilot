@@ -136,6 +136,15 @@ class IG:
                 out[m["name"]] = vals[0].get("value", m.get("total_value", {}).get("value", 0))
         except Exception as e:  # noqa: BLE001
             log.warning("IG insights failed for %s: %s", media_id, e)
+        try:   # watch time is a Reels-only metric: asked separately so a refusal can't drop the rest
+            r = requests.get(f"{self.base}/{media_id}/insights", params={
+                "metric": "ig_reels_avg_watch_time,ig_reels_video_view_total_time",
+                "access_token": self.token}, timeout=30)
+            for m in self._check(r, "watch time").get("data", []):
+                vals = m.get("values") or [{}]
+                out[m["name"]] = vals[0].get("value", m.get("total_value", {}).get("value", 0))
+        except Exception as e:  # noqa: BLE001
+            log.info("IG watch time not available for %s: %s", media_id, e)
         return out
 
     def publish_limit(self) -> dict:

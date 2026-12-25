@@ -667,6 +667,16 @@ def cmd_daily(ctx: Ctx, force_mix: bool = False, shorts: int | None = None,
         make_mix(ctx)
 
 
+def cmd_retention() -> None:
+    """Watch-time learning for each posting engine (its own file, read by its writer)."""
+    from autopilot import retention
+    for eng in ("hindi", "english"):
+        try:
+            retention.collect(Ctx(dry_run=True, platform=eng))
+        except Exception as e:  # noqa: BLE001
+            log.warning("retention collection failed for %s: %s", eng, e)
+
+
 def cmd_stats(ctx: Ctx) -> None:
     posts = [p for p in ctx.tracker.posts(500) if p["yt_id"] or p["ig_id"]]
     yt_ids = {p["yt_id"]: p["id"] for p in posts if p["yt_id"]}
@@ -792,6 +802,9 @@ def main() -> int:
             cmd_daily(ctx, shorts=0, force_long=True)
         elif a.command == "stats":
             cmd_stats(ctx)
+            cmd_retention()
+        elif a.command == "retention":
+            cmd_retention()
         elif a.command == "check":
             cmd_check(ctx)
         elif a.command == "fill":
