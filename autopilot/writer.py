@@ -357,7 +357,8 @@ def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
                 raise ValueError(f"script is not in {cfg.channel.language}")
             if cfg.llm.get("polish_pass", True):
                 script = polish(cfg, llm, script)
-            return enforce_length(llm, script, int(seconds * 2.5), cfg)
+            wps = 2.2 if str(cfg.channel.get('language', '')).lower().startswith(('hi', 'hinglish')) else 2.5
+            return enforce_length(llm, script, int(seconds * wps), cfg)
         except Exception as e:  # noqa: BLE001
             last_err = e
             log.warning("writer attempt %d failed: %s", attempt + 1, e)
@@ -409,28 +410,32 @@ def _words(script: dict) -> int:
 
 def enforce_length(llm: "LLM", script: dict, max_words: int, cfg=None) -> dict:
     """Scripts that run long get tightened (keeps hook, payoff, engagement and loop lines)."""
-    n = _words(script)
-    if n <= max_words * 1.1:
+    for attempt in range(2):
+        n = _words(script)
+        if n <= max_words * 1.1:
+            return script
+        log.info("script is %d words (limit %d) — tightening", n, max_words)
+        try:
+            raw = llm.complete(SYSTEM, (
+                f"This short-video script is {n} words; it must be at most {max_words} words "
+                "(HARD limit, count them). Cut words, not ideas: keep the hook, the strongest "
+                "escalation beats, the payoff, the engagement line and the final loop line; merge "
+                "or drop the weakest middle beats. Keep the same language and style ("
+                + (_lang_rule(cfg) if cfg is not None else "same as the input") + "), each scene's "
+                "'delivery' tag and the share_text. Keep the same JSON schema. Return only JSON.\n\n"
+                + json.dumps(script, ensure_ascii=False)), 4000, 0.4)
+            shorter = _validate(_extract_json(raw))
+            shorter["format"] = script["format"]
+            if _words(shorter) < n and (cfg is None or language_ok(cfg, shorter)):
+                script = shorter
+        except Exception as e:  # noqa: BLE001
+            log.warning("tightening failed (%s)", e)
+    if _words(script) <= max_words * 1.1:
         return script
-    log.info("script is %d words (limit %d) — tightening", n, max_words)
-    try:
-        raw = llm.complete(SYSTEM, (
-            f"This short-video script is {n} words; it must be at most {max_words} words. "
-            "Cut words, not ideas: keep the hook, the escalation beats, the payoff, the "
-            "engagement line and the final loop line; merge or drop the weakest middle beat if "
-            "needed. Keep the same language and style ("
-            + (_lang_rule(cfg) if cfg is not None else "same as the input") + "), each scene's "
-            "'delivery' tag and the share_text. Keep the same JSON schema. Return only JSON.\n\n"
-            + json.dumps(script, ensure_ascii=False)), 4000, 0.4)
-        shorter = _validate(_extract_json(raw))
-        shorter["format"] = script["format"]
-        if _words(shorter) < n and (cfg is None or language_ok(cfg, shorter)):
-            return shorter
-    except Exception as e:  # noqa: BLE001
-        log.warning("tightening failed (%s) — trimming the weakest middle scene", e)
     # deterministic fallback: drop middle scenes (never the first two or last two)
+    log.info("still %d words — dropping weakest middle scenes", _words(script))
     sc = list(script["scenes"])
-    while sum(len(x["narration"].split()) for x in sc) > max_words * 1.1 and len(sc) > 5:
+    while sum(len(x["narration"].split()) for x in sc) > max_words * 1.1 and len(sc) > 4:
         sc.pop(len(sc) // 2)
     script["scenes"] = sc
     return script

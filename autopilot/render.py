@@ -14,6 +14,13 @@ import random
 from pathlib import Path
 
 from . import captions, sfx, visuals, voice
+
+
+class TooLong(Exception):
+    """Narration runs past the length cap even after the gentle speed-up."""
+    def __init__(self, seconds: float, limit: float):
+        super().__init__(f"voice {seconds:.1f}s > cap {limit:.0f}s")
+        self.seconds, self.limit = seconds, limit
 from .media import duration, ffmpeg
 
 log = logging.getLogger(__name__)
@@ -53,7 +60,8 @@ def _xfade_graph(n: int, durs: list[float], kinds: list[str]) -> tuple[str, str]
 def render_short(script: dict, cfg, theme: dict, provider: str, voice_name: str,
                  workdir: Path, out_path: Path, music_track: dict | None,
                  pexels_key: str | None, eleven_key: str | None = None,
-                 gemini_key: str | None = None, logo: Path | None = None) -> dict:
+                 gemini_key: str | None = None, logo: Path | None = None,
+                 strict: bool = False) -> dict:
     workdir.mkdir(parents=True, exist_ok=True)
     w, h, fps = cfg.render.short_width, cfg.render.short_height, cfg.render.fps
 
@@ -61,6 +69,8 @@ def render_short(script: dict, cfg, theme: dict, provider: str, voice_name: str,
                                          workdir, eleven_key, gemini_key)
     total = sum(durs)
     limit = float(cfg.render.max_short_seconds)
+    if strict and total > limit * 1.05 + 1.5:
+        raise TooLong(total, limit)
     if total > limit:
         tempo = min(1.05, total / limit)   # >5% speed-up starts to sound synthetic
         fast = workdir / "voice_fast.wav"

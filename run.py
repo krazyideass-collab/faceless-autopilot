@@ -241,11 +241,22 @@ def make_short(ctx: Ctx, todays_trends: list[dict], slot: int, preset: dict | No
         bed = music.pick_bed(cfg, tr.recent_music(), script.get("music_mood", ""))
         stem = f"{cfg.platform}_{slot+1}_{post_id:04d}"
         video = ctx.out / f"{stem}.mp4"
-        meta = render.render_short(script, cfg, theme, provider, voice_name,
-                                   ctx.out / f"_work_{stem}", video, bed,
-                                   ctx.stock(),
-                                   ctx.keys["ELEVENLABS_API_KEY"], ctx.keys["GEMINI_API_KEY"],
-                                   ctx.logo())
+        def _render(strict: bool) -> dict:
+            return render.render_short(script, cfg, theme, provider, voice_name,
+                                       ctx.out / f"_work_{stem}", video, bed,
+                                       ctx.stock(),
+                                       ctx.keys["ELEVENLABS_API_KEY"], ctx.keys["GEMINI_API_KEY"],
+                                       ctx.logo(), strict=strict)
+        try:
+            meta = _render(preset is None)
+        except render.TooLong as e:
+            # narration too long for the cap: cut words in proportion and voice it again once
+            words = writer._words(script)
+            target = int(words * e.limit / e.seconds * 0.93)
+            log.info("%s — cutting script %d → %d words and re-voicing", e, words, target)
+            script = writer.enforce_length(ctx.llm(), script, target, cfg)
+            tr.update(post_id, title=script["title"], script_json=script)
+            meta = _render(False)
         tr.update(post_id, duration=meta["duration"], video_file=str(video),
                   music=bed["path"].name if bed else None, status="rendered")
         credits = music.attribution_block([bed] if bed else [])
