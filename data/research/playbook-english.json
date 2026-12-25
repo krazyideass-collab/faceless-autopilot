@@ -1,55 +1,55 @@
 {
   "topics_that_win": [
-    "Unseen engineering marvels, hidden anatomical processes, and structural mysteries",
+    "Unseen engineering marvels, hidden anatomical processes, and biological design challenges",
     "Counter-intuitive historical facts, physics explanations, and bizarre animal survival adaptations",
-    "Personality quiz matching name letters or zodiac traits to inner animal speeds and ego-validating archetypes",
+    "Interactive physical body hacks and illusions that viewers can test on themselves instantly",
     "Scariest-sounding animals and eerie creatures presented via countdown formats with audio payoffs",
     "Massive scale comparisons, extreme visual spectacles, and uncanny-valley animal close-ups"
   ],
   "hooks": [
-    "Start with an impossible-looking visual or grotesque animal close-up combined with a shocking scale or sound reveal",
-    "Top text banner quiz setup paired with a high-energy transformation clip and voiceover provoking curiosity about identity",
+    "Start with an impossible-looking visual, grotesque animal close-up, or 3D wireframe skeleton combined with 'CAN YOU BUILD THIS?'",
+    "Pose a direct physical dare or challenge ('I bet your body will betray you in 5 seconds') to guarantee immediate engagement",
     "Pose a puzzling physics, material, or biological mystery immediately in the first 3 seconds",
     "Point at the camera and call out a shared frustration, curiosity, or emotional trigger to drive immediate investment",
     "Use high-action cinematic frames, ASMR snips, or extreme size contrast right out of the gate"
   ],
   "script_rules": [
-    "Keep the pacing fast with medium-fast delivery (~3 to 3.5 words per second) and dramatic pauses",
+    "Keep the pacing fast with medium-fast delivery (~3 to 3.5 words per second) and dramatic pauses before key payoffs",
     "Organize educational or listicle scripts chronologically into tight countdown structures or numbered rules",
-    "Integrate a genuine creator goal or milestone right between list items so viewers subscribe without breaking flow",
     "Place the most controversial opinion, quantifiable comment prompt, or interactive choice at the very end",
-    "Keep justifications and individual items under 3 seconds to maintain high retention"
+    "Keep justifications and individual items under 3 seconds to maintain high retention",
+    "Incorporate step-by-step instructions so viewers physically participate while watching"
   ],
   "language_rules": [
-    "Use conversational, accessible language (or bilingual Hinglish mix) with clear voiceover delivery",
+    "Use conversational, accessible language or a bilingual Hinglish mix with clear voiceover delivery",
     "Avoid complex technical jargon or academic terminology unless immediately explained through visuals",
-    "Flatter the viewer's ego by assigning powerful, aspirational animal qualities and flattering psychological traits",
-    "Use high energy, slightly provocative tones to encourage debate and minimal filler words"
+    "Flatter the viewer's ego by assigning powerful animal qualities and flattering psychological traits",
+    "Use high energy, slightly provocative tones to encourage debate with minimal filler words"
   ],
   "storytelling": [
-    "Segmented listicle gamification where each tier or letter gets an avatar paired with flattering or aggressive traits",
-    "Build cognitive tension by contrasting extreme environments, uncanny audio, or asking a counter-intuitive question",
-    "Frame processes as a mechanical assembly line, a survival countdown, or a progressive villain roast",
+    "Build cognitive tension by introducing biological constraints or extreme environments, then resolving them with ingenious mechanics",
+    "Interactive challenge arc: Setup -> Action -> Guaranteed Surprising Failure -> Clear Scientific Reason -> Humorous resolution",
+    "Frame processes as a mechanical assembly line, a survival countdown, or a progressive challenge",
     "Drive curiosity by challenging common perceptions and providing concrete visual or auditory proof"
   ],
   "engagement": [
-    "Explicit open loop comment bait at the end (e.g., asking viewers to type their name's first letter for part 2)",
-    "Embed polarizing moral or aesthetic choice prompts (such as Angel vs Devil or A vs B options)",
+    "Explicit open loop comment bait at the end (e.g., asking viewers to type their name's first letter or vote A vs B)",
+    "Embed polarizing moral or aesthetic choice prompts or interactive physical tests",
     "Mid-roll subscribe prompts tied directly to emotional creator milestones",
     "Design visuals with high repeat watch value, seamless looping, and shareable shock factor"
   ],
   "visual_rules": [
-    "Use high-quality wildlife B-roll, 3D animations, simulated X-rays, and pop-culture Sigma/action movie clips",
+    "Use high-quality wildlife B-roll, 3D animated anatomical models, simulated X-rays, and custom 3D character simulations",
     "Maintain 3 to 7 cuts per 10 seconds with dynamic camera angles, continuous zooms, and rotations",
     "Use bold yellow and white sans-serif center-bottom subtitles with key words highlighted",
-    "Incorporate simple graphic overlays, countdown timers, and animated numbered badge counters"
+    "Incorporate simple graphic overlays, weight counters, arrows, timers, and animated numbered badge counters"
   ],
   "avoid": [
     "Dry textbook historical narration or scientific terminology without visual animations",
     "Static or slow-moving frames, unedited introductions, and talking heads that kill retention",
-    "Insulting or assigning negative traits to any group or letter, which causes drop-off and dislikes",
-    "Forgetting to deliver a direct question or comment prompt at the end"
+    "Insulting or assigning negative traits to any group, causing drop-off and dislikes",
+    "Explaining the science before the viewer experiences the phenomenon"
   ],
-  "updated": "2026-12-24T03:55:49",
-  "based_on": 15
+  "updated": "2026-12-25T03:56:52",
+  "based_on": 18
 }
