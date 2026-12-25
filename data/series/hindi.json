@@ -1,0 +1,76 @@
+{
+ "last_date": "2026-12-25",
+ "pending": true,
+ "part1_post": 83,
+ "part1_title": "Earth achanak ruk gayi toh?",
+ "part2": {
+  "scores": {
+   "hook_strength": 5,
+   "curiosity_loops": 6,
+   "escalation": 7,
+   "humour_personality": 4,
+   "payoff": 6,
+   "loop_ending": 5,
+   "accuracy": 8
+  },
+  "topic": "What if Earth stopped spinning",
+  "trend_used": null,
+  "title": "Earth ek second mein khatam! (Part 2)",
+  "visual_topic": "Earth rotation aftermath",
+  "hook_text": "1000 MPH DEADLY STOP",
+  "scenes": [
+   {
+    "narration": "Oceans ke baad ab asli horror dekho, tumhara momentum tumhe 1600 kmph se seedha aage fek dega.",
+    "delivery": "",
+    "visual_query": "person flying forward blur",
+    "alt_query": "high speed motion blur",
+    "share_text": "Send this to your physics nerd friend"
+   },
+   {
+    "narration": "Socho, itni kinetic energy heat mein convert hogi aur poori duniya mein ekdam se aag lag jayegi.",
+    "delivery": "",
+    "visual_query": "global firestorm",
+    "alt_query": "planet burning apocalypse",
+    "share_text": "Send this to your physics nerd friend"
+   },
+   {
+    "narration": "Atmosphere ka pressure itna badh jayega ki hawa blades ki tarah cut karegi, aur yeh sab tab hoga jab...",
+    "delivery": "",
+    "visual_query": "violent wind storm",
+    "alt_query": "hurricanes from space",
+    "share_text": "Send this to your physics nerd friend"
+   },
+   {
+    "narration": "Oceans ke baad ab asli horror dekho, tumhara momentum...",
+    "delivery": "",
+    "visual_query": "planet earth spinning",
+    "alt_query": "earth rotating in space",
+    "share_text": "Send this to your physics nerd friend"
+   }
+  ],
+  "share_text": "Send this to your physics nerd friend",
+  "music_mood": "epic",
+  "description": "Part 2 reveals the ultimate fiery aftermath if Earth stops spinning. Momentum turns into global heat and instant destruction.",
+  "tags": [
+   "earth rotation science",
+   "what if earth stopped",
+   "space physics hinglish",
+   "science facts",
+   "earth momentum",
+   "physics experiments"
+  ],
+  "hashtags": [
+   "#science",
+   "#space",
+   "#earth",
+   "#physics",
+   "#whatif",
+   "#hinglish"
+  ],
+  "instagram_caption": "Oceans aur firestorms sab khatam kar denge! Part 1 profile par hai. Tsunami ya fire, kya choose karoge?",
+  "pinned_comment": "Tsunami ya fire, kaunsa zyada scary laga? Comment mein 'water' ya 'fire' likho, aur apne kisi darrpok dost ko tag karo! 👇",
+  "confidence_notes": "Conservation of kinetic energy turning into thermal energy and ballistic inertia when stopping a rotating sphere are grounded in physics principles.",
+  "format": "hi_kya_hoga",
+  "series_part": 2
+ }
+}
