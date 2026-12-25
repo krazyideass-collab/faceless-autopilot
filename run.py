@@ -578,6 +578,56 @@ def cmd_fix(ctx: Ctx, pid: int) -> None:
     make_short(ctx, [], 0, preset)
 
 
+REPOST_QUEUE = Path("data/repost_youtube.txt")
+
+
+def cmd_repost_yt(queue: Path = REPOST_QUEUE) -> None:
+    """Re-make posts that never reached YouTube and upload them to YouTube ONLY.
+
+    The queue file lists one tracker post id per line (# starts a comment). Each post is
+    re-voiced and re-rendered from its saved script (the original .mp4 is long gone), then sent
+    to the channel of its own engine: Hindi posts to Iron Agora Hindi, English to Iron Agora.
+    Instagram and Facebook are never touched. A post that already has a YouTube link, or that an
+    earlier run already reposted, is skipped, so re-running the queue never double-posts. The new
+    row is stored as kind 'repost' so it doesn't use up a plan slot or the daily Shorts count."""
+    if not queue.exists():
+        log.info("repost: no queue file at %s", queue); return
+    ids = []
+    for line in queue.read_text().splitlines():
+        line = line.split("#", 1)[0].strip()
+        if line.isdigit():
+            ids.append(int(line))
+    MARK = "on YouTube via repost "
+    for pid in ids:
+        probe = Tracker(load_config()["paths"]["data_dir"])
+        row = probe.db.execute("SELECT * FROM posts WHERE id=?", (pid,)).fetchone()
+        if not row:
+            log.warning("repost %s: post not found", pid); continue
+        if row["yt_url"] or MARK in (row["error"] or ""):
+            log.info("repost %s: already on YouTube — skipping", pid); continue
+        if not row["script_json"]:
+            log.warning("repost %s: no saved script — skipping", pid); continue
+        platform = row["platform"] if row["platform"] in ("hindi", "english", "youtube") else "english"
+        ctx = Ctx(dry_run=False, platform=platform)
+        pub = ctx.cfg["publish"]
+        pub["youtube"], pub["instagram"], pub["facebook"] = True, False, False
+        preset = json.loads(row["script_json"])
+        preset["format"] = row["format"]
+        before = ctx.tracker.db.execute("SELECT MAX(id) FROM posts").fetchone()[0]
+        log.info("repost %s: re-making '%s' for YouTube (%s)", pid, preset.get("title"), platform)
+        make_short(ctx, [], 0, preset)
+        new = ctx.tracker.db.execute("SELECT * FROM posts WHERE id>? ORDER BY id DESC LIMIT 1",
+                                     (before,)).fetchone()
+        if not new:
+            log.error("repost %s: no new post was created", pid); continue
+        ctx.tracker.update(new["id"], kind="repost")
+        if new["yt_url"]:
+            ctx.tracker.update(pid, error=((row["error"] or "") + f" | {MARK}{new['id']}: {new['yt_url']}").strip(" |"))
+            log.info("repost %s ✓ %s", pid, new["yt_url"])
+        else:
+            log.error("repost %s: YouTube upload failed: %s", pid, new["error"])
+
+
 def plan_active(cfg) -> bool:
     from datetime import datetime
     from zoneinfo import ZoneInfo
@@ -919,7 +969,7 @@ def cmd_ready(ctx: Ctx, folder: Path, rid: str, approved_sha: str) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", help="daily | demo | mix | long | stats | dashboard | check | fill | "
-                                     "research | inspired | ready | fix-<post id>")
+                                     "research | inspired | ready | repost-yt | fix-<post id>")
     ap.add_argument("--dry-run", action="store_true", help="render but do not post")
     ap.add_argument("--shorts", type=int, help="override shorts_per_day for this run")
     ap.add_argument("--platform", choices=["youtube", "instagram", "hindi", "english", "both"],
@@ -977,6 +1027,8 @@ def main() -> int:
             cmd_check(ctx)
         elif a.command == "fill":
             cmd_fill(ctx)
+        elif a.command == "repost-yt":         # YouTube-only re-make of posts listed in the queue file
+            cmd_repost_yt()
         elif a.command == "research":
             cmd_research(ctx)
         elif a.command.startswith("fix-"):
