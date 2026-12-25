@@ -667,6 +667,44 @@ def cmd_daily(ctx: Ctx, force_mix: bool = False, shorts: int | None = None,
         make_mix(ctx)
 
 
+def cmd_collab_lookup(ctx: Ctx) -> None:
+    """Size up candidate Collab partners (Business Discovery): followers, Reel activity, avg views.
+    Writes data/collab/targets.json with pages of 5k-50k followers that posted Reels recently."""
+    import requests as rq
+    from datetime import timezone, timedelta
+    cfg = ctx.cfg
+    base = f"https://graph.facebook.com/{cfg.publish.graph_api_version}/{ctx.keys['IG_USER_ID']}"
+    token = ctx.keys["IG_ACCESS_TOKEN"]
+    names = json.loads((Path(cfg.paths.data_dir) / "collab" / "candidates.json").read_text())
+    since = datetime.now(timezone.utc) - timedelta(days=21)
+    out = []
+    for u in names:
+        r = rq.get(base, params={"fields": f"business_discovery.username({u}){{username,name,followers_count,"
+                   "media_count,biography,media.limit(20){like_count,comments_count,view_count,"
+                   "media_product_type,timestamp}}", "access_token": token}, timeout=30)
+        if r.status_code >= 400:
+            log.info("collab: @%s not readable (personal account?)", u)
+            continue
+        bd = r.json().get("business_discovery", {})
+        media = bd.get("media", {}).get("data", [])
+        reels = [m for m in media if m.get("media_product_type") == "REELS"]
+        recent = [m for m in reels if datetime.fromisoformat(m["timestamp"].replace("+0000", "+00:00")) >= since]
+        views = [int(m.get("view_count") or 0) for m in reels if m.get("view_count")]
+        likes = [int(m.get("like_count") or 0) for m in reels]
+        row = {"username": bd.get("username", u), "name": bd.get("name", ""), "followers": bd.get("followers_count", 0),
+               "posts": bd.get("media_count", 0), "reels_last_21d": len(recent),
+               "avg_views": int(sum(views) / len(views)) if views else None,
+               "avg_likes": int(sum(likes) / len(likes)) if likes else 0, "bio": (bd.get("biography") or "")[:150]}
+        log.info("COLLAB @%-28s %7s followers | %2d reels/21d | avg views %s | avg likes %s",
+                 row["username"], row["followers"], row["reels_last_21d"], row["avg_views"], row["avg_likes"])
+        out.append(row)
+    fit = sorted([r for r in out if 5000 <= (r["followers"] or 0) <= 50000 and r["reels_last_21d"] >= 3],
+                 key=lambda r: (r["avg_views"] or r["avg_likes"] * 20), reverse=True)
+    (Path(cfg.paths.data_dir) / "collab" / "targets.json").write_text(
+        json.dumps({"fit": fit, "all": out}, ensure_ascii=False, indent=1))
+    log.info("collab: %d readable, %d fit (5k-50k followers, active)", len(out), len(fit))
+
+
 def cmd_retention() -> None:
     """Watch-time learning for each posting engine (its own file, read by its writer)."""
     from autopilot import retention
@@ -805,6 +843,8 @@ def main() -> int:
             cmd_retention()
         elif a.command == "retention":
             cmd_retention()
+        elif a.command == "collab-lookup":
+            cmd_collab_lookup(ctx)
         elif a.command == "check":
             cmd_check(ctx)
         elif a.command == "fill":
