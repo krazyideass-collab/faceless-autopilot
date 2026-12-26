@@ -16,8 +16,8 @@
   "format": "hi_kaise",
   "seconds": 20.17,
   "ig_avg_seconds": 9.0,
-  "ig_watch_pct": 44.7,
-  "score": 44.7
+  "ig_watch_pct": 44.5,
+  "score": 44.5
  },
  {
   "title": "Agar Sahara Desert Jungle Ban Jaye Toh?",
@@ -105,9 +105,9 @@
   "hook_text": "MALE GIVES BIRTH",
   "format": "hi_myth",
   "seconds": 28.83,
-  "ig_avg_seconds": 10.5,
-  "ig_watch_pct": 36.3,
-  "score": 36.3
+  "ig_avg_seconds": 10.4,
+  "ig_watch_pct": 36.0,
+  "score": 36.0
  },
  {
   "title": "Makhana kaise banta hai? Paani ke andar ka raaz",
@@ -170,16 +170,6 @@
   "score": 33.1
  },
  {
-  "title": "Quicksand tumhe sach mein nahi duboti, yaar! (Part 1)",
-  "hook": "Tum kabhi quicksand mein doob hi nahi sakte.",
-  "hook_text": "QUICKSAND CAN'T DROWN YOU",
-  "format": "hi_kahani",
-  "seconds": 34.0,
-  "ig_avg_seconds": 11.2,
-  "ig_watch_pct": 32.9,
-  "score": 32.9
- },
- {
   "title": "Doobti Car Se Kaise Bachein? 🚗🌊",
   "hook": "Doobti car ka darwaza aath log nahi hila sakte,",
   "hook_text": "600 KG WATER TRAP",
@@ -188,6 +178,16 @@
   "ig_avg_seconds": 9.0,
   "ig_watch_pct": 32.8,
   "score": 32.8
+ },
+ {
+  "title": "Quicksand tumhe sach mein nahi duboti, yaar! (Part 1)",
+  "hook": "Tum kabhi quicksand mein doob hi nahi sakte.",
+  "hook_text": "QUICKSAND CAN'T DROWN YOU",
+  "format": "hi_kahani",
+  "seconds": 34.0,
+  "ig_avg_seconds": 11.1,
+  "ig_watch_pct": 32.7,
+  "score": 32.7
  },
  {
   "title": "Kitchen ka yeh chota cooker kisi bomb se kam nahi hai yaar!",
@@ -205,9 +205,9 @@
   "hook_text": "KATA HUA DIL",
   "format": "hi_facts",
   "seconds": 30.37,
-  "ig_avg_seconds": 9.6,
-  "ig_watch_pct": 31.5,
-  "score": 31.5
+  "ig_avg_seconds": 9.5,
+  "ig_watch_pct": 31.3,
+  "score": 31.3
  },
  {
   "title": "Samundar ke niche train kaise chalti hai? 🌊",
@@ -238,6 +238,16 @@
   "ig_avg_seconds": 8.5,
   "ig_watch_pct": 28.6,
   "score": 28.6
+ },
+ {
+  "title": "Ek akela lahsun ka tukda zameen ke andar 10 naye cloves kaise banata hai?",
+  "hook": "Ek akela lahsun ka tukda zameen ke andar jaate hi khud ko todne lagta hai, yaar.",
+  "hook_text": "1 CLOVE = 10 CLOVES",
+  "format": "hi_myth",
+  "seconds": 21.73,
+  "ig_avg_seconds": 6.2,
+  "ig_watch_pct": 28.3,
+  "score": 28.3
  },
  {
   "title": "5000 Feet Gehre Samandar Mein Oil Rig Kaise Tikta Hai?",
@@ -308,16 +318,6 @@
   "ig_avg_seconds": 6.6,
   "ig_watch_pct": 20.5,
   "score": 20.5
- },
- {
-  "title": "Ek akela lahsun ka tukda zameen ke andar 10 naye cloves kaise banata hai?",
-  "hook": "Ek akela lahsun ka tukda zameen ke andar jaate hi khud ko todne lagta hai, yaar.",
-  "hook_text": "1 CLOVE = 10 CLOVES",
-  "format": "hi_myth",
-  "seconds": 21.73,
-  "ig_avg_seconds": 4.3,
-  "ig_watch_pct": 20.0,
-  "score": 20.0
  },
  {
   "title": "Ek Student Ne New York Ko Girne Se Kaise Bachaya?",

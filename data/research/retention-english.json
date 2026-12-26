@@ -217,6 +217,16 @@
   "score": 35.5
  },
  {
+  "title": "Tardigrade DNA shield: How they survive radiation (Part 2)",
+  "hook": "They survived getting shot out of a cannon, remember",
+  "hook_text": "DNA BULLETPROOF SHIELD",
+  "format": "mini_story",
+  "seconds": 26.53,
+  "ig_avg_seconds": 7.4,
+  "ig_watch_pct": 27.7,
+  "score": 27.7
+ },
+ {
   "title": "The Loneliest Tree on Earth",
   "hook": "This acacia was the only living thing for four hundred kilometers in the Sahara.",
   "hook_text": "Imagine a single tree standing completely alone in the Sahara desert for hundreds of miles.",
@@ -262,9 +272,9 @@
   "hook_text": "Boil them alive and they just walk it off.",
   "format": "facts_list",
   "seconds": 27.2,
-  "ig_avg_seconds": 5.4,
-  "ig_watch_pct": 20.0,
-  "score": 20.0
+  "ig_avg_seconds": 5.6,
+  "ig_watch_pct": 20.6,
+  "score": 20.6
  },
  {
   "title": "What If Earth Stopped for 5 Seconds?",
@@ -278,16 +288,6 @@
   "score": 18.4
  },
  {
-  "title": "Why Barn Owls Make Zero Sound When Flying",
-  "hook": "Barn owls hunt in dead silence,",
-  "hook_text": "0 DECIBEL FLIGHT",
-  "format": "myth_vs_fact",
-  "seconds": 34.0,
-  "ig_avg_seconds": 5.4,
-  "ig_watch_pct": 16.0,
-  "score": 16.0
- },
- {
   "title": "Why This Bird Boils Its Own Eggs",
   "hook": "Most birds sit on eggs, but the maleo bird says absolutely not.",
   "hook_text": "This bird abandons its giant eggs inside an active volcano.",
@@ -296,6 +296,16 @@
   "ig_avg_seconds": 5.4,
   "ig_watch_pct": 15.8,
   "score": 15.8
+ },
+ {
+  "title": "Why Barn Owls Make Zero Sound When Flying",
+  "hook": "Barn owls hunt in dead silence,",
+  "hook_text": "0 DECIBEL FLIGHT",
+  "format": "myth_vs_fact",
+  "seconds": 34.0,
+  "ig_avg_seconds": 5.3,
+  "ig_watch_pct": 15.4,
+  "score": 15.4
  },
  {
   "title": "We Sent Earth's Soundtrack to Deep Space",
