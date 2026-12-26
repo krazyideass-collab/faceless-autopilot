@@ -100,6 +100,16 @@
   "score": 37.2
  },
  {
+  "title": "Bats ulte latak kar so kaise jaate hain? Mind-blowing physics!",
+  "hook": "Marne ke baad bhi chamakadad ulte latke rehte hain!",
+  "hook_text": "BINA KISI MEHNAT KE",
+  "format": "hi_kahani",
+  "seconds": 27.5,
+  "ig_avg_seconds": 10.2,
+  "ig_watch_pct": 37.0,
+  "score": 37.0
+ },
+ {
   "title": "Ajinomoto Kaise Banta Hai? Sach Jankar Chonk Jaoge!",
   "hook": "Tum apne maggi ya momos mein MSG dabake dalte ho yaar.",
   "hook_text": "Ajinomoto asli mein kisse banta hai, kabhi socha hai?",
@@ -108,16 +118,6 @@
   "ig_avg_seconds": 8.8,
   "ig_watch_pct": 37.0,
   "score": 37.0
- },
- {
-  "title": "Bats ulte latak kar so kaise jaate hain? Mind-blowing physics!",
-  "hook": "Marne ke baad bhi chamakadad ulte latke rehte hain!",
-  "hook_text": "BINA KISI MEHNAT KE",
-  "format": "hi_kahani",
-  "seconds": 27.5,
-  "ig_avg_seconds": 10.1,
-  "ig_watch_pct": 36.9,
-  "score": 36.9
  },
  {
   "title": "Jab baap bana maa: The Seahorse truth!",
@@ -226,8 +226,8 @@
   "format": "hi_facts",
   "seconds": 30.37,
   "ig_avg_seconds": 9.6,
-  "ig_watch_pct": 31.7,
-  "score": 31.7
+  "ig_watch_pct": 31.6,
+  "score": 31.6
  },
  {
   "title": "Samundar ke niche train kaise chalti hai? 🌊",
