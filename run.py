@@ -424,7 +424,53 @@ def make_mix(ctx: Ctx) -> None:
         log.error("mix failed: %s\n%s", e, traceback.format_exc())
 
 
-def make_long(ctx: Ctx, todays_trends: list[dict]) -> None:
+def _compiled_path(ctx: Ctx) -> Path:
+    lang = "hi" if ctx.cfg.platform == "hindi" else "en"
+    return Path(ctx.cfg.paths.data_dir) / f"compiled-{lang}.json"
+
+
+def _mark_compiled(ctx: Ctx, ids: list[int]) -> None:
+    p = _compiled_path(ctx)
+    done = json.loads(p.read_text()) if p.exists() else []
+    p.write_text(json.dumps(sorted(set(done) | set(ids))))
+
+
+def _compilation_material(ctx: Ctx, n: int = 12) -> list[dict]:
+    """This channel's most-viewed Shorts not yet used in a compilation (one per subject)."""
+    from autopilot.dedupe import subject
+    tr = ctx.tracker
+    used = set(json.loads(_compiled_path(ctx).read_text())) if _compiled_path(ctx).exists() else set()
+    plats = ["hindi"] if ctx.cfg.platform == "hindi" else ["english", "youtube", "instagram"]
+    own = {f["id"] for f in ctx.cfg.formats}           # our own formats only (no partner/product reels)
+    rows = [r for r in tr.db.execute(
+        "SELECT id, topic, title, format, script_json FROM posts WHERE kind='short' "
+        "AND status IN ('posted','partial') AND topic IS NOT NULL AND platform IN (%s)" % ",".join("?" * len(plats)),
+        plats).fetchall() if r["format"] in own]
+    latest = tr.latest_stats()
+    cands = []
+    for r in rows:
+        if r["id"] in used:
+            continue
+        views = sum(int((latest.get((r["id"], p)) or {"views": 0})["views"] or 0) for p in ("youtube", "instagram"))
+        try:
+            sc = json.loads(r["script_json"] or "{}")
+        except ValueError:
+            sc = {}
+        gist = " ".join(x.get("narration", "") for x in sc.get("scenes", []))
+        cands.append({"id": r["id"], "topic": r["topic"], "title": r["title"], "views": views, "gist": gist})
+    cands.sort(key=lambda c: c["views"], reverse=True)
+    out, seen = [], []
+    for c in cands:                                  # skip repeats of the same subject (e.g. 2 squid Shorts)
+        subj = subject(c["topic"])
+        if any(len(subj & s) / max(1, min(len(subj), len(s))) >= 0.5 for s in seen):
+            continue
+        seen.append(subj); out.append(c)
+        if len(out) == n:
+            break
+    return out
+
+
+def make_long(ctx: Ctx, todays_trends: list[dict], compilation: bool = False) -> None:
     """Weekly 8-10 minute landscape deep dive: builds watch hours for the Partner Program."""
     cfg, tr = ctx.cfg, ctx.tracker
     n = tr.count("long")
@@ -437,7 +483,16 @@ def make_long(ctx: Ctx, todays_trends: list[dict]) -> None:
     ctx._series = "deep_dive"
     post_id = tr.new_post(kind="long", format="deep_dive", voice=voice_name, theme=theme["name"])
     try:
-        script = writer.write_longform(cfg, ctx.llm(), todays_trends, tr.recent_topics())
+        lv = cfg.get("long_video") or {}
+        best = _compilation_material(ctx) if (compilation or ctx.today.strftime("%a") in (lv.get("compilation_weekdays") or [])) else []
+        if len(best) >= 8:
+            ctx._series = "compilation"
+            script = writer.write_compilation(cfg, ctx.llm(), best)
+            _mark_compiled(ctx, [b["id"] for b in best])
+        else:
+            if best:
+                log.info("compilation: only %d unused top Shorts yet — making a deep dive instead", len(best))
+            script = writer.write_longform(cfg, ctx.llm(), todays_trends, tr.recent_topics())
         tr.update(post_id, topic=script["topic"], title=script["title"], script_json=script)
         log.info("long-form: %s (%d chapters)", script["title"], len(script["chapters"]))
         bed = music.pick_bed(cfg, tr.recent_music(), script.get("music_mood", ""))
@@ -1012,6 +1067,8 @@ def main() -> int:
             make_mix(ctx)
         elif a.command == "long":
             cmd_daily(ctx, shorts=0, force_long=True)
+        elif a.command == "compilation":
+            make_long(ctx, [], compilation=True)
         elif a.command == "stats":
             cmd_stats(ctx)
             cmd_retention()

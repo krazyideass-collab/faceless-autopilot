@@ -734,6 +734,82 @@ Return JSON only:
 }}"""
 
 
+COMPILATION_PROMPT = """CHANNEL: {name}
+NICHE: {niche}
+AUDIENCE: {audience}
+LANGUAGE: {language_rule}
+
+Write a {minutes}-minute YouTube COMPILATION video (landscape, watched on phones AND TVs),
+{min_words}-{max_words} spoken words in total: a countdown of our {n} best facts, taken from these
+Shorts that our viewers loved most (most-viewed first):
+{facts}
+
+Rules:
+- Cold open (chapter 1, ~25 seconds): tease the 2-3 craziest facts from the list without revealing
+  them, and promise that #1 will blow their mind. No greetings, no "in this video".
+- Then one chapter per fact, counting DOWN to #1 (save the most surprising for last). Each fact
+  chapter is 50-75 seconds: open with a hook line, retell the fact, then ADD new depth the Short
+  had no time for (how scientists found out, a vivid comparison, a surprising side detail). End
+  each chapter with a one-line bridge that makes viewers want the next number.
+- Halfway: one line asking viewers to comment which fact surprised them most so far.
+- Final chapter: #1, then ask which number was their favourite and invite them to subscribe,
+  in the storyteller's own words.
+- Fresh wording: never copy the Shorts' lines. Every fact must be true; soften anything that is
+  not certain ("about", "lagbhag", "almost").
+- Same voice as our Shorts: witty, vivid, specific, conversational.
+
+Each chapter is split into 5-9 scenes of 1-3 sentences. visual_query = 1-3 plain English words
+naming what is literally on screen (concrete nouns a stock library would tag, always about THAT
+chapter's subject); alt_query = a different 1-2 word concrete noun.
+
+Return JSON only:
+{{
+  "topic": "short topic label (e.g. 'Top {n} mind-blowing facts')",
+  "visual_topic": "1-2 word main subject",
+  "title": "max 70 characters: '{n} ...' countdown title, searchable + curiosity",
+  "thumbnail_text": "max 4 punchy words for the thumbnail",
+  "description": "3-4 sentence SEO description naming several of the subjects",
+  "tags": ["10-15 lowercase tags"],
+  "pinned_comment": "a question asking which fact surprised them most",
+  "music_mood": "one of: upbeat, curious, epic, calm, mysterious, playful",
+  "chapters": [{{"title": "2-5 word chapter title (e.g. '#7 Glass frog')", "scenes": [{{"narration": "...", "visual_query": "...", "alt_query": "..."}}]}}]
+}}"""
+
+
+def write_compilation(cfg, llm: "LLM", best: list[dict]) -> dict:
+    """Weekly countdown built from our own best-performing Shorts (watch hours for YPP)."""
+    ch = cfg.channel
+    minutes = int(cfg.get("long_video", {}).get("minutes", 9))
+    facts = "\n".join(
+        f"- {b['topic']} — \"{b['title']}\" ({b['views']:,} views). Short said: {b['gist'][:300]}" for b in best)
+    prompt = COMPILATION_PROMPT.format(
+        name=ch.name, niche=ch.niche.strip(), audience=ch.audience,
+        language_rule=ch.get("language_rule") or LANG_RULES.get(ch.language, LANG_RULES["en"]),
+        minutes=minutes, min_words=int(minutes * 60 * 2.2), max_words=int(minutes * 60 * 2.5),
+        n=len(best), facts=facts)
+    last = None
+    for attempt in range(3):
+        try:
+            data = _extract_json(llm.complete(SYSTEM, prompt, 16000, 0.8))
+            chapters = [c for c in data.get("chapters", []) if c.get("scenes")]
+            if len(chapters) < len(best) - 1:
+                raise ValueError(f"only {len(chapters)} chapters for {len(best)} facts")
+            for c in chapters:
+                c["scenes"] = [sc for sc in c["scenes"] if sc.get("narration", "").strip()]
+                for sc in c["scenes"]:
+                    sc["visual_query"] = (sc.get("visual_query") or data.get("visual_topic", "")).strip()[:60]
+            data["chapters"] = chapters
+            data["title"] = data["title"].strip()[:100]
+            data["tags"] = [t.strip("#").strip() for t in data.get("tags", [])][:20]
+            data.setdefault("music_mood", "curious")
+            data["compilation_of"] = [b["id"] for b in best]
+            return data
+        except Exception as e:  # noqa: BLE001
+            last = e
+            log.warning("compilation writer attempt %d failed: %s", attempt + 1, e)
+    raise RuntimeError(f"Compilation script failed: {last}")
+
+
 def write_longform(cfg, llm: "LLM", trends: list[dict], recent_topics: list[str]) -> dict:
     ch = cfg.channel
     minutes = int(cfg.get("long_video", {}).get("minutes", 9))

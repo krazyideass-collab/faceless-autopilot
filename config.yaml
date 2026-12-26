@@ -164,7 +164,8 @@ platforms:
       - { id: mini_story,   seconds: 34, brief: "A true, little-known historical or science story told with a hook, a twist and a payoff." }
     # Weekly long-form deep dive (16:9). Long-form watch hours are what unlock YouTube ad revenue
     # (Shorts-feed views don't count toward the watch-hour route).
-    long_video: { enabled: true, minutes: 9, weekdays: ["Wed"] }
+    # Two long videos a week: Wed = deep dive on one topic, Sat = countdown of our best Shorts.
+    long_video: { enabled: true, minutes: 9, weekdays: ["Wed", "Sat"], compilation_weekdays: ["Sat"] }
     # Twice a week: learn from this week's most-viewed Shorts in our niche, then make an
     # ORIGINAL video on a closely related topic (never a copy).
     research:
@@ -260,7 +261,11 @@ platforms:
       hi_kya_hoga: { title: "Agar Aisa Ho Toh Kya Hoga? | Iron Agora", description: "Science ke mazedaar what-if sawaal." }
       hi_kaise:    { title: "Kaise Kaam Karta Hai? | Iron Agora", description: "Rozmarra ki cheezein, simple bhasha mein." }
       hi_myth:     { title: "Myth vs Fact Hindi | Iron Agora", description: "Popular myths ka sach." }
+      deep_dive:   { title: "Deep Dive Hindi | Iron Agora", description: "Ek topic, poori kahani: lambe videos har hafte." }
+      compilation: { title: "Top Facts Countdown Hindi | Iron Agora", description: "Hamare sabse pasandeeda facts, aur zyada detail ke saath." }
       hi_kahani:   { title: "Ankahi Kahaniyan | Iron Agora", description: "Science aur history ki sachi kahaniyan." }
+    # Two long videos a week on Iron Agora Hindi: Tue = deep dive, Fri = countdown of our best Shorts.
+    long_video: { enabled: true, minutes: 9, weekdays: ["Tue", "Fri"], compilation_weekdays: ["Fri"] }
     voice:
       gemini_style: >
         Warm, playful and genuinely amazed, like a young woman from Mumbai telling her best friend
@@ -324,7 +329,8 @@ playlists:
   how_it_works: { title: "How It Works | Iron Agora", description: "Everyday things and big machines explained simply." }
   what_if:      { title: "What If...? | Iron Agora", description: "Science-grounded thought experiments." }
   mini_story:   { title: "Untold Stories | Iron Agora", description: "True, little-known stories from science and history." }
-  deep_dive:    { title: "Deep Dives | Iron Agora", description: "Longer explainers, every Wednesday." }
+  deep_dive:    { title: "Deep Dives | Iron Agora", description: "Longer explainers, every week." }
+  compilation:  { title: "Top Facts Countdowns | Iron Agora", description: "Our most-loved facts, counted down with extra detail." }
 
 paths:
   output_dir: "output"
