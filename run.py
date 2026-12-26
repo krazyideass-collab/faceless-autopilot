@@ -990,6 +990,28 @@ def cmd_collab(ctx: Ctx, arg: str, post: bool) -> None:
     make_short(ctx, [], 0, preset=script)
 
 
+def cmd_cinematic_demo(ctx: Ctx) -> None:
+    """10-second sample of the long-video look (not posted)."""
+    script = {"topic": "cinematic demo", "visual_topic": "foggy forest night", "title": "Cinematic demo",
+              "thumbnail_text": "RAAT KE 2 BAJE", "description": "demo", "tags": [], "music_mood": "mysterious",
+              "chapters": [{"title": "Raat ke 2 baje", "scenes": [
+                  {"narration": "Raat ke theek do baje, jungle ki sadak par ek gaadi ruk gayi.",
+                   "visual_query": "car headlights night road fog", "alt_query": "night road"},
+                  {"narration": "Engine band tha, phir bhi headlights jal rahi thi.",
+                   "visual_query": "dark forest fog night", "alt_query": "foggy trees"},
+                  {"narration": "Aur driver seat... khaali thi.",
+                   "visual_query": "empty car interior night", "alt_query": "car interior dark"}]}]}
+    ctx.cfg.setdefault("long_video", {})["minutes"] = 1
+    provider = resolve_provider(ctx.cfg, ctx.keys["ELEVENLABS_API_KEY"], ctx.keys["GEMINI_API_KEY"])
+    voices = {"elevenlabs": ctx.cfg.voice.elevenlabs_voice_ids, "gemini": ctx.cfg.voice.gemini_voices}.get(provider) or ctx.cfg.voice.voices
+    theme = _rotate(ctx.cfg.visuals.themes, 3)
+    bed = music.pick_bed(ctx.cfg, [], "mysterious")
+    video = ctx.out / "cinematic_demo.mp4"
+    meta = render.render_long_video(script, ctx.cfg, theme, provider, voices[0], ctx.out / "_work_demo", video, bed,
+                                    ctx.stock(), ctx.keys["ELEVENLABS_API_KEY"], ctx.keys["GEMINI_API_KEY"], ctx.logo())
+    log.info("cinematic demo rendered: %.1fs", meta["duration"])
+
+
 def cmd_retention() -> None:
     """Watch-time learning for each posting engine (its own file, read by its writer)."""
     from autopilot import retention
@@ -1123,6 +1145,8 @@ def main() -> int:
             make_mix(ctx)
         elif a.command == "long":
             cmd_daily(ctx, shorts=0, force_long=True)
+        elif a.command == "cinematic-demo":
+            cmd_cinematic_demo(ctx)
         elif a.command == "long-episode":
             make_long(ctx, [], compilation=True)        # next suspense episode
         elif a.command == "stats":

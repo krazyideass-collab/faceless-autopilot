@@ -176,6 +176,13 @@ def scene_clip(out: Path, secs: float, w: int, h: int, fps: int, theme: dict,
                   f":'(iw-ow)/2':'(ih-oh)/2',scale={w}:{h},")
     grade = ("setsar=1,eq=contrast=1.06:brightness=-0.04:saturation=1.15,"
              "unsharp=5:5:0.6:5:5:0.0,vignette=PI/5")
+    if w > h:   # long videos: film look - teal/orange grade, soft grain, 2.39:1 letterbox
+        bar = max(0, int((h - w / 2.39) / 2))
+        grade = ("setsar=1,colorbalance=rs=-0.06:gs=-0.01:bs=0.07:rm=0.02:bm=0.0:rh=0.07:gh=0.02:bh=-0.06,"
+                 "eq=contrast=1.10:brightness=-0.03:saturation=1.08:gamma=0.97,unsharp=5:5:0.5:5:5:0.0,"
+                 "noise=alls=6:allf=t+u,vignette=PI/4.5,"
+                 f"drawbox=x=0:y=0:w=iw:h={bar}:color=black:t=fill,"
+                 f"drawbox=x=0:y=ih-{bar}:w=iw:h={bar}:color=black:t=fill")
     snap = ("," + _snap(w, h)) if idx == 0 else ""
     if source is not None and is_photo:
         ffmpeg("-loop", "1", "-framerate", str(fps), "-i", str(source), "-vf", motion + grade + snap,

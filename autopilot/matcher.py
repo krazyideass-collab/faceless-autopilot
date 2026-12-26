@@ -312,9 +312,11 @@ def shortlist(scene: dict, topic: str, visual_topic: str, source: str, min_secs:
                 seen.add(c["id"])
                 c["score"] = _score(c, must, nice, min_secs)
                 pool.append(c)
-    rel = sorted([c for c in pool if c["scene_hit"]], key=lambda c: -c["score"])
+    moving_first = orientation == "landscape"      # long videos: real motion beats still photos
+    key = (lambda c: (c["kind"] != "video", -c["score"])) if moving_first else (lambda c: -c["score"])
+    rel = sorted([c for c in pool if c["scene_hit"]], key=key)
     if not rel:
-        rel = sorted([c for c in pool if c["topic_hit"]], key=lambda c: -c["score"])
+        rel = sorted([c for c in pool if c["topic_hit"]], key=key)
     return rel[:4]
 
 
