@@ -1,80 +1,70 @@
 {
- "scores": {
-  "hook_strength": 9,
-  "curiosity_loops": 10,
-  "escalation": 9,
-  "humour_personality": 9,
-  "payoff": 10,
-  "loop_ending": 10,
-  "accuracy": 10
- },
  "topic": "Axolotl regeneration science",
  "trend_used": null,
- "title": "Axolotl apna dil wapas ugata hai!",
- "visual_topic": "axolotl salamander",
- "hook_text": "DILL REBUILD HOTA HAI",
+ "title": "Yeh salamander apna kata hua dil dobara uga leta hai!",
+ "visual_topic": "axolotl",
+ "hook_text": "KATA HUA DIL",
  "scenes": [
   {
-   "narration": "Yeh salamander apna khud ka dil wapas uga leta hai yaar.",
+   "narration": "Yeh salamander apna kata hua dil dobara uga leta hai, yaar.",
    "delivery": "",
-   "visual_query": "axolotl close up",
-   "alt_query": "pink salamander gills"
+   "visual_query": "axolotl glowing gills macro",
+   "alt_query": "pink axolotl underwater"
   },
   {
-   "narration": "Socho, agar iska koi haath kat jaye, toh ye dard se nahi...",
+   "narration": "Matlab, agar iska haath ya spinal cord bhi kaat do, toh naya aa jata hai.",
    "delivery": "",
-   "visual_query": "axolotl swimming water",
-   "alt_query": "aquarium tank"
+   "visual_query": "axolotl swimming fast",
+   "alt_query": "axolotl moving tank"
   },
   {
-   "narration": "Bas naya haath wapas grow kar leta hai, wo bhi bina kisi scar ke.",
+   "narration": "Aur hairani ki baat yeh hai ki iska dimag bhi khud ko theek kar leta hai.",
    "delivery": "",
-   "visual_query": "axolotl gills moving",
-   "alt_query": "cute water monster"
+   "visual_query": "axolotl close up face",
+   "alt_query": "axolotl eyes macro"
   },
   {
-   "narration": "Par asli twist ye hai ki iska bachpan kabhi khatam nahi hota.",
+   "narration": "Par yeh poori zindagi apne bachpan ke roop mein hi jeeta rehta hai.",
    "delivery": "",
-   "visual_query": "axolotl smiling face",
-   "alt_query": "pink amphibian"
+   "visual_query": "baby axolotl floating",
+   "alt_query": "small axolotl cute"
   },
   {
-   "narration": "Ye larval stage mein hi poori zindagi jee leta hai, matlab forever bachcha.",
+   "narration": "Kyunki iski body adult banne wale hormones paida hi nahi karti.",
    "delivery": "",
-   "visual_query": "baby axolotl",
-   "alt_query": "small salamander"
+   "visual_query": "axolotl gills waving",
+   "alt_query": "axolotl pink skin"
   },
   {
-   "narration": "Aur dimaag ka hissa bhi regenerate kar leta hai, isiliye toh...",
+   "narration": "Toh socho, agar insaanon ke paas aisi healing power hoti, toh duniya kaisi hoti, kyunki yeh salamander apna kata hua dil...",
    "delivery": "",
-   "visual_query": "axolotl feeding underwater",
-   "alt_query": "underwater wildlife"
+   "visual_query": "axolotl smiling underwater",
+   "alt_query": "axolotl resting sand"
   }
  ],
- "share_text": "Biology nerd dost ko bhejo",
+ "share_text": "Regeneration chahiye ya invisibility? Comment me batao aur apne biology-nerd dost ko bhejo.",
  "music_mood": "curious",
- "description": "Axolotl ek aisa unique salamander hai jo apne organs tak regrow kar sakta hai aur poori zindagi larva form mein rehta hai.",
+ "description": "Axolotl ek aisa salamander hai jo apne kata hua dil, pair aur brain tak ko dobara uga sakta hai aur poori zindagi bachpan mein hi rehta hai.",
  "tags": [
-  "axolotl facts",
-  "animal regeneration",
-  "biology facts in hinglish",
-  "science shorts",
-  "axolotl science",
+  "axolotl",
+  "animal facts",
+  "biology",
+  "science facts",
+  "regeneration",
+  "axolotl hindi",
   "weird animals",
-  "nature secrets",
-  "bioverse",
-  "regeneration science"
+  "nature facts"
  ],
  "hashtags": [
   "#axolotl",
-  "#sciencefacts",
-  "#animals",
+  "#science",
   "#biology",
-  "#nature",
-  "#india"
+  "#animalfacts",
+  "#hindi",
+  "#facts"
  ],
- "instagram_caption": "Axolotl apna dil aur dimaag wapas kaise uga leta hai? Tumhe kya lagta hai, ye superpower cool hai ya creepy? Ek word mein batao aur apne kisi biology nerd dost ko tag karo.",
- "pinned_comment": "Cool ya creepy? 👇",
- "confidence_notes": "Axolotl neoteny and limb/heart/brain regeneration are extensively documented biological facts supported by developmental biology research.",
+ "instagram_caption": "Axolotl apna kata hua dil aur dimag dobara kaise bana leta hai? Regeneration chahiye ya invisibility, comment mein batao.",
+ "pinned_comment": "Superpower mein regeneration chahiye ya invisibility? 👇",
+ "confidence_notes": "Axolotl limb, heart, spinal cord, and brain regeneration is extensively documented in vertebrate biology literature.",
  "format": "hi_facts"
 }
