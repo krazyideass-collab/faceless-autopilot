@@ -144,18 +144,8 @@
   "yt_avg_seconds": 12,
   "yt_view_pct": 42.39,
   "ig_avg_seconds": 5.7,
-  "ig_watch_pct": 20.2,
+  "ig_watch_pct": 20.1,
   "score": 42.4
- },
- {
-  "title": "Ants Invented Farming 60 Million Years Ago",
-  "hook": "Ants built underground farms sixty million years before us.",
-  "hook_text": "ANTS FARMED BEFORE HUMANS",
-  "format": "mini_story",
-  "seconds": 28.3,
-  "ig_avg_seconds": 11.9,
-  "ig_watch_pct": 42.0,
-  "score": 42.0
  },
  {
   "title": "Why Barn Owls Can Fly Completely Silently",
@@ -169,6 +159,16 @@
   "ig_avg_seconds": 3.6,
   "ig_watch_pct": 13.0,
   "score": 41.9
+ },
+ {
+  "title": "Ants Invented Farming 60 Million Years Ago",
+  "hook": "Ants built underground farms sixty million years before us.",
+  "hook_text": "ANTS FARMED BEFORE HUMANS",
+  "format": "mini_story",
+  "seconds": 28.3,
+  "ig_avg_seconds": 11.8,
+  "ig_watch_pct": 41.7,
+  "score": 41.7
  },
  {
   "title": "Can your liver really grow back?",
@@ -263,8 +263,8 @@
   "format": "facts_list",
   "seconds": 27.2,
   "ig_avg_seconds": 5.6,
-  "ig_watch_pct": 20.7,
-  "score": 20.7
+  "ig_watch_pct": 20.6,
+  "score": 20.6
  },
  {
   "title": "What If Earth Stopped for 5 Seconds?",
@@ -293,9 +293,9 @@
   "hook_text": "0 DECIBEL FLIGHT",
   "format": "myth_vs_fact",
   "seconds": 34.0,
-  "ig_avg_seconds": 5.3,
-  "ig_watch_pct": 15.5,
-  "score": 15.5
+  "ig_avg_seconds": 5.2,
+  "ig_watch_pct": 15.3,
+  "score": 15.3
  },
  {
   "title": "We Sent Earth's Soundtrack to Deep Space",
