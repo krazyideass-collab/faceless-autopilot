@@ -828,7 +828,11 @@ COLLAB_STYLE = (
     "This Reel is made for a Collab with the Hindi page @{user} (style: science & animal facts that "
     "sound fake but are true; weird creatures; human body). Make it a single 'jhooth lagta hai, par sach "
     "hai' fact with a jaw-dropping, TRUE payoff, very visual animal footage, no violence or gore. "
-    "No series/Part labels. Do not mention any page or account names in the narration.\n")
+    "No series/Part labels. Do not mention any page or account names in the narration.\n"
+    "EVERY scene's visual_query must name the same animal/subject (e.g. 'axolotl close up underwater', "
+    "'axolotl leg regrowing illustration') so all footage shows THIS creature and nothing else. "
+    "Every scene is a complete sentence (never end a scene with '...'). The second-last scene is an "
+    "either/or question viewers answer in the comments. hook_text must be spelled correctly.\n")
 
 
 def cmd_collab(ctx: Ctx, arg: str, post: bool) -> None:
@@ -845,9 +849,26 @@ def cmd_collab(ctx: Ctx, arg: str, post: bool) -> None:
     user, topic = arg.split(":", 1)
     user = user.strip().lstrip("@")
     fmt = next((f for f in ctx.cfg.formats if "kahani" in f["id"] or "fact" in f["id"]), ctx.cfg.formats[0])
-    script = writer.write_script(ctx.cfg, ctx.llm(), fmt, [], ctx.tracker.recent_topics(), None,
-                                 extra=COLLAB_STYLE.format(topic=topic, user=user))
-    script.pop("series_part", None)
+    subject = topic.split("-")[0].split("(")[0].strip().lower().split()[0]
+    for attempt in range(4):
+        script = writer.write_script(ctx.cfg, ctx.llm(), fmt, [], ctx.tracker.recent_topics(), None,
+                                     extra=COLLAB_STYLE.format(topic=topic, user=user))
+        script.pop("series_part", None)
+        problems = []
+        try:
+            writer._check_part(script)
+        except ValueError as e:
+            problems.append(str(e))
+        if not any("?" in x["narration"] for x in script["scenes"][-3:]):
+            problems.append("no question for the comments")
+        off = [x["visual_query"] for x in script["scenes"] if subject not in x.get("visual_query", "").lower()]
+        if off:
+            for x in script["scenes"]:                    # force every shot onto the subject
+                if subject not in x.get("visual_query", "").lower():
+                    x["visual_query"] = f"{subject} " + x.get("visual_query", "")
+        if not problems:
+            break
+        log.warning("collab draft attempt %d rejected: %s", attempt + 1, "; ".join(problems))
     (d / f"draft-{user}.json").write_text(json.dumps(script, ensure_ascii=False, indent=1))
     log.info("collab draft for @%s: %s", user, script["title"])
     make_short(ctx, [], 0, preset=script)
