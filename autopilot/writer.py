@@ -369,6 +369,7 @@ def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
                 raise ValueError(f"script is not in {cfg.channel.language}")
             if cfg.llm.get("polish_pass", True):
                 script = polish(cfg, llm, script)
+                script = fact_check(cfg, llm, script)
             wps = 2.9 if str(cfg.channel.get('language', '')).lower().startswith(('hi', 'hinglish')) else 2.5
             return enforce_length(llm, script, int(seconds * wps), cfg)
         except Exception as e:  # noqa: BLE001
@@ -521,6 +522,7 @@ def write_part2(cfg, llm: "LLM", fmt: dict, part1: dict) -> dict:
                 raise ValueError(f"part 2 is not in {cfg.channel.language}")
             if cfg.llm.get("polish_pass", True):
                 script = polish(cfg, llm, script)
+                script = fact_check(cfg, llm, script)
             _check_part(script)
             if "(Part 2)" not in script["title"]:
                 script["title"] = script["title"].replace("(Part 1)", "").strip() + " (Part 2)"
@@ -530,6 +532,45 @@ def write_part2(cfg, llm: "LLM", fmt: dict, part1: dict) -> dict:
             last_err = e
             log.warning("part 2 attempt %d failed: %s", attempt + 1, e)
     raise RuntimeError(f"Part 2 generation failed: {last_err}")
+
+
+FACT_CHECK = """You are a strict science fact-checker for a facts channel. Check EVERY factual claim in
+this short-video script (narration, title, hook_text, description, pinned comment).
+- Fix anything false or overstated. Absolute words ("never", "zero", "doesn't produce at all",
+  "only", "always", "100%") must be softened unless they are certainly true
+  (e.g. "makes almost no thyroid hormone", not "makes no hormone").
+- Numbers must be correct or rounded honestly ("about", "lagbhag").
+- Keep the same language, style, length, scene count, delivery tags and JSON schema; change only
+  the words that are wrong. If everything is correct, return it unchanged.
+Return only the JSON.
+
+SCRIPT:
+{script}"""
+
+
+def fact_check(cfg, llm: "LLM", script: dict) -> dict:
+    """Second, separate pass that only checks facts (a collab partner caught an overstated claim)."""
+    if not cfg.llm.get("fact_check", True):
+        return script
+    try:
+        raw = llm.complete(SYSTEM, FACT_CHECK.format(script=json.dumps(script, ensure_ascii=False)),
+                           cfg.llm.max_tokens, 0.2)
+        checked = _validate(_extract_json(raw))
+        for k in ("format", "series_part", "series_id"):
+            if k in script:
+                checked[k] = script[k]
+        if not language_ok(cfg, checked) or len(checked["scenes"]) < len(script["scenes"]) - 1:
+            log.warning("fact-check output rejected (language/scene count) — keeping original")
+            return script
+        before = [x["narration"] for x in script["scenes"]]
+        after = [x["narration"] for x in checked["scenes"]]
+        for b, a in zip(before, after):
+            if a != b:
+                log.info("FACT-CHECK fixed: %s  →  %s", b[:90], a[:90])
+        return checked
+    except Exception as e:  # noqa: BLE001
+        log.warning("fact-check failed (%s) — keeping script", e)
+        return script
 
 
 def polish(cfg, llm: "LLM", script: dict) -> dict:
