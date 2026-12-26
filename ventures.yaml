@@ -22,8 +22,13 @@ telegram_deals:                       # India, earns in ₹ (Amazon.in + Flipkar
   max_posts_per_day: 24
   quiet_hours_ist: [0, 7]             # nothing posted 00:00–06:59 IST
   rss_feeds: []                       # optional deal feeds whose items link to Amazon.in/Flipkart
-  ai_picks:                           # when no fresh store deals: AI "smart pick" → live Amazon search
-    enabled: true
+  # Real deals only (from 26 Dec 2026): every post shows the price and the previous price,
+  # cuts under min_discount_pct are skipped, and so is anything we saw cheaper in the last 30 days.
+  # Prices come from the INRDeals deal feed (secret DEALS_FEED_URL).
+  require_price: true
+  min_discount_pct: 30
+  ai_picks:                           # old fallback: generic "best X" tips with an Amazon search link (off: no prices)
+    enabled: false
     per_day: 6
   disclosure: "Affiliate link: we may earn a commission at no extra cost to you."
 

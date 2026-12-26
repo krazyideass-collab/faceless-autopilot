@@ -15,6 +15,7 @@ from __future__ import annotations
 import logging
 import re
 import xml.etree.ElementTree as ET
+from datetime import timedelta
 from urllib.parse import parse_qsl, quote_plus, urlencode, urlparse, urlunparse
 
 from .core import State, ask_json, env, esc, http, llm, missing, now_ist, tg
@@ -46,6 +47,54 @@ def flipkart_deals() -> list[dict]:
                             "source": "flipkart"})
         except Exception as e:  # noqa: BLE001
             log.warning("flipkart %s failed: %s", path, e)
+    return out
+
+
+def _num(x) -> float | None:
+    """'₹1,299.00' / 1299 / '1299' → 1299.0; anything else → None."""
+    if x is None or isinstance(x, bool):
+        return None
+    if isinstance(x, (int, float)):
+        return float(x) if x > 0 else None
+    m = re.search(r"\d[\d,]*(?:\.\d+)?", str(x))
+    return float(m.group(0).replace(",", "")) if m else None
+
+
+def _pick(o: dict, *keys):
+    for k in keys:
+        if o.get(k) not in (None, "", []):
+            return o[k]
+    return None
+
+
+def feed_deals() -> list[dict]:
+    """JSON deal feed with prices (INRDeals deal feed URL incl. token, in secret DEALS_FEED_URL).
+    Field names vary between feeds, so the common spellings are all accepted."""
+    url = env("DEALS_FEED_URL")
+    if not url:
+        return []
+    try:
+        data = http("GET", url, timeout=40).json()
+    except Exception as e:  # noqa: BLE001
+        log.warning("deal feed failed: %s", e)
+        return []
+    if isinstance(data, dict):
+        data = _pick(data, "data", "deals", "products", "items", "result", "offers") or []
+        if isinstance(data, dict):
+            data = _pick(data, "data", "deals", "products", "items") or []
+    out = []
+    for o in data if isinstance(data, list) else []:
+        if not isinstance(o, dict):
+            continue
+        price = _num(_pick(o, "offer_price", "sale_price", "deal_price", "price", "selling_price", "discounted_price"))
+        mrp = _num(_pick(o, "mrp", "original_price", "regular_price", "list_price", "actual_price", "old_price"))
+        link = _pick(o, "url", "link", "product_url", "deeplink", "landing_url", "affiliate_url")
+        out.append({"title": str(_pick(o, "title", "name", "product_name", "deal_title") or ""),
+                    "detail": re.sub(r"<[^>]+>", " ", str(_pick(o, "description", "desc", "details") or ""))[:400],
+                    "links": [link] if link else [], "image": _pick(o, "image", "image_url", "img", "thumbnail"),
+                    "price": price, "mrp": mrp,
+                    "store_name": str(_pick(o, "store", "merchant", "store_name", "brand_store") or ""),
+                    "source": "feed"})
     return out
 
 
@@ -106,6 +155,32 @@ def affiliate_link(url: str) -> tuple[str, str] | None:
     return None
 
 
+def price_check(d: dict, st: State, min_pct: float) -> str | None:
+    """Real-drop test. Returns the price line for the post, or None to skip.
+    Needs a price and a previous price; skips small cuts and prices we have seen lower in 30 days."""
+    price, mrp = d.get("price"), d.get("mrp")
+    if not price or not mrp or price >= mrp:
+        return None
+    pct = round((mrp - price) / mrp * 100)
+    if pct < min_pct:
+        return None
+    hist = st.d.setdefault("prices", {})
+    today = now_ist().strftime("%Y-%m-%d")
+    cutoff = (now_ist() - timedelta(days=30)).strftime("%Y-%m-%d")
+    seen = [(day, p) for day, p in hist.get(d["key"], []) if day >= cutoff]
+    low = min((p for _, p in seen), default=None)
+    if low is not None and price > low:
+        return None  # it was cheaper recently: not a real drop
+    hist[d["key"]] = (seen + [(today, price)])[-30:]
+    if len(hist) > 4000:
+        for k in list(hist)[: len(hist) - 4000]:
+            hist.pop(k)
+    line = f"<b>₹{price:,.0f}</b>  <s>₹{mrp:,.0f}</s>  ({pct}% off)"
+    if seen:
+        line += "\n✅ Lowest price we've tracked in 30 days"
+    return line
+
+
 def deal_key(store: str, link: str) -> str:
     m = ASIN.search(link)
     if m:
@@ -123,7 +198,9 @@ SYSTEM = ("You write punchy, honest Telegram deal posts for Indian shoppers. Use
 def write_posts(deals: list[dict], niche: str) -> list[dict]:
     if llm() is None:
         return [{"headline": d["title"][:90], "line": d["detail"][:140], "keep": True} for d in deals]
-    items = "\n".join(f"{i}. TITLE: {d['title']} | DETAILS: {d['detail'][:250]}" for i, d in enumerate(deals))
+    items = "\n".join(f"{i}. TITLE: {d['title']} | DETAILS: {d['detail'][:250]}"
+                      + (f" | PRICE: ₹{d['price']:,.0f} (was ₹{d['mrp']:,.0f})" if d.get("price") and d.get("mrp") else "")
+                      for i, d in enumerate(deals))
     res = ask_json(SYSTEM, f"""Channel niche: {niche}
 For each deal below return an object in a JSON list (same order):
 {{"keep": true/false (false if it is not a real product deal, is adult/unsafe, or is off-niche),
@@ -207,23 +284,36 @@ def run(cfg: dict, dry: bool = False) -> int:
     kw = [k.lower() for k in c.get("niche_keywords", [])]
     block = [k.lower() for k in c.get("block_keywords", [])]
     fresh = []
-    for d in flipkart_deals() + rss_deals(c.get("rss_feeds", [])):
+    min_pct = float(c.get("min_discount_pct", 30))
+    need_price = bool(c.get("require_price", True))
+    for d in feed_deals() + flipkart_deals() + rss_deals(c.get("rss_feeds", [])):
         text = f"{d['title']} {d['detail']}".lower()
         if kw and not any(k in text for k in kw):
             continue
         if any(b in text for b in block):
             continue
-        for link in d.pop("links", [d.get("url")]):
+        links = d.pop("links", [d.get("url")])
+        for link in links:
             got = affiliate_link(link) if link else None
             if got:
                 d["store"], d["link"] = got
                 d["key"] = deal_key(*got)
                 break
-        if d.get("link") and not st.seen(d["key"]) and d["key"] not in {x["key"] for x in fresh}:
-            fresh.append(d)
+        if not d.get("link") and d["source"] == "feed" and links and links[0]:
+            # INRDeals feed links already carry our publisher tracking: keep them as they are
+            d["store"], d["link"] = "other", links[0]
+            d["key"] = "feed:" + re.sub(r"\W+", "-", d["title"].lower())[:80]
+        if not d.get("link") or st.seen(d["key"]) or d["key"] in {x["key"] for x in fresh}:
+            continue
+        d["price_line"] = price_check(d, st, min_pct)
+        if need_price and not d["price_line"]:
+            continue
+        fresh.append(d)
     fresh = fresh[: int(c.get("max_posts_per_run", 3)) * 2]
     log.info("deals: %d fresh candidates", len(fresh))
     if not fresh:
+        if not dry:
+            st.save()  # keep the price history
         return ai_pick(c, st, dry)
 
     posts = write_posts(fresh, c.get("niche", "best online deals in India"))
@@ -234,9 +324,11 @@ def run(cfg: dict, dry: bool = False) -> int:
         if not p.get("keep", True):
             st.mark(d["key"], extra={"skipped": True})
             continue
-        store = "Amazon" if d["store"] == "amazon" else "Flipkart"
-        cap = (f"<b>{esc(p['headline'])}</b>\n{esc(p.get('line', ''))}\n\n"
-               f"👉 <a href=\"{esc(d['link'])}\">Check price on {store}</a>\n\n"
+        store = {"amazon": "Amazon", "flipkart": "Flipkart"}.get(d["store"]) or d.get("store_name") or "the store"
+        price_line = f"{d['price_line']}\n" if d.get("price_line") else ""
+        cap = (f"<b>{esc(p['headline'])}</b>\n{price_line}{esc(p.get('line', ''))}\n\n"
+               f"👉 <a href=\"{esc(d['link'])}\">{'Buy' if price_line else 'Check price'} on {store}</a>\n"
+               f"<i>Price when posted; it can change.</i>\n\n"
                f"<i>{esc(c.get('disclosure', 'Affiliate link: we may earn a commission.'))}</i>")
         if dry:
             log.info("[dry] %s", cap.replace("\n", " | "))
