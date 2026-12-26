@@ -12,11 +12,11 @@ import sys
 import traceback
 from datetime import timedelta
 
-from . import newsletter, pinterest, stock_images, telegram_deals, x_poster
+from . import newsletter, pinterest, regional_deals, stock_images, telegram_deals, x_poster
 from .core import State, load_cfg, notify, now_ist
 
 log = logging.getLogger("ventures")
-TASKS = {"deals": telegram_deals.run, "pinterest": pinterest.run, "x": x_poster.run,
+TASKS = {"deals": telegram_deals.run, "regional_deals": regional_deals.run, "pinterest": pinterest.run, "x": x_poster.run,
          "newsletter": newsletter.run, "stock": stock_images.run}
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
@@ -65,7 +65,7 @@ def main():
     if a.task != "auto":
         jobs = [(a.task, None)]
     else:
-        jobs = [("deals", "always")]
+        jobs = [("deals", "always"), ("regional_deals", "always")]
         for name in ("pinterest", "x", "newsletter", "stock", "report"):
             s = sched.get(name) or {}
             slot = due_slot(s.get("hours_ist", []), s.get("days"))

@@ -32,6 +32,73 @@ telegram_deals:                       # India, earns in ₹ (Amazon.in + Flipkar
     per_day: 6
   disclosure: "Affiliate link: we may earn a commission at no extra cost to you."
 
+regional_deals:                       # Smart Deals USA, UK and UAE (26 Dec 2026): own channel + own bot each
+  us:
+    enabled: true
+    country: "the USA"
+    channel: "@smartdeals_usa_daily"
+    bot_token_secret: TG_US_BOT_TOKEN
+    timezone: "America/New_York"
+    quiet_hours_local: [23, 7]        # nothing posted 23:00–06:59 New York time
+    currency: USD
+    symbol: "$"
+    spelling: "American"
+    ship_to: US
+    ebay_marketplace: EBAY_US
+    amazon_domain: www.amazon.com
+    amazon_tag_secret: AMAZON_US_TAG
+    niche: "tech, home, kitchen and everyday deals for US shoppers"
+    search_terms: ["wireless earbuds", "air fryer", "robot vacuum", "smartwatch", "power bank", "coffee maker", "bluetooth speaker", "kitchen knife set"]
+    about: "Real price drops in the USA: every post shows the price and the previous price, and only cuts of 30% or more that beat their own recent price."
+    min_discount_pct: 30
+    max_posts_per_run: 2
+    max_posts_per_day: 12
+    block_keywords: ["gun", "ammo", "knife sharpener tactical", "vape", "cbd", "lingerie", "adult", "tobacco", "liquor", "supplement"]
+    disclosure: "Affiliate links: we may earn a commission at no extra cost to you."
+  uk:
+    enabled: true
+    country: "the UK"
+    channel: "@smartdeals_uk_daily"
+    bot_token_secret: TG_UK_BOT_TOKEN
+    timezone: "Europe/London"
+    quiet_hours_local: [23, 7]
+    currency: GBP
+    symbol: "£"
+    spelling: "British"
+    ship_to: GB
+    ebay_marketplace: EBAY_GB
+    amazon_domain: www.amazon.co.uk
+    amazon_tag_secret: AMAZON_UK_TAG
+    niche: "tech, home, kitchen and everyday deals for UK shoppers"
+    search_terms: ["wireless earbuds", "air fryer", "robot vacuum", "smartwatch", "power bank", "heated airer", "bluetooth speaker", "electric blanket"]
+    about: "Real price drops in the UK: every post shows the price and the previous price, and only cuts of 30% or more that beat their own recent price."
+    min_discount_pct: 30
+    max_posts_per_run: 2
+    max_posts_per_day: 12
+    block_keywords: ["knife", "blade", "vape", "cbd", "lingerie", "adult", "tobacco", "liquor", "supplement"]
+    disclosure: "Affiliate links: we may earn a commission at no extra cost to you."
+  ae:
+    enabled: true
+    country: "the UAE"
+    channel: "@smartdeals_uae_daily"
+    bot_token_secret: TG_AE_BOT_TOKEN
+    timezone: "Asia/Dubai"
+    quiet_hours_local: [0, 8]         # nothing posted 00:00–07:59 Dubai time
+    currency: AED
+    symbol: "AED "
+    spelling: "British"
+    ship_to: AE
+    amazon_domain: www.amazon.ae
+    amazon_tag_secret: AMAZON_AE_TAG
+    niche: "tech, home, kitchen and everyday deals for UAE shoppers"
+    search_terms: []                  # no eBay in the UAE: deals come from the Admitad/Amazon.ae feed
+    about: "Real price drops in the UAE: every post shows the price and the previous price, and only cuts of 30% or more that beat their own recent price."
+    min_discount_pct: 30
+    max_posts_per_run: 2
+    max_posts_per_day: 12
+    block_keywords: ["vape", "lingerie", "adult", "tobacco", "liquor", "pork", "supplement", "knife"]
+    disclosure: "Affiliate links: we may earn a commission at no extra cost to you."
+
 pinterest:                            # US audience, earns in $ (Amazon.com Associates)
   enabled: true
   amazon_domain: "www.amazon.com"
