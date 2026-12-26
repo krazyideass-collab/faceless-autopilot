@@ -55,22 +55,22 @@ Write a {seconds}-second vertical short — {min_words}-{max_words} spoken words
    - a flat contradiction of what everyone believes: "Bananas are radioactive. Seriously."
    No "Did you know", no "Have you ever", no greetings, no "Today we...", no question that can be
    answered "no", no setup. The hook must be TRUE and fully paid off later.
-2. STAKES (next 1-2 sentences). Why this matters to "you" personally or why it seems impossible.
+2. OPEN LOOP (next 1-2 sentences). Why this matters to "you", AND plant a promise that is only
+   paid off in the very last line (e.g. "...aur sabse pagal baat end mein hai" / "but the craziest
+   part is how it ends"). Viewers who are promised a payoff stay for it.
 3. ESCALATION (3-4 beats). Each beat reveals something more surprising than the last and ends
    with a pull-forward line ("But that's not the strangest part." / "And then it got worse.").
    Use one vivid comparison that makes a number tangible (e.g. {comparison_example}). Light, smart humour at least once.
-4. RE-HOOK around 60-70% through: a twist or question that resets attention.
-5. PAYOFF. The single most satisfying reveal, which fully answers the hook. Never end flat.
-6. ENGAGEMENT LINE (right after the payoff, max 16 words). One topic-specific EITHER/OR question
-   that anyone can answer in one word (binary questions get far more comments than open ones),
-   plus a nudge to send it to a SPECIFIC kind of friend — in the storyteller's own voice, e.g.
-   "Would you take that trip, yes or no? And send this to your space-nerd friend." DM shares are
-   the #1 reach signal on Reels and Shorts. Never generic ("like and subscribe"), never begging.
-   The friend must be specific to THIS topic (the foodie friend, the one who drives, the space
-   nerd, the friend who always says "fact check karo") so the line itself makes people think of
-   someone and hit send.
-7. LOOP LINE. The final sentence must flow naturally back into the first sentence so a replay
-   feels seamless (Shorts auto-loop; rewatches are gold).
+   Never let 6-8 seconds pass without a new surprise, question or twist (micro re-hooks).
+4. GUESS (around 70-80% through, max 16 words). Ask viewers to GUESS the final answer as a
+   topic-specific EITHER/OR in one word ("Comment karo: A ya B?" / "Guess: yes or no?"), and in the
+   same breath nudge them to send it to a SPECIFIC kind of friend (the foodie friend, the space nerd,
+   the one who drives...). This turns the ending into a reveal people wait for, drives comments
+   (binary questions get far more) and DM shares (the #1 reach signal). Never generic, never begging.
+5. PAYOFF = THE LAST LINE. The single most satisfying reveal, answering both the hook and the
+   guess, comes at the very end. No summary, no recap, no goodbye, no "so that's why...": the video
+   ends within a second of the reveal, and the reveal is phrased so it flows back into the first
+   sentence when the video loops (Shorts and Reels auto-loop; rewatches are gold).
 
 FIRST FRAME = BEST SHOT: scene 1's visual_query must be the single most striking, dramatic image
 of the whole topic (the payoff visual — the giant thing, the explosion, the impossible view),
@@ -420,8 +420,8 @@ payoff, loop ending, accuracy. Then REWRITE it so every score is 9+:
 - hook_text: 2-4 on-screen words with a number, an extreme or a contradiction.
 - Every scene must make the viewer need the next one; cut anything that doesn't.
 - Make it sound like a witty human storyteller, not an AI. Kill clichés and filler.
-- Keep one natural, topic-specific engagement line after the payoff (an either/or question to
-  answer in one word + a nudge to send it to a specific kind of friend).
+- Keep the GUESS line (topic-specific either/or + send-to-a-specific-friend nudge) around 70-80%
+  through, and keep the PAYOFF as the very last line (no recap or goodbye after it).
 - Make it sound spoken: commas over periods for flowing thoughts, a natural aside or two, varied
   rhythm. Keep each scene's "delivery" tag (or "") and the "share_text" field. Then the final line must loop smoothly into the first line.
 - Remove or soften any claim that is not certainly true.
@@ -468,7 +468,7 @@ def enforce_length(llm: "LLM", script: dict, max_words: int, cfg=None) -> dict:
             raw = llm.complete(SYSTEM, (
                 f"This short-video script is {n} words; it must be at most {max_words} words "
                 "(HARD limit, count them). Cut words, not ideas: keep the hook, the strongest "
-                "escalation beats, the payoff, the engagement line and the final loop line; merge "
+                "escalation beats, the guess line and the payoff as the last line; merge "
                 "or drop the weakest middle beats. The first sentence (the hook) must stay max 9 "
                 "words, starting mid-action on the most shocking fact. Keep the same language and style ("
                 + (_lang_rule(cfg) if cfg is not None else "same as the input") + "), each scene's "
@@ -538,7 +538,7 @@ def write_part2(cfg, llm: "LLM", fmt: dict, part1: dict) -> dict:
         "- Then escalate fast and REVEAL the full, true payoff part 1 held back, plus one extra "
         "surprising detail.\n"
         "- Mention once, naturally, that part 1 is on the profile.\n"
-        "- End with the engagement line and a line that loops into the first line.\n"
+        "- Near the end ask viewers to guess (either/or) in the comments, then make the payoff the very last line, looping into the first line.\n"
         f"- Same language and style ({_lang_rule(cfg)}), {int(seconds * 2.2)}-{int(seconds * 2.5)} "
         "words, 6-9 scenes, same JSON schema as part 1, each scene with visual_query, delivery tag "
         "and the share_text field. Scene 1's visual_query is the most striking shot of the payoff.\n"
@@ -711,8 +711,12 @@ Structure for maximum average view duration:
 - 5-6 more chapters, each 70-110 seconds, each with its own mini-hook, escalation and a
   cliffhanger line that pulls into the next chapter. Open loops early, close them late.
 - One mid-video engagement line asking viewers to comment a specific answer.
-- Final chapter: the biggest payoff, then a one-line teaser for a related topic and an
-  invitation to subscribe for more stories, in the storyteller's own words.
+- Retention devices throughout: the cold open makes ONE big promise that is only paid off in the
+  last 30 seconds; a re-hook (new question, twist or "but here's what nobody noticed...") at least
+  every 30-45 seconds; never signal the end early (no "finally", "to sum up", "in conclusion"); no
+  recaps of what we already said.
+- Final chapter: the biggest payoff in the last 30 seconds, then ONE short line teasing the next
+  video and inviting them to subscribe, in the storyteller's own words. Nothing after that.
 Same voice as our Shorts: witty, vivid, specific, conversational, accurate. Every fact must be
 something you are highly confident is true.
 
