@@ -23,11 +23,12 @@ IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
 def pick(posts: list[dict], state: dict, today: dt.date) -> dict | None:
     """The oldest unposted idea from the last 4 days, unless one already went out today.
-    Only reels whose finished automation passed a real test (owner, 26 Dec 2026): "tested" is set by scripts/reel_gate.py in hisaab-tools."""
+    Only reels whose finished automation passed a real test (owner, 26 Dec 2026): "tested" is set by scripts/reel_gate.py in hisaab-tools.
+    And only once the owner has said yes to selling it (same day): "on_sale" is the date of that yes."""
     if any(v.get("date") == today.isoformat() for v in state.values()):
         return None
     ok = [p for p in posts if re.fullmatch(r"[a-z0-9-]{3,60}", p["slug"]) and p["slug"] not in state and p.get("reel")
-          and re.fullmatch(r"\d{4}-\d\d-\d\d", str(p.get("tested") or "")) and today - dt.timedelta(days=3) <= dt.date.fromisoformat(p["date"]) <= today]
+          and all(re.fullmatch(r"\d{4}-\d\d-\d\d", str(p.get(k) or "")) for k in ("tested", "on_sale")) and today - dt.timedelta(days=3) <= dt.date.fromisoformat(p["date"]) <= today]
     return min(ok, key=lambda p: p["date"]) if ok else None
 
 
