@@ -1,9 +1,11 @@
 """python -m ideas.test_post"""
 import datetime as dt
 from ideas.post import pick, publish
-D = dt.date(2026, 12, 26); P = lambda s, d: {"slug": s, "date": d, "reel": True, "caption": "Hook\nmore"}
+D = dt.date(2026, 12, 26); P = lambda s, d: {"slug": s, "date": d, "reel": True, "tested": "2026-12-25", "caption": "Hook\nmore"}
 assert pick([P("bbb", "2026-12-26"), P("aaa", "2026-12-25")], {}, D)["slug"] == "aaa"
 assert pick([{**P("aaa", "2026-12-26"), "reel": False}], {}, D) is None   # pictures only: the owner wants reels
+for t in (None, "", True, "no"): assert pick([{**P("aaa", "2026-12-26"), "tested": t}], {}, D) is None   # no real test, no reel
+assert pick([{k: v for k, v in P("aaa", "2026-12-26").items() if k != "tested"}], {}, D) is None
 assert pick([P("aaa", "2026-12-27")], {}, D) is None and pick([P("aaa", "2026-12-20")], {}, D) is None and pick([P("../x", "2026-12-26")], {}, D) is None
 assert pick([P("aaa", "2026-12-26")], {"aaa": {"date": "2026-12-25"}}, D) is None and pick([P("aaa", "2026-12-26")], {"zzz": {"date": "2026-12-26"}}, D) is None
 class R(dict):
