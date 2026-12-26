@@ -143,8 +143,8 @@
   "yt_views": 1009,
   "yt_avg_seconds": 12,
   "yt_view_pct": 42.39,
-  "ig_avg_seconds": 5.7,
-  "ig_watch_pct": 20.1,
+  "ig_avg_seconds": 5.8,
+  "ig_watch_pct": 20.3,
   "score": 42.4
  },
  {
@@ -262,9 +262,9 @@
   "hook_text": "Boil them alive and they just walk it off.",
   "format": "facts_list",
   "seconds": 27.2,
-  "ig_avg_seconds": 5.6,
-  "ig_watch_pct": 20.6,
-  "score": 20.6
+  "ig_avg_seconds": 5.4,
+  "ig_watch_pct": 20.0,
+  "score": 20.0
  },
  {
   "title": "What If Earth Stopped for 5 Seconds?",
@@ -278,6 +278,16 @@
   "score": 18.4
  },
  {
+  "title": "Why Barn Owls Make Zero Sound When Flying",
+  "hook": "Barn owls hunt in dead silence,",
+  "hook_text": "0 DECIBEL FLIGHT",
+  "format": "myth_vs_fact",
+  "seconds": 34.0,
+  "ig_avg_seconds": 5.5,
+  "ig_watch_pct": 16.2,
+  "score": 16.2
+ },
+ {
   "title": "Why This Bird Boils Its Own Eggs",
   "hook": "Most birds sit on eggs, but the maleo bird says absolutely not.",
   "hook_text": "This bird abandons its giant eggs inside an active volcano.",
@@ -286,16 +296,6 @@
   "ig_avg_seconds": 5.4,
   "ig_watch_pct": 15.8,
   "score": 15.8
- },
- {
-  "title": "Why Barn Owls Make Zero Sound When Flying",
-  "hook": "Barn owls hunt in dead silence,",
-  "hook_text": "0 DECIBEL FLIGHT",
-  "format": "myth_vs_fact",
-  "seconds": 34.0,
-  "ig_avg_seconds": 5.2,
-  "ig_watch_pct": 15.3,
-  "score": 15.3
  },
  {
   "title": "We Sent Earth's Soundtrack to Deep Space",
