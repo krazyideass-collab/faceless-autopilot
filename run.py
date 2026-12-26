@@ -534,7 +534,13 @@ def make_long(ctx: Ctx, todays_trends: list[dict], compilation: bool = False) ->
                 _save_long_series(ctx, st)
             log.info("suspense series: '%s' episode %d/%d", st.get("title"), st["ep"], st["total"])
         else:
+            from autopilot import proposals, scout
             cats = list(lv.get("categories") or writer.LONG_CATEGORIES)
+            for k, d in proposals.approved_categories(cfg.paths.data_dir).items():   # owner-approved new topics
+                writer.LONG_CATEGORIES[k] = d["brief"]
+                scout.QUERIES.setdefault(k, d.get("queries", {}))
+                if k not in cats:
+                    cats.append(k)
             cat = cats[tr.count("long") % len(cats)]
             log.info("long-form category: %s", cat)
             try:
@@ -1012,6 +1018,21 @@ def cmd_cinematic_demo(ctx: Ctx) -> None:
     log.info("cinematic demo rendered: %.1fs", meta["duration"])
 
 
+def cmd_weekly_insights() -> None:
+    """Sunday: audience analysis for both languages, trend scan + skill review → proposals on Telegram."""
+    from autopilot import audience, proposals
+    from autopilot.inbox import Inbox
+    for eng, lang in (("hindi", "hi"), ("english", "en")):
+        try:
+            audience.analyse(Ctx(dry_run=True, platform=eng), lang)
+        except Exception as e:  # noqa: BLE001
+            log.warning("audience analysis (%s) failed: %s", lang, e)
+    ctx = Ctx(dry_run=True, platform="english")
+    tok = os.environ.get("YT_INBOX_BOT_TOKEN")
+    bot = Inbox(tok, ctx.cfg.paths.data_dir, label="youtube") if tok else None
+    proposals.weekly(ctx, (lambda m: bot._say(m)) if bot else (lambda m: log.info("PROPOSALS\n%s", m)))
+
+
 def cmd_retention() -> None:
     """Watch-time learning for each posting engine (its own file, read by its writer)."""
     from autopilot import retention
@@ -1145,6 +1166,8 @@ def main() -> int:
             make_mix(ctx)
         elif a.command == "long":
             cmd_daily(ctx, shorts=0, force_long=True)
+        elif a.command == "weekly-insights":
+            cmd_weekly_insights()
         elif a.command == "cinematic-demo":
             cmd_cinematic_demo(ctx)
         elif a.command == "long-episode":

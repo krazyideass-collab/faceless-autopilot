@@ -58,6 +58,7 @@ class Inbox:
         self.token, self.ig_uid, self.ig_token, self.v, self.gkey = token, ig_uid, ig_token, graph_version, gemini_key
         self.label = label
         self.fixed_engine = None if label == "Iron Agora" else label
+        self.data_dir = data_dir
         self.dir = Path(data_dir) / "inbox"
         self.dir.mkdir(parents=True, exist_ok=True)
         # one state (owner + offset) per bot; all bots share one reference list
@@ -173,6 +174,11 @@ class Inbox:
             return 0
         if chat != self.state["owner"]:
             return 0                                   # strangers are ignored
+        m = re.match(r"^\s*(approve|reject|yes|no)\s*#?(\d+)\s*$", text, re.I)
+        if m:                                          # answers to the weekly proposals
+            from .proposals import decide
+            self._say(decide(self.data_dir, int(m.group(2)), m.group(1).lower() in ("approve", "yes")))
+            return 0
         pending = next((r for r in reversed(self.refs) if r["status"] == "needs_handle"), None)
         urls = [_clean(u) for u in URL_RE.findall(text)]
         if msg.get("photo") and pending:
