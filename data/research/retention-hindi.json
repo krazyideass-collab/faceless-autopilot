@@ -15,9 +15,9 @@
   "hook_text": "Sahara Green Hua Toh Amazon Khatam?",
   "format": "hi_kya_hoga",
   "seconds": 38.73,
-  "ig_avg_seconds": 17.2,
-  "ig_watch_pct": 44.4,
-  "score": 44.4
+  "ig_avg_seconds": 17.1,
+  "ig_watch_pct": 44.1,
+  "score": 44.1
  },
  {
   "title": "Pineapple Tumhe Kha Raha Hai?",
@@ -36,8 +36,8 @@
   "format": "hi_kaise",
   "seconds": 26.2,
   "ig_avg_seconds": 11.1,
-  "ig_watch_pct": 42.5,
-  "score": 42.5
+  "ig_watch_pct": 42.2,
+  "score": 42.2
  },
  {
   "title": "10000 mAh Power Bank, Phone Ko Sirf 6000? 😳 #shorts",
@@ -46,8 +46,8 @@
   "format": "premium_xray",
   "seconds": 24.6,
   "ig_avg_seconds": 10.0,
-  "ig_watch_pct": 40.8,
-  "score": 40.8
+  "ig_watch_pct": 40.7,
+  "score": 40.7
  },
  {
   "title": "Ganne me sugar mitti se nahi aati, yaar!",
@@ -95,9 +95,9 @@
   "hook_text": "MALE GIVES BIRTH",
   "format": "hi_myth",
   "seconds": 28.83,
-  "ig_avg_seconds": 10.4,
-  "ig_watch_pct": 36.2,
-  "score": 36.2
+  "ig_avg_seconds": 10.3,
+  "ig_watch_pct": 35.8,
+  "score": 35.8
  },
  {
   "title": "Makhana kaise banta hai? Paani ke andar ka raaz",
@@ -138,6 +138,16 @@
   "ig_avg_seconds": 9.4,
   "ig_watch_pct": 34.3,
   "score": 34.3
+ },
+ {
+  "title": "Quicksand tumhe sach mein nahi duboti, yaar! (Part 1)",
+  "hook": "Tum kabhi quicksand mein doob hi nahi sakte.",
+  "hook_text": "QUICKSAND CAN'T DROWN YOU",
+  "format": "hi_kahani",
+  "seconds": 34.0,
+  "ig_avg_seconds": 11.6,
+  "ig_watch_pct": 34.1,
+  "score": 34.1
  },
  {
   "title": "Adrak zameen ke andar kaise ugta hai?",
@@ -215,9 +225,9 @@
   "hook_text": "Yeh lohe ka pahaad bina zameen ke khada hai!",
   "format": "hi_kahani",
   "seconds": 39.87,
-  "ig_avg_seconds": 11.3,
-  "ig_watch_pct": 28.4,
-  "score": 28.4
+  "ig_avg_seconds": 11.2,
+  "ig_watch_pct": 28.2,
+  "score": 28.2
  },
  {
   "title": "Vanilla itni mehngi kyun hoti hai? Asli sach",

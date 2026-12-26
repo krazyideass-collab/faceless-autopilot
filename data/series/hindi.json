@@ -1,6 +1,6 @@
 {
  "last_date": "2026-12-26",
- "pending": true,
+ "pending": false,
  "part1_post": 84,
  "part1_title": "Quicksand tumhe sach mein nahi duboti, yaar! (Part 1)",
  "part2": {
@@ -68,5 +68,6 @@
   "confidence_notes": "Liquefaction and the need for high tensile force to extract a foot from thixotropic mud are scientifically accurate.",
   "format": "hi_kahani",
   "series_part": 2
- }
+ },
+ "part1_url": "https://www.youtube.com/watch?v=Q67Hpy7lG3o"
 }

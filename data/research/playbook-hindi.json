@@ -1,55 +1,56 @@
 {
   "topics_that_win": [
-    "High-stakes survival science and physical paradoxes (escaping sinking cars, falling through Earth)",
-    "Megaproject engineering and structural puzzles explained via 3D visualization and animated physics",
-    "Counter-intuitive physical phenomena or hidden everyday hazards with high-stakes urgency",
-    "Everyday objects and mechanical systems broken down through trial-and-error iterations"
+    "High-stakes survival science, megaprojects, and structural engineering puzzles explained with 3D animation",
+    "Mind-blowing technical truths and hidden origins behind everyday mundane objects (like power button symbols)",
+    "Counter-intuitive physical phenomena and hidden hazards with high-stakes urgency",
+    "Pop culture and blockbuster movie behind-the-scenes secrets, alternate scripts, and insider trivia",
+    "Everyday mechanical systems and technical misconceptions broken down through trial-and-error iterations"
   ],
   "hooks": [
     "Start with an immediate problem-solving question or a direct challenge ('Nadi rokni hai? Bas ek deewar...')",
     "Open with an extreme, high-stakes hypothetical scenario or mortal peril in the first 3 seconds",
-    "Debunk a casual visual assumption or universal belief instantly with a high-impact visual",
-    "Use a direct, ego-challenging riddle or curiosity gap ('Fark bata sakte ho?')",
-    "Present a terrifying counter-intuitive truth about an ordinary object or situation"
+    "Use a split-screen hook with recognizable characters or intense expressions to stop the scroll",
+    "Expose an everyday assumption or technical misconception that people live with ('Jis button ko aap roz dabate ho...')",
+    "Debunk a casual visual assumption instantly with a high-impact visual or edgy filter effect"
   ],
   "script_rules": [
     "Maintain a fast pace of 3.5 to 4 words per second with short, punchy sentences",
     "Structure: Hook -> Failed attempt/Common mistake -> Scientific reality/Data -> Actionable takeaway",
-    "Use failure-and-fix iterations to explain complex physics concepts dynamically",
-    "Break down complex dangers or engineering into 3 clear, logical steps or reasons",
+    "Break down complex dangers, engineering, or trivia into 3 clear, logical steps or numbered facts",
+    "Use failure-and-fix iterations to explain complex physics or engineering concepts dynamically",
     "End with a low-friction trivia question, comment prompt, or interactive loop"
   ],
   "language_rules": [
     "Conversational Hinglish mixed with accessible English technical keywords",
-    "High vocal modulation: shift seamlessly from suspense to authoritative calm",
-    "Use rhetorical questions and dynamic pauses at narrative twists to maintain flow",
-    "Keep tone empathetic, urgent, and entirely free of dry lecturing"
+    "High vocal modulation: shift seamlessly from suspense to authoritative calm with dramatic pauses",
+    "Use rhetorical questions and dynamic inflections at narrative twists to maintain flow",
+    "Keep tone empathetic, urgent, energetic, and entirely free of dry lecturing"
   ],
   "storytelling": [
-    "Translate abstract physics and data into relatable, everyday analogies (like a bucket of water or a swing)",
-    "Demonstrate common intuitive mistakes first to validate the viewer before revealing the scientific truth",
-    "Build tension by showing a catastrophic failure scenario early to raise stakes",
-    "Bridge theoretical engineering with practical real-world applications or solutions"
+    "Translate abstract physics and data into relatable everyday analogies or personified animated elements",
+    "Demonstrate common intuitive mistakes or flawed common-sense ideas first to validate the viewer before revealing the truth",
+    "Build tension by showing a catastrophic failure scenario or a 'what if' scenario early to raise stakes",
+    "Bridge theoretical concepts with practical real-world applications or scales (like Hoover Dam dimensions)"
   ],
   "engagement": [
     "Use interactive trivia, regional quizzes, or binary comment prompts at the closing",
-    "Incorporate on-screen counters, timers, and speed meters to track narrative progress",
+    "Incorporate on-screen counters, timers, and numbered fact milestone cards to track narrative progress",
     "Layer cinematic sound design, tactile foley effects, and slapstick visual humor for animations",
-    "Direct family-sharing triggers for high-value safety and survival facts"
+    "Direct family-sharing triggers for high-value safety, survival facts, and pop culture trivia"
   ],
   "visual_rules": [
     "Fast cut rate of 3 to 7 dynamic cuts per 10 seconds",
-    "Blend cinematic live-action re-enactments, realistic 3D CGI simulations, and 2D character animations",
+    "Blend cinematic live-action re-enactments, realistic 3D CGI simulations, stock footage, and memes",
     "Use bold, glowing yellow or white typography with stroke outlines and drop shadows for keyword emphasis",
-    "Use animated arrows, dimensions, pressure meters, and 3D cross-sections to reveal unseen elements"
+    "Use animated arrows, dimensions, pressure meters, cross-sections, and 3D stamps to reveal unseen elements"
   ],
   "avoid": [
     "Religious, political, or sensitive social topics",
-    "Dry, academic jargon or lectures without visual metaphors and analogies",
-    "Slow-paced openings that fail to hook the viewer within the first 3 seconds",
+    "Dry, academic textbook delivery or jargon without visual metaphors",
+    "Slow-paced openings or unedited talking head sequences that fail to hook the viewer in 3 seconds",
     "Scaring the audience without offering a practical solution, fix, or safety step",
-    "Static diagrams or talking-head footage lacking immediate visual payoff"
+    "Static diagrams or talking-head footage lacking immediate visual proof for claims"
   ],
-  "updated": "2026-12-25T02:06:08",
-  "based_on": 26
+  "updated": "2026-12-26T01:59:58",
+  "based_on": 29
 }
