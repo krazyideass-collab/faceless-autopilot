@@ -1,0 +1,41 @@
+{
+  "read": "2026-12-26T01:23:13Z",
+  "linked": true,
+  "plan": [
+    {
+      "date": "2026-12-26",
+      "id": "attachment-filer",
+      "title": "Gmail bills that file themselves"
+    },
+    {
+      "date": "2026-12-27",
+      "id": "payment-reminders",
+      "title": "Unpaid bill reminders that send themselves"
+    },
+    {
+      "date": "2026-12-28",
+      "id": "appointment-reminders",
+      "title": "Appointment reminders on autopilot"
+    },
+    {
+      "date": "2026-12-29",
+      "id": "card-to-sheet",
+      "title": "Visiting card photo to contact list"
+    },
+    {
+      "date": "2026-12-30",
+      "id": "enquiry-catcher",
+      "title": "Enquiry emails answered in minutes"
+    },
+    {
+      "date": "2026-12-31",
+      "id": "morning-brief",
+      "title": "Your day in one 8 am email"
+    },
+    {
+      "date": "2027-01-01",
+      "id": "job-tracker",
+      "title": "Job application tracker from Gmail"
+    }
+  ]
+}
