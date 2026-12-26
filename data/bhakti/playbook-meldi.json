@@ -1,16 +1,15 @@
 {
   "formats_that_win": [
-    "High-stakes everyday dramatic skits transitioning to divine grace",
-    "Animated manifestation and regional folklore storytelling",
-    "Hypnotic close-up darshan loops with glowing oil lamps and lighting",
-    "Emotional father-son or life struggle narratives resolving through faith",
+    "High-stakes everyday traffic or police stop skits transitioning to divine grace",
+    "Hypnotic close-up darshan loops with glowing halos and color flash filters",
+    "Emotional life-struggle narratives resolving through sudden divine intervention",
     "Fierce protective regional pride and maternal reassurance"
   ],
   "hooks": [
-    "High-tension scenario hook like a traffic stop creating instant curiosity",
+    "High-tension scenario hook like a police vehicle stop creating instant curiosity",
     "Direct maternal fourth-wall callout stopping the scroll instantly",
     "Macro close-up darshan with glowing diya flame and atmospheric ambiance",
-    "Glowing halo and traditional artwork creating immediate divine presence"
+    "Vibrant deity appearance with bold introductory devotional text"
   ],
   "line_style": [
     "Authentic, colloquial Kathiyawadi phrasing and respectful idioms",
@@ -20,31 +19,31 @@
   ],
   "voice_music": [
     "Deep authoritative or warm maternal voiceover with original instrumental backing",
-    "Ambient street or tension-building intros resolving into soft devotional tracks",
-    "Subtle temple bell rings, shankh soundscapes, and divine chime accents",
+    "Dramatic dialogue delivery transitioning into soft, uplifting devotional tracks",
+    "Subtle temple bell rings, shankh soundscapes, and powerful bass beats",
     "Cinematic devotional beats with contemplative tempos"
   ],
   "visual_rules": [
     "Warm golden sanctuary lighting featuring radiant halos and bokeh",
     "Prominent sacred anchors like glowing diyas and traditional frames",
-    "Clear, high-contrast Gujarati text overlays securely placed",
-    "Smooth cinematic camera moves and zoom-out transitions",
+    "Clear, high-contrast Gujarati text overlays securely placed at the top",
+    "Smooth cinematic camera moves, zoom-ins, and dynamic color transitions",
     "Consistent vertical 9:16 framing with vibrant traditional color palettes"
   ],
   "engagement": [
-    "Comment trigger: Type 'Jay Meldi Maa' or 'Jay Maa' to seek blessings",
-    "Share trigger: Send this reel to family members or friends facing tough times",
+    "Comment trigger: Type 'Jay Meldi Maa' or protection prayers to seek blessings",
+    "Share trigger: Send this reel to family members or someone facing tough times",
     "Save trigger: Keep this sacred darshan close whenever faith feels tested",
     "Follow trigger: Follow for more original devotional content"
   ],
   "best_length_seconds": 25,
   "avoid": [
-    "Manipulative chain-letter spam or fear-based curses",
+    "Manipulative chain-letter spam or fear-based curses and guilt-tripping",
     "Copyrighted commercial audio or unauthorized tracks",
-    "Blurry photo frames without good lighting",
+    "Overly aggressive or negative tones in the conflict phase",
     "Low contrast subtitles and cluttered backgrounds",
     "Overly long introductory music before the hook"
   ],
-  "updated": "2026-12-25T23:37:48",
-  "based_on": 21
+  "updated": "2026-12-26T23:33:54",
+  "based_on": 24
 }
