@@ -810,7 +810,66 @@ def write_compilation(cfg, llm: "LLM", best: list[dict]) -> dict:
     raise RuntimeError(f"Compilation script failed: {last}")
 
 
-def write_longform(cfg, llm: "LLM", trends: list[dict], recent_topics: list[str]) -> dict:
+LONG_CATEGORIES = {
+    "mystery": "A real, famous or little-known MYSTERY (strange places, disappearances, unexplained "
+               "events, lost treasures). Lay out the evidence and the theories honestly; never state "
+               "the supernatural as fact; nothing religious.",
+    "facts": "A deep, surprising FACTS video on one fascinating subject (nature, space, the body, "
+             "engineering) with facts most people have never heard.",
+    "history": "A gripping TRUE HISTORY story (an event, a person, an empire, a turning point), told "
+               "like a thriller.",
+    "scary": "An ORIGINAL SCARY STORY (fiction, clearly told as a story from the first line). Creepy "
+             "atmosphere, dread and a twist; no gore, no religion, nothing that mocks real people; "
+             "fine for teenagers.",
+    "food": "The surprising history, science or culture behind a famous FOOD or dish (India or the "
+            "world): where it came from, how it spread, what makes it special.",
+    "culture": "A fascinating CULTURE story: an unusual tradition, festival, way of life or "
+               "custom somewhere in the world (respectful, non-religious, nothing political).",
+    "spy": "A TRUE SPY / espionage story from history: real operations, double agents, gadgets and "
+           "the moment it all nearly went wrong.",
+    "world": "An incredible TRUE WORLD STORY: survival against the odds, an impossible rescue, a "
+             "record, a bizarre coincidence or heist.",
+    "games": "A REVIEW of a famous, currently popular video game: what it is, story/premise "
+             "(no big spoilers), gameplay, what's great, what's not, who should play it, final "
+             "verdict out of 10. Use ONLY the facts in RESEARCH below (release date, platforms, "
+             "price, studio); do not invent details.",
+}
+
+SERIES_PROMPT = """
+
+THIS VIDEO IS EPISODE {ep} OF {total} OF OUR SUSPENSE SERIES (fiction, clearly a story).
+{series_block}
+- Episode {ep} must stand on its own (a 2-sentence recap of earlier episodes at the start of chapter 1
+  if ep > 1) and end on a strong cliffhanger{last_note}.
+- Title format: "<series title> | Episode {ep}" (keep the series title identical every episode).
+- Also return "series_title", "premise" (1-2 sentences, the whole story's setup) and
+  "episode_summary" (3-4 sentences: what happened in THIS episode, for writing the next one).
+No gore, no religion; suspense and mystery, fine for teenagers.
+"""
+
+
+def web_research(llm: "LLM", question: str) -> str:
+    """Fresh facts from Google Search (Gemini grounding) for topics that change, like new games."""
+    if getattr(llm, "provider", "") != "gemini":
+        return ""
+    for key in llm.keys:
+        try:
+            r = requests.post("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent",
+                              params={"key": key}, timeout=120, json={
+                                  "contents": [{"role": "user", "parts": [{"text": question}]}],
+                                  "tools": [{"google_search": {}}],
+                                  "generationConfig": {"temperature": 0.2}})
+            if r.status_code < 400:
+                parts = r.json()["candidates"][0]["content"]["parts"]
+                return "\n".join(p.get("text", "") for p in parts).strip()[:6000]
+            log.warning("web research HTTP %s: %s", r.status_code, r.text[:200])
+        except Exception as e:  # noqa: BLE001
+            log.warning("web research failed: %s", e)
+    return ""
+
+
+def write_longform(cfg, llm: "LLM", trends: list[dict], recent_topics: list[str],
+                   category: str | None = None, series: dict | None = None) -> dict:
     ch = cfg.channel
     minutes = int(cfg.get("long_video", {}).get("minutes", 9))
     prompt = LONG_PROMPT.format(
@@ -820,6 +879,25 @@ def write_longform(cfg, llm: "LLM", trends: list[dict], recent_topics: list[str]
         trends="; ".join(t["title"] for t in trends[:15]) or "none",
         recent="; ".join(recent_topics[:30]) or "none",
         avoid="; ".join(cfg.safety.avoid_topics))
+    if series:
+        prompt = prompt.replace("on ONE irresistible topic in the niche.", "as one episode of a suspense story series.")
+        prev = "\n".join(f"  Episode {e['ep']}: {e['summary']}" for e in series.get("episodes", []))
+        block = (f'Series title: "{series["title"]}"\nPremise: {series["premise"]}\nSo far:\n{prev}'
+                 if series.get("title") else "Start a NEW original suspense story (invent the title and premise).")
+        prompt += SERIES_PROMPT.format(ep=series["ep"], total=series["total"], series_block=block,
+                                       last_note=" — except this is the FINAL episode: resolve every mystery with a "
+                                       "satisfying twist ending" if series["ep"] == series["total"] else "")
+    elif category:
+        prompt = prompt.replace("on ONE irresistible topic in the niche.",
+                                f"on ONE irresistible topic in this category: {LONG_CATEGORIES[category]}")
+        if category == "games":
+            facts = web_research(llm, "Which video games are the most popular and talked-about right now "
+                                 "(released or updated in the last 2 months)? Pick ONE famous one and give: "
+                                 "exact title, studio, release date, platforms, price, genre, premise, what "
+                                 "critics praise and criticise, review scores. Cite facts only.")
+            if not facts:
+                raise RuntimeError("game review needs live web research, which failed — skipping")
+            prompt += "\n\nRESEARCH (only use these facts about the game):\n" + facts + "\n"
     last = None
     for attempt in range(3):
         try:

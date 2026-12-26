@@ -470,6 +470,30 @@ def _compilation_material(ctx: Ctx, n: int = 12) -> list[dict]:
     return out
 
 
+def _long_series_path(ctx: Ctx) -> Path:
+    return Path(ctx.cfg.paths.data_dir) / ("longseries-hi.json" if ctx.cfg.platform == "hindi" else "longseries-en.json")
+
+
+def _long_series(ctx: Ctx) -> dict:
+    """The suspense series in progress (next episode), or a fresh one once the last is finished."""
+    total = int((ctx.cfg.get("long_video") or {}).get("series_episodes", 4))
+    p = _long_series_path(ctx)
+    st = json.loads(p.read_text()) if p.exists() else {}
+    if not st or len(st.get("episodes", [])) >= st.get("total", total):
+        if st:
+            hist = p.with_name(p.stem + "-done.json")
+            done = json.loads(hist.read_text()) if hist.exists() else []
+            hist.write_text(json.dumps(done + [st], ensure_ascii=False, indent=1))
+        st = {"total": total, "episodes": []}
+    st["ep"] = len(st["episodes"]) + 1
+    return st
+
+
+def _save_long_series(ctx: Ctx, st: dict) -> None:
+    st = {k: v for k, v in st.items() if k != "ep"}
+    _long_series_path(ctx).write_text(json.dumps(st, ensure_ascii=False, indent=1))
+
+
 def make_long(ctx: Ctx, todays_trends: list[dict], compilation: bool = False) -> None:
     """Weekly 8-10 minute landscape deep dive: builds watch hours for the Partner Program."""
     cfg, tr = ctx.cfg, ctx.tracker
@@ -484,15 +508,29 @@ def make_long(ctx: Ctx, todays_trends: list[dict], compilation: bool = False) ->
     post_id = tr.new_post(kind="long", format="deep_dive", voice=voice_name, theme=theme["name"])
     try:
         lv = cfg.get("long_video") or {}
-        best = _compilation_material(ctx) if (compilation or ctx.today.strftime("%a") in (lv.get("compilation_weekdays") or [])) else []
-        if len(best) >= 8:
-            ctx._series = "compilation"
-            script = writer.write_compilation(cfg, ctx.llm(), best)
-            _mark_compiled(ctx, [b["id"] for b in best])
+        if compilation or ctx.today.strftime("%a") in (lv.get("series_weekdays") or []):
+            st = _long_series(ctx)
+            ctx._series = "suspense"
+            script = writer.write_longform(cfg, ctx.llm(), [], tr.recent_topics(), series=st)
+            st.setdefault("title", script.get("series_title") or script["title"].split("|")[0].strip())
+            st.setdefault("premise", script.get("premise", ""))
+            st["episodes"].append({"ep": st["ep"], "summary": script.get("episode_summary", ""), "post": post_id})
+            if not ctx.dry:                      # a test render must not use up an episode
+                _save_long_series(ctx, st)
+            log.info("suspense series: '%s' episode %d/%d", st.get("title"), st["ep"], st["total"])
         else:
-            if best:
-                log.info("compilation: only %d unused top Shorts yet — making a deep dive instead", len(best))
-            script = writer.write_longform(cfg, ctx.llm(), todays_trends, tr.recent_topics())
+            cats = list(lv.get("categories") or writer.LONG_CATEGORIES)
+            cat = cats[tr.count("long") % len(cats)]
+            log.info("long-form category: %s", cat)
+            try:
+                script = writer.write_longform(cfg, ctx.llm(), todays_trends, tr.recent_topics(), category=cat)
+            except RuntimeError as e:
+                if cat != "games":
+                    raise
+                log.warning("%s — using the next category", e)
+                cat = cats[(cats.index(cat) + 1) % len(cats)]
+                script = writer.write_longform(cfg, ctx.llm(), todays_trends, tr.recent_topics(), category=cat)
+            script["long_category"] = cat
         tr.update(post_id, topic=script["topic"], title=script["title"], script_json=script)
         log.info("long-form: %s (%d chapters)", script["title"], len(script["chapters"]))
         bed = music.pick_bed(cfg, tr.recent_music(), script.get("music_mood", ""))
@@ -1067,8 +1105,8 @@ def main() -> int:
             make_mix(ctx)
         elif a.command == "long":
             cmd_daily(ctx, shorts=0, force_long=True)
-        elif a.command == "compilation":
-            make_long(ctx, [], compilation=True)
+        elif a.command == "long-episode":
+            make_long(ctx, [], compilation=True)        # next suspense episode
         elif a.command == "stats":
             cmd_stats(ctx)
             cmd_retention()
