@@ -191,7 +191,7 @@ def _publish(ctx: Ctx, post_id: int, video: Path, title: str, description: str,
                 raise RuntimeError("Instagram credentials not set")
             r = ig.publish_reel(video, ig_caption, cfg.publish.instagram_share_to_feed,
                                 trial=cfg.publish.get("instagram_trial") or None,
-                                collaborators=cfg.publish.get("instagram_collaborators") or None)
+                                collaborators=getattr(ctx, "collab_override", None) or cfg.publish.get("instagram_collaborators") or None)
             ctx.tracker.update(post_id, ig_id=r["id"], ig_url=r["url"])
             results["instagram"] = r
             log.info("Instagram ✓ %s", r["url"] or r["id"])
@@ -823,6 +823,36 @@ def cmd_yt_channel_seo(ctx: Ctx, which: str) -> None:
     log.info("channel SEO (%s) on '%s': %s %s", which, ch["snippet"]["title"], r.status_code, r.text[:200] if r.status_code >= 400 else "ok")
 
 
+COLLAB_STYLE = (
+    "\n\nCOLLAB REEL (mandatory topic and style): {topic}\n"
+    "This Reel is made for a Collab with the Hindi page @{user} (style: science & animal facts that "
+    "sound fake but are true; weird creatures; human body). Make it a single 'jhooth lagta hai, par sach "
+    "hai' fact with a jaw-dropping, TRUE payoff, very visual animal footage, no violence or gore. "
+    "No series/Part labels. Do not mention any page or account names in the narration.\n")
+
+
+def cmd_collab(ctx: Ctx, arg: str, post: bool) -> None:
+    """collab-draft:<user>:<topic> renders a draft (saved for approval);
+    collab-post:<user> publishes that exact draft with @user invited as Collab partner."""
+    d = Path(ctx.cfg.paths.data_dir) / "collab"
+    if post:
+        user = arg.strip().lstrip("@")
+        script = json.loads((d / f"draft-{user}.json").read_text())
+        ctx.collab_override = [user]
+        log.info("collab: posting '%s' with @%s as Collab partner", script["title"], user)
+        make_short(ctx, [], 0, preset=script)
+        return
+    user, topic = arg.split(":", 1)
+    user = user.strip().lstrip("@")
+    fmt = next((f for f in ctx.cfg.formats if "kahani" in f["id"] or "fact" in f["id"]), ctx.cfg.formats[0])
+    script = writer.write_script(ctx.cfg, ctx.llm(), fmt, [], ctx.tracker.recent_topics(), None,
+                                 extra=COLLAB_STYLE.format(topic=topic, user=user))
+    script.pop("series_part", None)
+    (d / f"draft-{user}.json").write_text(json.dumps(script, ensure_ascii=False, indent=1))
+    log.info("collab draft for @%s: %s", user, script["title"])
+    make_short(ctx, [], 0, preset=script)
+
+
 def cmd_retention() -> None:
     """Watch-time learning for each posting engine (its own file, read by its writer)."""
     from autopilot import retention
@@ -971,6 +1001,10 @@ def main() -> int:
             cmd_yt_channel_seo(ctx, a.command.split(":", 1)[1] if ":" in a.command else "english")
         elif a.command == "yt-report":
             cmd_yt_report(ctx)
+        elif a.command.startswith("collab-draft:"):
+            cmd_collab(ctx, a.command.split(":", 1)[1], post=False)
+        elif a.command.startswith("collab-post:"):
+            cmd_collab(ctx, a.command.split(":", 1)[1], post=True)
         elif a.command == "collab-lookup":
             cmd_collab_lookup(ctx)
         elif a.command == "check":
