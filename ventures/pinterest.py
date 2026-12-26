@@ -87,15 +87,16 @@ def ensure_boards(tok: str, boards_cfg: list[dict], st: State) -> dict:
             ids[b["name"]] = existing[_norm(b["name"])]
         elif b["name"] not in ids:
             name = b["name"]
-            for attempt in range(2):
+            for attempt in range(3):
                 try:
                     made = api(tok, "POST", "/boards", json={"name": name, "description": b.get("description", ""),
                                                               "privacy": "PUBLIC"})
                     break
                 except RuntimeError as e:   # board exists but wasn't listed (seen in the sandbox)
-                    if '"code":58' not in str(e) or attempt:
+                    if '"code":58' not in str(e) or attempt == 2:
                         raise
-                    name = f"{b['name']} ({'demo' if SANDBOX else 'pins'})"
+                    tag = "demo" if SANDBOX else "pins"
+                    name = f"{b['name']} ({tag})" if attempt == 0 else f"{b['name']} ({tag} {now_ist():%d%m%H%M})"
             ids[b["name"]] = made["id"]
             log.info("created board %s", name)
     st.set("boards", ids)
