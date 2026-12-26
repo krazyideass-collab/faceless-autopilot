@@ -20,11 +20,18 @@ def _get(url: str, key: str, params: dict) -> dict:
 
 
 def _download(url: str, out: Path) -> Path:
-    with requests.get(url, stream=True, timeout=120) as r:
+    """Download with polite retries: long videos fetch 60+ clips and stock sites rate-limit (429)."""
+    import time
+    for attempt in range(4):
+        r = requests.get(url, timeout=120, stream=True, headers={"User-Agent": "IronAgoraAutopilot/1.0"})
+        if r.status_code == 429 and attempt < 3:
+            time.sleep(8 * (attempt + 1))
+            continue
         r.raise_for_status()
         with open(out, "wb") as f:
-            for chunk in r.iter_content(1 << 20):
+            for chunk in r.iter_content(1 << 16):
                 f.write(chunk)
+        return out
     return out
 
 

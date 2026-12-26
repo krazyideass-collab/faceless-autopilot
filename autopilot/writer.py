@@ -859,7 +859,8 @@ THIS VIDEO IS EPISODE {ep} OF {total} OF OUR SUSPENSE SERIES (fiction, clearly a
 {series_block}
 - Episode {ep} must stand on its own (a 2-sentence recap of earlier episodes at the start of chapter 1
   if ep > 1) and end on a strong cliffhanger{last_note}.
-- Title format: "<series title> | Episode {ep}" (keep the series title identical every episode).
+- Title format: "<series title> | Episode {ep}" (keep the series title identical every episode),
+  written in the channel's language and script style (Hinglish in Roman letters for Hindi channels).
 - Also return "series_title", "premise" (1-2 sentences, the whole story's setup) and
   "episode_summary" (3-4 sentences: what happened in THIS episode, for writing the next one).
 No gore, no religion; suspense and mystery, fine for teenagers.
