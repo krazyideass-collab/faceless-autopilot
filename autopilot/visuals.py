@@ -229,6 +229,7 @@ def build_scenes(scenes: list[dict], lengths: list[float], cfg, theme: dict,
             log.info("scene %d: reusing on-topic footage", i + 1)
         out = workdir / f"scene_{i:02d}.mp4"
         scene_clip(out, d, w, h, fps, theme, src, cfg.render.crf, i, is_photo, offset,
-                   float(cfg.render.get("cut_every_seconds", 0) or 0) if h > w else 0.0)
+                   float(cfg.render.get("cut_every_seconds", 0) or 0) if h > w
+                   else float(cfg.render.get("long_cut_every_seconds", 0) or 0))   # long videos: fresh shot every ~4 s
         clips.append(out)
     return clips, credits

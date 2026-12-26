@@ -22,6 +22,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from autopilot.dedupe import load_posted
 from autopilot import brand, dashboard, dedupe, music, render, research, seo, trends, writer
 from autopilot import youtube as yt
 from autopilot.config import for_platform, load_config, secret
@@ -355,7 +356,7 @@ def make_short(ctx: Ctx, todays_trends: list[dict], slot: int, preset: dict | No
         credits = music.attribution_block([bed] if bed else [])
         if meta["stock"]:
             src = sorted({c.get("source", "Pexels") for c in meta["stock"]})
-            credits += "\nStock footage: " + ", ".join(src)
+            credits += "\nStock footage: " + ", ".join(src) + _photo_credits(meta["stock"])
         description = _compose_description(cfg, script, credits)
         ig_engage = " · ".join(cfg.channel.get("engagement_lines", []))
         cap = script["instagram_caption"].strip()
@@ -470,6 +471,20 @@ def _compilation_material(ctx: Ctx, n: int = 12) -> list[dict]:
     return out
 
 
+def _photo_credits(stock: list[dict]) -> str:
+    """Attribution for Wikimedia Commons photos (CC BY / BY-SA require it); NASA is public domain."""
+    lines = [f"\nPhoto: {c.get('author') or 'Wikimedia Commons'} — {c.get('license', '')} — {c.get('page', '')}"
+             for c in stock if c.get("source") == "Wikimedia Commons"]
+    return "".join(dict.fromkeys(lines))[:1500]
+
+
+def _safe_token(ctx: Ctx) -> str | None:
+    try:
+        return ctx.yt_token()
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def _long_series_path(ctx: Ctx) -> Path:
     return Path(ctx.cfg.paths.data_dir) / ("longseries-hi.json" if ctx.cfg.platform == "hindi" else "longseries-en.json")
 
@@ -523,13 +538,15 @@ def make_long(ctx: Ctx, todays_trends: list[dict], compilation: bool = False) ->
             cat = cats[tr.count("long") % len(cats)]
             log.info("long-form category: %s", cat)
             try:
-                script = writer.write_longform(cfg, ctx.llm(), todays_trends, tr.recent_topics(), category=cat)
+                script = writer.write_longform(cfg, ctx.llm(), todays_trends, tr.recent_topics(), category=cat,
+                                               yt_token=_safe_token(ctx), posted=load_posted(tr))
             except RuntimeError as e:
                 if cat != "games":
                     raise
                 log.warning("%s — using the next category", e)
                 cat = cats[(cats.index(cat) + 1) % len(cats)]
-                script = writer.write_longform(cfg, ctx.llm(), todays_trends, tr.recent_topics(), category=cat)
+                script = writer.write_longform(cfg, ctx.llm(), todays_trends, tr.recent_topics(), category=cat,
+                                               yt_token=_safe_token(ctx), posted=load_posted(tr))
             script["long_category"] = cat
         tr.update(post_id, topic=script["topic"], title=script["title"], script_json=script)
         log.info("long-form: %s (%d chapters)", script["title"], len(script["chapters"]))
@@ -543,7 +560,8 @@ def make_long(ctx: Ctx, todays_trends: list[dict], compilation: bool = False) ->
                   music=bed["path"].name if bed else None, status="rendered")
         credits = music.attribution_block([bed] if bed else [])
         if meta["stock"]:
-            credits += "\nStock footage: " + ", ".join(sorted({c.get("source", "") for c in meta["stock"]}))
+            credits += ("\nStock footage: " + ", ".join(sorted({c.get("source", "") for c in meta["stock"]}))
+                        + _photo_credits(meta["stock"]))
         engage = "\n".join(cfg.channel.get("engagement_lines", []))
         desc = "\n".join([script["description"].strip(), "", "Chapters:", *meta["chapters"], "",
                           engage, "", cfg.channel.call_to_action,

@@ -100,14 +100,75 @@ def _pexels(query: str, key: str, kind: str, orientation: str) -> list[dict]:
     return out
 
 
+UA = {"User-Agent": "IronAgoraAutopilot/1.0 (krazyideass@gmail.com)"}
+OK_LICENSES = ("public domain", "cc0", "pdm", "cc by", "cc-by")
+SPACE_WORDS = {"space", "planet", "star", "galaxy", "nasa", "rocket", "moon", "mars", "earth", "astronaut",
+               "sun", "satellite", "comet", "asteroid", "nebula", "jupiter", "saturn", "venus", "orbit",
+               "universe", "telescope", "spacecraft", "eclipse", "meteor", "cosmos", "solar"}
+
+
+def _wikimedia(query: str) -> list[dict]:
+    """Free, real photos (history, places, people, machines): public domain / CC0 / CC BY(-SA) only."""
+    r = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=30, params={
+        "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
+        "gsrsearch": f"{query} filetype:bitmap", "gsrlimit": 10, "prop": "imageinfo",
+        "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1920})
+    r.raise_for_status()
+    out = []
+    for pg in (r.json().get("query", {}).get("pages") or {}).values():
+        ii = (pg.get("imageinfo") or [{}])[0]
+        meta = ii.get("extmetadata") or {}
+        lic = (meta.get("LicenseShortName", {}).get("value") or "").lower()
+        if ii.get("mime") not in ("image/jpeg", "image/png") or (ii.get("width") or 0) < 1200:
+            continue
+        if not any(l in lic for l in OK_LICENSES):
+            continue
+        author = re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value", ""))[:60].strip()
+        title = pg.get("title", "").replace("File:", "").rsplit(".", 1)[0]
+        out.append({"id": f"wm{pg.get('pageid')}", "kind": "photo", "url": ii.get("thumburl") or ii["url"],
+                    "thumb": ii.get("thumburl") or ii["url"], "tags": title.replace("_", " "),
+                    "duration": 999, "portrait": (ii.get("height") or 0) > (ii.get("width") or 1),
+                    "page": ii.get("descriptionurl", ""), "author": author, "license": lic.upper(),
+                    "source": "Wikimedia Commons"})
+    return out
+
+
+def _nasa(query: str) -> list[dict]:
+    """NASA's image library: public domain, stunning space imagery."""
+    r = requests.get("https://images-api.nasa.gov/search", headers=UA, timeout=30,
+                     params={"q": query, "media_type": "image", "page_size": 8})
+    r.raise_for_status()
+    out = []
+    for it in (r.json().get("collection", {}).get("items") or [])[:8]:
+        d = (it.get("data") or [{}])[0]
+        thumb = ((it.get("links") or [{}])[0]).get("href", "")
+        if not thumb:
+            continue
+        big = thumb.replace("~thumb.jpg", "~large.jpg")
+        out.append({"id": f"nasa{d.get('nasa_id')}", "kind": "photo", "url": big, "thumb": thumb,
+                    "tags": f"{d.get('title', '')} {' '.join(d.get('keywords') or [])}"[:200],
+                    "duration": 999, "portrait": False, "page": f"https://images.nasa.gov/details/{d.get('nasa_id')}",
+                    "author": "NASA", "license": "PUBLIC DOMAIN", "source": "NASA"})
+    return out
+
+
 def search(query: str, source: str, kind: str, orientation: str = "portrait") -> list[dict]:
     prov, key = source.split(":", 1) if ":" in source else ("pexels", source)
+    out = []
     try:
         fn = _pixabay if prov == "pixabay" else _pexels
-        return fn(query, key, kind, orientation)
+        out = fn(query, key, kind, orientation)
     except Exception as e:  # noqa: BLE001
         log.warning("stock search %r (%s) failed: %s", query, kind, e)
-        return []
+    if kind == "photo":                       # real-world photos the stock sites don't have
+        for extra, when in ((_wikimedia, True), (_nasa, bool(_words(query) & SPACE_WORDS))):
+            if not when:
+                continue
+            try:
+                out += extra(query)
+            except Exception as e:  # noqa: BLE001
+                log.info("%s search %r failed: %s", extra.__name__, query, e)
+    return out
 
 
 # ───────────────────────── ranking ─────────────────────────

@@ -829,6 +829,20 @@ LONG_CATEGORIES = {
            "the moment it all nearly went wrong.",
     "world": "An incredible TRUE WORLD STORY: survival against the odds, an impossible rescue, a "
              "record, a bizarre coincidence or heist.",
+    "brands": "A BRAND / BUSINESS STORY: how a famous company or product (Indian or global) began, "
+              "nearly failed and became huge. Accurate numbers, no promotion, nothing political.",
+    "heists": "A famous HEIST, CON or SCAM told like a thriller: the plan, the trick, how it unravelled. "
+              "No violence, no glorifying, real facts only.",
+    "lost_places": "LOST PLACES: an abandoned town, a sunken city, a forgotten wonder or ancient "
+                   "engineering marvel and the story of what happened there (non-religious).",
+    "disasters": "A DISASTER EXPLAINED: why a bridge, dam, ship, building or machine failed, minute by "
+                 "minute, and what engineers learned. Respectful to victims, no graphic detail.",
+    "space": "A SPACE MYSTERY: black holes, strange signals, missing missions, alien-planet puzzles; "
+             "real science, speculation clearly labelled.",
+    "inventions": "AN INVENTION STORY: the surprising, accidental or dramatic story behind something "
+                  "everyone uses.",
+    "strange_laws": "STRANGE LAWS & PLACES: the world's weirdest rules, countries and towns, and the "
+                    "real reasons behind them (nothing political).",
     "games": "A REVIEW of a famous, currently popular video game: what it is, story/premise "
              "(no big spoilers), gameplay, what's great, what's not, who should play it, final "
              "verdict out of 10. Use ONLY the facts in RESEARCH below (release date, platforms, "
@@ -869,7 +883,8 @@ def web_research(llm: "LLM", question: str) -> str:
 
 
 def write_longform(cfg, llm: "LLM", trends: list[dict], recent_topics: list[str],
-                   category: str | None = None, series: dict | None = None) -> dict:
+                   category: str | None = None, series: dict | None = None,
+                   yt_token: str | None = None, posted: list | None = None) -> dict:
     ch = cfg.channel
     minutes = int(cfg.get("long_video", {}).get("minutes", 9))
     prompt = LONG_PROMPT.format(
@@ -898,7 +913,10 @@ def write_longform(cfg, llm: "LLM", trends: list[dict], recent_topics: list[str]
             if not facts:
                 raise RuntimeError("game review needs live web research, which failed — skipping")
             prompt += "\n\nRESEARCH (only use these facts about the game):\n" + facts + "\n"
+        from .scout import prompt_block as scout_block
+        prompt += scout_block(cfg, yt_token, category)
     last = None
+    rejected = []
     for attempt in range(3):
         try:
             data = _extract_json(llm.complete(SYSTEM, prompt, 16000, 0.85))
@@ -913,6 +931,12 @@ def write_longform(cfg, llm: "LLM", trends: list[dict], recent_topics: list[str]
             data["title"] = data["title"].strip()[:100]
             data["tags"] = [t.strip("#").strip() for t in data.get("tags", [])][:20]
             data.setdefault("music_mood", "curious")
+            if posted and not series:
+                hit = repeat_of({"topic": data.get("topic", ""), "visual_topic": data.get("visual_topic", "")}, posted)
+                if hit:
+                    rejected.append(data.get("topic", ""))
+                    prompt += f"\nALREADY COVERED, pick something else: {data.get('topic')} (same as our post '{hit[0]['title']}')\n"
+                    raise ValueError(f"repeat of post {hit[0]['id']}")
             return data
         except Exception as e:  # noqa: BLE001
             last = e

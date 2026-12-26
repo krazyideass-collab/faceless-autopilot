@@ -121,6 +121,7 @@ render:
   short_width: 1080
   short_height: 1920
   long_width: 1920
+  long_cut_every_seconds: 4.0          # long videos: new angle every ~4 s keeps eyes on screen
   long_height: 1080
   fps: 30
   cut_every_seconds: 1.7   # jump cuts inside each Shorts scene (top videos: 5-7 cuts / 10 s); 0 = off
@@ -172,7 +173,8 @@ platforms:
       weekdays: ["Wed", "Sat"]
       series_weekdays: ["Sat"]
       series_episodes: 4
-      categories: ["mystery", "spy", "history", "scary", "games", "food", "world", "culture", "facts"]
+      categories: ["mystery", "brands", "spy", "space", "scary", "heists", "history", "games", "lost_places",
+                   "food", "disasters", "world", "inventions", "culture", "strange_laws", "facts"]
     # Twice a week: learn from this week's most-viewed Shorts in our niche, then make an
     # ORIGINAL video on a closely related topic (never a copy).
     research:
@@ -278,7 +280,8 @@ platforms:
       weekdays: ["Tue", "Fri"]
       series_weekdays: ["Fri"]
       series_episodes: 4
-      categories: ["mystery", "scary", "spy", "history", "food", "games", "world", "culture", "facts"]
+      categories: ["mystery", "scary", "brands", "spy", "heists", "history", "space", "food", "lost_places",
+                   "games", "disasters", "world", "inventions", "culture", "strange_laws", "facts"]
     voice:
       gemini_style: >
         Warm, playful and genuinely amazed, like a young woman from Mumbai telling her best friend
