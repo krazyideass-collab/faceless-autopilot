@@ -112,4 +112,5 @@ def prompt_block(cfg) -> str:
             "Held viewers best:\n" + "\n".join(map(line, best)) +
             "\nLost viewers fastest:\n" + "\n".join(map(line, worst)) +
             "\nStudy the difference (opening line, topic, pace, how fast the payoff comes). Write this "
-            "video like the best ones and avoid what the worst ones did. Do not copy their topics.\n")
+            "video like the best ones and avoid what the worst ones did. These videos are ALREADY "
+            "POSTED: never reuse their subject, title or opening line.\n")

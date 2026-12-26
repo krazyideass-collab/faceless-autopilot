@@ -22,7 +22,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from autopilot import brand, dashboard, music, render, research, seo, trends, writer
+from autopilot import brand, dashboard, dedupe, music, render, research, seo, trends, writer
 from autopilot import youtube as yt
 from autopilot.config import for_platform, load_config, secret
 from autopilot.instagram import IG
@@ -298,6 +298,8 @@ def make_short(ctx: Ctx, todays_trends: list[dict], slot: int, preset: dict | No
                     winners = winners[k:] + winners[:k]
                 if winners:
                     log.info("research day: writing an original video inspired by %d winners", len(winners))
+            posted = dedupe.load_posted(tr)              # every engine: they share one Instagram page
+            done = list(dict.fromkeys([p["topic"] for p in posted] + tr.recent_topics()))
             queued = _series_take(cfg)
             if queued:                                   # part 2 of today's two-part story
                 fmt = next((f for f in cfg.formats if f["id"] == queued["part2"].get("format")), fmt)
@@ -305,8 +307,9 @@ def make_short(ctx: Ctx, todays_trends: list[dict], slot: int, preset: dict | No
                 script["series_part1_url"] = queued.get("part1_url", "")
                 log.info("series: posting part 2 of '%s'", queued.get("part1_title"))
             elif _series_due(cfg):
-                script = writer.write_script(cfg, ctx.llm(), fmt, todays_trends, tr.recent_topics(),
-                                             winners, extra=writer.SERIES_PART1, series_part=1)
+                script = writer.write_script(cfg, ctx.llm(), fmt, todays_trends, done,
+                                             winners, extra=writer.SERIES_PART1, series_part=1,
+                                             posted=posted)
                 if "(Part 1)" not in script["title"]:
                     script["title"] = script["title"].strip() + " (Part 1)"
                 try:
@@ -317,7 +320,7 @@ def make_short(ctx: Ctx, todays_trends: list[dict], slot: int, preset: dict | No
                     script.pop("series_part", None)
             else:
                 script = writer.write_script(cfg, ctx.llm(), fmt,
-                                             todays_trends, tr.recent_topics(), winners)
+                                             todays_trends, done, winners, posted=posted)
         ctx._series = fmt["id"]
         tr.update(post_id, topic=script["topic"], trend_used=script.get("trend_used"),
                   title=script["title"], script_json=script)

@@ -7,6 +7,8 @@ import re
 
 import requests
 
+from .dedupe import repeat_of
+
 log = logging.getLogger(__name__)
 
 SYSTEM = """You are the head writer of a viral short-form channel that is famous for one thing:
@@ -318,9 +320,18 @@ title, facts in the same order, or mention any creator. Put the winner you learn
 """
 
 
+class Repeat(ValueError):
+    def __init__(self, reason: str, topic: str, earlier: str):
+        super().__init__(reason)
+        self.topic, self.earlier = topic, earlier
+
+
 def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
                  recent_topics: list[str], winners: list[dict] | None = None,
-                 extra: str = "", series_part: int | None = None) -> dict:
+                 extra: str = "", series_part: int | None = None,
+                 posted: list[dict] | None = None) -> dict:
+    """posted = dedupe.load_posted(...): a script that repeats one of them is thrown away and
+    rewritten; if every attempt repeats something, nothing is made (better no post than a repeat)."""
     ch = cfg.channel
     seconds = int(fmt.get("seconds") or cfg.render.get("target_short_seconds", 50))
     trends = [t for t in trends if not sensitive_hit(t.get("title", "") + " " + " ".join(t.get("context", [])), "trend")]
@@ -333,7 +344,7 @@ def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
         format_id=fmt["id"], format_brief=fmt["brief"], region=ch.region,
         platform_brief=(cfg.get("platform_brief") or "YouTube Shorts and Instagram Reels").strip(),
         trends=trend_lines,
-        recent="\n".join(f"- {t}" for t in recent_topics[:40]) or "- (none yet)",
+        recent="\n".join(f"- {t}" for t in recent_topics[:120]) or "- (none yet)",
         avoid="; ".join(cfg.safety.avoid_topics),
         min_words=int(seconds * 2.2), max_words=int(seconds * 2.5), seconds=seconds,
         min_scenes=6, max_scenes=9,
@@ -357,11 +368,26 @@ def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
             f"- {w['views']:,} views / {w['likes']:,} likes / {w['comments']:,} comments — {w['creator']}: "
             f"{w['title'][:140]}" for w in winners[:8]))
     prompt += extra
-    last_err = None
-    for attempt in range(3):
+    last_err, repeats, errors = None, [], 0
+
+    def no_repeat(sc: dict) -> None:
+        hit = repeat_of(sc, posted or [])
+        if hit:
+            raise Repeat(f"{hit[1]} as post {hit[0]['id']}", sc.get("topic", ""), hit[0]["topic"])
+
+    while errors < 3 and len(repeats) < 6:
+        ask = prompt
+        if repeats:
+            ask += ("\n\nREJECTED: these ideas repeat videos we already posted: " +
+                    "; ".join(f"{a} (same as '{b}')" for a, b in repeats) +
+                    ". Pick a completely different subject.")
+            if len(repeats) >= 2:
+                ask += (" Ignore the subjects of the proven winners and of our own best videos: "
+                        "choose something that appears in none of the lists above.")
         try:
-            raw = llm.complete(SYSTEM, prompt, cfg.llm.max_tokens, cfg.llm.temperature)
+            raw = llm.complete(SYSTEM, ask, cfg.llm.max_tokens, cfg.llm.temperature)
             script = _validate(_extract_json(raw))
+            no_repeat(script)                   # before the slower polish and fact-check passes
             script["format"] = fmt["id"]
             if series_part:
                 script["series_part"] = series_part
@@ -371,10 +397,17 @@ def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
                 script = polish(cfg, llm, script)
                 script = fact_check(cfg, llm, script)
             wps = 2.9 if str(cfg.channel.get('language', '')).lower().startswith(('hi', 'hinglish')) else 2.5
-            return enforce_length(llm, script, int(seconds * wps), cfg)
+            script = enforce_length(llm, script, int(seconds * wps), cfg)
+            no_repeat(script)                   # the rewrites may have changed the wording
+            return script
+        except Repeat as e:
+            last_err = e
+            repeats.append((e.topic, e.earlier))
+            log.warning("REPEAT blocked: '%s' is the %s ('%s')", e.topic, e, e.earlier)
         except Exception as e:  # noqa: BLE001
             last_err = e
-            log.warning("writer attempt %d failed: %s", attempt + 1, e)
+            errors += 1
+            log.warning("writer attempt %d failed: %s", errors, e)
     raise RuntimeError(f"Script generation failed: {last_err}")
 
 
