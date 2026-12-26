@@ -611,7 +611,8 @@ def plan_due(cfg) -> str | None:
         posted = sum(1 for _ in tr.db.execute(
             "SELECT created_at FROM posts WHERE kind='short' AND platform=? "
             "AND status IN ('posted','partial') AND date(created_at, '+330 minutes') = date('now', '+330 minutes') "
-            "AND time(created_at, '+330 minutes') >= '06:00:00'", (eng,)))
+            "AND time(created_at, '+330 minutes') >= '06:00:00' "
+            "AND COALESCE(script_json, '') NOT LIKE '%\"collab_partner\"%'", (eng,)))
         if posted < allowed:
             log.info("plan: slot %s → %s (%d/%d posted today)", pl["slots"][i], eng, posted, allowed)
             return eng
@@ -843,6 +844,7 @@ def cmd_collab(ctx: Ctx, arg: str, post: bool) -> None:
         user = arg.strip().lstrip("@")
         script = json.loads((d / f"draft-{user}.json").read_text())
         ctx.collab_override = [user]
+        script["collab_partner"] = user          # marks it as an extra: doesn't use a plan slot
         log.info("collab: posting '%s' with @%s as Collab partner", script["title"], user)
         make_short(ctx, [], 0, preset=script)
         return
