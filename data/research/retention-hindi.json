@@ -90,14 +90,14 @@
   "score": 38.2
  },
  {
-  "title": "Bats ulte latak kar so kaise jaate hain? Mind-blowing physics!",
-  "hook": "Marne ke baad bhi chamakadad ulte latke rehte hain!",
-  "hook_text": "BINA KISI MEHNAT KE",
+  "title": "Samandar ka namkin paani pi kar bhi seagulls kyun nahi marte?",
+  "hook": "Seagulls samandar ka khara paani gatagat pee jaate hain!",
+  "hook_text": "OCEAN WATER IS POISON",
   "format": "hi_kahani",
-  "seconds": 27.5,
-  "ig_avg_seconds": 10.5,
-  "ig_watch_pct": 38.1,
-  "score": 38.1
+  "seconds": 27.47,
+  "ig_avg_seconds": 10.2,
+  "ig_watch_pct": 37.2,
+  "score": 37.2
  },
  {
   "title": "Ajinomoto Kaise Banta Hai? Sach Jankar Chonk Jaoge!",
@@ -110,24 +110,24 @@
   "score": 37.0
  },
  {
+  "title": "Bats ulte latak kar so kaise jaate hain? Mind-blowing physics!",
+  "hook": "Marne ke baad bhi chamakadad ulte latke rehte hain!",
+  "hook_text": "BINA KISI MEHNAT KE",
+  "format": "hi_kahani",
+  "seconds": 27.5,
+  "ig_avg_seconds": 10.1,
+  "ig_watch_pct": 36.9,
+  "score": 36.9
+ },
+ {
   "title": "Jab baap bana maa: The Seahorse truth!",
   "hook": "Yeh male seahorse abhi labour pain jhel raha hai,",
   "hook_text": "MALE GIVES BIRTH",
   "format": "hi_myth",
   "seconds": 28.83,
   "ig_avg_seconds": 10.4,
-  "ig_watch_pct": 36.1,
-  "score": 36.1
- },
- {
-  "title": "Samandar ka namkin paani pi kar bhi seagulls kyun nahi marte?",
-  "hook": "Seagulls samandar ka khara paani gatagat pee jaate hain!",
-  "hook_text": "OCEAN WATER IS POISON",
-  "format": "hi_kahani",
-  "seconds": 27.47,
-  "ig_avg_seconds": 9.8,
-  "ig_watch_pct": 35.8,
-  "score": 35.8
+  "ig_watch_pct": 36.0,
+  "score": 36.0
  },
  {
   "title": "Makhana kaise banta hai? Paani ke andar ka raaz",
@@ -226,8 +226,8 @@
   "format": "hi_facts",
   "seconds": 30.37,
   "ig_avg_seconds": 9.6,
-  "ig_watch_pct": 31.6,
-  "score": 31.6
+  "ig_watch_pct": 31.7,
+  "score": 31.7
  },
  {
   "title": "Samundar ke niche train kaise chalti hai? 🌊",
