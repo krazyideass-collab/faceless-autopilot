@@ -105,9 +105,9 @@
   "hook_text": "MALE GIVES BIRTH",
   "format": "hi_myth",
   "seconds": 28.83,
-  "ig_avg_seconds": 10.4,
-  "ig_watch_pct": 36.0,
-  "score": 36.0
+  "ig_avg_seconds": 10.5,
+  "ig_watch_pct": 36.3,
+  "score": 36.3
  },
  {
   "title": "Makhana kaise banta hai? Paani ke andar ka raaz",
@@ -205,9 +205,9 @@
   "hook_text": "KATA HUA DIL",
   "format": "hi_facts",
   "seconds": 30.37,
-  "ig_avg_seconds": 9.7,
-  "ig_watch_pct": 32.0,
-  "score": 32.0
+  "ig_avg_seconds": 9.6,
+  "ig_watch_pct": 31.5,
+  "score": 31.5
  },
  {
   "title": "Samundar ke niche train kaise chalti hai? 🌊",
@@ -300,16 +300,6 @@
   "score": 21.6
  },
  {
-  "title": "Ek akela lahsun ka tukda zameen ke andar 10 naye cloves kaise banata hai?",
-  "hook": "Ek akela lahsun ka tukda zameen ke andar jaate hi khud ko todne lagta hai, yaar.",
-  "hook_text": "1 CLOVE = 10 CLOVES",
-  "format": "hi_myth",
-  "seconds": 21.73,
-  "ig_avg_seconds": 4.5,
-  "ig_watch_pct": 20.9,
-  "score": 20.9
- },
- {
   "title": "Roz kitna plastic peete ho?",
   "hook": "Tum jo daily bottled paani pite ho, sach mein pata hai uske andar kya hai?",
   "hook_text": "Ek bottle paani mein lakhon plastic ke tukde!",
@@ -318,6 +308,16 @@
   "ig_avg_seconds": 6.6,
   "ig_watch_pct": 20.5,
   "score": 20.5
+ },
+ {
+  "title": "Ek akela lahsun ka tukda zameen ke andar 10 naye cloves kaise banata hai?",
+  "hook": "Ek akela lahsun ka tukda zameen ke andar jaate hi khud ko todne lagta hai, yaar.",
+  "hook_text": "1 CLOVE = 10 CLOVES",
+  "format": "hi_myth",
+  "seconds": 21.73,
+  "ig_avg_seconds": 4.3,
+  "ig_watch_pct": 20.0,
+  "score": 20.0
  },
  {
   "title": "Ek Student Ne New York Ko Girne Se Kaise Bachaya?",

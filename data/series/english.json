@@ -1,6 +1,6 @@
 {
  "last_date": "2026-12-26",
- "pending": true,
+ "pending": false,
  "part1_post": 86,
  "part1_title": "Tardigrade survival facts: The animal that survives boiling water (Part 1)",
  "part2": {
@@ -79,5 +79,6 @@
   "confidence_notes": "Tardigrade damage suppressor proteins (Dsup) protecting DNA from radiation are documented in scientific literature.",
   "format": "facts_list",
   "series_part": 2
- }
+ },
+ "part1_url": "https://www.youtube.com/watch?v=Q4th4UE7wIw"
 }
