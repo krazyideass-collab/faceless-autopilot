@@ -51,6 +51,20 @@ def _end_card(total: float, theme: dict, w: int, h: int, size: int) -> list[str]
     return out
 
 
+def _wrap_pill(text: str, width: int = 24) -> str:
+    """Break a sticker line into at most 2 lines on word boundaries (never cut words off)."""
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        if cur and len(cur) + 1 + len(w) > width:
+            lines.append(cur); cur = w
+        else:
+            cur = f"{cur} {w}".strip()
+    lines.append(cur)
+    if len(lines) > 2:
+        lines = [lines[0], " ".join(lines[1:])]
+    return "\\N".join(_esc(l) for l in lines)
+
+
 def build_ass(timings: list[list[tuple[str, float, float]]], scene_durs: list[float],
               hook: str, theme: dict, w: int, h: int, font: str, out: Path,
               end_card: bool = False, share: str = "", end_cta: str = "") -> Path:
@@ -112,7 +126,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         t0 = total * 0.55
         lines.append(f"Dialogue: 2,{_ts(t0)},{_ts(min(total - 3.5, t0 + 2.8))},Pill,,0,0,0,,"
                      f"{{\\an5\\pos({w // 2},{int(h * 0.30)})\\fscx60\\fscy60\\t(0,160,\\fscx108\\fscy108)"
-                     f"\\t(160,260,\\fscx100\\fscy100)\\fad(0,250)}}{_esc(share.upper()[:40])} ➜")
+                     f"\\t(160,260,\\fscx100\\fscy100)\\fad(0,250)}}{_wrap_pill(share.upper())} ➜")
     if end_cta and h > w:
         # last 3 seconds, while the either/or question is spoken: tell viewers exactly what to do
         # (comments and DM shares are what push a Short past its first ~1,000 viewers)
