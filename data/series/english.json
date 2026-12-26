@@ -1,0 +1,83 @@
+{
+ "last_date": "2026-12-26",
+ "pending": true,
+ "part1_post": 86,
+ "part1_title": "Tardigrade survival facts: The animal that survives boiling water (Part 1)",
+ "part2": {
+  "scores": {
+   "hook_strength": 10,
+   "curiosity_loops": 10,
+   "escalation": 10,
+   "humour_personality": 10,
+   "payoff": 10,
+   "loop_ending": 10,
+   "accuracy": 10
+  },
+  "topic": "Tardigrade survival mechanics (Part 2)",
+  "trend_used": "inspired by: How A Mother Dog Carries 12 Puppies At Once",
+  "title": "Tardigrade DNA shield: How they survive radiation (Part 2)",
+  "visual_topic": "tardigrade",
+  "hook_text": "DNA BULLETPROOF SHIELD",
+  "scenes": [
+   {
+    "narration": "They survived getting shot out of a cannon, remember",
+    "delivery": "",
+    "visual_query": "microscopic tardigrade moving",
+    "alt_query": "water bear microscope"
+   },
+   {
+    "narration": "which means their genes literally wear custom chainmail, honest to god",
+    "delivery": "",
+    "visual_query": "glowing protein molecules",
+    "alt_query": "dna double helix"
+   },
+   {
+    "narration": "scientists found a bizarre protein in their cells acting like a physical bulletproof vest",
+    "delivery": "",
+    "visual_query": "chainmail armor closeup",
+    "alt_query": "metallic mesh texture"
+   },
+   {
+    "narration": "absorbing radiation blasts that would instantly turn us into atomic dust",
+    "delivery": "",
+    "visual_query": "radiation glow abstract",
+    "alt_query": "blue laser light"
+   },
+   {
+    "narration": "so if you missed part one on my profile, go catch up, but honestly",
+    "delivery": "",
+    "visual_query": "smartphone screen tap",
+    "alt_query": "social media app"
+   },
+   {
+    "narration": "would you rather have skin made of steel or sleep through a boiling",
+    "delivery": "",
+    "visual_query": "boiling water bubbles",
+    "alt_query": "hot water steam"
+   }
+  ],
+  "share_text": "Send this to your smartest nerd friend",
+  "music_mood": "mysterious",
+  "description": "The secret behind tardigrade radiation resistance and Dsup proteins. Part 2 of their extreme biology.",
+  "tags": [
+   "tardigrade",
+   "water bear",
+   "science facts",
+   "microscopic animals",
+   "biology explained",
+   "dna shield"
+  ],
+  "hashtags": [
+   "#tardigrade",
+   "#science",
+   "#biology",
+   "#mindblown",
+   "#facts"
+  ],
+  "instagram_caption": "How tardigrades build a DNA shield against lethal radiation. Drop a comment below.",
+  "pinned_comment": "Nature’s ultimate survivor 🐻💧",
+  "confidence_notes": "Tardigrade damage suppressor proteins (Dsup) protecting DNA from radiation are documented in scientific literature.",
+  "format": "facts_list",
+  "series_part": 2
+ }
+}

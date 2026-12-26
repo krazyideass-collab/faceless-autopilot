@@ -217,16 +217,6 @@
   "score": 35.5
  },
  {
-  "title": "This shark lives for 400 years!",
-  "hook": "Parasites eat its eyes, yet this shark rules the dark.",
-  "hook_text": "400 YEARS OLD",
-  "format": "facts_list",
-  "seconds": 32.23,
-  "ig_avg_seconds": 8.6,
-  "ig_watch_pct": 26.7,
-  "score": 26.7
- },
- {
   "title": "The Loneliest Tree on Earth",
   "hook": "This acacia was the only living thing for four hundred kilometers in the Sahara.",
   "hook_text": "Imagine a single tree standing completely alone in the Sahara desert for hundreds of miles.",
@@ -235,6 +225,16 @@
   "ig_avg_seconds": 8.3,
   "ig_watch_pct": 25.7,
   "score": 25.7
+ },
+ {
+  "title": "This shark lives for 400 years!",
+  "hook": "Parasites eat its eyes, yet this shark rules the dark.",
+  "hook_text": "400 YEARS OLD",
+  "format": "facts_list",
+  "seconds": 32.23,
+  "ig_avg_seconds": 8.2,
+  "ig_watch_pct": 25.5,
+  "score": 25.5
  },
  {
   "title": "Why the Deep Sea Glows When You Touch It",
@@ -274,8 +274,8 @@
   "format": "myth_vs_fact",
   "seconds": 34.0,
   "ig_avg_seconds": 5.4,
-  "ig_watch_pct": 16.0,
-  "score": 16.0
+  "ig_watch_pct": 15.9,
+  "score": 15.9
  },
  {
   "title": "Why This Bird Boils Its Own Eggs",

@@ -1,16 +1,18 @@
 {
   "topics_that_win": [
     "Unseen engineering marvels, hidden anatomical processes, and biological design challenges",
+    "Hypothetical absurd scenarios combining extreme environments with familiar animals",
     "Counter-intuitive historical facts, physics explanations, and bizarre animal survival adaptations",
-    "Interactive physical body hacks and illusions that viewers can test on themselves instantly",
-    "Scariest-sounding animals and eerie creatures presented via countdown formats with audio payoffs",
-    "Massive scale comparisons, extreme visual spectacles, and uncanny-valley animal close-ups"
+    "Interactive physical body hacks, illusions, and universal health curiosities",
+    "Scariest-sounding animals and eerie creatures presented via countdown formats",
+    "Massive scale comparisons and uncanny-valley visual spectacles"
   ],
   "hooks": [
-    "Start with an impossible-looking visual, grotesque animal close-up, or 3D wireframe skeleton combined with 'CAN YOU BUILD THIS?'",
-    "Pose a direct physical dare or challenge ('I bet your body will betray you in 5 seconds') to guarantee immediate engagement",
+    "Start with an impossible-looking visual or bizarre animal scenario subverting expectations instantly",
+    "Pose a direct physical dare or challenge to guarantee immediate engagement",
+    "Ask a provocative 'what if' question about a common everyday mystery or animal fact",
     "Pose a puzzling physics, material, or biological mystery immediately in the first 3 seconds",
-    "Point at the camera and call out a shared frustration, curiosity, or emotional trigger to drive immediate investment",
+    "Point at the camera and call out a shared frustration, curiosity, or emotional trigger",
     "Use high-action cinematic frames, ASMR snips, or extreme size contrast right out of the gate"
   ],
   "script_rules": [
@@ -18,7 +20,7 @@
     "Organize educational or listicle scripts chronologically into tight countdown structures or numbered rules",
     "Place the most controversial opinion, quantifiable comment prompt, or interactive choice at the very end",
     "Keep justifications and individual items under 3 seconds to maintain high retention",
-    "Incorporate step-by-step instructions so viewers physically participate while watching"
+    "Transition smoothly from real science into absolute absurdity for a memorable punchline"
   ],
   "language_rules": [
     "Use conversational, accessible language or a bilingual Hinglish mix with clear voiceover delivery",
@@ -29,7 +31,7 @@
   "storytelling": [
     "Build cognitive tension by introducing biological constraints or extreme environments, then resolving them with ingenious mechanics",
     "Interactive challenge arc: Setup -> Action -> Guaranteed Surprising Failure -> Clear Scientific Reason -> Humorous resolution",
-    "Frame processes as a mechanical assembly line, a survival countdown, or a progressive challenge",
+    "Ground bizarre fiction or hypothetical questions in real scientific papers, studies, and animal adaptations",
     "Drive curiosity by challenging common perceptions and providing concrete visual or auditory proof"
   ],
   "engagement": [
@@ -50,6 +52,6 @@
     "Insulting or assigning negative traits to any group, causing drop-off and dislikes",
     "Explaining the science before the viewer experiences the phenomenon"
   ],
-  "updated": "2026-12-25T03:56:52",
-  "based_on": 18
+  "updated": "2026-12-26T03:49:51",
+  "based_on": 21
 }
