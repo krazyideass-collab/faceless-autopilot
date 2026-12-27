@@ -560,16 +560,19 @@ def make_long(ctx: Ctx, todays_trends: list[dict], compilation: bool = False) ->
                     cats.append(k)
             cat = cats[tr.count("long") % len(cats)]
             log.info("long-form category: %s", cat)
-            try:
-                script = writer.write_longform(cfg, ctx.llm(), todays_trends, tr.recent_topics(), category=cat,
-                                               yt_token=_safe_token(ctx), posted=load_posted(tr))
-            except RuntimeError as e:
-                if cat != "games":
-                    raise
-                log.warning("%s — using the next category", e)
-                cat = cats[(cats.index(cat) + 1) % len(cats)]
-                script = writer.write_longform(cfg, ctx.llm(), todays_trends, tr.recent_topics(), category=cat,
-                                               yt_token=_safe_token(ctx), posted=load_posted(tr))
+            script, last_err = None, None
+            for k in range(3):        # topic keeps repeating (or no facts for games)? move to the next category
+                try:
+                    script = writer.write_longform(cfg, ctx.llm(), todays_trends, tr.recent_topics(), category=cat,
+                                                   yt_token=_safe_token(ctx), posted=load_posted(tr))
+                    break
+                except RuntimeError as e:
+                    last_err = e
+                    log.warning("%s — trying the next category", e)
+                    cat = cats[(cats.index(cat) + 1) % len(cats)]
+                    log.info("long-form category: %s", cat)
+            if script is None:
+                raise last_err
             script["long_category"] = cat
         tr.update(post_id, topic=script["topic"], title=script["title"], script_json=script)
         log.info("long-form: %s (%d chapters)", script["title"], len(script["chapters"]))
