@@ -366,6 +366,7 @@ def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
             "India's untold stories, everyday things with crazy origins"),
         comparison_example=ch.get("comparison_example") or "\"that's like stacking 40\n   Qutub Minars\"",
     )
+    prompt = _whole_ending(cfg, prompt)
     try:
         from .intel import playbook_prompt
         prompt += playbook_prompt(cfg)          # learned from watching top videos, used every post
@@ -625,10 +626,23 @@ def fact_check(cfg, llm: "LLM", script: dict) -> dict:
         return script
 
 
+NO_LOOP = "The final line is a complete sentence with a full stop. Never trail off to force a loop."
+
+
+def _whole_ending(cfg, prompt: str) -> str:
+    """The 'loop' instruction made 55 of 70 Shorts stop mid-sentence; learnings replace it."""
+    if not learnings.enabled(cfg):
+        return prompt
+    prompt = prompt.replace("Then the final line must loop smoothly into the first line.", NO_LOOP)
+    return re.sub(r"and the reveal is phrased so it flows back.*?rewatches are gold\)\.",
+                  "and the reveal is one complete sentence. Never trail off to force a loop.", prompt, flags=re.S)
+
+
 def polish(cfg, llm: "LLM", script: dict) -> dict:
     try:
         prompt = POLISH.format(script=json.dumps(script, ensure_ascii=False),
                                language_rule=_lang_rule(cfg))
+        prompt = _whole_ending(cfg, prompt)
         if script.get("series_part") == 1:
             prompt += SERIES_POLISH_1
         elif script.get("series_part") == 2:

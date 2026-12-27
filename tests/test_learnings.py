@@ -169,3 +169,11 @@ def test_write_deep_retries_until_the_structure_is_right(monkeypatch):
     out = learnings.write_deep(cfg(), L(), [], [])
     assert out["format"] == "hi_gehra" and len(asked) == 3
     assert "missing beats: cta" in asked[1]
+
+
+def test_loop_instruction_is_gone_only_when_on():
+    for text in (writer.PROMPT, writer.POLISH):
+        assert "loop" in text.split("Never trail off")[0]
+        new = writer._whole_ending(cfg(), text)
+        assert "Never trail off" in new and "rewatches are gold" not in new and "must loop smoothly" not in new
+        assert writer._whole_ending(cfg(on=False), text) == text
