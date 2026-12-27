@@ -1,0 +1,27 @@
+{
+ "hindi_after_error": "Deep Short script failed: after the engineer check: 295 words, needs 340-400; scene 11 is cut off mid-sentence",
+ "hindi_before": {
+  "title": "Rope tootne par lift zameen par kyun nahi girti?",
+  "words": 79,
+  "scenes": 6,
+  "estimated_seconds": 28,
+  "opening": "Rope tutne par bhi lift zameen par crash nahi hoti, kyunki... uski chhat par ek governor system hota hai jo gravity ka muh band kar deta hai.",
+  "last_line": "Yeh pure mechanical springs par chalta hai, isliye."
+ },
+ "english_before": {
+  "title": "One gecko toe can lift remarkably heavy weights",
+  "words": 66,
+  "scenes": 6,
+  "estimated_seconds": 23,
+  "opening": "A gecko supports its entire weight on one toe. It uses no glue or suction. Zoom in past the skin,",
+  "last_line": "Combined, it easily holds the lizard upside down. So next time you spot one overhead, remember,"
+ },
+ "english_after": {
+  "title": "Your airplane oxygen mask typically lasts 15 minutes",
+  "words": 68,
+  "scenes": 6,
+  "estimated_seconds": 24,
+  "opening": "That airplane mask gives you roughly fifteen minutes of air. Airlines avoid heavy compressed gas tanks largely to save fuel.",
+  "last_line": "Can a pilot typically drop below ten thousand feet in under ten minutes? Comment yes or no."
+ }
+}

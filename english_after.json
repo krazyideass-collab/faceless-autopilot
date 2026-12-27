@@ -1,0 +1,81 @@
+{
+ "scores": {
+  "hook_strength": 9,
+  "curiosity_loops": 10,
+  "escalation": 10,
+  "humour_personality": 9,
+  "payoff": 10,
+  "loop_ending": 10,
+  "accuracy": 10
+ },
+ "topic": "Airplane oxygen mask duration",
+ "trend_used": null,
+ "title": "Your airplane oxygen mask typically lasts 15 minutes",
+ "visual_topic": "oxygen mask",
+ "hook_text": "15 MINUTES OF AIR",
+ "scenes": [
+  {
+   "narration": "That airplane mask gives you roughly fifteen minutes of air.",
+   "delivery": "",
+   "visual_query": "dropping oxygen mask",
+   "alt_query": "airplane interior"
+  },
+  {
+   "narration": "Airlines avoid heavy compressed gas tanks largely to save fuel.",
+   "delivery": "",
+   "visual_query": "airplane engine",
+   "alt_query": "cockpit controls"
+  },
+  {
+   "narration": "Pulling the cup typically triggers a hidden chemical generator.",
+   "delivery": "",
+   "visual_query": "chemical reaction",
+   "alt_query": "metal sparks"
+  },
+  {
+   "narration": "Iron powder and sodium chlorate react to generate oxygen.",
+   "delivery": "",
+   "visual_query": "laboratory fire",
+   "alt_query": "burning powder"
+  },
+  {
+   "narration": "It buys enough time for the captain to descend to a breathable altitude.",
+   "delivery": "",
+   "visual_query": "altitude meter",
+   "alt_query": "pilot hands"
+  },
+  {
+   "narration": "Can a pilot typically drop below ten thousand feet in under ten minutes? Comment yes or no.",
+   "delivery": "",
+   "visual_query": "pilot headset",
+   "alt_query": "airplane cockpit"
+  }
+ ],
+ "share_text": "Send this to your most anxious flyer friend",
+ "music_mood": "curious",
+ "description": "Ever wonder why airplane oxygen masks typically stop after fifteen minutes? It is not a shortage of air, but a clever chemical trick used by commercial airlines.",
+ "tags": [
+  "airplane oxygen mask",
+  "aviation facts",
+  "how airplanes work",
+  "flight safety",
+  "travel science",
+  "plane secrets",
+  "engineering marvels",
+  "curious facts",
+  "science explainers",
+  "everyday objects"
+ ],
+ "hashtags": [
+  "#aviation",
+  "#science",
+  "#airplanes",
+  "#didyouknow",
+  "#engineering",
+  "#facts"
+ ],
+ "instagram_caption": "Airplane oxygen masks explained: why they generally last 15 minutes. It is not because the plane runs out of air, but because of a chemical reaction hidden above your seat. Guess: do pilots generally drop below ten thousand feet in under ten minutes? Yes or no?",
+ "pinned_comment": "Guess: yes or no? 👇",
+ "confidence_notes": "Aviation oxygen systems rely on chemical oxygen generators lasting roughly 12 to 20 minutes, specifically designed to sustain passengers while the aircraft descends to a breathable altitude.",
+ "format": "hidden_reason"
+}

@@ -1,0 +1,75 @@
+{
+ "scores": {
+  "hook_strength": 9,
+  "curiosity_loops": 10,
+  "escalation": 10,
+  "humour_personality": 9,
+  "payoff": 10,
+  "loop_ending": 10,
+  "accuracy": 10
+ },
+ "topic": "How Geckos Walk on Ceilings",
+ "trend_used": null,
+ "title": "One gecko toe can lift remarkably heavy weights",
+ "visual_topic": "gecko foot",
+ "hook_text": "ONE TOE LIFTS A HEAVY LOAD",
+ "scenes": [
+  {
+   "narration": "A gecko supports its entire weight on one toe.",
+   "delivery": "",
+   "visual_query": "gecko foot macro",
+   "alt_query": "lizard toes close up"
+  },
+  {
+   "narration": "It uses no glue or suction. Zoom in past the skin,",
+   "delivery": "",
+   "visual_query": "gecko walking glass",
+   "alt_query": "lizard upside down"
+  },
+  {
+   "narration": "and you find billions of tiny hairs called spatulae.",
+   "delivery": "",
+   "visual_query": "microscopic hairs toe",
+   "alt_query": "nanotechnology hairs"
+  },
+  {
+   "narration": "They get so close that electrons from the foot and wall interact.",
+   "delivery": "",
+   "visual_query": "atomic bonds graphic",
+   "alt_query": "molecular structure"
+  },
+  {
+   "narration": "This microscopic attraction is called van der Waals force.",
+   "delivery": "",
+   "visual_query": "physics animation force",
+   "alt_query": "glowing particles"
+  },
+  {
+   "narration": "Combined, it easily holds the lizard upside down. So next time you spot one overhead, remember,",
+   "delivery": "",
+   "visual_query": "gecko climbing ceiling",
+   "alt_query": "lizard on glass"
+  }
+ ],
+ "share_text": "Send this to your physics nerd friend",
+ "music_mood": "curious",
+ "description": "Geckos walk on glass using intermolecular van der Waals forces at the microscopic level.",
+ "tags": [
+  "gecko feet science",
+  "van der waals force",
+  "physics facts",
+  "biophysics explained",
+  "animal superpowers"
+ ],
+ "hashtags": [
+  "#science",
+  "#gecko",
+  "#physics",
+  "#animals",
+  "#facts"
+ ],
+ "instagram_caption": "Geckos defy gravity using molecular forces. Send this to a friend.",
+ "pinned_comment": "Glue or molecular physics? 👇",
+ "confidence_notes": "Gecko adhesion relies on van der Waals forces between spatulae and surfaces.",
+ "format": "how_it_works"
+}

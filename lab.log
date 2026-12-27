@@ -1,0 +1,45 @@
+2026-12-27 05:40:15,125 WARNING autopilot.writer: Gemini gemini-flash-latest busy/out of quota — trying next model
+2026-12-27 05:40:21,505 WARNING autopilot.learnings: deep Short attempt 1 rejected: scene 7 is cut off mid-sentence
+2026-12-27 05:41:21,709 WARNING autopilot.writer: Gemini gemini-flash-latest busy/out of quota — trying next model
+2026-12-27 05:41:30,723 WARNING autopilot.learnings: deep Short attempt 2 rejected: 313 words, needs 340-400
+2026-12-27 05:42:30,926 WARNING autopilot.writer: Gemini gemini-flash-latest busy/out of quota — trying next model
+2026-12-27 05:42:37,237 WARNING autopilot.learnings: deep Short attempt 3 rejected: scene 8 is cut off mid-sentence
+2026-12-27 05:43:37,464 WARNING autopilot.writer: Gemini gemini-flash-latest busy/out of quota — trying next model
+2026-12-27 05:44:46,738 WARNING autopilot.writer: Gemini gemini-flash-latest busy/out of quota — trying next model
+2026-12-27 05:44:49,518 WARNING autopilot.learnings: deep Short attempt 4 rejected: after the engineer check: 295 words, needs 340-400; scene 11 is cut off mid-sentence
+2026-12-27 05:45:49,743 WARNING autopilot.writer: Gemini gemini-flash-latest busy/out of quota — trying next model
+2026-12-27 05:46:54,413 WARNING autopilot.writer: Gemini gemini-flash-latest busy/out of quota — trying next model
+2026-12-27 05:48:18,339 WARNING autopilot.writer: Gemini gemini-flash-latest busy/out of quota — trying next model
+2026-12-27 05:48:20,218 INFO autopilot.writer: FACT-CHECK fixed: Ekdum nahi, yeh pure mechanical springs aur gravity par chalta hai, isliye...  →  Aisa hi hai, yeh zyadatar mechanical springs aur gravity par chalta hai, isliye...
+2026-12-27 05:48:20,218 INFO autopilot.writer: script is 109 words (limit 98) — tightening
+2026-12-27 05:49:20,420 WARNING autopilot.writer: Gemini gemini-flash-latest busy/out of quota — trying next model
+2026-12-27 05:50:24,878 WARNING autopilot.writer: Gemini gemini-flash-latest busy/out of quota — trying next model
+2026-12-27 05:51:29,422 WARNING autopilot.writer: Gemini gemini-flash-latest busy/out of quota — trying next model
+2026-12-27 05:52:32,296 WARNING autopilot.writer: Gemini gemini-flash-latest busy/out of quota — trying next model
+2026-12-27 05:52:37,540 INFO autopilot.writer: FACT-CHECK fixed: This lizard can lift a human with one foot,  →  A single gecko can easily support its own body weight on a single toe,
+2026-12-27 05:52:37,540 INFO autopilot.writer: FACT-CHECK fixed: and it's not using glue, or suction, or even sticky pads, because the secret hiding on its  →  and it's not using glue, or suction, or sticky liquids, because the secret hiding on its t
+2026-12-27 05:52:37,540 INFO autopilot.writer: FACT-CHECK fixed: is actually pure quantum physics.  →  relies on fundamental physics at the molecular scale.
+2026-12-27 05:52:37,540 INFO autopilot.writer: FACT-CHECK fixed: Zoom in past the skin, and you'll find billions of microscopic hairs splitting into trilli  →  Zoom in past the skin, and you'll find millions of microscopic hairs splitting into billio
+2026-12-27 05:52:37,540 INFO autopilot.writer: FACT-CHECK fixed: They get so absurdly close to the wall, they start sharing electrons with the surface atom  →  They get so close to the surface that electrons from the gecko's foot and the wall interac
+2026-12-27 05:52:37,540 INFO autopilot.writer: FACT-CHECK fixed: That tiny electrical attraction is called van der Waals force, and honestly, if every toe   →  That tiny intermolecular attraction is called van der Waals force, and combined across mil
+2026-12-27 05:52:37,540 INFO autopilot.writer: FACT-CHECK fixed: it could hold a heavy person hanging from the ceiling, which is wild, right? Send this to   →  it creates enough grip to hold the lizard easily upside down, which is wild, right? Send t
+2026-12-27 05:52:37,540 INFO autopilot.writer: script is 131 words (limit 85) — tightening
+2026-12-27 05:53:37,781 WARNING autopilot.writer: Gemini gemini-flash-latest busy/out of quota — trying next model
+2026-12-27 05:54:39,719 WARNING autopilot.writer: Gemini gemini-flash-latest busy/out of quota — trying next model
+2026-12-27 05:55:43,041 WARNING autopilot.writer: Gemini gemini-flash-latest busy/out of quota — trying next model
+2026-12-27 05:56:45,777 WARNING autopilot.writer: Gemini gemini-flash-latest busy/out of quota — trying next model
+2026-12-27 05:56:47,769 INFO autopilot.writer: FACT-CHECK fixed: That airplane mask only gives you fifteen minutes of air.  →  That airplane mask typically gives you about fifteen minutes of air.
+2026-12-27 05:56:47,769 INFO autopilot.writer: FACT-CHECK fixed: Airlines do not haul heavy tanks of compressed gas because dead weight burns expensive fue  →  Airlines generally avoid hauling heavy tanks of compressed gas because dead weight burns e
+2026-12-27 05:56:47,770 INFO autopilot.writer: FACT-CHECK fixed: Instead, pulling that yellow cup triggers a literal chemical furnace hidden right above yo  →  Instead, pulling that yellow cup triggers a chemical generator hidden right above your hea
+2026-12-27 05:56:47,770 INFO autopilot.writer: FACT-CHECK fixed: Sodium chlorate and iron powder ignite at six hundred degrees, literally baking oxygen out  →  Sodium chlorate and iron powder ignite at high temperatures, baking oxygen out of solid ch
+2026-12-27 05:56:47,770 INFO autopilot.writer: FACT-CHECK fixed: That fifteen-minute fuse is actually all the time the captain needs to plunge the plane do  →  That fifteen-minute window is typically all the time the captain needs to plunge the plane
+2026-12-27 05:56:47,770 INFO autopilot.writer: script is 132 words (limit 85) — tightening
+2026-12-27 05:57:47,974 WARNING autopilot.writer: Gemini gemini-flash-latest busy/out of quota — trying next model
+2026-12-27 05:58:49,919 WARNING autopilot.writer: Gemini gemini-flash-latest busy/out of quota — trying next model
+2026-12-27 05:58:53,881 INFO autopilot.writer: FACT-CHECK fixed: That airplane mask gives you fifteen minutes of air.  →  That airplane mask gives you roughly fifteen minutes of air.
+2026-12-27 05:58:53,881 INFO autopilot.writer: FACT-CHECK fixed: Airlines skip heavy gas tanks to save fuel.  →  Airlines avoid heavy compressed gas tanks largely to save fuel.
+2026-12-27 05:58:53,881 INFO autopilot.writer: FACT-CHECK fixed: Pulling the cup triggers a hidden chemical generator.  →  Pulling the cup typically triggers a hidden chemical generator.
+2026-12-27 05:58:53,881 INFO autopilot.writer: FACT-CHECK fixed: Iron powder and sodium chlorate bake solid oxygen.  →  Iron powder and sodium chlorate react to generate oxygen.
+2026-12-27 05:58:53,881 INFO autopilot.writer: FACT-CHECK fixed: It buys enough time for the captain to dive to breathable altitude.  →  It buys enough time for the captain to descend to a breathable altitude.
+2026-12-27 05:58:53,881 INFO autopilot.writer: FACT-CHECK fixed: Can a pilot drop below ten thousand feet in under ten minutes? Comment yes or no.  →  Can a pilot typically drop below ten thousand feet in under ten minutes? Comment yes or no
+2026-12-27 05:58:53,881 INFO autopilot.learnings: unfinished last line removed; now ends:  typically drop below ten thousand feet in under ten minutes? Comment yes or no.

@@ -1,0 +1,78 @@
+{
+ "scores": {
+  "hook_strength": 10,
+  "curiosity_loops": 10,
+  "escalation": 10,
+  "humour_personality": 9,
+  "payoff": 10,
+  "loop_ending": 10,
+  "accuracy": 10
+ },
+ "topic": "Lift elevator safety brake",
+ "trend_used": null,
+ "title": "Rope tootne par lift zameen par kyun nahi girti?",
+ "visual_topic": "elevator safety brake",
+ "hook_text": "ROPE TUTI, PHIR BHI ZINDA?",
+ "scenes": [
+  {
+   "narration": "Rope tutne par bhi lift zameen par crash nahi hoti, kyunki...",
+   "delivery": "",
+   "visual_query": "falling elevator",
+   "alt_query": "broken cable"
+  },
+  {
+   "narration": "uski chhat par ek governor system hota hai jo gravity ka muh band kar deta hai.",
+   "delivery": "",
+   "visual_query": "elevator roof mechanism",
+   "alt_query": "metal gears spinning"
+  },
+  {
+   "narration": "Jaise hi speed limit cross hoti hai, yeh heavy jaws guide rails ko jakad lete hain.",
+   "delivery": "",
+   "visual_query": "industrial brake clamping",
+   "alt_query": "steel tracks rails"
+  },
+  {
+   "narration": "Socho, lift hawa mein hi freeze ho jati hai!",
+   "delivery": "",
+   "visual_query": "heavy metal clamp",
+   "alt_query": "elevator guide rails"
+  },
+  {
+   "narration": "Guess karo yaar, iske liye electricity lagti hai ya nahi? Us dost ko bhejo jo stairs use karta hai!",
+   "delivery": "",
+   "visual_query": "scared person elevator",
+   "alt_query": "modern glass lift"
+  },
+  {
+   "narration": "Yeh pure mechanical springs par chalta hai, isliye.",
+   "delivery": "",
+   "visual_query": "mechanical steel spring",
+   "alt_query": "metal parts moving"
+  }
+ ],
+ "share_text": "Darrpok dost ko bhejo",
+ "music_mood": "suspenseful",
+ "description": "Tumne kabhi socha hai ki agar lift ki rope toot jaye toh kya hoga? Jaano kaise modern elevators bina electricity ke khud ko rok lete hain.",
+ "tags": [
+  "elevator safety",
+  "how lifts work",
+  "science facts",
+  "engineering marvels",
+  "physics in daily life",
+  "hindi science",
+  "tech explainers"
+ ],
+ "hashtags": [
+  "#science",
+  "#engineering",
+  "#facts",
+  "#elevators",
+  "#hindifacts",
+  "#learning"
+ ],
+ "instagram_caption": "Elevator safety mechanics explained: how lifts don't fall when ropes break. Yeh jaan kar tum lift mein hamesha safe mehsoos karoge. Guess karo, kya isme koi battery hoti hai? Haan ya na?",
+ "pinned_comment": "Haan ya na? Comment karo! 👇",
+ "confidence_notes": "Elevator overspeed governors and safety gear clamps are standard mechanical safety features designed to operate independently of power.",
+ "format": "hi_kaise"
+}
