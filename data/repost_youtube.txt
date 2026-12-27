@@ -1,0 +1,7 @@
+# Posts that never reached YouTube (YouTube rejected their tags on 20 and 22 Dec 2026).
+# Merging a change to this file to main re-makes each one and uploads it to YouTube ONLY
+# (Hindi → Iron Agora Hindi, English → Iron Agora). Already-reposted ids are skipped.
+35  # Highway Par AC Ya Khidki (Hindi, 20 Dec)
+37  # The Bird That Incubates Eggs with Volcano Heat (English, 20 Dec)
+48  # The Hidden Medical Power of a Cat's Purr (English, 22 Dec)
+51  # Kitchen ka chota cooker (Hindi, 22 Dec)
