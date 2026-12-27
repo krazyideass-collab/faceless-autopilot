@@ -3,7 +3,7 @@ id,created_at,platform,kind,format,topic,title,status,duration_s,yt_url,yt_views
 104,2026-12-27T02:58:43+00:00,youtube,long,deep_dive,,,failed,,,,,,,,"game review needs live web research, which failed — skipping"
 103,2026-12-27T02:48:48+00:00,hindi,long,deep_dive,,,started,,,,,,,,
 102,2026-12-27T02:30:34+00:00,hindi,short,hi_kya_hoga,Aerogel thermal insulation science,Aag pe rakha phool zinda bach gaya! (Part 1),posted,32.6,https://www.youtube.com/watch?v=MXrNRgNgzYE,0,0,https://www.instagram.com/reel/Dhb4o6asqgg/,100,1,
-101,2026-12-27T01:52:15+00:00,youtube,long,deep_dive,The Animal That Feels With Its Face,The Animal With 22 Fingers On Its Face That Sees Underwater,posted,399.8,https://www.youtube.com/watch?v=BafjOTN1saY,1,0,,,,
+101,2026-12-27T01:52:15+00:00,youtube,long,deep_dive,The Animal That Feels With Its Face,The Animal With 22 Fingers On Its Face That Sees Underwater,rejected by owner,399.8,https://www.youtube.com/watch?v=BafjOTN1saY,1,0,,,,
 100,2026-12-27T01:20:07+00:00,hindi,long,deep_dive,Operation Titanic and Phantom Army in World War II,Jab Dushman Ko Bewakoof Banane Ke Liye Asli Insaan Ki Jagah Putle Girae Gae,blocked by checker,351.1,,,,,,,21.9s of black screen
 99,2026-12-27T01:13:59+00:00,youtube,long,deep_dive,,,failed,,,,,,,,Long-form script failed: repeat of post 63
 98,2026-12-26T23:23:55+00:00,hindi,long,deep_dive,The Secret Vault of Room 404,Chronicles of Room 404 | Episode 1,rendered (dry run),351.1,,,,,,,
