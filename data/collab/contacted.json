@@ -14,7 +14,8 @@
   "spacexfactt",
   "mysterious_facts_hindi",
   "scientists.facts",
-  "fact_hindi.gk3"
+  "fact_hindi.gk3",
+  "science_facts_97"
  ],
  "skipped": [
   "rochak_tathya_tv",
@@ -22,20 +23,43 @@
   "hindi_gyan_sagar (grammar/exam prep)",
   "hindi_gyan_dhara__ds_sir (literature teacher)",
   "knowledge_abundant (memes)",
-  "gk_facts.hindi (messages closed)"
+  "gk_facts.hindi (messages closed)",
+  "hindigyandiary (health/beauty + adult-ed content, not facts)",
+  "rochak_jankari123 (personal profile, not a facts page)",
+  "facts_sduniya07 (no posts since Sep)",
+  "hindi.gyan01 (exam prep TGT/CTET)",
+  "amazing__facts_hindi (no Message button)",
+  "mysteriousfactshindi01 (0 posts)",
+  "gk_facts_hindi_ (inactive since Feb)",
+  "factorbit.hindi (inactive since Jul)",
+  "trendverse.gk.and.facts_hindi (page unavailable)",
+  "science___facts___hindi (no Message button)",
+  "science_facts_hindi (UPSC exam page, no Message button)",
+  "hindi_facts_amazingfacts (religious/adult-link spam page)",
+  "space_facts_hindi (0 posts)",
+  "space_fact_hindi (inactive since Mar)",
+  "_factstadka_ (inactive since Aug)",
+  "amazing_facts.hindi (inactive since Jul)",
+  "amazing_facts__hindi (no Message button, inactive)",
+  "animal_facts_hindi (inactive since May)",
+  "duniya_ke_rahasya (no Message button)",
+  "gyan_vigyan_facts_official (inactive since 2021)",
+  "sciencevigyanfacts (inactive since 2022)",
+  "nature_facts_hindi (inactive since May)",
+  "brahmandfacts (no Message button, inactive)"
  ],
  "next_candidates": [
-  "hindigyandiary",
-  "rochak_jankari123",
-  "facts_sduniya07",
-  "science_facts_97",
-  "animal_facts_hindi07",
-  "hindi.gyan01",
   "hindi_gyan.ai",
-  "amazing__facts_hindi",
-  "mysteriousfactshindi01",
-  "gk_facts_hindi_",
-  "factorbit.hindi",
-  "trendverse.gk.and.facts_hindi"
- ]
+  "animal_facts_hindi07",
+  "hindifacts3600",
+  "rochaktathya",
+  "theanokhaofficials",
+  "battijalgayi",
+  "rochak_tathya_",
+  "vigyanvibes92",
+  "vigyanbolt",
+  "technicalfactxhindi",
+  "unknownfactshindi"
+ ],
+ "last_message_template": "A"
 }
