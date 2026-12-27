@@ -350,6 +350,16 @@
   "score": 20.5
  },
  {
+  "title": "Plane ki khidki ka chhota chhed jaan leta hai jaan",
+  "hook": "Yeh chhota sa chhed plane ki khidki ko safe rakhta hai yaar.",
+  "hook_text": "35,000 FEET PAR CHHED!",
+  "format": "hi_myth",
+  "seconds": 31.83,
+  "ig_avg_seconds": 6.2,
+  "ig_watch_pct": 19.4,
+  "score": 19.4
+ },
+ {
   "title": "Ek Student Ne New York Ko Girne Se Kaise Bachaya?",
   "hook": "Socho, agar ek college student na hoti, toh Manhattan ka ek massive skyscraper seedha zameen par gir jata, yaar.",
   "hook_text": "Yeh Building Kal Gir Sakti Thi",
@@ -388,16 +398,6 @@
   "ig_avg_seconds": 6.8,
   "ig_watch_pct": 16.6,
   "score": 16.6
- },
- {
-  "title": "Plane ki khidki ka chhota chhed jaan leta hai jaan",
-  "hook": "Yeh chhota sa chhed plane ki khidki ko safe rakhta hai yaar.",
-  "hook_text": "35,000 FEET PAR CHHED!",
-  "format": "hi_myth",
-  "seconds": 31.83,
-  "ig_avg_seconds": 4.9,
-  "ig_watch_pct": 15.3,
-  "score": 15.3
  },
  {
   "title": "400°C par ubalta tel aag kyun nahi pakadta?",
