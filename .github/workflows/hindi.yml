@@ -47,6 +47,8 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
           INBOX_BOT_TOKEN: ${{ secrets.INBOX_BOT_TOKEN }}
           YT_INBOX_BOT_TOKEN: ${{ secrets.YT_INBOX_BOT_TOKEN }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
@@ -94,7 +96,7 @@ jobs:
       - name: Share dry-run sample (samples branch)
         if: github.event.inputs.dry_run == 'true'
         run: |
-          mkdir -p /tmp/sample && cp output/*/*.mp4 output/*/*.json output/*/illustrated_*.png /tmp/sample/ 2>/dev/null || true
+          mkdir -p /tmp/sample && cp output/*/*.mp4 output/*/*.json output/*/illustrated_*.png output/*/talking_*.png /tmp/sample/ 2>/dev/null || true
           cd /tmp/sample && ls && [ -n "$(ls *.mp4 2>/dev/null)" ] || exit 0
           git init -q && git checkout -q -b samples && git add . 
           git -c user.name=autopilot-bot -c user.email=autopilot-bot@users.noreply.github.com commit -qm "sample ${{ github.run_id }}"

@@ -1096,6 +1096,41 @@ def cmd_illustrated_demo(ctx: Ctx) -> None:
     log.info("illustrated demo rendered: %.1fs", meta["duration"])
 
 
+def cmd_talking_demo(ctx: Ctx) -> None:
+    """Test: one talking close-up (face + lip/eye/head movement) on a free Kaggle GPU, in our cinematic look."""
+    import base64
+    from autopilot import kaggle_gpu
+    from autopilot.voice import _gemini_tts
+    from autopilot.media import ffmpeg
+    line = "Maine peeche mudke dekha... driver seat khaali thi. Phir bhi gaadi chal rahi thi."
+    work = ctx.out / "_talk"
+    work.mkdir(parents=True, exist_ok=True)
+    raw = work / "line.wav"
+    _gemini_tts(line, "Charon", "Speak like a scared man telling a true horror story, low and tense.",
+                ctx.keys["GEMINI_API_KEY"], list(ctx.cfg.voice.gemini_models), raw)
+    wav = work / "line16.wav"
+    ffmpeg("-i", str(raw), "-ar", "16000", "-ac", "1", str(wav))
+    prompt = ("cinematic close-up photo of a scared Indian man in his 30s, front facing, looking at camera, "
+              "night, dim car interior light, sweat, shallow depth of field, film still, realistic skin")
+    code = (Path("tools/kaggle_talk.py").read_text()
+            .replace("__AUDIO_B64__", base64.b64encode(wav.read_bytes()).decode())
+            .replace("__FACE_PROMPT__", prompt))
+    files = kaggle_gpu.run_gpu_script(code, "iron-agora-talk", ctx.out)
+    talk = next(f for f in files if f.name == "talk.mp4")
+    w, h = 1920, 1080
+    bar = int((h - w / 2.39) / 2)
+    vf = (f"scale=-2:{h - 2 * bar},pad={w}:{h}:(ow-iw)/2:(oh-ih)/2:black,"
+          "colorbalance=rs=-0.06:bs=0.08:rh=0.06:bh=-0.04,eq=contrast=1.08:saturation=0.85,"
+          f"noise=alls=6:allf=t,vignette=PI/5,drawbox=0:0:{w}:{bar}:black:t=fill,drawbox=0:{h - bar}:{w}:{bar}:black:t=fill")
+    out = ctx.out / "talking_demo.mp4"
+    ffmpeg("-i", str(talk), "-i", str(raw), "-map", "0:v", "-map", "1:a", "-vf", vf, "-c:v", "libx264",
+           "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", str(out))
+    for f in files:
+        if f.suffix == ".png":
+            shutil.copy(f, ctx.out / f"talking_{f.name}")
+    log.info("talking demo rendered")
+
+
 def cmd_retention() -> None:
     """Watch-time learning for each posting engine (its own file, read by its writer)."""
     from autopilot import retention
@@ -1233,6 +1268,8 @@ def main() -> int:
             cmd_visual_ref(ctx, a.command.split(":", 1)[1])
         elif a.command == "weekly-insights":
             cmd_weekly_insights()
+        elif a.command == "talking-demo":
+            cmd_talking_demo(ctx)
         elif a.command == "illustrated-demo":
             cmd_illustrated_demo(ctx)
         elif a.command == "cinematic-demo":
