@@ -67,6 +67,13 @@ llm:
   temperature: 0.9
   polish_pass: true                       # 2nd pass: an "editor" tightens hook, pacing and visuals
 
+hook_check:
+  # Scores each Short/Reel script's spoken hook (scene 1's first sentence) with a local checker
+  # (autopilot/vendor/hookscore.py: no network, no cost) before the video is made. English and
+  # Roman Hinglish only. A WEAK hook is rewritten by the script writer above and kept only if it
+  # scores higher. Set false to switch it off.
+  enabled: true
+
 voice:
   # "auto" picks the most human voice available:
   #   ElevenLabs (ELEVENLABS_API_KEY + voice ids) → Gemini TTS (GEMINI_API_KEY, free tier) → Edge (free)

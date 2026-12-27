@@ -410,6 +410,8 @@ def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
                 script = fact_check(cfg, llm, script)
             wps = 2.9 if str(cfg.channel.get('language', '')).lower().startswith(('hi', 'hinglish')) else 2.5
             script = enforce_length(llm, script, int(seconds * wps), cfg)
+            from .hooks import improve
+            script = improve(cfg, llm, script)  # score the hook (local, free); rewrite it if WEAK
             no_repeat(script)                   # the rewrites may have changed the wording
             return script
         except Repeat as e:
