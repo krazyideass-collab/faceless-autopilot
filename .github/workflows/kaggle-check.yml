@@ -1,0 +1,26 @@
+name: Kaggle GPU check
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: kaggle-check
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check Kaggle GPU access
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          pip install -q requests pyyaml
+          mkdir -p output
+          python tools/kaggle_check.py
