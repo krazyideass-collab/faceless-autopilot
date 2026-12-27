@@ -1062,6 +1062,40 @@ def cmd_visual_ref(ctx: Ctx, url: str) -> None:
     log.info("VISUALREF %s", json.dumps(data, ensure_ascii=False))
 
 
+def cmd_illustrated_demo(ctx: Ctx) -> None:
+    """10-second sample of the animated-illustration look (free open-source images), not posted."""
+    import subprocess
+    import sys
+    work = ctx.out / "_illus"
+    prompts = ["an old car stopped on a foggy forest road at night, headlights on, tall dark trees",
+               "dense dark forest at night, thick fog, a faint silhouette between the trees",
+               "inside an empty old car at night, driver seat empty, headlights glowing through fog"]
+    if not os.environ.get("ILLUSTRATE_ENGINE") == "gemini":
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "torch", "--index-url",
+                        "https://download.pytorch.org/whl/cpu"], check=False)
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "diffusers", "transformers", "accelerate"], check=False)
+    subprocess.run([sys.executable, "tools/illustrate.py", str(work), *prompts], check=False)
+    lines = ["Raat ke theek do baje, jungle ki sadak par ek gaadi ruk gayi.",
+             "Engine band tha, phir bhi headlights jal rahi thi.",
+             "Aur driver seat... khaali thi."]
+    fxs = [["fog", "flicker"], ["fog"], ["fog", "flicker", "shake"]]
+    scenes = [{"narration": t, "visual_query": "night forest", "image_path": str(work / f"key_{i:02d}.png"), "fx": f}
+              for i, (t, f) in enumerate(zip(lines, fxs))]
+    script = {"topic": "illustrated demo", "visual_topic": "night forest", "title": "Illustrated demo",
+              "thumbnail_text": "RAAT KE 2 BAJE", "description": "demo", "tags": [], "music_mood": "mysterious",
+              "chapters": [{"title": "Raat ke 2 baje", "scenes": scenes}]}
+    provider = resolve_provider(ctx.cfg, ctx.keys["ELEVENLABS_API_KEY"], ctx.keys["GEMINI_API_KEY"])
+    voices = {"elevenlabs": ctx.cfg.voice.elevenlabs_voice_ids, "gemini": ctx.cfg.voice.gemini_voices}.get(provider) or ctx.cfg.voice.voices
+    bed = music.pick_bed(ctx.cfg, [], "mysterious")
+    video = ctx.out / "illustrated_demo.mp4"
+    meta = render.render_long_video(script, ctx.cfg, _rotate(ctx.cfg.visuals.themes, 3), provider, voices[0],
+                                    ctx.out / "_work_illus", video, bed, ctx.stock(),
+                                    ctx.keys["ELEVENLABS_API_KEY"], ctx.keys["GEMINI_API_KEY"], ctx.logo())
+    for k in sorted(work.glob("key_*.png")):
+        shutil.copy(k, ctx.out / f"illustrated_{k.name}")
+    log.info("illustrated demo rendered: %.1fs", meta["duration"])
+
+
 def cmd_retention() -> None:
     """Watch-time learning for each posting engine (its own file, read by its writer)."""
     from autopilot import retention
@@ -1199,6 +1233,8 @@ def main() -> int:
             cmd_visual_ref(ctx, a.command.split(":", 1)[1])
         elif a.command == "weekly-insights":
             cmd_weekly_insights()
+        elif a.command == "illustrated-demo":
+            cmd_illustrated_demo(ctx)
         elif a.command == "cinematic-demo":
             cmd_cinematic_demo(ctx)
         elif a.command == "long-episode":

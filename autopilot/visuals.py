@@ -166,9 +166,32 @@ def _snap(w: int, h: int, secs: float = 0.45, amount: float = 0.35) -> str:
             f"crop={w}:{h}:(iw-{w})/2:(ih-{h})/2,setsar=1")
 
 
+def _illustrated(out: Path, secs: float, w: int, h: int, fps: int, source: Path, idx: int,
+                 fx: list[str], grade: str, common: list[str]) -> None:
+    """Bring an illustrated still to life: camera move + drifting fog + candle flicker (+ shake)."""
+    z = 1.22
+    W, H = int(w * z), int(h * z)
+    moves = [  # zoom in / pan right / zoom out / pan up
+        f"crop='{w}+(iw-{w})*(1-t/{secs:.2f})':'{h}+(ih-{h})*(1-t/{secs:.2f})':'(iw-ow)/2':'(ih-oh)/2'",
+        f"crop={w}:{h}:'(iw-{w})*t/{secs:.2f}':'(ih-{h})/2'",
+        f"crop='{w}+(iw-{w})*t/{secs:.2f}':'{h}+(ih-{h})*t/{secs:.2f}':'(iw-ow)/2':'(ih-oh)/2'",
+        f"crop={w}:{h}:'(iw-{w})/2':'(ih-{h})*(1-t/{secs:.2f})'",
+    ]
+    move = moves[idx % len(moves)]
+    shake = ("," + f"crop={w - 24}:{h - 14}:'12+10*sin(t*41)':'7+6*sin(t*53)',scale={w}:{h}") if "shake" in fx else ""
+    flicker = ",eq=brightness='0.035*sin(t*17)*sin(t*5.3)':eval=frame" if "flicker" in fx else ""
+    fc = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},{move},scale={w}:{h},"
+          f"{grade}{flicker}{shake}[base];"
+          f"color=c=0x8a9bb0:s={w * 2}x{h}:r={fps}:d={secs:.3f},noise=alls=90:allf=t,gblur=sigma=55,"
+          f"crop={w}:{h}:'mod(t*45,{w})':0,format=yuva420p,colorchannelmixer=aa={0.16 if 'fog' in fx else 0.0}[fog];"
+          f"[base][fog]overlay=0:0,format=yuv420p[out]")
+    ffmpeg("-loop", "1", "-framerate", str(fps), "-i", str(source), "-filter_complex", fc,
+           "-map", "[out]", *common, str(out))
+
+
 def scene_clip(out: Path, secs: float, w: int, h: int, fps: int, theme: dict,
                source: Path | None, crf: int = 18, idx: int = 0, is_photo: bool = False,
-               offset: float = 0.0, cut_every: float = 0.0) -> None:
+               offset: float = 0.0, cut_every: float = 0.0, fx: list[str] | None = None) -> None:
     """Render one silent, graded scene clip (normalised for xfade)."""
     common = ["-t", f"{secs:.3f}", "-r", str(fps), "-an", "-c:v", "libx264",
               "-preset", "fast", "-crf", str(max(14, crf - 3)), "-pix_fmt", "yuv420p"]
@@ -191,6 +214,9 @@ def scene_clip(out: Path, secs: float, w: int, h: int, fps: int, theme: dict,
                  f"drawbox=x=0:y=0:w=iw:h={bar}:color=black:t=fill,"
                  f"drawbox=x=0:y=ih-{bar}:w=iw:h={bar}:color=black:t=fill")
     snap = ("," + _snap(w, h)) if idx == 0 else ""
+    if source is not None and is_photo and fx is not None:
+        _illustrated(out, secs, w, h, fps, source, idx, fx, grade, common)
+        return
     if source is not None and is_photo:
         ffmpeg("-loop", "1", "-framerate", str(fps), "-i", str(source), "-vf", motion + grade + snap,
                *common, str(out))
@@ -225,6 +251,9 @@ def build_scenes(scenes: list[dict], lengths: list[float], cfg, theme: dict,
     clips, credits, got = [], [], []   # got: (path, is_photo) of matched footage for reuse
     for i, (sc, d, pick) in enumerate(zip(scenes, lengths, picks)):
         src, is_photo, offset = None, False, 0.0
+        if sc.get("image_path") and Path(sc["image_path"]).exists():     # our own illustration
+            src, is_photo, pick = Path(sc["image_path"]), True, None
+            got.append((src, True))
         if pick:
             ext = ".mp4" if pick["kind"] == "video" else ".jpg"
             try:
@@ -243,6 +272,8 @@ def build_scenes(scenes: list[dict], lengths: list[float], cfg, theme: dict,
             log.info("scene %d: reusing on-topic footage", i + 1)
         out = workdir / f"scene_{i:02d}.mp4"
         scene_clip(out, d, w, h, fps, theme, src, cfg.render.crf, i, is_photo, offset,
+                   fx=sc.get("fx") if sc.get("image_path") else None,
+                   cut_every=
                    float(cfg.render.get("cut_every_seconds", 0) or 0) if h > w
                    else float(cfg.render.get("long_cut_every_seconds", 0) or 0))   # long videos: fresh shot every ~4 s
         clips.append(out)
