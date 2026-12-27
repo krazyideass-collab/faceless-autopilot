@@ -1,24 +1,25 @@
 {
   "topics_that_win": [
     "High-stakes survival science, megaprojects, and structural engineering puzzles explained with 3D animation",
-    "Mind-blowing technical truths and hidden origins behind everyday mundane objects (like power button symbols)",
+    "Mind-blowing technical truths and hidden origins behind everyday mundane objects or quirky human habits",
     "Counter-intuitive physical phenomena and hidden hazards with high-stakes urgency",
+    "Rare astronomical events or temporal anomalies framed with strict generational FOMO and exclusivity",
     "Pop culture and blockbuster movie behind-the-scenes secrets, alternate scripts, and insider trivia",
     "Everyday mechanical systems and technical misconceptions broken down through trial-and-error iterations"
   ],
   "hooks": [
-    "Start with an immediate problem-solving question or a direct challenge ('Nadi rokni hai? Bas ek deewar...')",
-    "Open with an extreme, high-stakes hypothetical scenario or mortal peril in the first 3 seconds",
-    "Use a split-screen hook with recognizable characters or intense expressions to stop the scroll",
+    "Start with an immediate problem-solving question, household paradox, or direct challenge ('Nadi rokni hai? Bas ek deewar...')",
+    "Open with urgent negative framing and FOMO ('24 दिसंबर की शाम गलती से भी घर के अंदर मत रहना!')",
+    "Use a split-screen hook with recognizable characters, mom-vs-son debates, or intense expressions to stop the scroll",
     "Expose an everyday assumption or technical misconception that people live with ('Jis button ko aap roz dabate ho...')",
     "Debunk a casual visual assumption instantly with a high-impact visual or edgy filter effect"
   ],
   "script_rules": [
-    "Maintain a fast pace of 3.5 to 4 words per second with short, punchy sentences",
+    "Maintain a fast pace of 3.2 to 4 words per second with short, punchy sentences",
     "Structure: Hook -> Failed attempt/Common mistake -> Scientific reality/Data -> Actionable takeaway",
-    "Break down complex dangers, engineering, or trivia into 3 clear, logical steps or numbered facts",
-    "Use failure-and-fix iterations to explain complex physics or engineering concepts dynamically",
-    "End with a low-friction trivia question, comment prompt, or interactive loop"
+    "Break down complex dangers, engineering, or weird habits into numbered lists (1, 2, 3, 4)",
+    "Use failure-and-fix iterations (Idea -> Flaw -> Upgrade) to explain complex concepts dynamically",
+    "End with a low-friction trivia question, comment prompt, photo challenge loop, or interactive loop"
   ],
   "language_rules": [
     "Conversational Hinglish mixed with accessible English technical keywords",
@@ -27,30 +28,30 @@
     "Keep tone empathetic, urgent, energetic, and entirely free of dry lecturing"
   ],
   "storytelling": [
-    "Translate abstract physics and data into relatable everyday analogies or personified animated elements",
+    "Translate abstract physics and data into relatable everyday analogies, household debates, or personified animated elements",
     "Demonstrate common intuitive mistakes or flawed common-sense ideas first to validate the viewer before revealing the truth",
     "Build tension by showing a catastrophic failure scenario or a 'what if' scenario early to raise stakes",
     "Bridge theoretical concepts with practical real-world applications or scales (like Hoover Dam dimensions)"
   ],
   "engagement": [
-    "Use interactive trivia, regional quizzes, or binary comment prompts at the closing",
-    "Incorporate on-screen counters, timers, and numbered fact milestone cards to track narrative progress",
+    "Direct share triggers targeting specific peer groups ('send this to the friend who runs fans in December')",
+    "Incorporate on-screen counters, timers, warnings, and numbered fact milestone cards to track narrative progress",
     "Layer cinematic sound design, tactile foley effects, and slapstick visual humor for animations",
-    "Direct family-sharing triggers for high-value safety, survival facts, and pop culture trivia"
+    "Use zero-barrier interactive loops (e.g., how to view events without expensive gear, or photo-sharing comment prompts)"
   ],
   "visual_rules": [
-    "Fast cut rate of 3 to 7 dynamic cuts per 10 seconds",
+    "Fast cut rate of 3 to 6 dynamic cuts per 10 seconds",
     "Blend cinematic live-action re-enactments, realistic 3D CGI simulations, stock footage, and memes",
     "Use bold, glowing yellow or white typography with stroke outlines and drop shadows for keyword emphasis",
-    "Use animated arrows, dimensions, pressure meters, cross-sections, and 3D stamps to reveal unseen elements"
+    "Use animated arrows, dimensions, pressure meters, cross-sections, 3D stamps, and calendar flips to reveal unseen elements"
   ],
   "avoid": [
     "Religious, political, or sensitive social topics",
     "Dry, academic textbook delivery or jargon without visual metaphors",
     "Slow-paced openings or unedited talking head sequences that fail to hook the viewer in 3 seconds",
     "Scaring the audience without offering a practical solution, fix, or safety step",
-    "Static diagrams or talking-head footage lacking immediate visual proof for claims"
+    "Complex technical explanations requiring expensive gear or lacking zero-barrier instructions"
   ],
-  "updated": "2026-12-26T01:59:58",
-  "based_on": 29
+  "updated": "2026-12-27T02:31:01",
+  "based_on": 32
 }

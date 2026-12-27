@@ -1,73 +1,89 @@
 {
- "last_date": "2026-12-26",
- "pending": false,
- "part1_post": 84,
- "part1_title": "Quicksand tumhe sach mein nahi duboti, yaar! (Part 1)",
+ "last_date": "2026-12-27",
+ "pending": true,
+ "part1_post": 102,
+ "part1_title": "Aag pe rakha phool zinda bach gaya! (Part 1)",
  "part2": {
-  "evaluation": {
-   "hook_strength": 10,
-   "curiosity_loops": 10,
-   "escalation": 10,
-   "humour_personality": 10,
-   "payoff": 10,
-   "loop_ending": 10,
-   "accuracy": 10
-  },
-  "topic": "how quicksand actually traps you",
-  "trend_used": "inspired by: डूबने के लिए नदी नहीं चाहिए, एक बाल्टी काफी है",
-  "title": "Quicksand tumhe sach mein nahi duboti, yaar! (Part 2)",
-  "visual_topic": "quicksand trap",
-  "hook_text": "QUICKSAND KA ASLI SACH",
+  "topic": "Aerogel structural strength science",
+  "trend_used": "inspired by: makhana kaise banta hai",
+  "title": "Hazaaron guna wajan uthata hai yeh material! (Part 2)",
+  "visual_topic": "aerogel weight support",
+  "hook_text": "APNE WAZAN SE HAZAARON GUNA!",
   "scenes": [
    {
-    "narration": "Socho, quicksand se bahar aane ke liye car jitna force kyun chahiye?",
+    "narration": "Jaise ki humne Part One mein dekha, yeh aag ko asani se rokh leta hai,",
     "delivery": "",
-    "visual_query": "person sinking in mud",
-    "alt_query": "quicksand struggle"
+    "visual_query": "blue flame under transparent block",
+    "alt_query": "aerogel blowtorch test",
+    "share_text": "Science nerd dost ko bhejo"
    },
    {
-    "narration": "Matlab, panic karke pair hilate hi wet sand solid cement jaisi tight grip bana leti hai.",
+    "narration": "par socho, kya yeh khud ke wajan se bhi zyada weight utha sakta hai, yaar?",
     "delivery": "",
-    "visual_query": "mud liquefaction experiment",
-    "alt_query": "sand and water mix"
+    "visual_query": "transparent gel holding metal",
+    "alt_query": "heavy weight on aerogel",
+    "share_text": "Science nerd dost ko bhejo"
    },
    {
-    "narration": "Toh bachein kaise? Seedhe peeth ke bal let jao aur weight spread karte hi float karne lago.",
+    "narration": "Sach mein, kuch aerogels apne wajan se hazaaron guna zyada weight bina toote seh lete hain,",
     "delivery": "",
-    "visual_query": "person floating calmly",
-    "alt_query": "floating in mud"
+    "visual_query": "heavy brick balanced on blue gel",
+    "alt_query": "material strength test close up",
+    "share_text": "Science nerd dost ko bhejo"
    },
    {
-    "narration": "Kyunki tumhari body density sand se kam hai, isliye...",
+    "narration": "matlab agar yeh ek gram ka ho, toh kai kilo utha sakta hai aram se!",
     "delivery": "",
-    "visual_query": "close up sinking boots",
-    "alt_query": "boots in sand"
+    "visual_query": "scale weighing blue block",
+    "alt_query": "precise weight measurement",
+    "share_text": "Science nerd dost ko bhejo"
+   },
+   {
+    "narration": "Batao, kya tum isko apne phone case mein lagana chahoge ya us clumsy rubber ko?",
+    "delivery": "",
+    "visual_query": "futuristic phone case design",
+    "alt_query": "slim smartphone protection",
+    "share_text": "Science nerd dost ko bhejo"
+   },
+   {
+    "narration": "Iska raaz iske andar ke nano-pores mein hai jo stress ko evenly faila dete hain, aur agar Part One miss kiya,",
+    "delivery": "",
+    "visual_query": "microscopic nano structure glowing",
+    "alt_query": "molecular lattice animation",
+    "share_text": "Science nerd dost ko bhejo"
+   },
+   {
+    "narration": "toh profile pe jaake check karo kyunki",
+    "delivery": "",
+    "visual_query": "scrolling phone profile page",
+    "alt_query": "social media feed view",
+    "share_text": "Science nerd dost ko bhejo"
    }
   ],
-  "share_text": "Us dost ko bhejo jo jungle me hero banne ki koshish karta hai",
-  "music_mood": "upbeat curious",
-  "description": "Quicksand se kaise bachein? Part 2 mein dekho asli trick aur physics.",
+  "share_text": "Science nerd dost ko bhejo",
+  "music_mood": "curious",
+  "description": "Aerogel sirf aag hi nahi rokt, balki apne wajan se hazaaron guna zyada weight bhi utha sakta hai. Janiye iski astonishing structural strength ke peeche ka science.",
   "tags": [
-   "quicksand survival",
+   "aerogel",
    "science facts",
-   "hinglish shorts",
-   "physics facts",
-   "survival tips",
-   "amazing facts"
+   "material science",
+   "physics",
+   "engineering",
+   "amazing materials",
+   "hindi science",
+   "explainer"
   ],
   "hashtags": [
-   "#quicksand",
    "#science",
+   "#aerogel",
    "#facts",
-   "#hinglish",
-   "#shorts",
-   "#survival"
+   "#physics",
+   "#engineering"
   ],
-  "instagram_caption": "Quicksand se bachne ka asli tareeqa kya hai? Part 2 aa gaya, yaar! \nPeeth ke bal let jao aur jaan bachao. \nShare karo isko!",
-  "pinned_comment": "Float ya sink? Comment me sirf ek word batao! 👇",
-  "confidence_notes": "Liquefaction and the need for high tensile force to extract a foot from thixotropic mud are scientifically accurate.",
-  "format": "hi_kahani",
+  "instagram_caption": "Aerogel sirf aag nahi rokt, balki apne wajan se hazaaron guna zyada weight bhi utha sakta hai! Part one profile pe hai. Batao, kya tum isko apne phone case mein use karoge?",
+  "pinned_comment": "Phone case mein lagana chahte ho ya nahi? Comment karo 👇",
+  "confidence_notes": "Silica aerogels are famous for supporting thousands of times their own weight despite being mostly air, owing to their strong cross-linked nanoparticle networks.",
+  "format": "hi_kya_hoga",
   "series_part": 2
- },
- "part1_url": "https://www.youtube.com/watch?v=Q67Hpy7lG3o"
+ }
 }
