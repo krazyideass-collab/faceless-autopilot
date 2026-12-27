@@ -22,7 +22,10 @@ def run_gpu_script(code: str, slug: str, out_dir: Path, timeout_min: int = 70) -
     user = os.environ.get("KAGGLE_USERNAME")
     if not user or not os.environ.get("KAGGLE_KEY"):
         raise SystemExit("KAGGLE_USERNAME / KAGGLE_KEY secrets are missing")
-    subprocess.run(["pip", "install", "-q", "kaggle"], check=False)
+    key = os.environ["KAGGLE_KEY"].strip()
+    if key.startswith("KGAT_"):            # newer single-token style
+        os.environ["KAGGLE_API_TOKEN"] = key
+    subprocess.run(["pip", "install", "-q", "-U", "kaggle"], check=False)
     work = out_dir / f"_kaggle_{slug}"
     work.mkdir(parents=True, exist_ok=True)
     (work / "main.py").write_text(code)
