@@ -78,7 +78,9 @@ def check(video: Path, title: str, description: str, script: dict | None = None,
     if starts and starts[0] < 0.3:
         p.append("video opens on a black frame")
     if black > max(1.5, dur * 0.06):
-        p.append(f"{black:.1f}s of black screen")
+        spans = ", ".join(f"{a:.0f}s+{b:.0f}s" for a, b in zip(starts, _spans(blk, "black_duration"))[:6])
+        p.append(f"{black:.1f}s of black screen (at {spans})")
+        snap_frames(video, [a + b / 2 for a, b in zip(starts, _spans(blk, "black_duration"))][:4])
     frz = _ff_stderr(video, "freezedetect=n=0.003:d=6")
     longest_freeze = max(_spans(frz, "freeze_duration") or [0])
     if longest_freeze > (8 if vertical else 20):
@@ -109,6 +111,15 @@ def check(video: Path, title: str, description: str, script: dict | None = None,
         if not vertical and len(script.get("chapters", [])) < 2:
             p.append("long video has fewer than 2 chapters")
     return p
+
+
+def snap_frames(video: Path, times: list[float]) -> None:
+    """Save a still from each problem spot so the cause can be seen later (data/qa/)."""
+    d = Path("data/qa")
+    d.mkdir(parents=True, exist_ok=True)
+    for t in times:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", str(video), "-frames:v", "1",
+                        "-vf", "scale=480:-2", str(d / f"{video.stem}_{int(t):04d}s.jpg")])
 
 
 def load_script(video: Path) -> dict | None:
