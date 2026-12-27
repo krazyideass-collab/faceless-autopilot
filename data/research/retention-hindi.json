@@ -100,16 +100,6 @@
   "score": 38.2
  },
  {
-  "title": "Samandar ka namkin paani pi kar bhi seagulls kyun nahi marte?",
-  "hook": "Seagulls samandar ka khara paani gatagat pee jaate hain!",
-  "hook_text": "OCEAN WATER IS POISON",
-  "format": "hi_kahani",
-  "seconds": 27.47,
-  "ig_avg_seconds": 10.2,
-  "ig_watch_pct": 37.2,
-  "score": 37.2
- },
- {
   "title": "Ajinomoto Kaise Banta Hai? Sach Jankar Chonk Jaoge!",
   "hook": "Tum apne maggi ya momos mein MSG dabake dalte ho yaar.",
   "hook_text": "Ajinomoto asli mein kisse banta hai, kabhi socha hai?",
@@ -118,6 +108,16 @@
   "ig_avg_seconds": 8.8,
   "ig_watch_pct": 37.0,
   "score": 37.0
+ },
+ {
+  "title": "Samandar ka namkin paani pi kar bhi seagulls kyun nahi marte?",
+  "hook": "Seagulls samandar ka khara paani gatagat pee jaate hain!",
+  "hook_text": "OCEAN WATER IS POISON",
+  "format": "hi_kahani",
+  "seconds": 27.47,
+  "ig_avg_seconds": 10.2,
+  "ig_watch_pct": 36.9,
+  "score": 36.9
  },
  {
   "title": "Jab baap bana maa: The Seahorse truth!",
@@ -175,9 +175,9 @@
   "hook_text": "KATA HUA DIL",
   "format": "hi_facts",
   "seconds": 30.37,
-  "ig_avg_seconds": 10.3,
-  "ig_watch_pct": 33.9,
-  "score": 33.9
+  "ig_avg_seconds": 10.2,
+  "ig_watch_pct": 33.7,
+  "score": 33.7
  },
  {
   "title": "Adrak zameen ke andar kaise ugta hai?",
