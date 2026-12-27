@@ -1175,6 +1175,58 @@ VISUAL_REF = """Watch this video and analyse ONLY its VISUALS (ignore the story 
  "recipe": ["step-by-step recipe to reproduce this look for free with open-source tools and ffmpeg"]}"""
 
 
+FULL_REF = """Watch this whole YouTube video and break down WHY it gets huge views. Return JSON:
+{"summary": "what the video is, 2 sentences",
+ "first_10_seconds": "exact words/visuals of the opening and why they hook",
+ "hooks": ["every re-hook / open loop / cliffhanger with its timestamp"],
+ "story_structure": ["beats with timestamps"],
+ "visual_style": "how it looks: footage type, animation, editing, effects, captions, pace (seconds per shot)",
+ "audio": "voice style, music, sound effects",
+ "retention_tricks": ["specific techniques that keep viewers to the end"],
+ "title_thumbnail": "why the title/thumbnail make people click",
+ "what_we_can_copy_free": ["concrete things a faceless channel can reproduce with free tools"],
+ "what_we_cannot": ["things we can't copy and why"]}"""
+
+
+def cmd_ref_breakdown(ctx: Ctx, url: str) -> None:
+    import re as _re
+    import requests as _rq
+    from autopilot.intel import _gemini
+    vid = (_re.search(r"(?:v=|youtu\.be/|shorts/)([A-Za-z0-9_-]{11})", url) or [None, ""])[1]
+    tok = _safe_token(ctx)
+    if tok and vid:
+        H = {"Authorization": f"Bearer {tok}"}
+        v = _rq.get("https://www.googleapis.com/youtube/v3/videos", headers=H, timeout=30,
+                    params={"part": "snippet,statistics,contentDetails", "id": vid}).json().get("items", [{}])[0]
+        sn = v.get("snippet", {})
+        ch = _rq.get("https://www.googleapis.com/youtube/v3/channels", headers=H, timeout=30,
+                     params={"part": "snippet,statistics", "id": sn.get("channelId", "")}).json().get("items", [{}])[0]
+        log.info("REFSTATS %s", json.dumps({"title": sn.get("title"), "published": sn.get("publishedAt"),
+                 "duration": v.get("contentDetails", {}).get("duration"), "stats": v.get("statistics"),
+                 "channel": ch.get("snippet", {}).get("title"), "channel_created": ch.get("snippet", {}).get("publishedAt"),
+                 "channel_stats": ch.get("statistics"), "tags": sn.get("tags", [])[:15],
+                 "description": (sn.get("description") or "")[:600]}, ensure_ascii=False))
+        vids = _rq.get("https://www.googleapis.com/youtube/v3/search", headers=H, timeout=30,
+                       params={"part": "snippet", "channelId": sn.get("channelId", ""), "order": "viewCount",
+                               "type": "video", "maxResults": 10}).json().get("items", [])
+        ids = ",".join(x["id"]["videoId"] for x in vids if x.get("id", {}).get("videoId"))
+        top = _rq.get("https://www.googleapis.com/youtube/v3/videos", headers=H, timeout=30,
+                      params={"part": "snippet,statistics,contentDetails", "id": ids}).json().get("items", []) if ids else []
+        log.info("REFTOP %s", json.dumps([{"t": t["snippet"]["title"], "views": t["statistics"].get("viewCount"),
+                 "dur": t["contentDetails"]["duration"], "at": t["snippet"]["publishedAt"][:10]} for t in top], ensure_ascii=False))
+    models = [ctx.cfg.llm.get("gemini_model", "gemini-flash-latest")] + list(ctx.cfg.llm.get("gemini_fallback_models") or [])
+    data = None
+    for key in [ctx.keys["GEMINI_API_KEY"], os.environ.get("GEMINI_API_KEY_2", "")]:
+        if key:
+            data = _gemini(key, models, [{"fileData": {"fileUri": url, "mimeType": "video/*"}}, {"text": FULL_REF}], 8000)
+            if data:
+                break
+    p = Path(ctx.cfg.paths.data_dir) / "research" / "video-references.jsonl"
+    with open(p, "a", encoding="utf-8") as f:
+        f.write(json.dumps({"url": url, "analysis": data}, ensure_ascii=False) + "\n")
+    log.info("REFBREAKDOWN %s", json.dumps(data, ensure_ascii=False))
+
+
 def cmd_visual_ref(ctx: Ctx, url: str) -> None:
     from autopilot.intel import _gemini
     models = [ctx.cfg.llm.get("gemini_model", "gemini-flash-latest")] + list(ctx.cfg.llm.get("gemini_fallback_models") or [])
@@ -1398,6 +1450,8 @@ def main() -> int:
             make_mix(ctx)
         elif a.command == "long":
             cmd_daily(ctx, shorts=0, force_long=True)
+        elif a.command.startswith("ref-breakdown:"):
+            cmd_ref_breakdown(ctx, a.command.split(":", 1)[1])
         elif a.command.startswith("visual-ref:"):
             cmd_visual_ref(ctx, a.command.split(":", 1)[1])
         elif a.command == "weekly-insights":
