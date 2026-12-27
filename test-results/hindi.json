@@ -1,0 +1,363 @@
+[
+  {
+    "post": 102,
+    "topic": "Aerogel thermal insulation science",
+    "hook": "Yeh glass jaisa tukda aag ko seedha mooh pe chidhata hai, yaar.",
+    "score": 28.6,
+    "verdict": "WEAK",
+    "new_hook": "Tum sirf ek percent solid se aag rokte ho, yaar.",
+    "new_score": 81.4,
+    "new_verdict": "STRONG",
+    "tried": [
+      {
+        "hook": "Nasiyath, sirf ek percent solid cheez aag rok leti hai.",
+        "score": 59.6,
+        "verdict": "OK"
+      },
+      {
+        "hook": "Tum sirf ek percent solid se aag rokte ho, yaar.",
+        "score": 81.4,
+        "verdict": "STRONG"
+      },
+      {
+        "hook": "Aapki hawa wali cheez aag seedhe rok leti hai.",
+        "score": 37.8,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Tumhe pata nahi ki yeh hawa aag rok leti hai.",
+        "score": 52.2,
+        "verdict": "OK"
+      },
+      {
+        "hook": "Bas ek percent solid aag ko poori tarah rokh leta hai.",
+        "score": 47.6,
+        "verdict": "WEAK"
+      }
+    ]
+  },
+  {
+    "post": 94,
+    "topic": "Seagull freshwater drinking biological adaptation",
+    "hook": "Seagulls samandar ka khara paani gatagat pee jaate hain!",
+    "score": 30.0,
+    "verdict": "WEAK",
+    "new_hook": "Tumhari kidneys saltwater nahi sambhal sakti magar seagulls pite hain",
+    "new_score": 54.4,
+    "new_verdict": "OK",
+    "tried": [
+      {
+        "hook": "Tum samandar ka namkeen paani kyu nahi pi sakte yaar",
+        "score": 48.6,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Aap saltwater piyoge toh kidney fail ho sakti hai",
+        "score": 48.6,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Tumhe pata hai seagulls khara paani kaise pite hain",
+        "score": 37.8,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Socho agar tum samandar ka paani pi lo toh",
+        "score": 28.2,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Tumhari kidneys saltwater nahi sambhal sakti magar seagulls pite hain",
+        "score": 54.4,
+        "verdict": "OK"
+      }
+    ]
+  },
+  {
+    "post": 93,
+    "topic": "Why lightning never strikes the same place twice is a myth",
+    "hook": "Bijli ek jagah par do baar kabhi nahi girti, ye baat bilkul jhoothi hai, yaar!",
+    "score": 39.0,
+    "verdict": "WEAK",
+    "new_hook": "Tum galat ho agar sochte ho bijli do baar nahi girti",
+    "new_score": 55.8,
+    "new_verdict": "OK",
+    "tried": [
+      {
+        "hook": "Empire State Building par saal mein 25 baar bijli girti hai, yaar.",
+        "score": 45.6,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Tumhe lagta hai bijli ek jagah do baar nahi girti?",
+        "score": 45.0,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Bijli do baar nahi girti, ye sach mein ek bada jhoot hai!",
+        "score": 48.0,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Ek insaan par record ke mutabiq kai baar bijli giri hai, yaar!",
+        "score": 28.6,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Empire State Building par saal mein 25 baar bijli girti hai yaar",
+        "score": 45.6,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Tumhe lagta hai bijli ek jagah do baar nahi girti",
+        "score": 45.0,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Empire State Building par saal mein 25 baar attack hota hai",
+        "score": 47.0,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Tum galat ho agar sochte ho bijli do baar nahi girti",
+        "score": 55.8,
+        "verdict": "OK"
+      },
+      {
+        "hook": "Empire State Building par saal mein 25 baar bijli ka hamla",
+        "score": 47.0,
+        "verdict": "WEAK"
+      }
+    ]
+  },
+  {
+    "post": 92,
+    "topic": "Bat Sleep Physics",
+    "hook": "Marne ke baad bhi chamakadad ulte latke rehte hain!",
+    "score": 30.0,
+    "verdict": "WEAK",
+    "new_hook": "Tumhe pata hai, mare hue chamakadad kyun latakte hain?",
+    "new_score": 37.8,
+    "new_verdict": "WEAK",
+    "tried": [
+      {
+        "hook": "Tumhe pata hai, chamakadad marne ke baad bhi ulte latke rehte hain.",
+        "score": 36.4,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Socho, marne ke baad bhi chamakadad ulte latke kyun rehte hain.",
+        "score": 25.6,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Chamakadad marne ke baad bhi ulte latke rehne ka sach.",
+        "score": 37.2,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Tumhein maloom hai, marne ke baad bhi chamakadad ulte latke hain.",
+        "score": 36.4,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Dekho, marne ke baad bhi chamakadad ulte latke kaise rehte hain.",
+        "score": 19.0,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Tumhe pata hai, mare hue chamakadad kyun latakte hain?",
+        "score": 37.8,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Socho, marne ke baad bhi chamakadad ulte kyun rehte hain?",
+        "score": 27.0,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Dekho, chamakadad marne ke baad bhi ulte kyun latakte hain?",
+        "score": 20.4,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Jaano, marne ke baad bhi chamakadad kaise latakte rehte hain?",
+        "score": 28.6,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Socho yaar, mare hue chamakadad ulte kyun latakte hain?",
+        "score": 27.0,
+        "verdict": "WEAK"
+      }
+    ]
+  },
+  {
+    "post": 90,
+    "topic": "Axolotl regeneration science",
+    "hook": "Yeh salamander apna kata hua dil dobara uga leta hai, yaar.",
+    "score": 37.8,
+    "verdict": "WEAK",
+    "new_hook": "Tumhara dil kat jaye toh salamander naya uga leta hai yaar.",
+    "new_score": 52.2,
+    "new_verdict": "OK",
+    "tried": [
+      {
+        "hook": "Tumhara kata hua dil sirf salamander uga sakta hai yaar.",
+        "score": 48.6,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Aapka kata hua dil yeh salamander dobara uga leta hai.",
+        "score": 37.8,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Tumhara dil aur spinal cord yeh salamander fir se uga leta hai.",
+        "score": 36.4,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Aapka kata hua haath salamander ki tarah kabhi nahi aata.",
+        "score": 48.6,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Tumhara kata hua haath yeh salamander dobara uga sakta hai yaar.",
+        "score": 36.4,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Tumhara dil kat jaye toh salamander naya uga leta hai yaar.",
+        "score": 52.2,
+        "verdict": "OK"
+      },
+      {
+        "hook": "Aapka kata hua dil salamander dobara uga sakta hai sach mein.",
+        "score": 43.6,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Tumhara spinal cord bhi yeh salamander wapas uga sakta hai yaar.",
+        "score": 36.4,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Aapka kata hua haath salamander naya la sakta hai socho.",
+        "score": 37.8,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Tumhara dimag khud ko theek salamander ki tarah kar sakta hai kya.",
+        "score": 36.4,
+        "verdict": "WEAK"
+      }
+    ]
+  },
+  {
+    "post": 89,
+    "topic": "Garlic underground bulb growth science",
+    "hook": "Ek akela lahsun ka tukda zameen ke andar jaate hi khud ko todne lagta hai, yaar.",
+    "score": 23.3,
+    "verdict": "WEAK",
+    "new_hook": "Tumhe lagta hai ek clove bada hoga, sach mein nahi.",
+    "new_score": 48.6,
+    "new_verdict": "WEAK",
+    "tried": [
+      {
+        "hook": "Tumhara ek akela lahsun zameen mein phat jata hai.",
+        "score": 37.8,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Sirf ek clove zameen mein jaakar toot jata hai.",
+        "score": 44.4,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Tumhe lagta hai wahi clove bada hoga, par nahi.",
+        "score": 45.0,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Ek akela clove zameen mein jaakar 10 tukde hota hai.",
+        "score": 44.0,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Tumhara booya hua ek clove chupchaap toot jata hai.",
+        "score": 37.8,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Tumhara ek chhota clove zameen ke andar toot jata hai yaar.",
+        "score": 37.8,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Socho, woh ek akela clove zameen ke andar kahan jata hai?",
+        "score": 27.0,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Tumhe lagta hai ek clove bada hoga, sach mein nahi.",
+        "score": 48.6,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Ek akela clove zameen ke andar khud ko todne lagta hai.",
+        "score": 30.0,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Tumhara ek chhota clove zameen ke andar poora badal jata hai.",
+        "score": 36.4,
+        "verdict": "WEAK"
+      }
+    ]
+  },
+  {
+    "post": 87,
+    "topic": "Axolotl regeneration science",
+    "hook": "Yeh salamander apna khud ka dil wapas uga leta hai yaar.",
+    "score": 37.8,
+    "verdict": "WEAK",
+    "new_hook": "Tumhara ye salamander bina scar haath wapas ugata hai.",
+    "new_score": 52.2,
+    "new_verdict": "OK",
+    "tried": [
+      {
+        "hook": "Tumhara ye salamander bina scar haath wapas ugata hai.",
+        "score": 52.2,
+        "verdict": "OK"
+      },
+      {
+        "hook": "Socho, ye salamander bina kisi scar haath ugata hai.",
+        "score": 47.4,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Tumhara ye salamander bina kisi dard haath ugata hai.",
+        "score": 52.2,
+        "verdict": "OK"
+      },
+      {
+        "hook": "Socho, ye salamander apna poora dil wapas ugata hai.",
+        "score": 28.2,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Tumhara ye salamander apna khud ka dil wapas ugata hai.",
+        "score": 37.8,
+        "verdict": "WEAK"
+      }
+    ]
+  },
+  {
+    "post": 84,
+    "topic": "how quicksand actually traps you",
+    "hook": "Tum kabhi quicksand mein doob hi nahi sakte.",
+    "score": 55.8,
+    "verdict": "OK"
+  }
+]

@@ -1,0 +1,36 @@
+INFO hook check: 28.6 WEAK  This deep sea animal builds its skeleton from dissolved silica.
+WARNING Gemini gemini-flash-latest busy/out of quota — trying next model
+WARNING Gemini gemini-flash-latest busy/out of quota — trying next model
+INFO hook rewritten: 28.6 WEAK -> 48.6 WEAK  You only copy this glass animal skeleton.
+INFO hook check: 44.0 WEAK  They can lick up to twenty times a second.
+WARNING Gemini gemini-flash-latest busy/out of quota — trying next model
+INFO hook rewritten: 44.0 WEAK -> 59.6 OK  Only twenty licks a second hides this.
+INFO hook check: 28.6 WEAK  Meet the tardigrade, a microscopic animal refusing to stay dead.
+WARNING Gemini gemini-flash-latest busy/out of quota — trying next model
+WARNING Gemini gemini-flash-latest busy/out of quota — trying next model
+INFO hook rewritten: 28.6 WEAK -> 36.6 WEAK  Watch this animal survive open space.
+INFO hook check: 59.0 OK  Ants built underground farms sixty million years before us.
+INFO hook check: 30.0 WEAK  Barn owls hunt in dead silence
+WARNING Gemini gemini-flash-latest busy/out of quota — trying next model
+WARNING Gemini gemini-flash-latest busy/out of quota — trying next model
+INFO hook rewritten: 30.0 WEAK -> 63.2 OK  A mouse hears zero warning before talons.
+INFO hook check: 30.0 WEAK  Parasites eat its eyes, yet this shark rules the dark.
+WARNING Gemini gemini-flash-latest busy/out of quota — trying next model
+INFO hook rewritten: 30.0 WEAK -> 50.6 OK  Four hundred blind years hide this beast.
+INFO hook check: 43.0 WEAK  Most birds sit on eggs, but the maleo bird says absolutely not.
+WARNING Gemini gemini-flash-latest busy/out of quota — trying next model
+INFO hook rewritten: 43.0 WEAK -> 52.2 OK  Walk miles only to bake your eggs.
+INFO hook check: 40.8 WEAK  That glowing water? It is actually a panic attack.
+WARNING Gemini gemini-flash-latest busy/out of quota — trying next model
+WARNING Gemini gemini-flash-latest busy/out of quota — trying next model
+INFO hook rewrite: no alternative scored higher, keeping the original
+
+english: post | hook | score | rewritten hook | new score
+107 | This deep sea animal builds its skeleton from dissolved silica. | 28.6 WEAK | You only copy this glass animal skeleton. | 48.6 WEAK
+95 | They can lick up to twenty times a second. | 44.0 WEAK | Only twenty licks a second hides this. | 59.6 OK
+86 | Meet the tardigrade, a microscopic animal refusing to stay dead. | 28.6 WEAK | Watch this animal survive open space. | 36.6 WEAK
+81 | Ants built underground farms sixty million years before us. | 59.0 OK |  | 
+78 | Barn owls hunt in dead silence | 30.0 WEAK | A mouse hears zero warning before talons. | 63.2 OK
+77 | Parasites eat its eyes, yet this shark rules the dark. | 30.0 WEAK | Four hundred blind years hide this beast. | 50.6 OK
+70 | Most birds sit on eggs, but the maleo bird says absolutely not. | 43.0 WEAK | Walk miles only to bake your eggs. | 52.2 OK
+67 | That glowing water? It is actually a panic attack. | 40.8 WEAK |  | 

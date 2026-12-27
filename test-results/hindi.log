@@ -1,0 +1,36 @@
+INFO hook check: 28.6 WEAK  Yeh glass jaisa tukda aag ko seedha mooh pe chidhata hai, yaar.
+WARNING Gemini gemini-flash-latest busy/out of quota — trying next model
+INFO hook rewritten: 28.6 WEAK -> 81.4 STRONG  Tum sirf ek percent solid se aag rokte ho, yaar.
+INFO hook check: 30.0 WEAK  Seagulls samandar ka khara paani gatagat pee jaate hain!
+WARNING Gemini gemini-flash-latest busy/out of quota — trying next model
+INFO hook rewritten: 30.0 WEAK -> 54.4 OK  Tumhari kidneys saltwater nahi sambhal sakti magar seagulls pite hain
+INFO hook check: 39.0 WEAK  Bijli ek jagah par do baar kabhi nahi girti, ye baat bilkul jhoothi hai, yaar!
+WARNING Gemini gemini-flash-latest busy/out of quota — trying next model
+WARNING Gemini gemini-flash-latest busy/out of quota — trying next model
+INFO hook rewritten: 39.0 WEAK -> 55.8 OK  Tum galat ho agar sochte ho bijli do baar nahi girti
+INFO hook check: 30.0 WEAK  Marne ke baad bhi chamakadad ulte latke rehte hain!
+WARNING Gemini gemini-flash-latest busy/out of quota — trying next model
+WARNING Gemini gemini-flash-latest busy/out of quota — trying next model
+INFO hook rewritten: 30.0 WEAK -> 37.8 WEAK  Tumhe pata hai, mare hue chamakadad kyun latakte hain?
+INFO hook check: 37.8 WEAK  Yeh salamander apna kata hua dil dobara uga leta hai, yaar.
+WARNING Gemini gemini-flash-latest busy/out of quota — trying next model
+WARNING Gemini gemini-flash-latest busy/out of quota — trying next model
+INFO hook rewritten: 37.8 WEAK -> 52.2 OK  Tumhara dil kat jaye toh salamander naya uga leta hai yaar.
+INFO hook check: 23.3 WEAK  Ek akela lahsun ka tukda zameen ke andar jaate hi khud ko todne lagta hai, yaar.
+WARNING Gemini gemini-flash-latest busy/out of quota — trying next model
+WARNING Gemini gemini-flash-latest busy/out of quota — trying next model
+INFO hook rewritten: 23.3 WEAK -> 48.6 WEAK  Tumhe lagta hai ek clove bada hoga, sach mein nahi.
+INFO hook check: 37.8 WEAK  Yeh salamander apna khud ka dil wapas uga leta hai yaar.
+WARNING Gemini gemini-flash-latest busy/out of quota — trying next model
+INFO hook rewritten: 37.8 WEAK -> 52.2 OK  Tumhara ye salamander bina scar haath wapas ugata hai.
+INFO hook check: 55.8 OK  Tum kabhi quicksand mein doob hi nahi sakte.
+
+hindi: post | hook | score | rewritten hook | new score
+102 | Yeh glass jaisa tukda aag ko seedha mooh pe chidhata hai, yaar. | 28.6 WEAK | Tum sirf ek percent solid se aag rokte ho, yaar. | 81.4 STRONG
+94 | Seagulls samandar ka khara paani gatagat pee jaate hain! | 30.0 WEAK | Tumhari kidneys saltwater nahi sambhal sakti magar seagulls pite hain | 54.4 OK
+93 | Bijli ek jagah par do baar kabhi nahi girti, ye baat bilkul jhoothi hai, yaar! | 39.0 WEAK | Tum galat ho agar sochte ho bijli do baar nahi girti | 55.8 OK
+92 | Marne ke baad bhi chamakadad ulte latke rehte hain! | 30.0 WEAK | Tumhe pata hai, mare hue chamakadad kyun latakte hain? | 37.8 WEAK
+90 | Yeh salamander apna kata hua dil dobara uga leta hai, yaar. | 37.8 WEAK | Tumhara dil kat jaye toh salamander naya uga leta hai yaar. | 52.2 OK
+89 | Ek akela lahsun ka tukda zameen ke andar jaate hi khud ko todne lagta hai, yaar. | 23.3 WEAK | Tumhe lagta hai ek clove bada hoga, sach mein nahi. | 48.6 WEAK
+87 | Yeh salamander apna khud ka dil wapas uga leta hai yaar. | 37.8 WEAK | Tumhara ye salamander bina scar haath wapas ugata hai. | 52.2 OK
+84 | Tum kabhi quicksand mein doob hi nahi sakte. | 55.8 OK |  | 

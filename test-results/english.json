@@ -1,0 +1,365 @@
+[
+  {
+    "post": 107,
+    "topic": "Glass sponge skeleton architecture",
+    "hook": "This deep sea animal builds its skeleton from dissolved silica.",
+    "score": 28.6,
+    "verdict": "WEAK",
+    "new_hook": "You only copy this glass animal skeleton.",
+    "new_score": 48.6,
+    "new_verdict": "WEAK",
+    "tried": [
+      {
+        "hook": "Build skyscrapers using cold glass animal skeletons.",
+        "score": 36.6,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Your future skyscraper needs this glass animal skeleton.",
+        "score": 28.2,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Engineers only copy this cold glass animal skeleton.",
+        "score": 44.4,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Copy this deep sea glass animal skeleton now.",
+        "score": 36.6,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Build skyscrapers with this cold glass animal skeleton.",
+        "score": 36.6,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "You only copy this glass animal skeleton.",
+        "score": 48.6,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Build skyscrapers like this deep sea animal.",
+        "score": 36.6,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Copy this glass animal skeleton for skyscrapers.",
+        "score": 36.6,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "You only build skyscrapers like this animal.",
+        "score": 48.6,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Copy this deep sea animal skeleton now.",
+        "score": 36.6,
+        "verdict": "WEAK"
+      }
+    ]
+  },
+  {
+    "post": 95,
+    "topic": "hummingbird tongue mechanics",
+    "hook": "They can lick up to twenty times a second.",
+    "score": 44.0,
+    "verdict": "WEAK",
+    "new_hook": "Only twenty licks a second hides this.",
+    "new_score": 59.6,
+    "new_verdict": "OK",
+    "tried": [
+      {
+        "hook": "Your entire life believing this was wrong.",
+        "score": 45.0,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "You never knew this tiny drink trap.",
+        "score": 48.6,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Weighing less than a penny changes everything.",
+        "score": 30.0,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Only twenty licks a second hides this.",
+        "score": 59.6,
+        "verdict": "OK"
+      },
+      {
+        "hook": "Your whole life drinking nectar was wrong.",
+        "score": 45.0,
+        "verdict": "WEAK"
+      }
+    ]
+  },
+  {
+    "post": 86,
+    "topic": "Tardigrade survival mechanics (Part 1)",
+    "hook": "Meet the tardigrade, a microscopic animal refusing to stay dead.",
+    "score": 28.6,
+    "verdict": "WEAK",
+    "new_hook": "Watch this animal survive open space.",
+    "new_score": 36.6,
+    "new_verdict": "WEAK",
+    "tried": [
+      {
+        "hook": "This tiny animal turns into glass.",
+        "score": 30.0,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Watch this animal survive open space.",
+        "score": 36.6,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Your body cannot survive glass water.",
+        "score": 28.2,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "This microscopic animal turns to glass.",
+        "score": 30.0,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Watch this microscopic animal turn glass.",
+        "score": 36.6,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Turn into sugar glass to survive space.",
+        "score": 30.0,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "This microscopic animal survives freezing cold space.",
+        "score": 30.0,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Shrink into pure sugar glass to survive.",
+        "score": 30.0,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Survive open space by turning into glass.",
+        "score": 30.0,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "This animal survives space by turning into glass.",
+        "score": 30.0,
+        "verdict": "WEAK"
+      }
+    ]
+  },
+  {
+    "post": 81,
+    "topic": "Leafcutter Ant Agriculture",
+    "hook": "Ants built underground farms sixty million years before us.",
+    "score": 59.0,
+    "verdict": "OK"
+  },
+  {
+    "post": 78,
+    "topic": "Barn Owl Silent Flight",
+    "hook": "Barn owls hunt in dead silence",
+    "score": 30.0,
+    "verdict": "WEAK",
+    "new_hook": "A mouse hears zero warning before talons.",
+    "new_score": 63.2,
+    "new_verdict": "OK",
+    "tried": [
+      {
+        "hook": "Your mouse hears nothing before talons strike.",
+        "score": 45.0,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Pigeons flap loudly while your owl hunts silently.",
+        "score": 37.8,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Comb teeth on wings slice wind into silence.",
+        "score": 30.0,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Dead silence hides your owl from every mouse.",
+        "score": 37.8,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Velvety down smothers every sound your owl makes.",
+        "score": 37.8,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Your ears miss the owl talons entirely.",
+        "score": 28.2,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Dead silence hides the striking barn owl.",
+        "score": 30.0,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "A mouse hears zero warning before talons.",
+        "score": 63.2,
+        "verdict": "OK"
+      },
+      {
+        "hook": "Complete silence hides the striking barn owl.",
+        "score": 30.0,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Your ears miss the deadly owl strike.",
+        "score": 28.2,
+        "verdict": "WEAK"
+      }
+    ]
+  },
+  {
+    "post": 77,
+    "topic": "The Longevity and Biology of Greenland Sharks",
+    "hook": "Parasites eat its eyes, yet this shark rules the dark.",
+    "score": 30.0,
+    "verdict": "WEAK",
+    "new_hook": "Four hundred blind years hide this beast.",
+    "new_score": 50.6,
+    "new_verdict": "OK",
+    "tried": [
+      {
+        "hook": "Four hundred blind years hide this beast.",
+        "score": 50.6,
+        "verdict": "OK"
+      },
+      {
+        "hook": "This blind beast survived four hundred years.",
+        "score": 47.0,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Four centuries blind, this shark rules darkness.",
+        "score": 47.6,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "This blind shark lived four hundred years.",
+        "score": 47.0,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Four hundred years blind in icy depths.",
+        "score": 50.6,
+        "verdict": "OK"
+      }
+    ]
+  },
+  {
+    "post": 70,
+    "topic": "Megafauna Egg Incubation",
+    "hook": "Most birds sit on eggs, but the maleo bird says absolutely not.",
+    "score": 43.0,
+    "verdict": "WEAK",
+    "new_hook": "Walk miles only to bake your eggs.",
+    "new_score": 52.2,
+    "new_verdict": "OK",
+    "tried": [
+      {
+        "hook": "Bury your eggs in an active volcano.",
+        "score": 37.8,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Walk miles only to bake your eggs.",
+        "score": 52.2,
+        "verdict": "OK"
+      },
+      {
+        "hook": "Never sit on eggs like normal birds.",
+        "score": 51.0,
+        "verdict": "OK"
+      },
+      {
+        "hook": "Hike miles just to bake your eggs.",
+        "score": 28.2,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Watch newborns dig out of volcanic sand.",
+        "score": 36.6,
+        "verdict": "WEAK"
+      }
+    ]
+  },
+  {
+    "post": 67,
+    "topic": "The Deep Ocean's Bioluminescent Shockwave",
+    "hook": "That glowing water? It is actually a panic attack.",
+    "score": 40.8,
+    "verdict": "WEAK",
+    "tried": [
+      {
+        "hook": "You just summoned a deep sea hitman.",
+        "score": 28.2,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "That glowing wave is a panic attack.",
+        "score": 30.0,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "You triggered a glowing burglar alarm.",
+        "score": 28.2,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "That glowing water is a distress signal.",
+        "score": 30.0,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "You just called a deep sea predator.",
+        "score": 28.2,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Your night swim summons a deep-sea hitman.",
+        "score": 28.2,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "You just triggered a microscopic burglar alarm.",
+        "score": 28.2,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Your gentle wave touch calls a predator.",
+        "score": 28.2,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "You just summoned a hitman with plankton.",
+        "score": 28.2,
+        "verdict": "WEAK"
+      },
+      {
+        "hook": "Your glowing water is a panic attack.",
+        "score": 28.2,
+        "verdict": "WEAK"
+      }
+    ]
+  }
+]
