@@ -269,11 +269,55 @@ def _publish_for_approval(ctx: Ctx, post_id: int, video: Path, title: str, descr
         tok = os.environ.get("YT_INBOX_BOT_TOKEN")
         if tok:
             from autopilot.inbox import Inbox
-            Inbox(tok, cfg.paths.data_dir, label="youtube")._say(msg)
+            Inbox(tok, cfg.paths.data_dir, name="youtube", label="youtube")._say(msg)
         log.info("APPROVAL requested: %s %s", title, r["url"])
     except Exception as e:  # noqa: BLE001
         ctx.tracker.update(post_id, status="failed", error=f"approval upload: {e}"[:900])
         log.error("approval upload failed: %s", e)
+
+
+def cmd_approvals_watch(ctx: Ctx, minutes: int = 50) -> None:
+    """Watch @IronAgoraYT_bot for ~50 min and apply approve/reject replies within ~30 seconds.
+    Only data/approvals.json is written here (tracker status is synced by the main jobs)."""
+    import time
+    from autopilot import approvals
+    from autopilot.inbox import Inbox
+    tok = os.environ.get("YT_INBOX_BOT_TOKEN")
+    if not tok:
+        return
+    bot = Inbox(tok, ctx.cfg.paths.data_dir, name="youtube", label="youtube")
+    owner = bot.state.get("owner")
+    d = ctx.cfg.paths.data_dir
+    done_updates: set[int] = set()
+    tokens: dict[str, str] = {}
+    end = time.time() + minutes * 60
+    while time.time() < end:
+        for uid, pid, ok in approvals.peek_decisions(tok, owner):
+            if uid in done_updates:
+                continue
+            done_updates.add(uid)
+            items = approvals.load(d)
+            hit = [i for i in items if i["post_id"] == pid and i["status"] == "waiting"]
+            for it in hit:
+                plat = it["platform"]
+                if plat not in tokens:
+                    tokens[plat] = Ctx(dry_run=False, platform=plat).yt_token() or ""
+                if tokens[plat] and approvals.set_privacy(tokens[plat], it["yt_id"], "public" if ok else "private"):
+                    it["status"] = "published" if ok else "rejected"
+                    bot._say(f"✅ v{pid} is now PUBLIC: https://youtu.be/{it['yt_id']}" if ok
+                             else f"🗑 v{pid} set to private — nobody can see it.")
+                    log.info("approval applied: v%s -> %s", pid, it["status"])
+            if hit:
+                approvals.save(d, items)
+        time.sleep(30)
+
+
+def sync_approval_status(ctx: Ctx) -> None:
+    """Main jobs: copy approval outcomes into the tracker."""
+    from autopilot import approvals
+    for it in approvals.load(ctx.cfg.paths.data_dir):
+        if it["status"] in ("published", "rejected") and it.get("platform") == ctx.cfg.platform:
+            ctx.tracker.update(it["post_id"], status="posted" if it["status"] == "published" else "rejected by owner")
 
 
 def cmd_approvals(ctx: Ctx) -> None:
@@ -1173,6 +1217,58 @@ VISUAL_REF = """Watch this video and analyse ONLY its VISUALS (ignore the story 
  "recipe": ["step-by-step recipe to reproduce this look for free with open-source tools and ffmpeg"]}"""
 
 
+FULL_REF = """Watch this whole YouTube video and break down WHY it gets huge views. Return JSON:
+{"summary": "what the video is, 2 sentences",
+ "first_10_seconds": "exact words/visuals of the opening and why they hook",
+ "hooks": ["every re-hook / open loop / cliffhanger with its timestamp"],
+ "story_structure": ["beats with timestamps"],
+ "visual_style": "how it looks: footage type, animation, editing, effects, captions, pace (seconds per shot)",
+ "audio": "voice style, music, sound effects",
+ "retention_tricks": ["specific techniques that keep viewers to the end"],
+ "title_thumbnail": "why the title/thumbnail make people click",
+ "what_we_can_copy_free": ["concrete things a faceless channel can reproduce with free tools"],
+ "what_we_cannot": ["things we can't copy and why"]}"""
+
+
+def cmd_ref_breakdown(ctx: Ctx, url: str) -> None:
+    import re as _re
+    import requests as _rq
+    from autopilot.intel import _gemini
+    vid = (_re.search(r"(?:v=|youtu\.be/|shorts/)([A-Za-z0-9_-]{11})", url) or [None, ""])[1]
+    tok = _safe_token(ctx)
+    if tok and vid:
+        H = {"Authorization": f"Bearer {tok}"}
+        v = _rq.get("https://www.googleapis.com/youtube/v3/videos", headers=H, timeout=30,
+                    params={"part": "snippet,statistics,contentDetails", "id": vid}).json().get("items", [{}])[0]
+        sn = v.get("snippet", {})
+        ch = _rq.get("https://www.googleapis.com/youtube/v3/channels", headers=H, timeout=30,
+                     params={"part": "snippet,statistics", "id": sn.get("channelId", "")}).json().get("items", [{}])[0]
+        log.info("REFSTATS %s", json.dumps({"title": sn.get("title"), "published": sn.get("publishedAt"),
+                 "duration": v.get("contentDetails", {}).get("duration"), "stats": v.get("statistics"),
+                 "channel": ch.get("snippet", {}).get("title"), "channel_created": ch.get("snippet", {}).get("publishedAt"),
+                 "channel_stats": ch.get("statistics"), "tags": sn.get("tags", [])[:15],
+                 "description": (sn.get("description") or "")[:600]}, ensure_ascii=False))
+        vids = _rq.get("https://www.googleapis.com/youtube/v3/search", headers=H, timeout=30,
+                       params={"part": "snippet", "channelId": sn.get("channelId", ""), "order": "viewCount",
+                               "type": "video", "maxResults": 10}).json().get("items", [])
+        ids = ",".join(x["id"]["videoId"] for x in vids if x.get("id", {}).get("videoId"))
+        top = _rq.get("https://www.googleapis.com/youtube/v3/videos", headers=H, timeout=30,
+                      params={"part": "snippet,statistics,contentDetails", "id": ids}).json().get("items", []) if ids else []
+        log.info("REFTOP %s", json.dumps([{"t": t["snippet"]["title"], "views": t["statistics"].get("viewCount"),
+                 "dur": t["contentDetails"]["duration"], "at": t["snippet"]["publishedAt"][:10]} for t in top], ensure_ascii=False))
+    models = [ctx.cfg.llm.get("gemini_model", "gemini-flash-latest")] + list(ctx.cfg.llm.get("gemini_fallback_models") or [])
+    data = None
+    for key in [ctx.keys["GEMINI_API_KEY"], os.environ.get("GEMINI_API_KEY_2", "")]:
+        if key:
+            data = _gemini(key, models, [{"fileData": {"fileUri": url, "mimeType": "video/*"}}, {"text": FULL_REF}], 8000)
+            if data:
+                break
+    p = Path(ctx.cfg.paths.data_dir) / "research" / "video-references.jsonl"
+    with open(p, "a", encoding="utf-8") as f:
+        f.write(json.dumps({"url": url, "analysis": data}, ensure_ascii=False) + "\n")
+    log.info("REFBREAKDOWN %s", json.dumps(data, ensure_ascii=False))
+
+
 def cmd_visual_ref(ctx: Ctx, url: str) -> None:
     from autopilot.intel import _gemini
     models = [ctx.cfg.llm.get("gemini_model", "gemini-flash-latest")] + list(ctx.cfg.llm.get("gemini_fallback_models") or [])
@@ -1382,8 +1478,12 @@ def main() -> int:
                 return
             a.platform, a.command = eng, "plan-run"
         ctx = Ctx(dry_run=a.dry_run, platform=a.platform if a.command != "stats" else None)
-        if a.platform in ("instagram", "hindi", "youtube") and a.command != "demo":
-            poll_inbox(ctx)          # owner's phone-shared references (Telegram keeps them 24 h)
+        if a.platform in ("instagram", "hindi", "youtube") and a.command not in ("demo", "approvals-watch"):
+            poll_inbox(ctx)
+            try:
+                sync_approval_status(ctx)
+            except Exception as e:  # noqa: BLE001
+                log.warning("approval sync: %s", e)          # owner's phone-shared references (Telegram keeps them 24 h)
         if a.command == "inbox":
             pass
         elif a.command == "daily":
@@ -1392,12 +1492,16 @@ def main() -> int:
             make_mix(ctx)
         elif a.command == "long":
             cmd_daily(ctx, shorts=0, force_long=True)
+        elif a.command.startswith("ref-breakdown:"):
+            cmd_ref_breakdown(ctx, a.command.split(":", 1)[1])
         elif a.command.startswith("visual-ref:"):
             cmd_visual_ref(ctx, a.command.split(":", 1)[1])
         elif a.command == "weekly-insights":
             cmd_weekly_insights()
         elif a.command == "approvals":
             cmd_approvals(ctx)
+        elif a.command == "approvals-watch":
+            cmd_approvals_watch(ctx)
         elif a.command == "talking-demo":
             cmd_talking_demo(ctx)
         elif a.command == "illustrated-demo":
