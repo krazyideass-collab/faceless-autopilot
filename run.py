@@ -23,9 +23,9 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from autopilot.dedupe import load_posted
-from autopilot import brand, dashboard, dedupe, music, render, research, seo, trends, writer
+from autopilot import brand, dashboard, dedupe, learnings, music, render, research, seo, trends, writer
 from autopilot import youtube as yt
-from autopilot.config import for_platform, load_config, secret
+from autopilot.config import Config, for_platform, load_config, secret
 from autopilot.instagram import IG
 from autopilot.facebook import FBPage
 from autopilot.tracker import Tracker
@@ -158,7 +158,7 @@ def _publish(ctx: Ctx, post_id: int, video: Path, title: str, description: str,
     cfg, results, errors = ctx.cfg, {}, []
     from autopilot import qa
     problems = qa.check(video, title, description, qa.load_script(video),
-                        short_max=float(cfg.render.get("max_short_seconds", 60)) + 26)
+                        short_max=min(179.0, float(cfg.render.get("max_short_seconds", 60)) + 26))
     if problems:
         msg = "; ".join(problems)
         log.error("CHECKER blocked %s: %s", video.name, msg)
@@ -353,11 +353,48 @@ def _series_take(cfg) -> dict | None:
     return st
 
 
+def _deep_script(ctx: Ctx, preset: dict | None) -> dict | None:
+    """Today's deep Short script, or None when this slot is a normal Short (or no good script came out)."""
+    d = learnings.settings(ctx.cfg).get("deep_short") or {}
+    if ctx.demo or not d:
+        return None
+    if preset:
+        return preset if preset.get("format") == d["format"]["id"] else None
+    if not learnings.deep_due(ctx.cfg, ctx.tracker):
+        return None
+    try:
+        posted = dedupe.load_posted(ctx.tracker)
+        done = list(dict.fromkeys([p["topic"] for p in posted] + ctx.tracker.recent_topics()))
+        return learnings.write_deep(ctx.cfg, ctx.llm(), posted, done)
+    except Exception as e:  # noqa: BLE001
+        log.warning("%s: making a normal Short in this slot", e)
+        return None
+
+
 def make_short(ctx: Ctx, todays_trends: list[dict], slot: int, preset: dict | None = None) -> None:
+    """One Short. Once a day the Hindi engine makes a deep Short instead (autopilot/learnings.py)."""
+    base = ctx.cfg
+    deep = _deep_script(ctx, preset)
+    if deep:
+        ctx.cfg = learnings.deep_config(base)
+    else:
+        ctx.cfg = Config({**base, "publish": dict(base["publish"])})
+        langs = learnings.settings(base).get("instagram_languages")
+        if learnings.enabled(base) and langs and base.channel.get("language") not in langs:
+            ctx.cfg["publish"]["instagram"] = False        # English goes to YouTube and Facebook only
+    for k in ("youtube", "instagram", "facebook"):         # never post where this run was told not to
+        ctx.cfg["publish"][k] = bool(base["publish"].get(k) and ctx.cfg["publish"].get(k))
+    try:
+        _make_short(ctx, todays_trends, slot, preset, deep)
+    finally:
+        ctx.cfg = base
+
+
+def _make_short(ctx: Ctx, todays_trends: list[dict], slot: int, preset: dict | None, deep: dict | None) -> None:
     cfg, tr = ctx.cfg, ctx.tracker
     n = tr.count("short")
-    fmt = choose_format(cfg, tr, n)
-    if preset:                         # re-make an existing script (e.g. after a bad voice take)
+    fmt = dict(cfg.learnings.deep_short.format, brief="deep Short") if deep else choose_format(cfg, tr, n)
+    if preset and not deep:            # re-make an existing script (e.g. after a bad voice take)
         fmt = next((f for f in cfg.formats if f["id"] == preset.get("format")), fmt)
     theme = _rotate(cfg.visuals.themes, n)
     provider = "tone" if ctx.demo else resolve_provider(cfg, ctx.keys["ELEVENLABS_API_KEY"],
@@ -369,8 +406,8 @@ def make_short(ctx: Ctx, todays_trends: list[dict], slot: int, preset: dict | No
     try:
         if ctx.demo:
             script = writer.demo_script(fmt["id"])
-        elif preset:
-            script = preset
+        elif deep or preset:
+            script = deep or preset
         else:
             winners = []
             if research.is_research_day(cfg, cfg.channel.get("timezone", "Asia/Kolkata")) \
@@ -431,6 +468,8 @@ def make_short(ctx: Ctx, todays_trends: list[dict], slot: int, preset: dict | No
             target = int(words * e.limit / e.seconds * 0.93)
             log.info("%s — cutting script %d → %d words and re-voicing", e, words, target)
             script = writer.enforce_length(ctx.llm(), script, target, cfg)
+            if deep and learnings.structure_problems(script, {**fmt, "words": [int(target * 0.8), int(target * 1.05)]}):
+                raise RuntimeError(f"deep Short too long ({e}) and could not be shortened cleanly")
             tr.update(post_id, title=script["title"], script_json=script)
             meta = _render(False)
         tr.update(post_id, duration=meta["duration"], video_file=str(video),

@@ -7,6 +7,7 @@ import re
 
 import requests
 
+from . import learnings
 from .dedupe import repeat_of
 
 log = logging.getLogger(__name__)
@@ -375,6 +376,7 @@ def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
         prompt += prompt_block(cfg)             # what kept OUR viewers watching, from real watch time
     except Exception as e:  # noqa: BLE001
         log.warning("retention data not loaded: %s", e)
+    prompt += learnings.prompt_block(cfg)       # competitor study (switch: learnings.enabled)
     if winners:
         prompt += WINNERS_BLOCK.format(winners="\n".join(
             f"- {w['views']:,} views / {w['likes']:,} likes / {w['comments']:,} comments — {w['creator']}: "
@@ -839,6 +841,9 @@ LONG_CATEGORIES = {
              "engineering) with facts most people have never heard.",
     "history": "A gripping TRUE HISTORY story (an event, a person, an empire, a turning point), told "
                "like a thriller.",
+    "old_days": "LIFE 100-200 YEARS AGO: how ordinary people did one everyday thing (eating out, keeping "
+                "food cold, travelling, staying warm) before modern inventions. India first, then the "
+                "world. Only details historians agree on; non-religious, nothing about caste.",
     "scary": "An ORIGINAL SCARY STORY (fiction, clearly told as a story from the first line). Creepy "
              "atmosphere, dread and a twist; no gore, no religion, nothing that mocks real people; "
              "fine for teenagers.",
@@ -994,6 +999,8 @@ def write_longform(cfg, llm: "LLM", trends: list[dict], recent_topics: list[str]
             prompt += "\n\nRESEARCH (only use these facts about the game):\n" + facts + "\n"
         from .scout import prompt_block as scout_block
         prompt += scout_block(cfg, yt_token, category)
+    if not series:
+        prompt += learnings.prompt_block(cfg, "long")
     last = None
     rejected = []
     for attempt in range(3):

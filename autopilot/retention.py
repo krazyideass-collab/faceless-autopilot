@@ -103,6 +103,8 @@ def prompt_block(cfg) -> str:
         items = json.loads(_path(cfg).read_text())
     except Exception:  # noqa: BLE001
         return ""
+    # a 2-minute Short is judged by seconds watched, not by the same % as a 30-second one
+    items = [i for i in items if (i.get("seconds") or 0) <= 90]
     if len(items) < 6:
         return ""
     def line(i):

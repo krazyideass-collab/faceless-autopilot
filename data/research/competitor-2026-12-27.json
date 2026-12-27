@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-27",
+  "about": "What fast-growing channels in our niches do, measured on 27 Dec 2026 (public YouTube/Instagram pages + our own analytics). Titles are evidence of demand, never text to copy.",
+  "our_baseline": {
+    "youtube_shorts": {"measured": 44, "median_views": 1001, "median_percent_watched": 47.1, "median_seconds_watched": 15},
+    "instagram_reels": {"measured": 50, "median_views": 123.5, "median_skip_rate": 44.8, "shares_total": 3,
+                        "hinglish_median_views": 136, "english_median_views": 23,
+                        "hinglish_skip_rate": 40.3, "english_skip_rate": 61.9}
+  },
+  "channels": [
+    {"name": "FACT RADAR", "lang": "hi", "started": "2026-09-05", "videos": 130, "views": 382932509, "median_views": 4100000, "median_seconds": 154, "theme": "trains, planes, ships, bridges"},
+    {"name": "Meanwhile Mayank", "lang": "hi", "started": "2026-10-16", "videos": 52, "views": 88277220, "median_views": 577206, "median_seconds": 128, "theme": "the body, illness, home beliefs"},
+    {"name": "Zack D. Films", "lang": "en", "median_views": 3713990, "median_seconds": 36, "theme": "odd true stories, objects, how it was done"}
+  ],
+  "proof": {
+    "deep_hi": [
+      ["How a bridge pillar is built in 50 ft of flowing river", 65057405, 146],
+      ["Why 25,000 V open wires do not electrify a train in rain", 21438661, 167],
+      ["How train tunnels are dug under deep rivers", 20925775, 149],
+      ["Where cabin oxygen comes from at 35,000 ft", 11838635, 168]
+    ],
+    "short_en": [
+      ["Why airplane bathrooms still have ashtrays", 13942327, 30],
+      ["A Winter War sniper who kept snow in his mouth", 11604857, 33],
+      ["How a film's tray scene was really shot", 9594511, 32]
+    ],
+    "long_hi": [
+      ["Hotels of 1826: no chairs, no plates", 3245965, 1488],
+      ["How people survived the freezing winter of 1926", 4605496, 1267],
+      ["15 real wonders nobody can explain", 2486032, 926],
+      ["Kitchens 100 years ago, without gas or fridge", 474414, 1400]
+    ],
+    "long_en": [
+      ["Historical photos scientists cannot explain", 1596557, 1113],
+      ["A killer's cipher solved after 51 years", 823137, 1089],
+      ["A lost pirate treasure ship", 723951, 1643]
+    ]
+  },
+  "deep_questions": [
+    "Lift ki cable toot jaye toh lift neeche kyun nahi girti?",
+    "Metro nadi ke neeche se kaise nikalti hai?",
+    "Dam ki deewar seedhi nahi, curved kyun hoti hai?",
+    "Flyover ke bade tukde hawa mein kaise jodte hain?",
+    "Train ka brake fail ho jaye toh kya hota hai?",
+    "Metro ke darwaze mein haath aa jaye toh train chalti kyun nahi?",
+    "Oonchi building hawa mein hilti hai, phir bhi girti kyun nahi?",
+    "Tower crane khud ko itna ooncha kaise banati hai?",
+    "Suspension bridge ki rassi itna wazan kaise uthati hai?",
+    "Train patri badalti kaise hai, bina steering ke?",
+    "Escalator achanak ulta kyun nahi chalta?",
+    "Runway par itna bhaari plane utarta hai, zameen toot-ti kyun nahi?",
+    "Nayi sadak ke neeche kitni layers hoti hain, aur kyun?",
+    "Paani ki tanki itni oonchai par kyun banate hain?",
+    "Wind turbine itni dheere ghoomti hai, phir bijli kaise banati hai?",
+    "Railway bridge ke beech mein gap kyun chhodte hain?"
+  ]
+}

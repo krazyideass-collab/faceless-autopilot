@@ -163,6 +163,8 @@ platforms:
       - { id: how_it_works, seconds: 34, brief: "Explain how something works in simple steps with a vivid analogy." }
       - { id: what_if,      seconds: 34, brief: "A science-grounded 'what if...' scenario, clearly framed as a thought experiment." }
       - { id: mini_story,   seconds: 34, brief: "A true, little-known historical or science story told with a hook, a twist and a payoff." }
+      - { id: hidden_reason, seconds: 34, brief: "The hidden reason behind one everyday object everyone has seen and nobody questions. Show the object first, give the reason second." }
+      - { id: true_moment,  seconds: 34, brief: "One true moment about one real person, starting mid-action with a strange physical detail; the reason and the outcome come second. Nothing distressing." }
     # Weekly long-form deep dive (16:9). Long-form watch hours are what unlock YouTube ad revenue
     # (Shorts-feed views don't count toward the watch-hour route).
     # Two long videos a week (original, not our Shorts): Wed = rotating topic, Sat = next episode
@@ -173,7 +175,7 @@ platforms:
       weekdays: ["Wed", "Sat"]
       series_weekdays: ["Sat"]
       series_episodes: 4
-      categories: ["mystery", "brands", "spy", "space", "scary", "heists", "history", "games", "lost_places",
+      categories: ["mystery", "spy", "old_days", "brands", "space", "scary", "heists", "history", "games", "lost_places",
                    "food", "disasters", "world", "inventions", "culture", "strange_laws", "facts"]
     # Twice a week: learn from this week's most-viewed Shorts in our niche, then make an
     # ORIGINAL video on a closely related topic (never a copy).
@@ -280,7 +282,7 @@ platforms:
       weekdays: ["Tue", "Fri"]
       series_weekdays: ["Fri"]
       series_episodes: 4
-      categories: ["mystery", "scary", "brands", "spy", "heists", "history", "space", "food", "lost_places",
+      categories: ["old_days", "mystery", "scary", "spy", "brands", "heists", "history", "space", "food", "lost_places",
                    "games", "disasters", "world", "inventions", "culture", "strange_laws", "facts"]
     voice:
       gemini_style: >
@@ -344,9 +346,37 @@ playlists:
   myth_vs_fact: { title: "Myth vs Fact | Iron Agora", description: "Popular myths, busted with real science." }
   how_it_works: { title: "How It Works | Iron Agora", description: "Everyday things and big machines explained simply." }
   what_if:      { title: "What If...? | Iron Agora", description: "Science-grounded thought experiments." }
+  hidden_reason: { title: "The Hidden Reason | Iron Agora", description: "Why everyday things are the way they are." }
+  true_moment:  { title: "True Moments | Iron Agora", description: "One person, one true story." }
   mini_story:   { title: "Untold Stories | Iron Agora", description: "True, little-known stories from science and history." }
   deep_dive:    { title: "Deep Dives | Iron Agora", description: "Longer explainers, every week." }
   suspense:     { title: "Suspense Stories | Iron Agora", description: "Original suspense stories, one episode every week." }
+
+# ── Lessons from the 27 Dec 2026 competitor study (autopilot/learnings.py, data/research/competitor-*.json).
+# enabled: false = every engine behaves exactly as it did before.
+learnings:
+  enabled: true
+  instagram_languages: ["hinglish"]       # our English Reels get a median of 23 views, Hinglish 136
+  deep_short:                             # one long, properly explained Hindi Short a day, YouTube only
+    engines: ["hindi"]
+    per_day: 1
+    not_before: "16:30"                   # takes the 5 PM slot; the other Hindi slots stay as they are
+    format:
+      id: hi_gehra
+      words: [340, 400]                   # about 2:00-2:20 at our measured 2.85 words a second
+      min_scenes: 18
+      max_scenes: 26
+      question_by_words: 60               # the impossible question lands in the first ~20 s
+      answer_after_pct: 25
+      twist_between_pct: [55, 75]
+    overrides:
+      publish: { youtube: true, instagram: false, facebook: false }
+      render: { target_short_seconds: 130, max_short_seconds: 160, cut_every_seconds: 2.6, end_card: false }
+      channel:
+        end_cta: "Aisi engineering roz | Subscribe karo"
+        call_to_action: "Iron Agora Hindi ko subscribe karo: roz ek badi machine ka raaz."
+      playlists:
+        hi_gehra: { title: "Badi Machines Ka Raaz | Iron Agora Hindi", description: "Trains, pul, lift, dam: roz ek sawaal, poora jawaab." }
 
 paths:
   output_dir: "output"

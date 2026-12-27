@@ -1,0 +1,48 @@
+name: Upgrade lab (samples only, never posts)
+
+# Before/after samples for an engine upgrade, made from an upgrade/* branch. Runs when lab/request.txt
+# changes there. It is given no YouTube, Instagram, Facebook or Telegram keys, so it cannot post.
+on:
+  push:
+    branches: ["upgrade/**"]
+    paths: ["lab/request.txt"]
+
+permissions:
+  contents: write                 # only to push the samples branch
+
+concurrency:
+  group: upgrade-lab
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install ffmpeg, fonts, Python deps
+        timeout-minutes: 10
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-noto-core fonts-noto-color-emoji
+          pip install -q -r requirements.txt pytest
+      - run: python -m pytest tests -q
+      - name: Make the samples
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: python tools/upgrade_lab.py 2>&1 | tee lab.log
+      - name: Share the samples (upgrade-samples branch)
+        if: always()
+        run: |
+          mkdir -p /tmp/s && cp lab-out/*.json lab-out/hindi_after.mp4 lab.log /tmp/s/ 2>/dev/null || true
+          cd /tmp/s && [ -n "$(ls -A)" ] || exit 0
+          git init -q && git checkout -q -b upgrade-samples && git add .
+          git -c user.name=autopilot-bot -c user.email=autopilot-bot@users.noreply.github.com commit -qm "samples ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" upgrade-samples

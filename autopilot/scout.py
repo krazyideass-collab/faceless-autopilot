@@ -27,6 +27,8 @@ QUERIES = {
                   "hi": ["jasoos ki kahani", "spy story hindi"]},
     "history":   {"en": ["history story documentary", "untold history"],
                   "hi": ["itihas ki kahani hindi", "history documentary hindi"]},
+    "old_days":  {"en": ["how people lived 100 years ago", "daily life in the 1800s documentary"],
+                  "hi": ["100 saal pehle log kaise", "purana zamana documentary hindi"]},
     "scary":     {"en": ["scary story animated", "horror story narration"],
                   "hi": ["darawani kahani", "horror story hindi"]},
     "games":     {"en": ["game review 2026", "new game review"],
