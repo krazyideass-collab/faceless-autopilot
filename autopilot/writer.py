@@ -918,7 +918,10 @@ Check and FIX:
 5. Boring or repetitive lines: tighten them; keep the same chapters, scene count and JSON schema.
 
 Then judge CATEGORY FIT honestly: does this topic genuinely belong to the category above?
-Return JSON only: {{"category_fit": true|false, "hook_score": 1-10, "script": <the fixed full script JSON>}}
+Be fair: a topic fits when a typical viewer of that category would happily click it (e.g. a real
+historical event fits "history"; a true creepy event or legend fits "scary").
+Return JSON only: {{"category_fit": true|false, "category_reason": "one short sentence",
+"hook_score": 1-10, "script": <the fixed full script JSON>}}
 
 SCRIPT:
 {script}"""
@@ -939,7 +942,7 @@ def _hook_problem(data: dict) -> str | None:
     return None
 
 
-def _edit_longform(llm: "LLM", data: dict, category_brief: str) -> dict:
+def _edit_longform(llm: "LLM", data: dict, category_brief: str, strict_ok: bool = False) -> dict:
     try:
         out = _extract_json(llm.complete(SYSTEM, LONG_EDITOR.format(
             category=category_brief, script=json.dumps(data, ensure_ascii=False)), 16000, 0.4))
@@ -947,8 +950,8 @@ def _edit_longform(llm: "LLM", data: dict, category_brief: str) -> dict:
         log.warning("long-form editor skipped: %s", e)
         return data
     fixed = out.get("script") or {}
-    if out.get("category_fit") is False:
-        raise ValueError("editor: topic does not fit the category")
+    if out.get("category_fit") is False and not strict_ok:
+        raise ValueError(f"editor: '{data.get('topic')}' does not fit the category — {out.get('category_reason', '')}")
     chapters = [c for c in fixed.get("chapters", []) if c.get("scenes")]
     if len(chapters) >= len(data["chapters"]) - 1 and fixed.get("title"):
         for k in ("chapters", "title", "description", "thumbnail_text", "pinned_comment"):
@@ -1009,7 +1012,7 @@ def write_longform(cfg, llm: "LLM", trends: list[dict], recent_topics: list[str]
             data.setdefault("music_mood", "curious")
             brief = (LONG_CATEGORIES.get(category, "") if category else "") or \
                 ("an original suspense story episode" if series else "the channel niche")
-            data = _edit_longform(llm, data, brief)
+            data = _edit_longform(llm, data, brief, strict_ok=attempt == 2)   # last try: keep the fixed script
             for c in data["chapters"]:
                 c["scenes"] = [sc for sc in c["scenes"] if sc.get("narration", "").strip()]
             hp = _hook_problem(data)
@@ -1026,4 +1029,6 @@ def write_longform(cfg, llm: "LLM", trends: list[dict], recent_topics: list[str]
         except Exception as e:  # noqa: BLE001
             last = e
             log.warning("long-form writer attempt %d failed: %s", attempt + 1, e)
+            if "does not fit the category" in str(e):
+                prompt += f"\nEDITOR REJECTED YOUR TOPIC: {e}. Pick a topic that clearly belongs to the category.\n"
     raise RuntimeError(f"Long-form script failed: {last}")
