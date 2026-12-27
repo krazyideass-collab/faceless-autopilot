@@ -137,7 +137,7 @@
     "seconds": 14.7,
     "music": "calm_durga.mp3",
     "made_at": "2026-12-26T05:10:48+05:30",
-    "status": "pending",
+    "status": "expired",
     "tg_msg": 25
   },
   {
@@ -152,7 +152,7 @@
     "seconds": 19.5,
     "music": "calm_durga.mp3",
     "made_at": "2026-12-26T05:13:38+05:30",
-    "status": "pending",
+    "status": "expired",
     "tg_msg": 26
   },
   {
