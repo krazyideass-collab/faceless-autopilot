@@ -1,0 +1,49 @@
+name: Test Short for owner approval (never posts)
+
+# One test "Kya karoge?" Hinglish Short (tools/kya_karoge_test.py), made from a test/* branch.
+# It has no YouTube, Instagram or Facebook keys, so it cannot post. The finished video goes only to
+# the owner's private Telegram chat with @IronAgoraYT_bot, and only if the pre-upload checker passes.
+on:
+  push:
+    branches: ["test/kya-karoge"]
+    paths: ["tools/kya_karoge_test.py"]
+
+permissions:
+  contents: write                 # only to push the test-samples branch
+
+concurrency:
+  group: kya-karoge-test
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install ffmpeg, fonts, Python deps (CPU-only image model)
+        timeout-minutes: 15
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-noto-core fonts-noto-color-emoji
+          pip install -q -r requirements.txt
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q diffusers transformers accelerate
+      - name: Make the test Short
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          YT_INBOX_BOT_TOKEN: ${{ secrets.YT_INBOX_BOT_TOKEN }}
+        run: python tools/kya_karoge_test.py 2>&1 | tee test.log
+      - name: Share the result (test-samples branch)
+        if: always()
+        run: |
+          mkdir -p /tmp/s && cp output/kya_karoge/*.mp4 output/kya_karoge/*.json output/kya_karoge/*.jpg test.log /tmp/s/ 2>/dev/null || true
+          cd /tmp/s && [ -n "$(ls -A)" ] || exit 0
+          git init -q && git checkout -q -b test-samples && git add .
+          git -c user.name=autopilot-bot -c user.email=autopilot-bot@users.noreply.github.com commit -qm "test sample ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-samples
