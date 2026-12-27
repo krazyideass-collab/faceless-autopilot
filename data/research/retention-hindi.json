@@ -86,8 +86,8 @@
   "format": "hi_kahani",
   "seconds": 27.5,
   "ig_avg_seconds": 10.7,
-  "ig_watch_pct": 39.0,
-  "score": 39.0
+  "ig_watch_pct": 38.9,
+  "score": 38.9
  },
  {
   "title": "Kaju Ka Zehreela Sach! 😱",
@@ -170,6 +170,16 @@
   "score": 34.3
  },
  {
+  "title": "Yeh salamander apna kata hua dil dobara uga leta hai!",
+  "hook": "Yeh salamander apna kata hua dil dobara uga leta hai, yaar.",
+  "hook_text": "KATA HUA DIL",
+  "format": "hi_facts",
+  "seconds": 30.37,
+  "ig_avg_seconds": 10.2,
+  "ig_watch_pct": 33.6,
+  "score": 33.6
+ },
+ {
   "title": "Adrak zameen ke andar kaise ugta hai?",
   "hook": "Adrak ko dekhkar lagta hai na ki ye zameen se nikla koi patthar hai, par...",
   "hook_text": "Adrak asal mein zameen ke andar kaise banta hai?",
@@ -178,16 +188,6 @@
   "ig_avg_seconds": 11.4,
   "ig_watch_pct": 33.5,
   "score": 33.5
- },
- {
-  "title": "Yeh salamander apna kata hua dil dobara uga leta hai!",
-  "hook": "Yeh salamander apna kata hua dil dobara uga leta hai, yaar.",
-  "hook_text": "KATA HUA DIL",
-  "format": "hi_facts",
-  "seconds": 30.37,
-  "ig_avg_seconds": 10.1,
-  "ig_watch_pct": 33.4,
-  "score": 33.4
  },
  {
   "title": "Asli Honey kabhi kharab kyun nahi hota?",
@@ -238,6 +238,16 @@
   "ig_avg_seconds": 9.3,
   "ig_watch_pct": 30.2,
   "score": 30.2
+ },
+ {
+  "title": "Aag pe rakha phool zinda bach gaya! (Part 1)",
+  "hook": "Yeh glass jaisa tukda aag ko seedha mooh pe chidhata hai, yaar.",
+  "hook_text": "99% HAWA HAI",
+  "format": "hi_kya_hoga",
+  "seconds": 32.6,
+  "ig_avg_seconds": 9.6,
+  "ig_watch_pct": 29.4,
+  "score": 29.4
  },
  {
   "title": "Quicksand mein phas gaye toh kya hoga?",
@@ -378,16 +388,6 @@
   "ig_avg_seconds": 6.8,
   "ig_watch_pct": 16.6,
   "score": 16.6
- },
- {
-  "title": "Aag pe rakha phool zinda bach gaya! (Part 1)",
-  "hook": "Yeh glass jaisa tukda aag ko seedha mooh pe chidhata hai, yaar.",
-  "hook_text": "99% HAWA HAI",
-  "format": "hi_kya_hoga",
-  "seconds": 32.6,
-  "ig_avg_seconds": 5.3,
-  "ig_watch_pct": 16.3,
-  "score": 16.3
  },
  {
   "title": "400°C par ubalta tel aag kyun nahi pakadta?",
