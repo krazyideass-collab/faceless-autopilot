@@ -1,84 +1,83 @@
 {
- "last_date": "2026-12-26",
- "pending": false,
- "part1_post": 86,
- "part1_title": "Tardigrade survival facts: The animal that survives boiling water (Part 1)",
+ "last_date": "2026-12-27",
+ "pending": true,
+ "part1_post": 107,
+ "part1_title": "The deep sea animal built with a skeleton of pure glass (Part 1)",
  "part2": {
   "scores": {
    "hook_strength": 10,
    "curiosity_loops": 10,
    "escalation": 10,
-   "humour_personality": 10,
+   "humour_personality": 9,
    "payoff": 10,
    "loop_ending": 10,
    "accuracy": 10
   },
-  "topic": "Tardigrade survival mechanics (Part 2)",
-  "trend_used": "inspired by: How A Mother Dog Carries 12 Puppies At Once",
-  "title": "Tardigrade DNA shield: How they survive radiation (Part 2)",
-  "visual_topic": "tardigrade",
-  "hook_text": "DNA BULLETPROOF SHIELD",
+  "topic": "Glass sponge skeleton architecture",
+  "trend_used": "Inspired by: Nature's Engineering",
+  "title": "The deep sea animal built with pure glass (Part 2)",
+  "visual_topic": "glass sponge",
+  "hook_text": "SEA SPONGES GROW GLASS",
   "scenes": [
    {
-    "narration": "They survived getting shot out of a cannon, remember",
+    "narration": "Glass sponges build skeletons out of literal glass.",
     "delivery": "",
-    "visual_query": "microscopic tardigrade moving",
-    "alt_query": "water bear microscope"
+    "visual_query": "intricate glass sponge skeleton",
+    "alt_query": "bioluminescent marine sponge"
    },
    {
-    "narration": "which means their genes literally wear custom chainmail, honest to god",
+    "narration": "Living in the freezing dark, how do they forge glass without heat?",
     "delivery": "",
-    "visual_query": "glowing protein molecules",
-    "alt_query": "dna double helix"
+    "visual_query": "deep sea trench dark",
+    "alt_query": "ocean abyss"
    },
    {
-    "narration": "scientists found a bizarre protein in their cells acting like a physical bulletproof vest",
+    "narration": "They use proteins that extract silica and weave it into complex lattices.",
     "delivery": "",
-    "visual_query": "chainmail armor closeup",
-    "alt_query": "metallic mesh texture"
+    "visual_query": "glass needle structure",
+    "alt_query": "crystalline lattice structure"
    },
    {
-    "narration": "absorbing radiation blasts that would instantly turn us into atomic dust",
+    "narration": "Engineers now study this design for skyscrapers.",
     "delivery": "",
-    "visual_query": "radiation glow abstract",
-    "alt_query": "blue laser light"
+    "visual_query": "modern skyscraper architecture",
+    "alt_query": "engineering blueprint"
    },
    {
-    "narration": "so if you missed part one on my profile, go catch up, but honestly",
+    "narration": "Send this to a friend who loves weird engineering.",
     "delivery": "",
-    "visual_query": "smartphone screen tap",
-    "alt_query": "social media app"
+    "visual_query": "spider web vs glass sponge",
+    "alt_query": "nature comparison"
    },
    {
-    "narration": "would you rather have skin made of steel or sleep through a boiling",
+    "narration": "The ocean floor hides brilliant materials, because",
     "delivery": "",
-    "visual_query": "boiling water bubbles",
-    "alt_query": "hot water steam"
+    "visual_query": "glowing deep sea glass sponge structure",
+    "alt_query": "marine sponge glowing"
    }
   ],
-  "share_text": "Send this to your smartest nerd friend",
-  "music_mood": "mysterious",
-  "description": "The secret behind tardigrade radiation resistance and Dsup proteins. Part 2 of their extreme biology.",
+  "share_text": "Send this to a friend who loves weird engineering",
+  "music_mood": "mysterious and rhythmic",
+  "description": "How glass sponges use cold water chemistry to build ultra-strong glass skeletons.",
   "tags": [
-   "tardigrade",
-   "water bear",
-   "science facts",
-   "microscopic animals",
-   "biology explained",
-   "dna shield"
+   "glass sponge",
+   "deep sea",
+   "marine biology",
+   "engineering",
+   "science",
+   "nature"
   ],
   "hashtags": [
-   "#tardigrade",
+   "#ocean",
    "#science",
-   "#biology",
-   "#mindblown",
-   "#facts"
+   "#engineering",
+   "#nature",
+   "#deepsea"
   ],
-  "instagram_caption": "How tardigrades build a DNA shield against lethal radiation. Drop a comment below.",
-  "pinned_comment": "Nature’s ultimate survivor 🐻💧",
-  "confidence_notes": "Tardigrade damage suppressor proteins (Dsup) protecting DNA from radiation are documented in scientific literature.",
-  "format": "facts_list",
+  "instagram_caption": "Nature's best architect isn't a human, it's a sponge. Here is how they build glass without heat.",
+  "pinned_comment": "Spider web or glass sponge? Guess below! 👇",
+  "confidence_notes": "Hexactinellid sponges utilize enzymatic silicification to form their skeletons at ambient temperatures.",
+  "format": "mini_story",
   "series_part": 2
- },
- "part1_url": "https://www.youtube.com/watch?v=Q4th4UE7wIw"
+ }
 }

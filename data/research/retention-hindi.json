@@ -170,16 +170,6 @@
   "score": 34.3
  },
  {
-  "title": "Yeh salamander apna kata hua dil dobara uga leta hai!",
-  "hook": "Yeh salamander apna kata hua dil dobara uga leta hai, yaar.",
-  "hook_text": "KATA HUA DIL",
-  "format": "hi_facts",
-  "seconds": 30.37,
-  "ig_avg_seconds": 10.2,
-  "ig_watch_pct": 33.6,
-  "score": 33.6
- },
- {
   "title": "Adrak zameen ke andar kaise ugta hai?",
   "hook": "Adrak ko dekhkar lagta hai na ki ye zameen se nikla koi patthar hai, par...",
   "hook_text": "Adrak asal mein zameen ke andar kaise banta hai?",
@@ -188,6 +178,16 @@
   "ig_avg_seconds": 11.4,
   "ig_watch_pct": 33.5,
   "score": 33.5
+ },
+ {
+  "title": "Yeh salamander apna kata hua dil dobara uga leta hai!",
+  "hook": "Yeh salamander apna kata hua dil dobara uga leta hai, yaar.",
+  "hook_text": "KATA HUA DIL",
+  "format": "hi_facts",
+  "seconds": 30.37,
+  "ig_avg_seconds": 10.2,
+  "ig_watch_pct": 33.4,
+  "score": 33.4
  },
  {
   "title": "Asli Honey kabhi kharab kyun nahi hota?",
