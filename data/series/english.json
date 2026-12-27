@@ -1,6 +1,6 @@
 {
  "last_date": "2026-12-27",
- "pending": true,
+ "pending": false,
  "part1_post": 107,
  "part1_title": "The deep sea animal built with a skeleton of pure glass (Part 1)",
  "part2": {
@@ -79,5 +79,6 @@
   "confidence_notes": "Hexactinellid sponges utilize enzymatic silicification to form their skeletons at ambient temperatures.",
   "format": "mini_story",
   "series_part": 2
- }
+ },
+ "part1_url": "https://www.youtube.com/watch?v=l1FbEmxjrkg"
 }
