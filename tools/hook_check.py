@@ -29,8 +29,8 @@ def saved_scripts(db: Path, platform: str, last: int) -> list[tuple[int, dict]]:
     out, seen = [], set()
     for pid, raw in rows:
         sc = json.loads(raw)
-        if not sc.get("scenes"):
-            continue
+        if not sc.get("scenes") or sc.get("series_part") == 2 or "(Part 2)" in sc.get("title", ""):
+            continue                     # part 2 opens on a recap line and is not checked
         hook = hooks.split_hook(sc)[0]
         if hook in seen:                 # re-made posts repeat the same script
             continue
