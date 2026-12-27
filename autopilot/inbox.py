@@ -174,11 +174,13 @@ class Inbox:
             return 0
         if chat != self.state["owner"]:
             return 0                                   # strangers are ignored
-        m = re.match(r"^\s*(approve|reject|yes|no|ok|post|drop)\s*v\s*#?(\d+)\s*$", text, re.I)
+        m = re.match(r"^\s*(approve|reject|yes|no|ok|post|drop)\s*v\s*#?(\d+)\s*\W*$", text, re.I)
         if m:                                          # owner's go / no-go on a finished video
             from .approvals import record_decision
-            self._say(record_decision(self.data_dir, int(m.group(2)),
-                                      m.group(1).lower() in ("approve", "yes", "ok", "post")))
+            reply = record_decision(self.data_dir, int(m.group(2)),
+                                    m.group(1).lower() in ("approve", "yes", "ok", "post"))
+            if reply:
+                self._say(reply)
             return 0
         m = re.match(r"^\s*(approve|reject|yes|no)\s*#?(\d+)\s*$", text, re.I)
         if m:                                          # answers to the weekly proposals

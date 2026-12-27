@@ -269,11 +269,55 @@ def _publish_for_approval(ctx: Ctx, post_id: int, video: Path, title: str, descr
         tok = os.environ.get("YT_INBOX_BOT_TOKEN")
         if tok:
             from autopilot.inbox import Inbox
-            Inbox(tok, cfg.paths.data_dir, label="youtube")._say(msg)
+            Inbox(tok, cfg.paths.data_dir, name="youtube", label="youtube")._say(msg)
         log.info("APPROVAL requested: %s %s", title, r["url"])
     except Exception as e:  # noqa: BLE001
         ctx.tracker.update(post_id, status="failed", error=f"approval upload: {e}"[:900])
         log.error("approval upload failed: %s", e)
+
+
+def cmd_approvals_watch(ctx: Ctx, minutes: int = 50) -> None:
+    """Watch @IronAgoraYT_bot for ~50 min and apply approve/reject replies within ~30 seconds.
+    Only data/approvals.json is written here (tracker status is synced by the main jobs)."""
+    import time
+    from autopilot import approvals
+    from autopilot.inbox import Inbox
+    tok = os.environ.get("YT_INBOX_BOT_TOKEN")
+    if not tok:
+        return
+    bot = Inbox(tok, ctx.cfg.paths.data_dir, name="youtube", label="youtube")
+    owner = bot.state.get("owner")
+    d = ctx.cfg.paths.data_dir
+    done_updates: set[int] = set()
+    tokens: dict[str, str] = {}
+    end = time.time() + minutes * 60
+    while time.time() < end:
+        for uid, pid, ok in approvals.peek_decisions(tok, owner):
+            if uid in done_updates:
+                continue
+            done_updates.add(uid)
+            items = approvals.load(d)
+            hit = [i for i in items if i["post_id"] == pid and i["status"] == "waiting"]
+            for it in hit:
+                plat = it["platform"]
+                if plat not in tokens:
+                    tokens[plat] = Ctx(dry_run=False, platform=plat).yt_token() or ""
+                if tokens[plat] and approvals.set_privacy(tokens[plat], it["yt_id"], "public" if ok else "private"):
+                    it["status"] = "published" if ok else "rejected"
+                    bot._say(f"✅ v{pid} is now PUBLIC: https://youtu.be/{it['yt_id']}" if ok
+                             else f"🗑 v{pid} set to private — nobody can see it.")
+                    log.info("approval applied: v%s -> %s", pid, it["status"])
+            if hit:
+                approvals.save(d, items)
+        time.sleep(30)
+
+
+def sync_approval_status(ctx: Ctx) -> None:
+    """Main jobs: copy approval outcomes into the tracker."""
+    from autopilot import approvals
+    for it in approvals.load(ctx.cfg.paths.data_dir):
+        if it["status"] in ("published", "rejected") and it.get("platform") == ctx.cfg.platform:
+            ctx.tracker.update(it["post_id"], status="posted" if it["status"] == "published" else "rejected by owner")
 
 
 def cmd_approvals(ctx: Ctx) -> None:
@@ -1340,8 +1384,12 @@ def main() -> int:
                 return
             a.platform, a.command = eng, "plan-run"
         ctx = Ctx(dry_run=a.dry_run, platform=a.platform if a.command != "stats" else None)
-        if a.platform in ("instagram", "hindi", "youtube") and a.command != "demo":
-            poll_inbox(ctx)          # owner's phone-shared references (Telegram keeps them 24 h)
+        if a.platform in ("instagram", "hindi", "youtube") and a.command not in ("demo", "approvals-watch"):
+            poll_inbox(ctx)
+            try:
+                sync_approval_status(ctx)
+            except Exception as e:  # noqa: BLE001
+                log.warning("approval sync: %s", e)          # owner's phone-shared references (Telegram keeps them 24 h)
         if a.command == "inbox":
             pass
         elif a.command == "daily":
@@ -1356,6 +1404,8 @@ def main() -> int:
             cmd_weekly_insights()
         elif a.command == "approvals":
             cmd_approvals(ctx)
+        elif a.command == "approvals-watch":
+            cmd_approvals_watch(ctx)
         elif a.command == "talking-demo":
             cmd_talking_demo(ctx)
         elif a.command == "illustrated-demo":

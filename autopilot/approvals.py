@@ -43,6 +43,8 @@ def add(data_dir: str, post_id: int, platform: str, yt_id: str, title: str, kind
 
 def record_decision(data_dir: str, post_id: int, approve: bool) -> str:
     items = load(data_dir)
+    if any(i["post_id"] == post_id and i["status"] in ("published", "rejected", "approve", "reject") for i in items):
+        return ""                      # already handled by the approvals watcher
     hit = [i for i in items if i["post_id"] == post_id and i["status"] == "waiting"]
     if not hit:
         return f"No video v{post_id} is waiting for approval."
@@ -72,3 +74,26 @@ def set_privacy(token: str, yt_id: str, privacy: str) -> bool:
         log.warning("approval: privacy change failed %s %s", r.status_code, r.text[:200])
         return False
     return True
+
+
+DECISION_RE = __import__("re").compile(r"^\s*(approve|reject|yes|no|ok|post|drop)\s*v\s*#?(\d+)\s*\W*$", 2)
+
+
+def peek_decisions(token: str, owner: int | None) -> list[tuple[int, int, bool]]:
+    """Read (without consuming) the bot's pending messages; returns (update_id, post_id, approve).
+    Not consuming keeps the main inbox (references) intact: it reads the same messages later."""
+    try:
+        r = requests.get(f"https://api.telegram.org/bot{token}/getUpdates", params={"timeout": 0}, timeout=40)
+        ups = r.json().get("result", []) if r.ok else []
+    except Exception as e:  # noqa: BLE001
+        log.warning("approvals: Telegram read failed: %s", e)
+        return []
+    out = []
+    for u in ups:
+        msg = u.get("message") or {}
+        if owner and msg.get("chat", {}).get("id") != owner:
+            continue
+        m = DECISION_RE.match((msg.get("text") or "").strip())
+        if m:
+            out.append((u["update_id"], int(m.group(2)), m.group(1).lower() in ("approve", "yes", "ok", "post")))
+    return out
