@@ -16,17 +16,32 @@ on:
         default: ""
 
 permissions:
+  actions: read
   contents: write                 # lets the job commit the tracker back to the repo
 
 concurrency:
-  group: autopilot
+  group: autopilot-${{ github.workflow }}
   cancel-in-progress: false
 
 jobs:
   run:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 300
     steps:
+      - name: Wait for earlier Iron Agora jobs (one at a time, none cancelled)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Every job used to share one concurrency slot, and GitHub cancels a waiting run when a newer
+          # one queues. Now each workflow has its own slot and jobs queue here, oldest first.
+          for i in $(seq 1 240); do
+            ahead=$(gh api "repos/${{ github.repository }}/actions/runs?per_page=40" --jq '[.workflow_runs[]
+              | select(.status=="in_progress" or .status=="queued" or .status=="waiting")
+              | select(.name|test("Posting plan|YouTube engine|Hindi engine|Instagram engine|Post a finished reel|Weekly insights"))
+              | select(.id < ${{ github.run_id }})] | length')
+            [ "$ahead" = "0" ] && exit 0
+            echo "waiting for $ahead earlier job(s)…"; sleep 30
+          done
       - uses: actions/checkout@v4
         with:
           ref: main  # latest tracker, so a queued run sees today's posts
