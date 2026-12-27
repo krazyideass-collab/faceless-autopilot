@@ -627,7 +627,7 @@ def make_long(ctx: Ctx, todays_trends: list[dict], compilation: bool = False) ->
             cat = cats[tr.count("long") % len(cats)]
             log.info("long-form category: %s", cat)
             script, last_err = None, None
-            for k in range(3):        # topic keeps repeating (or no facts for games)? move to the next category
+            for k in range(5):        # topic keeps repeating (or no facts for games)? move to the next category
                 try:
                     script = writer.write_longform(cfg, ctx.llm(), todays_trends, tr.recent_topics(), category=cat,
                                                    yt_token=_safe_token(ctx), posted=load_posted(tr))

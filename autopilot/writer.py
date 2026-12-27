@@ -142,7 +142,19 @@ def _extract_json(text: str) -> dict:
     text = text.strip()
     text = re.sub(r"^```(?:json)?|```$", "", text, flags=re.M).strip()
     start, end = text.find("{"), text.rfind("}")
-    return json.loads(text[start:end + 1])
+    chunk = text[start:end + 1]
+    try:
+        return json.loads(chunk)
+    except json.JSONDecodeError:
+        try:                                  # free open-source repair of slightly broken model JSON
+            from json_repair import repair_json
+            fixed = repair_json(chunk if chunk else text, return_objects=True)
+            if isinstance(fixed, dict) and fixed:
+                log.info("JSON repaired")
+                return fixed
+        except ImportError:
+            pass
+        raise
 
 
 # Never allowed anywhere in a script (religion, caste, politics, communal, terror, sexual).
@@ -928,8 +940,12 @@ def _hook_problem(data: dict) -> str | None:
 
 
 def _edit_longform(llm: "LLM", data: dict, category_brief: str) -> dict:
-    out = _extract_json(llm.complete(SYSTEM, LONG_EDITOR.format(
-        category=category_brief, script=json.dumps(data, ensure_ascii=False)), 16000, 0.4))
+    try:
+        out = _extract_json(llm.complete(SYSTEM, LONG_EDITOR.format(
+            category=category_brief, script=json.dumps(data, ensure_ascii=False)), 16000, 0.4))
+    except Exception as e:  # noqa: BLE001  (editor unavailable: keep the draft, the hook check still applies)
+        log.warning("long-form editor skipped: %s", e)
+        return data
     fixed = out.get("script") or {}
     if out.get("category_fit") is False:
         raise ValueError("editor: topic does not fit the category")
