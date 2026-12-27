@@ -1033,6 +1033,35 @@ def cmd_weekly_insights() -> None:
     proposals.weekly(ctx, (lambda m: bot._say(m)) if bot else (lambda m: log.info("PROPOSALS\n%s", m)))
 
 
+VISUAL_REF = """Watch this video and analyse ONLY its VISUALS (ignore the story and audio). Return JSON:
+{"art_style": "exact style: 2D/3D, illustrated/realistic, line work, shading, colour palette",
+ "how_made": "how the frames are most likely produced (AI images, hand-drawn, stock, 3D) and how they are animated",
+ "motion": ["every camera/element motion technique used: zoom, pan, parallax layers, character puppet moves, lip/eye blinks, shakes, etc."],
+ "effects": ["overlays and effects: fog, rain, flicker, grain, glow, vignette, particles, colour shifts"],
+ "shot_pace": "average seconds per shot and how it changes in tense moments",
+ "composition": "framing, close-ups vs wide, how characters/faces are shown",
+ "text_on_screen": "titles/captions style if any",
+ "consistency": "how characters stay consistent across shots",
+ "recipe": ["step-by-step recipe to reproduce this look for free with open-source tools and ffmpeg"]}"""
+
+
+def cmd_visual_ref(ctx: Ctx, url: str) -> None:
+    from autopilot.intel import _gemini
+    models = [ctx.cfg.llm.get("gemini_model", "gemini-flash-latest")] + list(ctx.cfg.llm.get("gemini_fallback_models") or [])
+    data = None
+    for key in [ctx.keys["GEMINI_API_KEY"], os.environ.get("GEMINI_API_KEY_2", "")]:
+        if key:
+            data = _gemini(key, models, [{"fileData": {"fileUri": url, "mimeType": "video/*"}}, {"text": VISUAL_REF}], 6000)
+            if data:
+                break
+    if not data:
+        raise SystemExit("could not analyse the reference video")
+    p = Path(ctx.cfg.paths.data_dir) / "research" / "visual-references.jsonl"
+    with open(p, "a", encoding="utf-8") as f:
+        f.write(json.dumps({"url": url, "analysis": data}, ensure_ascii=False) + "\n")
+    log.info("VISUALREF %s", json.dumps(data, ensure_ascii=False))
+
+
 def cmd_retention() -> None:
     """Watch-time learning for each posting engine (its own file, read by its writer)."""
     from autopilot import retention
@@ -1166,6 +1195,8 @@ def main() -> int:
             make_mix(ctx)
         elif a.command == "long":
             cmd_daily(ctx, shorts=0, force_long=True)
+        elif a.command.startswith("visual-ref:"):
+            cmd_visual_ref(ctx, a.command.split(":", 1)[1])
         elif a.command == "weekly-insights":
             cmd_weekly_insights()
         elif a.command == "cinematic-demo":
