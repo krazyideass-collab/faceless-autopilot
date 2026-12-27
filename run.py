@@ -156,6 +156,23 @@ def _publish(ctx: Ctx, post_id: int, video: Path, title: str, description: str,
              tags: list[str], ig_caption: str | None, category: str,
              thumbnail: Path | None = None, first_comment: str | None = None) -> None:
     cfg, results, errors = ctx.cfg, {}, []
+    from autopilot import qa
+    problems = qa.check(video, title, description, qa.load_script(video),
+                        short_max=float(cfg.render.get("max_short_seconds", 60)) + 26)
+    if problems:
+        msg = "; ".join(problems)
+        log.error("CHECKER blocked %s: %s", video.name, msg)
+        ctx.tracker.update(post_id, status="blocked by checker", error=msg[:900])
+        try:
+            from autopilot.inbox import Inbox
+            tok = os.environ.get("YT_INBOX_BOT_TOKEN")
+            if tok:
+                Inbox(tok, cfg.paths.data_dir, label="youtube")._say(
+                    f"⛔ Not uploaded ({cfg.platform}): {title[:80]}\nChecker found: {msg[:600]}")
+        except Exception:  # noqa: BLE001
+            pass
+        return
+    log.info("CHECKER passed %s", video.name)
     if ctx.dry:
         ctx.tracker.update(post_id, status="rendered (dry run)")
         log.info("dry run — not posting %s", video.name)
