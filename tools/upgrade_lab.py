@@ -53,9 +53,14 @@ def main() -> None:
     ctx.tracker = run.Tracker(str(data))
     ctx.tracker.platform = "hindi"
     posted = dedupe.load_posted(ctx.tracker)
-    deep = learnings.write_deep(ctx.cfg, ctx.llm(), posted, [p["topic"] for p in posted])
-    report["hindi_after"] = measure(deep)
-    (out / "hindi_after.json").write_text(json.dumps(deep, ensure_ascii=False, indent=1))
+    deep, subject = None, "how a lift stays up when its rope breaks"
+    try:
+        deep = learnings.write_deep(ctx.cfg, ctx.llm(), posted, [p["topic"] for p in posted])
+        subject = deep["topic"]
+        report["hindi_after"] = measure(deep)
+        (out / "hindi_after.json").write_text(json.dumps(deep, ensure_ascii=False, indent=1))
+    except Exception as e:  # noqa: BLE001
+        report["hindi_after_error"] = str(e)[:300]
 
     def save() -> None:
         (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1))
@@ -63,7 +68,7 @@ def main() -> None:
     try:
         switch(ctx, False)
         fmt = next(f for f in ctx.cfg.formats if f["id"] == "hi_kaise")
-        old = writer.write_script(ctx.cfg, ctx.llm(), fmt, [], [], extra=f"\n\nTHE SUBJECT IS FIXED: {deep['topic']}.")
+        old = writer.write_script(ctx.cfg, ctx.llm(), fmt, [], [], extra=f"\n\nTHE SUBJECT IS FIXED: {subject}.")
         report["hindi_before"] = measure(old)
         (out / "hindi_before.json").write_text(json.dumps(old, ensure_ascii=False, indent=1))
     except Exception as e:  # noqa: BLE001
@@ -83,6 +88,8 @@ def main() -> None:
             report[name + "_error"] = str(e)[:300]
         save()
 
+    if not deep or "render" not in Path("lab/request.txt").read_text().splitlines()[-1]:
+        return                                          # words only: saves the free voice quota
     switch(ctx, True)
     c = learnings.deep_config(ctx.cfg)
     provider = resolve_provider(c, None, ctx.keys["GEMINI_API_KEY"])

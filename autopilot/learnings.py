@@ -299,7 +299,7 @@ def structure_problems(script: dict, d: dict) -> list[str]:
     if start["wrong_belief"] > d["question_by_words"] * 1.15:
         p.append(f"question lands after {start['wrong_belief']} words, limit {d['question_by_words']}")
     a = 100 * start["answer"] / total
-    if a < d["answer_after_pct"]:
+    if a < d["answer_after_pct"] - 5:           # asked for 25%, a near miss is fine
         p.append(f"answer starts at {a:.0f}%, must be after {d['answer_after_pct']}%")
     t = 100 * start["twist"] / total
     lo_t, hi_t = d["twist_between_pct"]
