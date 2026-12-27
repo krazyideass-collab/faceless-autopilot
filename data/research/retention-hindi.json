@@ -40,16 +40,6 @@
   "score": 43.2
  },
  {
-  "title": "Chamakadad marne ke baad bhi latke rehte hain!",
-  "hook": "Chamakadad marne ke baad bhi ped se latke rehte hain, yaar!",
-  "hook_text": "MARNE KE BAAD BHI!",
-  "format": "hi_kaise",
-  "seconds": 26.2,
-  "ig_avg_seconds": 10.8,
-  "ig_watch_pct": 41.3,
-  "score": 41.3
- },
- {
   "title": "10000 mAh Power Bank, Phone Ko Sirf 6000? 😳 #shorts",
   "hook": "",
   "hook_text": "",
@@ -170,6 +160,16 @@
   "score": 34.3
  },
  {
+  "title": "Yeh salamander apna kata hua dil dobara uga leta hai!",
+  "hook": "Yeh salamander apna kata hua dil dobara uga leta hai, yaar.",
+  "hook_text": "KATA HUA DIL",
+  "format": "hi_facts",
+  "seconds": 30.37,
+  "ig_avg_seconds": 10.3,
+  "ig_watch_pct": 33.9,
+  "score": 33.9
+ },
+ {
   "title": "Adrak zameen ke andar kaise ugta hai?",
   "hook": "Adrak ko dekhkar lagta hai na ki ye zameen se nikla koi patthar hai, par...",
   "hook_text": "Adrak asal mein zameen ke andar kaise banta hai?",
@@ -178,16 +178,6 @@
   "ig_avg_seconds": 11.4,
   "ig_watch_pct": 33.5,
   "score": 33.5
- },
- {
-  "title": "Yeh salamander apna kata hua dil dobara uga leta hai!",
-  "hook": "Yeh salamander apna kata hua dil dobara uga leta hai, yaar.",
-  "hook_text": "KATA HUA DIL",
-  "format": "hi_facts",
-  "seconds": 30.37,
-  "ig_avg_seconds": 10.1,
-  "ig_watch_pct": 33.4,
-  "score": 33.4
  },
  {
   "title": "Asli Honey kabhi kharab kyun nahi hota?",
@@ -245,9 +235,9 @@
   "hook_text": "99% HAWA HAI",
   "format": "hi_kya_hoga",
   "seconds": 32.6,
-  "ig_avg_seconds": 9.5,
-  "ig_watch_pct": 29.2,
-  "score": 29.2
+  "ig_avg_seconds": 9.6,
+  "ig_watch_pct": 29.4,
+  "score": 29.4
  },
  {
   "title": "Quicksand mein phas gaye toh kya hoga?",
