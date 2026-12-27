@@ -235,9 +235,9 @@
   "hook_text": "99% HAWA HAI",
   "format": "hi_kya_hoga",
   "seconds": 32.6,
-  "ig_avg_seconds": 9.5,
-  "ig_watch_pct": 29.3,
-  "score": 29.3
+  "ig_avg_seconds": 9.4,
+  "ig_watch_pct": 28.9,
+  "score": 28.9
  },
  {
   "title": "Quicksand mein phas gaye toh kya hoga?",
@@ -388,5 +388,15 @@
   "ig_avg_seconds": 4.2,
   "ig_watch_pct": 14.0,
   "score": 14.0
+ },
+ {
+  "title": "Billi ki moochein hawa kaise padhti hain?",
+  "hook": "Billi andhere mein hawa se raasta naap leti hai.",
+  "hook_text": "INVISIBLE AIR RADAR",
+  "format": "hi_kahani",
+  "seconds": 24.33,
+  "ig_avg_seconds": 2.3,
+  "ig_watch_pct": 9.3,
+  "score": 9.3
  }
 ]
