@@ -1,0 +1,24 @@
+{
+ "summary": "The audience responds to visually striking, bizarre biological facts introduced with immediate, high-impact hooks about weird animals or body sensations. Viewers exhibit a mix of languages and low-effort reactions, alongside direct, critical feedback demanding clarity on obscure subjects. Specifically, they get frustrated when cryptic openings fail to immediately identify the subject of the video, leading to potential drop-offs. High retention is heavily driven by immediate sensory comparisons and bizarre anatomical mysteries involving unusual creatures or extreme environments. Meanwhile, abstract or hypothetical physics scenarios and overly familiar animal facts struggle to hold their attention past the opening moments.",
+ "loves": [
+  "Bizarre deep sea creatures and their defense mechanisms",
+  "Extreme biological adaptations like transparent skin or giant eyes",
+  "Sensory comparisons relating to the human body",
+  "Weird animal behaviors",
+  "Immediate, high-impact visual hooks"
+ ],
+ "dislikes": [
+  "Cryptic openings that do not immediately reveal what the animal or subject is",
+  "Hypothetical planetary disaster scenarios with low retention",
+  "Overly familiar animal facts"
+ ],
+ "corrections": [],
+ "asks": [
+  "Cover the star-nosed mole and clearly state what the animal is"
+ ],
+ "best_hooks": [
+  "Your entire head is smaller than the eye of the animal waiting two thousand meters below",
+  "You need a machine to see your heartbeat, but this tiny glass frog is totally transparent."
+ ],
+ "n_comments": 4
+}

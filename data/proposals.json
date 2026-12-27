@@ -1,0 +1,97 @@
+[
+ {
+  "id": 1,
+  "kind": "new_category",
+  "title": "Tech & Gadgets",
+  "evidence": "Introducing the VitalWear SmartBand (4,298,265 views), JBL GO4 Open wireless speaker (13,483,517 views), and Samsung Galaxy S27 Ultra (7,750,327 views).",
+  "details": {
+   "key": "tech_gadgets",
+   "brief": "Explore cutting-edge wearables, smartphones, and unique everyday tech items with faceless product review style videos.",
+   "why": "We can easily build high-retention listicles and reviews using B-roll, manufacturer footage, and dynamic narration without ever showing a face.",
+   "queries": {
+    "en": [
+     "next generation wearable gadgets 2027",
+     "coolest smartphone technology updates"
+    ],
+    "hi": [
+     "kamal ke naye tech gadgets",
+     "best upcoming smartphone features"
+    ]
+   }
+  },
+  "status": "pending",
+  "created": "2026-12-27"
+ },
+ {
+  "id": 2,
+  "kind": "new_category",
+  "title": "Finance & Wealth",
+  "evidence": "The Trillion-Dollar Secret Inside Ambani's Vantara (The Money Story) showing massive search and long-form interest.",
+  "details": {
+   "key": "finance_wealth",
+   "brief": "Break down massive conglomerates, billionaire assets, and luxury ecosystems like Vantara or elite business empires.",
+   "why": "Stock archive imagery, infographics, and engaging Hindi/English scripts make complex business and wealth stories incredibly addictive.",
+   "queries": {
+    "en": [
+     "inside billionaire business empires",
+     "secret wealth and corporate stories"
+    ],
+    "hi": [
+     "ambani aur arabpatiyon ki kahani",
+     "ameer logon ke rahasya business"
+    ]
+   }
+  },
+  "status": "pending",
+  "created": "2026-12-27"
+ },
+ {
+  "id": 3,
+  "kind": "new_category",
+  "title": "Pop Culture",
+  "evidence": "Multiple high-demand breakdown videos for Avengers Doomsday and cinematic reviews across channels like New Rockstars and PJ Explained.",
+  "details": {
+   "key": "pop_culture",
+   "brief": "Cover massive cinematic universes, movie endings explained, and trending pop-culture phenomena like Marvel releases.",
+   "why": "Pop-culture narrative essays and explanation videos perform exceptionally well with fast-paced editing of trailers and fair-use clips.",
+   "queries": {
+    "en": [
+     "avengers doomsday ending explained",
+     "movie universe breakdown and secrets"
+    ],
+    "hi": [
+     "avengers doomsday ki kahani hindi me",
+     "movie ending explained in hindi"
+    ]
+   }
+  },
+  "status": "pending",
+  "created": "2026-12-27"
+ },
+ {
+  "id": 4,
+  "kind": "skill_upgrade",
+  "title": "topics",
+  "evidence": "Now: We currently cover various topics including complex mechanical, historical, or niche chemical topics like power banks and electronics, yielding an average watch percentage around 40.5% (e.g., '10000 mAh Power Bank, Phone Ko Sirf 6000?' score 40.5).\nProposed: Shift focus entirely to extreme animal survival mechanisms, biological anomalies, and everyday food science, avoiding mechanical and industrial breakdowns.\nEvidence: Our top performing topics on nature and food science achieve higher scores, such as 'Bamboo Itna Fast Kaise Badhta Hai?' (score 46.0) and 'Sahara Desert Jungle Ban Jaye Toh?' (score 44.1), whereas complex mechanical topics like power banks underperform at 40.5.\nMeasure: Average channel score and watch percentage, targeting an average score above 43.5.",
+  "details": {
+   "config": {
+    "topics.focus": "extreme_animal_survival_and_food_science"
+   }
+  },
+  "status": "pending",
+  "created": "2026-12-27"
+ },
+ {
+  "id": 5,
+  "kind": "skill_upgrade",
+  "title": "hooks",
+  "evidence": "Now: We currently use hooks that sometimes omit immediate subject identification or use blank text, averaging scores around 40.5 (e.g., '10000 mAh Power Bank' with score 40.5).\nProposed: Adopt high-impact visual hooks and immediate subject identification starting with extreme quantitative metrics or surprising mental images (e.g., 'Socho...' or 'Duniya mein aisi...').\nEvidence: Our best hooks like 'Duniya mein aisi ghaas hai jo ek din mein pure teen feet badh sakti hai!' achieve our highest score of 46.0, significantly outperforming videos with weak or missing hooks.\nMeasure: ig_watch_pct, targeting an average watch percentage above 44.0%.",
+  "details": {
+   "config": {
+    "hooks.style": "extreme_metrics_and_immediate_subject"
+   }
+  },
+  "status": "pending",
+  "created": "2026-12-27"
+ }
+]
