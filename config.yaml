@@ -351,3 +351,8 @@ playlists:
 paths:
   output_dir: "output"
   data_dir: "data"
+
+# Owner approval before going live: these kinds are uploaded UNLISTED and published only after
+# the owner replies "approve vN" to @IronAgoraYT_bot (reject vN keeps it private).
+approval:
+  kinds: [long]

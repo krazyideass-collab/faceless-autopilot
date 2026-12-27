@@ -173,6 +173,11 @@ def _publish(ctx: Ctx, post_id: int, video: Path, title: str, description: str,
             pass
         return
     log.info("CHECKER passed %s", video.name)
+    kind = getattr(ctx, "_kind", None)
+    gated = kind in ((cfg.get("approval") or {}).get("kinds") or []) and not getattr(ctx, "approved", False)
+    if gated and not ctx.dry:
+        return _publish_for_approval(ctx, post_id, video, title, description, tags, category,
+                                     thumbnail, first_comment, kind)
     if ctx.dry:
         ctx.tracker.update(post_id, status="rendered (dry run)")
         log.info("dry run — not posting %s", video.name)
@@ -232,6 +237,66 @@ def _publish(ctx: Ctx, post_id: int, video: Path, title: str, description: str,
         + int(bool(cfg.publish.get("facebook") and ig_caption is not None))
     status = "posted" if len(results) == wanted and wanted else ("partial" if results else "failed")
     ctx.tracker.update(post_id, status=status, error=" | ".join(errors) or None)
+
+
+def _publish_for_approval(ctx: Ctx, post_id: int, video: Path, title: str, description: str,
+                          tags: list[str], category: str, thumbnail: Path | None,
+                          first_comment: str | None, kind: str) -> None:
+    """Upload as UNLISTED and ask the owner on Telegram; it goes public only after 'approve vN'."""
+    from autopilot import approvals
+    cfg = ctx.cfg
+    try:
+        token = ctx.yt_token()
+        if not token:
+            raise RuntimeError("YouTube credentials not set")
+        r = yt.upload(token, video, title, description, tags, category, "unlisted", cfg.safety.made_for_kids,
+                      cfg.safety.disclose_synthetic_media,
+                      "hi" if cfg.channel.language in ("hi", "hinglish") else "en")
+        ctx.tracker.update(post_id, yt_id=r["id"], yt_url=r["url"], status="awaiting approval")
+        if thumbnail and thumbnail.exists():
+            yt.set_thumbnail(token, r["id"], thumbnail)
+        if first_comment:
+            yt.comment(token, r["id"], first_comment)
+        series = (cfg.get("playlists") or {}).get(getattr(ctx, "_series", None) or "")
+        if series:
+            yt.add_to_playlist(token, series["title"], r["id"],
+                               Path(cfg.paths.data_dir) / ("playlists-hindi.json" if cfg.platform == "hindi" else "playlists.json"),
+                               series.get("description", ""))
+        approvals.add(cfg.paths.data_dir, post_id, cfg.platform, r["id"], title, kind)
+        chan = "Iron Agora Hindi" if cfg.platform == "hindi" else "The Iron Agora"
+        msg = (f"🎬 Please review before it goes live ({chan}, {kind}):\n{title}\n{r['url']}\n\n"
+               f"Reply  approve v{post_id}  to publish, or  reject v{post_id}  to keep it hidden.")
+        tok = os.environ.get("YT_INBOX_BOT_TOKEN")
+        if tok:
+            from autopilot.inbox import Inbox
+            Inbox(tok, cfg.paths.data_dir, label="youtube")._say(msg)
+        log.info("APPROVAL requested: %s %s", title, r["url"])
+    except Exception as e:  # noqa: BLE001
+        ctx.tracker.update(post_id, status="failed", error=f"approval upload: {e}"[:900])
+        log.error("approval upload failed: %s", e)
+
+
+def cmd_approvals(ctx: Ctx) -> None:
+    """Apply the owner's Telegram decisions: approve -> public, reject -> private."""
+    from autopilot import approvals
+    d = ctx.cfg.paths.data_dir
+    items = approvals.load(d)
+    changed = False
+    for it in items:
+        if it["status"] not in ("approve", "reject"):
+            continue
+        c = Ctx(dry_run=False, platform=it["platform"])
+        tok = c.yt_token()
+        if not tok:
+            continue
+        ok = approvals.set_privacy(tok, it["yt_id"], "public" if it["status"] == "approve" else "private")
+        if ok:
+            it["status"] = "published" if it["status"] == "approve" else "rejected"
+            c.tracker.update(it["post_id"], status="posted" if it["status"] == "published" else "rejected by owner")
+            log.info("approval applied: v%s -> %s", it["post_id"], it["status"])
+            changed = True
+    if changed:
+        approvals.save(d, items)
 
 
 # ---- two-part series: one pair a day per engine (part 1 in its first slot, part 2 in the next) ----
@@ -537,6 +602,7 @@ def make_long(ctx: Ctx, todays_trends: list[dict], compilation: bool = False) ->
               "gemini": cfg.voice.gemini_voices}.get(provider) or cfg.voice.voices
     voice_name = voices[0]
     ctx._series = "deep_dive"
+    ctx._kind = "long"
     post_id = tr.new_post(kind="long", format="deep_dive", voice=voice_name, theme=theme["name"])
     try:
         lv = cfg.get("long_video") or {}
@@ -1288,6 +1354,8 @@ def main() -> int:
             cmd_visual_ref(ctx, a.command.split(":", 1)[1])
         elif a.command == "weekly-insights":
             cmd_weekly_insights()
+        elif a.command == "approvals":
+            cmd_approvals(ctx)
         elif a.command == "talking-demo":
             cmd_talking_demo(ctx)
         elif a.command == "illustrated-demo":
