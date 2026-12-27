@@ -1,6 +1,6 @@
 {
  "last_date": "2026-12-27",
- "pending": true,
+ "pending": false,
  "part1_post": 102,
  "part1_title": "Aag pe rakha phool zinda bach gaya! (Part 1)",
  "part2": {
@@ -85,5 +85,6 @@
   "confidence_notes": "Silica aerogels are famous for supporting thousands of times their own weight despite being mostly air, owing to their strong cross-linked nanoparticle networks.",
   "format": "hi_kya_hoga",
   "series_part": 2
- }
+ },
+ "part1_url": "https://www.youtube.com/watch?v=MXrNRgNgzYE"
 }

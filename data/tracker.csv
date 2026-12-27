@@ -1,4 +1,5 @@
 id,created_at,platform,kind,format,topic,title,status,duration_s,yt_url,yt_views,yt_likes,ig_url,ig_views,ig_likes,error
+110,2026-12-27T06:03:43+00:00,hindi,short,hi_myth,Aerogel structural strength science,Hazaaron guna wajan uthata hai yeh material! (Part 2),blocked by checker,33.07,,,,,,,last line looks cut off (no ending punctuation)
 109,2026-12-27T05:31:36+00:00,hindi,long,deep_dive,The mystery of Oumuamua interstellar object,Oumuamua: The Interstellar Visitor Mystery,awaiting approval,320.3,https://www.youtube.com/watch?v=_pSoYkAZghA,0,0,,,,
 108,2026-12-27T05:14:52+00:00,hindi,long,deep_dive,The Great Emu War of 1932,When the Australian Army Lost a War to Emus,blocked by checker,115.9,,,,,,,long video only 116s (min 180s)
 107,2026-12-27T04:28:59+00:00,english,short,mini_story,Glass sponge skeleton architecture,The deep sea animal built with a skeleton of pure glass (Part 1),posted,25.63,https://www.youtube.com/watch?v=l1FbEmxjrkg,218,0,https://www.instagram.com/reel/DhcGplqgykH/,118,0,
@@ -6,24 +7,24 @@ id,created_at,platform,kind,format,topic,title,status,duration_s,yt_url,yt_views
 105,2026-12-27T03:14:57+00:00,youtube,long,deep_dive,,,failed,,,,,,,,Long-form script failed: editor: topic does not fit the category
 104,2026-12-27T02:58:43+00:00,youtube,long,deep_dive,,,failed,,,,,,,,"game review needs live web research, which failed — skipping"
 103,2026-12-27T02:48:48+00:00,hindi,long,deep_dive,,,started,,,,,,,,
-102,2026-12-27T02:30:34+00:00,hindi,short,hi_kya_hoga,Aerogel thermal insulation science,Aag pe rakha phool zinda bach gaya! (Part 1),posted,32.6,https://www.youtube.com/watch?v=MXrNRgNgzYE,39,0,https://www.instagram.com/reel/Dhb4o6asqgg/,148,1,
+102,2026-12-27T02:30:34+00:00,hindi,short,hi_kya_hoga,Aerogel thermal insulation science,Aag pe rakha phool zinda bach gaya! (Part 1),posted,32.6,https://www.youtube.com/watch?v=MXrNRgNgzYE,42,0,https://www.instagram.com/reel/Dhb4o6asqgg/,148,1,
 101,2026-12-27T01:52:15+00:00,youtube,long,deep_dive,The Animal That Feels With Its Face,The Animal With 22 Fingers On Its Face That Sees Underwater,posted,399.8,https://www.youtube.com/watch?v=BafjOTN1saY,1,0,,,,
 100,2026-12-27T01:20:07+00:00,hindi,long,deep_dive,Operation Titanic and Phantom Army in World War II,Jab Dushman Ko Bewakoof Banane Ke Liye Asli Insaan Ki Jagah Putle Girae Gae,blocked by checker,351.1,,,,,,,21.9s of black screen
 99,2026-12-27T01:13:59+00:00,youtube,long,deep_dive,,,failed,,,,,,,,Long-form script failed: repeat of post 63
 98,2026-12-26T23:23:55+00:00,hindi,long,deep_dive,The Secret Vault of Room 404,Chronicles of Room 404 | Episode 1,rendered (dry run),351.1,,,,,,,
 97,2026-12-26T23:21:32+00:00,hindi,long,deep_dive,,,started,,,,,,,,
-96,2026-12-26T14:09:06+00:00,hindi,short,premium_xray,ATM double-note detection,ATM Mein 2 Note Chipak Jaayein Toh? 💸 #shorts,posted,33.6,https://www.youtube.com/watch?v=hJQ3BMY9SxU,0,0,,,,
+96,2026-12-26T14:09:06+00:00,hindi,short,premium_xray,ATM double-note detection,ATM Mein 2 Note Chipak Jaayein Toh? 💸 #shorts,posted,33.6,https://www.youtube.com/watch?v=hJQ3BMY9SxU,7,0,,,,
 95,2026-12-26T13:48:15+00:00,english,short,how_it_works,hummingbird tongue mechanics,Hummingbird tongues are tiny trapdoors,posted,27.93,https://www.youtube.com/watch?v=8v4lKbyJvCU,906,4,https://www.instagram.com/reel/Dhag9ipM-Q_/,128,2,
 94,2026-12-26T11:38:19+00:00,hindi,short,hi_kahani,Seagull freshwater drinking biological adaptation,Samandar ka namkin paani pi kar bhi seagulls kyun nahi marte?,posted,27.47,https://www.youtube.com/watch?v=zhJQuXAyJxM,3,0,https://www.instagram.com/reel/DhaSPBPNDKu/,117,1,
 93,2026-12-26T10:22:46+00:00,hindi,short,hi_myth,Why lightning never strikes the same place twice is a myth,Bijli ek jagah do baar kyun nahi girti? Myth busted!,rendered (dry run),34.0,,,,,,,
-92,2026-12-26T09:42:35+00:00,hindi,short,hi_kahani,Bat Sleep Physics,Bats ulte latak kar so kaise jaate hain? Mind-blowing physics!,posted,27.5,https://www.youtube.com/watch?v=6VGSFskVO5k,2,0,https://www.instagram.com/reel/DhaFYGGBvZh/,1388,7,
+92,2026-12-26T09:42:35+00:00,hindi,short,hi_kahani,Bat Sleep Physics,Bats ulte latak kar so kaise jaate hain? Mind-blowing physics!,posted,27.5,https://www.youtube.com/watch?v=6VGSFskVO5k,5,0,https://www.instagram.com/reel/DhaFYGGBvZh/,1388,7,
 91,2026-12-26T07:57:58+00:00,english,short,mini_story,Tardigrade survival mechanics (Part 2),Tardigrade DNA shield: How they survive radiation (Part 2),posted,26.53,https://www.youtube.com/watch?v=nTMwSzb2x8U,1046,4,https://www.instagram.com/reel/DhZ4FJHKkv3/,125,0,
 90,2026-12-26T06:00:23+00:00,hindi,short,hi_facts,Axolotl regeneration science,Yeh salamander apna kata hua dil dobara uga leta hai!,posted,30.37,https://www.youtube.com/watch?v=eKoZuBNmel8,1,0,https://www.instagram.com/reel/DhZqt50JTVO/,423,4,
 89,2026-12-26T05:50:39+00:00,hindi,short,hi_myth,Garlic underground bulb growth science,Ek akela lahsun ka tukda zameen ke andar 10 naye cloves kaise banata hai?,posted,21.73,https://www.youtube.com/watch?v=7e9XGbtu2xM,445,3,https://www.instagram.com/reel/DhZps78Re4u/,130,1,
 88,2026-12-26T05:43:20+00:00,hindi,short,hi_facts,Axolotl regeneration science,Yeh salamander apna kata hua dil dobara uga leta hai!,rendered (dry run),27.3,,,,,,,
 87,2026-12-26T05:26:22+00:00,hindi,short,hi_facts,Axolotl regeneration science,Axolotl apna dil wapas ugata hai!,rendered (dry run),27.37,,,,,,,
 86,2026-12-26T03:49:11+00:00,english,short,facts_list,Tardigrade survival mechanics (Part 1),Tardigrade survival facts: The animal that survives boiling water (Part 1),posted,27.2,https://www.youtube.com/watch?v=Q4th4UE7wIw,743,5,https://www.instagram.com/reel/DhZcrxbuXj7/,132,1,
-85,2026-12-26T01:59:28+00:00,hindi,short,hi_kaise,how quicksand actually traps you,"Quicksand tumhe sach mein nahi duboti, yaar! (Part 2)",posted,20.17,https://www.youtube.com/watch?v=eaVt_aErUNg,554,1,https://www.instagram.com/reel/DhZPGF_T7C6/,139,0,
+85,2026-12-26T01:59:28+00:00,hindi,short,hi_kaise,how quicksand actually traps you,"Quicksand tumhe sach mein nahi duboti, yaar! (Part 2)",posted,20.17,https://www.youtube.com/watch?v=eaVt_aErUNg,556,1,https://www.instagram.com/reel/DhZPGF_T7C6/,139,0,
 84,2026-12-25T18:39:39+00:00,hindi,short,hi_kahani,how quicksand actually traps you,"Quicksand tumhe sach mein nahi duboti, yaar! (Part 1)",posted,34.0,https://www.youtube.com/watch?v=Q67Hpy7lG3o,74,0,https://www.instagram.com/reel/DhYd5RkPFD-/,133,0,
 83,2026-12-25T16:59:09+00:00,hindi,short,hi_kya_hoga,What if Earth stopped spinning,Earth achanak ruk gayi toh?,rendered (dry run),29.9,,,,,,,
 82,2026-12-25T15:46:23+00:00,hindi,short,hi_kaise,Bat Sleep Physics,Chamakadad marne ke baad bhi latke rehte hain!,posted,26.2,https://www.youtube.com/watch?v=6QNZSyCcBNE,129,0,https://www.instagram.com/reel/DhYJtqtBL7w/,167,1,
@@ -100,7 +101,7 @@ id,created_at,platform,kind,format,topic,title,status,duration_s,yt_url,yt_views
 41,2026-12-21T06:00:53+00:00,hindi,short,hi_kaise,Airbag Deployment Science,Aapki Gaadi Ka Airbag Asal Mein Ek Bomb Hai! 🚗💥,posted,26.4,https://www.youtube.com/watch?v=Cn9QLLFG4es,1017,1,https://www.instagram.com/reel/DhMzh6TCfUc/,110,2,
 40,2026-12-21T03:57:49+00:00,english,short,mini_story,Saturn rings composition,What are Saturn's rings actually made of?,posted,31.3,https://www.youtube.com/watch?v=rNz_y3g_m0U,1008,3,https://www.instagram.com/reel/DhMlb0yo4tJ/,4,0,
 39,2026-12-21T02:16:30+00:00,hindi,short,hi_kya_hoga,how underwater tunnels withstand water pressure,Samundar ke niche train kaise chalti hai? 🌊,posted,30.87,https://www.youtube.com/watch?v=jwrlHZLNrEg,1054,7,https://www.instagram.com/reel/DhMZyugzgy4/,53,0,
-38,2026-12-20T15:41:46+00:00,hindi,short,hi_kaise,how underwater railway tunnels withstand water pressure,Samandar ke niche train tunnel kyun nahi doobti?,posted,41.23,https://www.youtube.com/watch?v=Z69J4H7Og_w,1022,4,https://www.instagram.com/reel/DhLSDWYgStc/,119,1,
+38,2026-12-20T15:41:46+00:00,hindi,short,hi_kaise,how underwater railway tunnels withstand water pressure,Samandar ke niche train tunnel kyun nahi doobti?,posted,41.23,https://www.youtube.com/watch?v=Z69J4H7Og_w,1021,4,https://www.instagram.com/reel/DhLSDWYgStc/,119,1,
 37,2026-12-20T13:57:37+00:00,english,short,facts_list,Megafauna egg incubation,The Bird That Incubates Eggs with Volcano Heat,partial,38.33,,,,,,,"YouTube: YouTube upload init 400: {
   ""error"": {
     ""code"": 400,
