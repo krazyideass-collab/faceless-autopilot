@@ -169,23 +169,26 @@ def _snap(w: int, h: int, secs: float = 0.45, amount: float = 0.35) -> str:
 def _illustrated(out: Path, secs: float, w: int, h: int, fps: int, source: Path, idx: int,
                  fx: list[str], grade: str, common: list[str]) -> None:
     """Bring an illustrated still to life: camera move + drifting fog + candle flicker (+ shake)."""
-    z = 1.22
-    W, H = int(w * z), int(h * z)
-    moves = [  # zoom in / pan right / zoom out / pan up
-        f"crop='{w}+(iw-{w})*(1-t/{secs:.2f})':'{h}+(ih-{h})*(1-t/{secs:.2f})':'(iw-ow)/2':'(ih-oh)/2'",
-        f"crop={w}:{h}:'(iw-{w})*t/{secs:.2f}':'(ih-{h})/2'",
-        f"crop='{w}+(iw-{w})*t/{secs:.2f}':'{h}+(ih-{h})*t/{secs:.2f}':'(iw-ow)/2':'(ih-oh)/2'",
-        f"crop={w}:{h}:'(iw-{w})/2':'(ih-{h})*(1-t/{secs:.2f})'",
+    n = max(2, int(round(secs * fps)))
+    S = 1.5   # work on a larger canvas so the slow camera move stays smooth
+    Wb, Hb = int(w * S), int(h * S)
+    moves = [  # zoom in / pan right / zoom out / pan up  (zoompan: evaluated per frame)
+        f"zoompan=z='1+0.18*on/{n}':x='(iw-iw/zoom)/2':y='(ih-ih/zoom)/2'",
+        f"zoompan=z=1.15:x='(iw-iw/zoom)*on/{n}':y='(ih-ih/zoom)/2'",
+        f"zoompan=z='1.18-0.18*on/{n}':x='(iw-iw/zoom)/2':y='(ih-ih/zoom)/2'",
+        f"zoompan=z=1.15:x='(iw-iw/zoom)/2':y='(ih-ih/zoom)*(1-on/{n})'",
     ]
-    move = moves[idx % len(moves)]
+    move = moves[idx % len(moves)] + f":d={n}:s={w}x{h}:fps={fps}"
     shake = ("," + f"crop={w - 24}:{h - 14}:'12+10*sin(t*41)':'7+6*sin(t*53)',scale={w}:{h}") if "shake" in fx else ""
     flicker = ",eq=brightness='0.035*sin(t*17)*sin(t*5.3)':eval=frame" if "flicker" in fx else ""
-    fc = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},{move},scale={w}:{h},"
-          f"{grade}{flicker}{shake}[base];"
-          f"color=c=0x8a9bb0:s={w * 2}x{h}:r={fps}:d={secs:.3f},noise=alls=90:allf=t,gblur=sigma=55,"
-          f"crop={w}:{h}:'mod(t*45,{w})':0,format=yuva420p,colorchannelmixer=aa={0.16 if 'fog' in fx else 0.0}[fog];"
-          f"[base][fog]overlay=0:0,format=yuv420p[out]")
-    ffmpeg("-loop", "1", "-framerate", str(fps), "-i", str(source), "-filter_complex", fc,
+    qw, qh = w // 4, h // 4   # fog is made at quarter size, then scaled up (cheap)
+    fc = (f"[0:v]scale={Wb}:{Hb}:force_original_aspect_ratio=increase,crop={Wb}:{Hb},{move},"
+          f"{grade}{flicker}{shake},format=yuv420p[base];"
+          f"color=c=0x8a9bb0:s={qw * 2}x{qh}:r={fps}:d={secs:.3f},noise=alls=100:allf=t,gblur=sigma=14,"
+          f"crop={qw}:{qh}:'mod(t*11,{qw})':0,scale={w}:{h},format=yuva420p,"
+          f"colorchannelmixer=aa={0.16 if 'fog' in fx else 0.0}[fog];"
+          f"[base][fog]overlay=0:0:shortest=1,format=yuv420p[out]")
+    ffmpeg("-i", str(source), "-filter_complex", fc,
            "-map", "[out]", *common, str(out))
 
 
