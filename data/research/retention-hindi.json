@@ -185,7 +185,7 @@
   "hook_text": "KATA HUA DIL",
   "format": "hi_facts",
   "seconds": 30.37,
-  "ig_avg_seconds": 10.2,
+  "ig_avg_seconds": 10.1,
   "ig_watch_pct": 33.4,
   "score": 33.4
  },
@@ -245,9 +245,9 @@
   "hook_text": "99% HAWA HAI",
   "format": "hi_kya_hoga",
   "seconds": 32.6,
-  "ig_avg_seconds": 9.6,
-  "ig_watch_pct": 29.4,
-  "score": 29.4
+  "ig_avg_seconds": 9.5,
+  "ig_watch_pct": 29.2,
+  "score": 29.2
  },
  {
   "title": "Quicksand mein phas gaye toh kya hoga?",

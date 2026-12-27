@@ -1,18 +1,22 @@
 {
- "summary": "The audience consists of Hindi/Hinglish speakers who engage with brief, highly curious visual hooks, though overall engagement is very minimal based on a single heart emoji comment. Watch time data indicates that viewers strongly prefer fast-paced, mind-bending scientific facts about nature and everyday phenomena—such as bamboo growth, the Sahara desert, quicksand, and pineapples—with retention dropping significantly on complex mechanical, historical, or niche chemical topics. Hooks that start directly with a surprising mental image or rhetorical question ('Socho...', 'Duniya mein aisi...') hold attention best. Conversely, dense technical explanations, abstract historical narratives, or less common trivia cause immediate drop-offs. Their language style leans towards casual Hinglish, using conversational fillers like 'yaar', 'na', and 'socho'.",
+ "summary": "The audience consists of Hindi/Hinglish speakers who engage with brief, casual expressions of appreciation like heart emojis. The watch-time data shows strong preference for fast-paced biological facts, botanical extremes like bamboo growth, and hypothetical environmental scenarios such as a green Sahara. Conversely, deep technological mechanics like oil boiling points, structural engineering like train tunnels, or heavy daily habit stats like plastic consumption suffer from very low retention. Viewers respond best to direct, curiosity-driven conversational hooks that pose immediate, bizarre dilemmas or surprising reversals of reality. They communicate with minimal text, showing emotional resonance with simple visual reactions rather than detailed debates.",
  "loves": [
-  "Surprising facts about nature and plants",
-  "Mind-bending everyday food science",
-  "Hypothetical 'what if' scenarios",
-  "Quick debunking of common myths",
-  "Casual Hinglish narration with conversational fillers",
-  "Fast-paced opening statements"
+  "extreme plant growth facts like bamboo",
+  "hypothetical environmental transformation scenarios",
+  "bizarre food interactions like pineapple eating you",
+  "counter-intuitive natural phenomena like quicksand",
+  "animal behavior trivia like dead bats staying hanging",
+  "casual Hinglish conversational tone",
+  "quick pacing",
+  "shock-value openers"
  ],
  "dislikes": [
-  "Complex mechanical or engineering breakdowns",
-  "Historical narratives about students or lesser-known events",
-  "Dense chemical or industrial explanations",
-  "Slower or drier introductory hooks"
+  "heavy engineering topics like underwater train tunnels",
+  "complex chemical explanations like oil boiling points",
+  "mundane daily habit stats like plastic consumption",
+  "prolonged setup without immediate payoff",
+  "dry educational delivery",
+  "excessive technical jargon"
  ],
  "corrections": [],
  "asks": [],
