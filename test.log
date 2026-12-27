@@ -1,0 +1,227 @@
+2026-12-27 05:49:34,350 INFO kya_karoge: gemini image gemini-2.5-flash-image: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more inform
+2026-12-27 05:49:34,472 INFO kya_karoge: gemini image gemini-2.0-flash-preview-image-generation: HTTP 404 {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-2.0-flash-preview-image-generation is not found for API version v1beta, or is 
+2026-12-27 05:49:34,592 INFO kya_karoge: gemini image gemini-2.5-flash-image: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more inform
+2026-12-27 05:49:34,709 INFO kya_karoge: gemini image gemini-2.0-flash-preview-image-generation: HTTP 404 {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-2.0-flash-preview-image-generation is not found for API version v1beta, or is 
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+2026-12-27 05:49:39,340 WARNING transformers.utils.import_utils: `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+2026-12-27 05:49:39,356 WARNING transformers.utils.import_utils: `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+[transformers] `Siglip2ImageProcessor` requires torchvision (not installed); falling back to `Siglip2ImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `Siglip2ImageProcessorPil` directly to silence this warning.
+2026-12-27 05:49:39,587 WARNING transformers.utils.import_utils: `Siglip2ImageProcessor` requires torchvision (not installed); falling back to `Siglip2ImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `Siglip2ImageProcessorPil` directly to silence this warning.
+2026-12-27 05:49:39,933 INFO httpx2: HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-27 05:49:39,983 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/stabilityai/sd-turbo "HTTP/1.1 200 OK"
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:205: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.
+  warnings.warn(
+2026-12-27 05:49:40,030 INFO httpx2: HTTP Request: HEAD https://huggingface.co/stabilityai/sd-turbo/resolve/b261bac6fd2cf515557d5d0707481eafa0485ec2/model_index.json "HTTP/1.1 307 Temporary Redirect"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-27 05:49:40,031 WARNING huggingface_hub.utils._http: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-27 05:49:40,046 INFO httpx2: HTTP Request: GET https://huggingface.co/api/resolve-cache/models/stabilityai/sd-turbo/b261bac6fd2cf515557d5d0707481eafa0485ec2/model_index.json?%2Fstabilityai%2Fsd-turbo%2Fresolve%2Fb261bac6fd2cf515557d5d0707481eafa0485ec2%2Fmodel_index.json=&etag=%22f74ca1646745f23bd748f47468afd60f73951da9%22 "HTTP/1.1 200 OK"
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+2026-12-27 05:49:40,093 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/stabilityai/sd-turbo/revision/main "HTTP/1.1 200 OK"
+2026-12-27 05:49:40,173 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/stabilityai/sd-turbo/tree/b261bac6fd2cf515557d5d0707481eafa0485ec2?recursive=true&expand=false "HTTP/1.1 200 OK"
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]2026-12-27 05:49:40,214 INFO httpx2: HTTP Request: HEAD https://huggingface.co/stabilityai/sd-turbo/resolve/b261bac6fd2cf515557d5d0707481eafa0485ec2/scheduler/scheduler_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-27 05:49:40,230 INFO httpx2: HTTP Request: GET https://huggingface.co/api/resolve-cache/models/stabilityai/sd-turbo/b261bac6fd2cf515557d5d0707481eafa0485ec2/scheduler%2Fscheduler_config.json?%2Fstabilityai%2Fsd-turbo%2Fresolve%2Fb261bac6fd2cf515557d5d0707481eafa0485ec2%2Fscheduler%2Fscheduler_config.json=&etag=%22d1cbb1cb9d43687fd217cdbb65a03065b2855375%22 "HTTP/1.1 200 OK"
+2026-12-27 05:49:40,242 INFO httpx2: HTTP Request: HEAD https://huggingface.co/stabilityai/sd-turbo/resolve/b261bac6fd2cf515557d5d0707481eafa0485ec2/tokenizer/special_tokens_map.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-27 05:49:40,244 INFO httpx2: HTTP Request: HEAD https://huggingface.co/stabilityai/sd-turbo/resolve/b261bac6fd2cf515557d5d0707481eafa0485ec2/tokenizer/merges.txt "HTTP/1.1 307 Temporary Redirect"
+2026-12-27 05:49:40,246 INFO httpx2: HTTP Request: HEAD https://huggingface.co/stabilityai/sd-turbo/resolve/b261bac6fd2cf515557d5d0707481eafa0485ec2/tokenizer/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-27 05:49:40,250 INFO httpx2: HTTP Request: HEAD https://huggingface.co/stabilityai/sd-turbo/resolve/b261bac6fd2cf515557d5d0707481eafa0485ec2/tokenizer/vocab.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-27 05:49:40,255 INFO httpx2: HTTP Request: GET https://huggingface.co/api/resolve-cache/models/stabilityai/sd-turbo/b261bac6fd2cf515557d5d0707481eafa0485ec2/tokenizer%2Fspecial_tokens_map.json?%2Fstabilityai%2Fsd-turbo%2Fresolve%2Fb261bac6fd2cf515557d5d0707481eafa0485ec2%2Ftokenizer%2Fspecial_tokens_map.json=&etag=%22eaf8780e3c90b1af01a8574bf8596a9acebe6858%22 "HTTP/1.1 200 OK"
+2026-12-27 05:49:40,257 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/stabilityai/sd-turbo/xet-read-token/b261bac6fd2cf515557d5d0707481eafa0485ec2 "HTTP/1.1 200 OK"
+2026-12-27 05:49:40,259 INFO httpx2: HTTP Request: GET https://huggingface.co/api/resolve-cache/models/stabilityai/sd-turbo/b261bac6fd2cf515557d5d0707481eafa0485ec2/tokenizer%2Fmerges.txt?%2Fstabilityai%2Fsd-turbo%2Fresolve%2Fb261bac6fd2cf515557d5d0707481eafa0485ec2%2Ftokenizer%2Fmerges.txt=&etag=%2276e821f1b6f0a9709293c3b6b51ed90980b3166b%22 "HTTP/1.1 200 OK"
+2026-12-27 05:49:40,260 INFO httpx2: HTTP Request: HEAD https://huggingface.co/stabilityai/sd-turbo/resolve/b261bac6fd2cf515557d5d0707481eafa0485ec2/text_encoder/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-27 05:49:40,261 INFO httpx2: HTTP Request: HEAD https://huggingface.co/stabilityai/sd-turbo/resolve/b261bac6fd2cf515557d5d0707481eafa0485ec2/unet/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-27 05:49:40,262 INFO httpx2: HTTP Request: GET https://huggingface.co/api/resolve-cache/models/stabilityai/sd-turbo/b261bac6fd2cf515557d5d0707481eafa0485ec2/tokenizer%2Ftokenizer_config.json?%2Fstabilityai%2Fsd-turbo%2Fresolve%2Fb261bac6fd2cf515557d5d0707481eafa0485ec2%2Ftokenizer%2Ftokenizer_config.json=&etag=%22bd2abe19377557ff5771584921f9b65fa041fef0%22 "HTTP/1.1 200 OK"
+2026-12-27 05:49:40,266 INFO httpx2: HTTP Request: GET https://huggingface.co/api/resolve-cache/models/stabilityai/sd-turbo/b261bac6fd2cf515557d5d0707481eafa0485ec2/tokenizer%2Fvocab.json?%2Fstabilityai%2Fsd-turbo%2Fresolve%2Fb261bac6fd2cf515557d5d0707481eafa0485ec2%2Ftokenizer%2Fvocab.json=&etag=%22469be27c5c010538f845f518c4f5e8574c78f7c8%22 "HTTP/1.1 200 OK"
+2026-12-27 05:49:40,278 INFO httpx2: HTTP Request: GET https://huggingface.co/api/resolve-cache/models/stabilityai/sd-turbo/b261bac6fd2cf515557d5d0707481eafa0485ec2/text_encoder%2Fconfig.json?%2Fstabilityai%2Fsd-turbo%2Fresolve%2Fb261bac6fd2cf515557d5d0707481eafa0485ec2%2Ftext_encoder%2Fconfig.json=&etag=%2297ea68ede5facd8fc42ac4947694c9000016b83f%22 "HTTP/1.1 200 OK"
+Fetching 12 files:  42%|████▏     | 5/12 [00:00<00:00, 48.08it/s]2026-12-27 05:49:40,284 INFO httpx2: HTTP Request: GET https://huggingface.co/api/resolve-cache/models/stabilityai/sd-turbo/b261bac6fd2cf515557d5d0707481eafa0485ec2/unet%2Fconfig.json?%2Fstabilityai%2Fsd-turbo%2Fresolve%2Fb261bac6fd2cf515557d5d0707481eafa0485ec2%2Funet%2Fconfig.json=&etag=%22de5b42a487ee4dddb17df5092e4c4a7b3da24a4e%22 "HTTP/1.1 200 OK"
+2026-12-27 05:49:40,303 INFO httpx2: HTTP Request: HEAD https://huggingface.co/stabilityai/sd-turbo/resolve/b261bac6fd2cf515557d5d0707481eafa0485ec2/vae/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-27 05:49:40,317 INFO httpx2: HTTP Request: GET https://huggingface.co/api/resolve-cache/models/stabilityai/sd-turbo/b261bac6fd2cf515557d5d0707481eafa0485ec2/vae%2Fconfig.json?%2Fstabilityai%2Fsd-turbo%2Fresolve%2Fb261bac6fd2cf515557d5d0707481eafa0485ec2%2Fvae%2Fconfig.json=&etag=%22c4ee4e6c26ec43107d0684bf5ad1d6d60424f791%22 "HTTP/1.1 200 OK"
+Fetching 12 files:  83%|████████▎ | 10/12 [00:03<00:00,  2.68it/s]Fetching 12 files:  92%|█████████▏| 11/12 [00:19<00:00,  2.68it/s]Fetching 12 files: 100%|██████████| 12/12 [00:28<00:00,  3.48s/it]Fetching 12 files: 100%|██████████| 12/12 [00:28<00:00,  2.39s/it]
+Loading pipeline components...:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/372 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 372/372 [00:00<00:00, 5500.57it/s]
+Loading pipeline components...:  20%|██        | 1/5 [00:00<00:00,  4.63it/s]Loading pipeline components...: 100%|██████████| 5/5 [00:00<00:00, 16.37it/s]Loading pipeline components...: 100%|██████████| 5/5 [00:00<00:00, 14.20it/s]
+You have disabled the safety checker for <class 'diffusers.pipelines.stable_diffusion.pipeline_stable_diffusion.StableDiffusionPipeline'> by passing `safety_checker=None`. Ensure that you abide to the conditions of the Stable Diffusion license and do not expose unfiltered results in services or applications open to the public. Both the diffusers team and Hugging Face strongly recommend to keep the safety filter enabled in all public facing circumstances, disabling it only for use-cases that involve analyzing network behavior or auditing its results. For more information, please have a look at https://github.com/huggingface/diffusers/pull/254 .
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (78 > 77). Running this sequence through the model will result in indexing errors
+2026-12-27 05:50:09,201 WARNING transformers.tokenization_utils_base: Token indices sequence length is longer than the specified maximum sequence length for this model (78 > 77). Running this sequence through the model will result in indexing errors
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer CLIPTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+2026-12-27 05:50:09,202 WARNING transformers.tokenization_utils_tokenizers: Ignoring clean_up_tokenization_spaces=True for BPE tokenizer CLIPTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['no watermark']
+2026-12-27 05:51:24,985 INFO kya_karoge: picture 1: ok
+2026-12-27 05:51:25,109 INFO kya_karoge: gemini image gemini-2.5-flash-image: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more inform
+2026-12-27 05:51:25,207 INFO kya_karoge: gemini image gemini-2.0-flash-preview-image-generation: HTTP 404 {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-2.0-flash-preview-image-generation is not found for API version v1beta, or is 
+2026-12-27 05:51:25,325 INFO kya_karoge: gemini image gemini-2.5-flash-image: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more inform
+2026-12-27 05:51:25,446 INFO kya_karoge: gemini image gemini-2.0-flash-preview-image-generation: HTTP 404 {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-2.0-flash-preview-image-generation is not found for API version v1beta, or is 
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['vertical 9 : 1 6 composition , no text , no letters , no watermark']
+2026-12-27 05:52:44,069 INFO kya_karoge: picture 2: ok
+2026-12-27 05:52:44,192 INFO kya_karoge: gemini image gemini-2.5-flash-image: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more inform
+2026-12-27 05:52:44,295 INFO kya_karoge: gemini image gemini-2.0-flash-preview-image-generation: HTTP 404 {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-2.0-flash-preview-image-generation is not found for API version v1beta, or is 
+2026-12-27 05:52:44,410 INFO kya_karoge: gemini image gemini-2.5-flash-image: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more inform
+2026-12-27 05:52:44,518 INFO kya_karoge: gemini image gemini-2.0-flash-preview-image-generation: HTTP 404 {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-2.0-flash-preview-image-generation is not found for API version v1beta, or is 
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: [', vertical 9 : 1 6 composition , no text , no letters , no watermark']
+2026-12-27 05:54:05,177 INFO kya_karoge: picture 3: ok
+2026-12-27 05:54:05,307 INFO kya_karoge: gemini image gemini-2.5-flash-image: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more inform
+2026-12-27 05:54:05,439 INFO kya_karoge: gemini image gemini-2.0-flash-preview-image-generation: HTTP 404 {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-2.0-flash-preview-image-generation is not found for API version v1beta, or is 
+2026-12-27 05:54:05,564 INFO kya_karoge: gemini image gemini-2.5-flash-image: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more inform
+2026-12-27 05:54:05,716 INFO kya_karoge: gemini image gemini-2.0-flash-preview-image-generation: HTTP 404 {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-2.0-flash-preview-image-generation is not found for API version v1beta, or is 
+2026-12-27 05:55:25,053 INFO kya_karoge: picture 4: ok
+2026-12-27 05:55:25,191 INFO kya_karoge: gemini image gemini-2.5-flash-image: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more inform
+2026-12-27 05:55:25,310 INFO kya_karoge: gemini image gemini-2.0-flash-preview-image-generation: HTTP 404 {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-2.0-flash-preview-image-generation is not found for API version v1beta, or is 
+2026-12-27 05:55:25,441 INFO kya_karoge: gemini image gemini-2.5-flash-image: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more inform
+2026-12-27 05:55:25,548 INFO kya_karoge: gemini image gemini-2.0-flash-preview-image-generation: HTTP 404 {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-2.0-flash-preview-image-generation is not found for API version v1beta, or is 
+2026-12-27 05:56:43,858 INFO kya_karoge: picture 5: ok
+2026-12-27 05:56:43,989 INFO kya_karoge: gemini image gemini-2.5-flash-image: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more inform
+2026-12-27 05:56:44,107 INFO kya_karoge: gemini image gemini-2.0-flash-preview-image-generation: HTTP 404 {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-2.0-flash-preview-image-generation is not found for API version v1beta, or is 
+2026-12-27 05:56:44,226 INFO kya_karoge: gemini image gemini-2.5-flash-image: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more inform
+2026-12-27 05:56:44,329 INFO kya_karoge: gemini image gemini-2.0-flash-preview-image-generation: HTTP 404 {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-2.0-flash-preview-image-generation is not found for API version v1beta, or is 
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: [', vertical 9 : 1 6 composition , no text , no letters , no watermark']
+2026-12-27 05:57:59,045 INFO kya_karoge: picture 6: ok
+2026-12-27 05:57:59,162 INFO kya_karoge: gemini image gemini-2.5-flash-image: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more inform
+2026-12-27 05:57:59,269 INFO kya_karoge: gemini image gemini-2.0-flash-preview-image-generation: HTTP 404 {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-2.0-flash-preview-image-generation is not found for API version v1beta, or is 
+2026-12-27 05:57:59,392 INFO kya_karoge: gemini image gemini-2.5-flash-image: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more inform
+2026-12-27 05:57:59,502 INFO kya_karoge: gemini image gemini-2.0-flash-preview-image-generation: HTTP 404 {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-2.0-flash-preview-image-generation is not found for API version v1beta, or is 
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['web series look , bold clean outlines , flat cel shading , expressive faces , deep blue night colour grade with warm amber highlights , vertical 9 : 1 6 composition , no text , no letters , no watermark']
+2026-12-27 05:59:14,740 INFO kya_karoge: picture 7: ok
+2026-12-27 05:59:14,866 INFO kya_karoge: gemini image gemini-2.5-flash-image: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more inform
+2026-12-27 05:59:14,973 INFO kya_karoge: gemini image gemini-2.0-flash-preview-image-generation: HTTP 404 {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-2.0-flash-preview-image-generation is not found for API version v1beta, or is 
+2026-12-27 05:59:15,099 INFO kya_karoge: gemini image gemini-2.5-flash-image: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more inform
+2026-12-27 05:59:15,214 INFO kya_karoge: gemini image gemini-2.0-flash-preview-image-generation: HTTP 404 {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-2.0-flash-preview-image-generation is not found for API version v1beta, or is 
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: [', bold clean outlines , flat cel shading , expressive faces , deep blue night colour grade with warm amber highlights , vertical 9 : 1 6 composition , no text , no letters , no watermark']
+2026-12-27 06:00:29,218 INFO kya_karoge: picture 8: ok
+2026-12-27 06:00:29,349 INFO kya_karoge: gemini image gemini-2.5-flash-image: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more inform
+2026-12-27 06:00:29,456 INFO kya_karoge: gemini image gemini-2.0-flash-preview-image-generation: HTTP 404 {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-2.0-flash-preview-image-generation is not found for API version v1beta, or is 
+2026-12-27 06:00:29,562 INFO kya_karoge: gemini image gemini-2.5-flash-image: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more inform
+2026-12-27 06:00:29,671 INFO kya_karoge: gemini image gemini-2.0-flash-preview-image-generation: HTTP 404 {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-2.0-flash-preview-image-generation is not found for API version v1beta, or is 
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['bold clean outlines , flat cel shading , expressive faces , deep blue night colour grade with warm amber highlights , vertical 9 : 1 6 composition , no text , no letters , no watermark']
+2026-12-27 06:01:46,647 INFO kya_karoge: picture 9: ok
+2026-12-27 06:01:46,758 INFO kya_karoge: gemini image gemini-2.5-flash-image: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more inform
+2026-12-27 06:01:46,877 INFO kya_karoge: gemini image gemini-2.0-flash-preview-image-generation: HTTP 404 {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-2.0-flash-preview-image-generation is not found for API version v1beta, or is 
+2026-12-27 06:01:46,994 INFO kya_karoge: gemini image gemini-2.5-flash-image: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more inform
+2026-12-27 06:01:47,100 INFO kya_karoge: gemini image gemini-2.0-flash-preview-image-generation: HTTP 404 {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-2.0-flash-preview-image-generation is not found for API version v1beta, or is 
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['bold clean outlines , flat cel shading , expressive faces , deep blue night colour grade with warm amber highlights , vertical 9 : 1 6 composition , no text , no letters , no watermark']
+2026-12-27 06:03:03,586 INFO kya_karoge: picture 10: ok
+2026-12-27 06:03:03,587 INFO autopilot: watermark: logo_badge.png
+2026-12-27 06:03:17,653 WARNING autopilot.voice: TTS take is 21s for 6 words (limit 10s) — model spoke extra content; retrying
+2026-12-27 06:03:36,161 WARNING autopilot.voice: TTS take is 39s for 19 words (limit 18s) — model spoke extra content; retrying
+2026-12-27 06:06:55,190 INFO kya_karoge: REPORT {"title": "Raat 11 Baje Ghar Mein Gas Ki Smell: Light Jalaoge Ya Nahi? | Kya Karoge? #shorts", "duration": 45.93, "pictures": "sd-turbo", "voices": {"narrator": "Gemini Charon (gemini-2.5-flash-preview-tts)", "priya": "Gemini Aoede (gemini-2.5-flash-preview-tts)", "rohan": "Gemini Fenrir (gemini-3.1-flash-tts-preview)"}, "music": "dark_matter.mp3", "qa_problems": [], "logo": true, "description": "Raat 11 baje ghar mein gas ki smell aaye toh kya karoge? Light jalaoge ya nahi?\n\nLPG leak hone par sahi tareeka:\n1. Koi bhi bijli ka switch mat chhuo (na on, na off).\n2. Darwaze aur khidkiyan khol do.\n3. Cylinder ka regulator band karo.\n4. Ghar ke andar phone, lighter ya maachis mat chalao.\n5. Bahar jaakar LPG emergency helpline 1906 pe call karo.\n\nComment karo: aap kya karte? Aur ye video ghar walon ko bhejo.\n\n#gasleak #lpgsafety #kyakaroge #safetytips #hindi #shorts"}
+2026-12-27 06:07:01,520 INFO kya_karoge: Telegram sendVideo: 200 
