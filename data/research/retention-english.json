@@ -286,16 +286,6 @@
   "score": 25.7
  },
  {
-  "title": "Can silence actually drive you crazy?",
-  "hook": "Inside Microsoft's anechoic chamber, you can hear your bones grinding and blood rushing.",
-  "hook_text": "Your own heartbeat will drive you insane here",
-  "format": "quick_hits",
-  "seconds": 33.33,
-  "ig_avg_seconds": 6.9,
-  "ig_watch_pct": 20.8,
-  "score": 20.8
- },
- {
   "title": "Tardigrade survival facts: The animal that survives boiling water (Part 1)",
   "hook": "Meet the tardigrade, a microscopic animal refusing to stay dead.",
   "hook_text": "Boil them alive and they just walk it off.",
@@ -306,14 +296,24 @@
   "score": 20.5
  },
  {
+  "title": "Can silence actually drive you crazy?",
+  "hook": "Inside Microsoft's anechoic chamber, you can hear your bones grinding and blood rushing.",
+  "hook_text": "Your own heartbeat will drive you insane here",
+  "format": "quick_hits",
+  "seconds": 33.33,
+  "ig_avg_seconds": 6.6,
+  "ig_watch_pct": 19.7,
+  "score": 19.7
+ },
+ {
   "title": "The deep sea animal built with a skeleton of pure glass (Part 1)",
   "hook": "This deep sea animal builds its skeleton from dissolved silica.",
   "hook_text": "SKELETON MADE OF PURE GLASS.",
   "format": "mini_story",
   "seconds": 25.63,
-  "ig_avg_seconds": 4.9,
-  "ig_watch_pct": 19.0,
-  "score": 19.0
+  "ig_avg_seconds": 4.8,
+  "ig_watch_pct": 18.8,
+  "score": 18.8
  },
  {
   "title": "What If Earth Stopped for 5 Seconds?",
