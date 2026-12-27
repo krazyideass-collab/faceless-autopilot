@@ -706,8 +706,11 @@ Avoid these recent topics: {recent}
 NEVER cover: {avoid}
 
 Structure for maximum average view duration:
-- Cold open (chapter 1, ~30 seconds): the most intriguing moment of the story first, then a
-  promise of what the viewer will understand by the end. No greetings, no "in this video".
+- FIRST 10 SECONDS DECIDE EVERYTHING. Line 1 (max 14 words) drops the viewer into the single most
+  shocking, specific moment or claim of the whole story, mid-action. Never open with "Imagine",
+  "Have you ever", "What if", "In this video", "Welcome", "Today" or a slow scene-setting line.
+  Line 2 (max 20 words) is the promise: the exact mystery/question the video will answer by the end.
+- Cold open (chapter 1, ~30 seconds): that hook, the promise, one more teasing detail. No greetings.
 - 5-6 more chapters, each 70-110 seconds, each with its own mini-hook, escalation and a
   cliffhanger line that pulls into the next chapter. Open loops early, close them late.
 - One mid-video engagement line asking viewers to comment a specific answer.
@@ -720,9 +723,11 @@ Structure for maximum average view duration:
 Same voice as our Shorts: witty, vivid, specific, conversational, accurate. Every fact must be
 something you are highly confident is true.
 
-Each chapter is split into 5-9 scenes of 1-3 sentences. visual_query = 1-3 plain English words
-naming what is literally on screen (concrete nouns a stock library would tag, always on this
-video's subject); alt_query = a different 1-2 word concrete noun.
+Each chapter is split into 5-9 scenes of 1-3 sentences. visual_query = 2-4 plain English words
+naming what is literally on screen. When the line is about the main subject, the query MUST contain
+its exact name (e.g. "star-nosed mole digging", never "mole digging" or "animal nose"); never use
+abstract queries ("fast motion", "mystery", "danger"). alt_query = a different concrete 1-3 word noun.
+The title must be literally true (no exaggeration that the video does not prove).
 
 Return JSON only:
 {{
@@ -887,6 +892,56 @@ def web_research(llm: "LLM", question: str) -> str:
     return ""
 
 
+LONG_EDITOR = """You are the senior editor of a YouTube channel. Review this long-video script and fix it.
+CATEGORY THE VIDEO MUST BELONG TO: {category}
+
+Check and FIX:
+1. HOOK: the first 2 narration lines are the first ~10 seconds. Line 1 (max 14 words) must be the most
+   shocking, specific moment or claim, mid-action - no "Imagine", "Have you ever", "What if", scene-
+   setting or greetings. Line 2 states the exact promise/question answered at the end. Rewrite them if weak.
+2. TITLE: must be literally true and match what the video proves; max 70 characters; names the subject.
+3. FACTS: correct anything false or overstated in narration, title and description.
+4. VISUALS: every visual_query is 2-4 concrete words a stock library would tag; lines about the main
+   subject must contain its exact name; replace abstract or wrong queries.
+5. Boring or repetitive lines: tighten them; keep the same chapters, scene count and JSON schema.
+
+Then judge CATEGORY FIT honestly: does this topic genuinely belong to the category above?
+Return JSON only: {{"category_fit": true|false, "hook_score": 1-10, "script": <the fixed full script JSON>}}
+
+SCRIPT:
+{script}"""
+
+BAD_OPENERS = ("imagine", "have you ever", "what if", "in this video", "welcome", "today", "hello", "hey ",
+               "socho", "kya aapne kabhi", "namaste", "aaj hum", "doston", "दोस्तों", "सोचो", "नमस्ते")
+
+
+def _hook_problem(data: dict) -> str | None:
+    scenes = [sc for c in data.get("chapters", []) for sc in c.get("scenes", [])]
+    if not scenes:
+        return "no scenes"
+    first = scenes[0].get("narration", "").strip()
+    if first.lower().startswith(BAD_OPENERS):
+        return f"weak opener: {first[:60]}"
+    if len(re.findall(r"\w+", first)) > 22:
+        return f"first line too long ({len(first.split())} words)"
+    return None
+
+
+def _edit_longform(llm: "LLM", data: dict, category_brief: str) -> dict:
+    out = _extract_json(llm.complete(SYSTEM, LONG_EDITOR.format(
+        category=category_brief, script=json.dumps(data, ensure_ascii=False)), 16000, 0.4))
+    fixed = out.get("script") or {}
+    if out.get("category_fit") is False:
+        raise ValueError("editor: topic does not fit the category")
+    chapters = [c for c in fixed.get("chapters", []) if c.get("scenes")]
+    if len(chapters) >= len(data["chapters"]) - 1 and fixed.get("title"):
+        for k in ("chapters", "title", "description", "thumbnail_text", "pinned_comment"):
+            if fixed.get(k):
+                data[k] = chapters if k == "chapters" else fixed[k]
+    log.info("long-form editor: hook %s/10, category fit %s", out.get("hook_score"), out.get("category_fit"))
+    return data
+
+
 def write_longform(cfg, llm: "LLM", trends: list[dict], recent_topics: list[str],
                    category: str | None = None, series: dict | None = None,
                    yt_token: str | None = None, posted: list | None = None) -> dict:
@@ -936,6 +991,15 @@ def write_longform(cfg, llm: "LLM", trends: list[dict], recent_topics: list[str]
             data["title"] = data["title"].strip()[:100]
             data["tags"] = [t.strip("#").strip() for t in data.get("tags", [])][:20]
             data.setdefault("music_mood", "curious")
+            brief = (LONG_CATEGORIES.get(category, "") if category else "") or \
+                ("an original suspense story episode" if series else "the channel niche")
+            data = _edit_longform(llm, data, brief)
+            for c in data["chapters"]:
+                c["scenes"] = [sc for sc in c["scenes"] if sc.get("narration", "").strip()]
+            hp = _hook_problem(data)
+            if hp:
+                prompt += f"\nYOUR LAST OPENING WAS REJECTED ({hp}). Start mid-action with the most shocking line.\n"
+                raise ValueError(hp)
             if posted and not series:
                 hit = repeat_of({"topic": data.get("topic", ""), "visual_topic": data.get("visual_topic", "")}, posted)
                 if hit:

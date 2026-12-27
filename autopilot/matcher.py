@@ -317,6 +317,10 @@ def shortlist(scene: dict, topic: str, visual_topic: str, source: str, min_secs:
     rel = sorted([c for c in pool if c["scene_hit"]], key=key)
     if not rel:
         rel = sorted([c for c in pool if c["topic_hit"]], key=key)
+    if moving_first:      # long videos: 3 moving shots + 2 exact-subject photos (Wikimedia etc.) for the editor
+        vids = [c for c in rel if c["kind"] == "video"][:3]
+        photos = [c for c in rel if c["kind"] != "video"][:2]
+        return vids + photos if photos else rel[:5]
     return rel[:4]
 
 
@@ -326,13 +330,16 @@ def ai_pick_all(scenes: list[dict], topic: str, lists: list[list[dict]], gemini_
     parts = [{"text": (
         "You are the picture editor for a short educational video.\n"
         f"VIDEO TOPIC: {topic}\n"
-        "For each numbered scene below you get the narration line and up to 4 candidate stock "
-        "shots (A, B, C, D). For every scene choose the shot a viewer would instantly connect with "
-        "that exact line (literal subject first, then a strong visual metaphor). Answer -1 for a "
-        "scene if no shot fits; reject off-topic, generic or text-covered shots.\n"
-        "Reply with JSON only: {\"picks\": [\"A\" | \"B\" | \"C\" | \"D\" | -1, ...]} "
+        "For each numbered scene below you get the narration line and up to 5 candidate stock "
+        "shots (A-E). For every scene choose the shot a viewer would instantly connect with "
+        "that exact line (literal subject first, then a strong visual metaphor). Be strict: a "
+        "DIFFERENT animal, object, place or person than the one named is WRONG (a naked mole rat "
+        "is not a star-nosed mole; a fox is not a mole); unrelated filler (buses for 'fast', "
+        "fireworks for 'explosion' in a spy story) is wrong. Answer -1 when no shot truly fits; "
+        "reject off-topic, generic, green-screen or text-covered shots.\n"
+        "Reply with JSON only: {\"picks\": [\"A\" | \"B\" | \"C\" | \"D\" | \"E\" | -1, ...]} "
         "with exactly one entry per scene, in order.")}]
-    letters = "ABCD"
+    letters = "ABCDE"
     index_map = []
     for i, (sc, cands) in enumerate(zip(scenes, lists)):
         parts.append({"text": f"\nSCENE {i + 1}: \"{sc.get('narration', '')}\""})
@@ -397,7 +404,7 @@ def choose_all(scenes: list[dict], topic: str, visual_topic: str, source: str,
             if ai[i] >= 0:
                 choice = sl[ai[i]]
             else:
-                choice = next((c for c in sl if c["scene_hit"] and c["score"] >= 6), None)
+                choice = None      # editor said nothing fits: reuse earlier on-topic footage instead of a wrong shot
         elif sl:
             choice = sl[0]
         if choice and choice["id"] in taken:

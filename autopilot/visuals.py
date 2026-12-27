@@ -287,6 +287,18 @@ def build_scenes(scenes: list[dict], lengths: list[float], cfg, theme: dict,
             except Exception as e:  # noqa: BLE001
                 log.warning("download failed: %s", e)
                 src = None
+        if src is None and not got and source:      # nothing yet: a real photo of the subject beats a gradient
+            try:
+                from . import matcher
+                ph = [c for c in matcher.search(visual_topic or topic, source, "photo",
+                                                "portrait" if h > w else "landscape") if c.get("url")][:1]
+                if ph:
+                    src, is_photo = _download(ph[0]["url"], workdir / f"src_{i:02d}.jpg"), True
+                    credits.append(ph[0])
+                    got.append((src, True))
+                    log.info("scene %d: subject photo %s", i + 1, ph[0].get("id"))
+            except Exception as e:  # noqa: BLE001
+                log.info("subject photo fallback failed: %s", e)
         if src is None and got:
             src, is_photo = got[i % len(got)]
             offset = 0.0 if is_photo else 3.0
