@@ -1,6 +1,6 @@
 id,created_at,platform,kind,format,topic,title,status,duration_s,yt_url,yt_views,yt_likes,ig_url,ig_views,ig_likes,error
 107,2026-12-27T04:28:59+00:00,english,short,mini_story,Glass sponge skeleton architecture,The deep sea animal built with a skeleton of pure glass (Part 1),posted,25.63,https://www.youtube.com/watch?v=l1FbEmxjrkg,0,0,https://www.instagram.com/reel/DhcGplqgykH/,0,0,
-106,2026-12-27T03:47:08+00:00,youtube,long,deep_dive,The Sunken Roman City of Baiae,The Sunken Roman City Underwater in Italy,awaiting approval,337.0,https://www.youtube.com/watch?v=bCq8Noy2HPs,0,0,,,,
+106,2026-12-27T03:47:08+00:00,youtube,long,deep_dive,The Sunken Roman City of Baiae,The Sunken Roman City Underwater in Italy,posted,337.0,https://www.youtube.com/watch?v=bCq8Noy2HPs,0,0,,,,
 105,2026-12-27T03:14:57+00:00,youtube,long,deep_dive,,,failed,,,,,,,,Long-form script failed: editor: topic does not fit the category
 104,2026-12-27T02:58:43+00:00,youtube,long,deep_dive,,,failed,,,,,,,,"game review needs live web research, which failed — skipping"
 103,2026-12-27T02:48:48+00:00,hindi,long,deep_dive,,,started,,,,,,,,
