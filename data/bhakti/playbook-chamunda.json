@@ -1,35 +1,32 @@
 {
   "formats_that_win": [
-    "Animated deity in motion (advancing toward camera on a lion with a trident)",
-    "Animated devotional art darshan with glowing golden crowns and ornaments",
-    "Auspicious daily morning darshan tied to specific calendar dates and weekdays",
-    "Live temple aarti sequences featuring swaying diya flames and falling flower petals",
-    "Scenic Chotila hill temple entrance cut to close-up shringar of Maa Chamunda"
+    "Animated deity advancing on a lion with majestic mountain background",
+    "Auspicious daily morning and evening darshan tied to calendar dates and weekdays",
+    "Live temple aarti sequences with swaying diya flames and falling flower petals",
+    "Chotila hill temple entrance cut to close-up shringar of Maa Chamunda"
   ],
   "hooks": [
-    "Powerful visual of Chamunda Maa riding a lion towards the camera in the first 2 seconds",
+    "Visual of Chamunda Maa riding a lion towards the camera in the first 2 seconds",
     "Immediate close-up of lit aarti thali, flickering diya flames, and temple bells",
     "Rapid zoom on Chamunda Maa's glowing crown, eyes, and trishul within 2 seconds",
-    "Chotila temple entrance gate with sacred tithi, Poonam, or festival text overlay",
-    "Bold date and day overlay ('આજે બુધવાર/મંગળવાર') anchored at the top of radiant darshan"
+    "Bold date and day overlay ('આજે શુક્રવાર/બુધવાર') anchored at the top of radiant darshan"
   ],
   "line_style": [
     "Short, punchy sentences using direct address ('Dikra') for intense personal weight",
-    "Short, rhythmic, and poetic Kathiyawadi phrasing invoking Mataji's grace and justice",
+    "Short, rhythmic, and poetic Kathiyawadi phrasing invoking Mataji's grace",
     "Warm everyday spoken Gujarati blessing family well-being, peace, and protection",
     "High-emotion devotional words like 'Poonam', 'Krupa', and 'Kuldevi' in bold text"
   ],
   "voice_music": [
     "Deep, resonant baritone voice speaking with intense conviction and motherly protection",
     "Reverent, warm Kathiyawadi voiceover delivered with authentic regional tone",
-    "Dramatic, thunderous cinematic background music building tension and power",
-    "Original soft temple instrumentals blending flute, harmonium, sitar, and live bells"
+    "Epic cinematic devotional background music with low drum beats and soft temple instrumentals",
+    "Original instrumentals blending flute, harmonium, sitar, and live bells"
   ],
   "visual_rules": [
     "Hyper-realistic animated deity imagery with divine lighting and moving clouds",
     "Falling flower petals and soft diya light particle overlays",
     "Bold, legible Gujarati text overlays with contrasting outlines positioned cleanly at the top",
-    "Festive framing with red vermilion tones, trishul motifs, and sacred accents",
     "Smooth crossfades between deity close-ups, shrines, and sacred Chotila imagery"
   ],
   "engagement": [
@@ -46,6 +43,6 @@
     "Slow intro chatter delaying darshan beyond the first 2 seconds",
     "Harsh, abrupt audio cuts and copyright-dependent tracks"
   ],
-  "updated": "2026-12-26T23:37:06",
-  "based_on": 21
+  "updated": "2026-12-27T23:45:25",
+  "based_on": 24
 }
