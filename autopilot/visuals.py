@@ -166,6 +166,17 @@ def _snap(w: int, h: int, secs: float = 0.45, amount: float = 0.35) -> str:
             f"crop={w}:{h}:(iw-{w})/2:(ih-{h})/2,setsar=1")
 
 
+def _brightness(src: Path) -> float | None:
+    """Average brightness (0-255) of a few frames of a clip or photo."""
+    import re
+    import subprocess
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-t", "12", "-i", str(src), "-vf",
+                        "fps=1,scale=160:-2,signalstats,metadata=print:key=lavfi.signalstats.YAVG",
+                        "-an", "-f", "null", "-"], capture_output=True, text=True)
+    vals = [float(v) for v in re.findall(r"YAVG=([\d.]+)", r.stderr)]
+    return sum(vals) / len(vals) if vals else None
+
+
 def _illustrated(out: Path, secs: float, w: int, h: int, fps: int, source: Path, idx: int,
                  fx: list[str], grade: str, common: list[str]) -> None:
     """Bring an illustrated still to life: camera move + drifting fog + candle flicker (+ shake)."""
@@ -257,11 +268,18 @@ def build_scenes(scenes: list[dict], lengths: list[float], cfg, theme: dict,
         if sc.get("image_path") and Path(sc["image_path"]).exists():     # our own illustration
             src, is_photo, pick = Path(sc["image_path"]), True, None
             got.append((src, True))
+        if pick and any(b in (pick.get("tags") or "").lower() for b in ("chroma", "green screen", "greenscreen", "subscribe")):
+            log.info("scene %d: skipping green-screen/promo clip %s", i + 1, pick.get("id"))
+            pick = None
         if pick:
             ext = ".mp4" if pick["kind"] == "video" else ".jpg"
             try:
                 src = _download(pick["url"], workdir / f"src_{i:02d}{ext}")
                 is_photo = pick["kind"] == "photo"
+                lum = _brightness(src)
+                if lum is not None and lum < 38:      # mostly black (night sky, dark room): viewers see nothing
+                    log.info("scene %d: clip %s too dark (avg %.0f/255) — not used", i + 1, pick["id"], lum)
+                    raise ValueError("too dark")
                 credits.append(pick)
                 got.append((src, is_photo))
                 log.info("scene %d: %s %s [%s] ← %r", i + 1, pick["kind"], pick["id"],
