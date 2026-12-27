@@ -18,7 +18,8 @@ IST = ZoneInfo("Asia/Kolkata")
 
 def cfg(platform="hindi", on=True):
     c = for_platform(load_config(), platform)
-    c["learnings"] = {**c["learnings"], "enabled": on}
+    c["learnings"] = {**c["learnings"], "enabled": on,
+                      "deep_short": {**c["learnings"]["deep_short"], "enabled": True}}
     return c
 
 
@@ -29,7 +30,7 @@ def deep_script():
     """370 words in the right order: question at 30, answer at 30%, twist at 65%."""
     def s(beat, n, text="shabd", end="."):
         return {"beat": beat, "narration": " ".join([text] * n) + end, "visual_query": "elevator shaft"}
-    sc = [s("hook", 15, "800"), s("question", 15, "kyun", "?")]
+    sc = [s("hook", 15, "8"), s("question", 15, "kyun", "?")]
     sc += [s("wrong_belief", 20) for _ in range(3)] + [s("villain", 20)]
     sc += [s("answer", 21) for _ in range(6)] + [s("twist", 18) for _ in range(3)]
     sc += [s("final", 21) for _ in range(3)] + [s("cta", 12)]
@@ -81,6 +82,12 @@ def test_only_the_hindi_engine_and_only_when_on(tmp_path):
     assert not learnings.deep_due(cfg(on=False), tr, at(20))
 
 
+def test_deep_is_off_by_default_and_needs_approval(tmp_path):
+    c = for_platform(load_config(), "hindi")
+    assert not learnings.deep_due(c, Tracker(str(tmp_path)), at(20))
+    assert "deep" in c["approval"]["kinds"]
+
+
 def test_deep_config_stays_under_shorts_limit_and_off_instagram():
     c = learnings.deep_config(cfg())
     assert c.render.max_short_seconds <= 175
@@ -95,10 +102,26 @@ def test_off_switch_restores_the_old_prompts():
         assert "COMPETITOR LESSONS" in learnings.prompt_block(cfg(p), "long")
 
 
-def test_used_questions_leave_the_bank():
+def test_used_briefs_are_skipped_and_facts_are_guarded():
     data = learnings.load(cfg())
-    first = learnings.open_questions(data, [])[0]
-    assert first not in learnings.open_questions(data, [{"topic": "Lift cable", "title": first}])
+    b = learnings.next_brief(data, [])
+    assert learnings.next_brief(data, [{"topic": "x", "script": {"brief_id": b["id"]}}])["id"] != b["id"]
+    assert learnings.next_brief(data, [{"script": {"brief_id": x["id"]}} for x in data["deep_briefs"]]) is None
+    sc = {"scenes": [{"narration": "Lagbhag 45% aur 9.8 aur 2000 kilo."}], "title": "8 rassi"}
+    assert learnings.stray_numbers(sc, b) == ["2000"]
+
+
+@pytest.mark.parametrize("last,ends", [
+    ("Kyunki wahi emergency brake hai jo...", "Teesri line."),
+    ("Yeh sach hai doston suno. Toh agli baar jab socho ge ki", "suno."),
+    ("Poori line hai.", "Poori line hai."),
+])
+def test_unfinished_last_line_is_removed(last, ends):
+    s = {"scenes": [{"narration": x} for x in ("Ek line.", "Doosri line.", "Teesri line.", last)]}
+    assert learnings.clean_ending(cfg(), s)["scenes"][-1]["narration"].endswith(ends)
+    assert learnings.clean_ending(cfg(on=False), s) == s
+    part1 = {**s, "series_part": 1}
+    assert learnings.clean_ending(cfg(), part1) == part1
 
 
 class FakeCtx:

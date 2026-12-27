@@ -358,6 +358,7 @@ learnings:
   enabled: true
   instagram_languages: ["hinglish"]       # our English Reels get a median of 23 views, Hinglish 136
   deep_short:                             # one long, properly explained Hindi Short a day, YouTube only
+    enabled: false                        # OFF until its pictures are good: stock clips do not show the machine
     engines: ["hindi"]
     per_day: 1
     not_before: "16:30"                   # takes the 5 PM slot; the other Hindi slots stay as they are
@@ -385,4 +386,4 @@ paths:
 # Owner approval before going live: these kinds are uploaded UNLISTED and published only after
 # the owner replies "approve vN" to @IronAgoraYT_bot (reject vN keeps it private).
 approval:
-  kinds: [long]
+  kinds: [long, deep]

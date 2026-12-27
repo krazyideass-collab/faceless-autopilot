@@ -19,7 +19,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from .config import Config, _merge
-from .dedupe import repeat_of, subject
+from .dedupe import subject
 
 log = logging.getLogger(__name__)
 
@@ -115,7 +115,7 @@ def prompt_block(cfg, kind: str = "short") -> str:
 def deep_due(cfg, tracker, now: datetime | None = None) -> bool:
     """True when today's one deep Short has not been made yet and its time of day has come."""
     d = settings(cfg).get("deep_short") or {}
-    if not enabled(cfg) or cfg.get("platform") not in (d.get("engines") or []):
+    if not enabled(cfg) or not d.get("enabled") or cfg.get("platform") not in (d.get("engines") or []):
         return False
     tz = ZoneInfo(cfg["channel"].get("timezone", "Asia/Kolkata"))
     now = now or datetime.now(tz)
@@ -124,7 +124,7 @@ def deep_due(cfg, tracker, now: datetime | None = None) -> bool:
     made = 0
     for (ts,) in tracker.db.execute(
             "SELECT created_at FROM posts WHERE kind='short' AND format=? AND platform=? "
-            "AND status IN ('posted','partial')", (d["format"]["id"], cfg["platform"])):
+            "AND status IN ('posted','partial','awaiting approval','rejected by owner')", (d["format"]["id"], cfg["platform"])):
         made += datetime.fromisoformat(ts).astimezone(tz).date() == now.date()
     return made < int(d.get("per_day", 1))
 
@@ -137,15 +137,51 @@ def deep_config(cfg) -> Config:
     return c
 
 
-def open_questions(data: dict, posted: list[dict], n: int = 8) -> list[str]:
-    """Questions from the bank that none of our posts has covered."""
+def next_brief(data: dict, posted: list[dict]) -> dict | None:
+    """The first fact-checked brief that none of our posts has covered (None = bank used up)."""
+    used = {(p.get("script") or {}).get("brief_id") for p in posted}
     seen = [subject(f"{p.get('topic') or ''} {p.get('title') or ''}") for p in posted]
-    out = []
-    for q in data.get("deep_questions", []):
-        s = subject(q)
-        if not any(len(s & old) >= 2 for old in seen):
-            out.append(q)
-    return out[:n]
+    for b in data.get("deep_briefs", []):
+        s = subject(b["question"])
+        if b["id"] not in used and not any(len(s & old) >= 2 for old in seen):
+            return b
+    return None
+
+
+def _numbers(text: str) -> set[float]:
+    return {float(n.replace(",", "")) for n in re.findall(r"\d[\d,]*(?:\.\d+)?", text or "")}
+
+
+def stray_numbers(script: dict, brief: dict) -> list[str]:
+    """Numbers the script states that are not in the checked brief (small counts up to 10 are fine)."""
+    said = _numbers(" ".join([s["narration"] for s in script["scenes"]] + [script["title"], script.get("hook_text", "")]))
+    known = _numbers(" ".join(map(str, brief.values())))
+    return [f"{n:g}" for n in sorted(said - known) if n > 10]
+
+
+def _finished(text: str) -> bool:
+    t = text.strip().rstrip("\"'”’)")
+    return bool(re.search(r"[.!?।]$", t)) and not t.endswith(("...", "…"))
+
+
+def clean_ending(cfg, script: dict) -> dict:
+    """55 of our first 70 Shorts stopped in the middle of a sentence (the old 'loop' ending). Cut the
+    script back to its last finished sentence. Part 1 cliffhangers are left alone."""
+    if not enabled(cfg) or script.get("series_part") == 1:
+        return script
+    sc = [dict(s) for s in script["scenes"]]
+    while len(sc) > 3 and not _finished(sc[-1]["narration"]):
+        text = sc[-1]["narration"].strip().rstrip(".…")
+        m = list(re.finditer(r"[.!?।](?=\s)", text))
+        if m and len(text[:m[-1].end()].split()) >= 4:
+            sc[-1]["narration"] = text[:m[-1].end()]
+        else:
+            sc.pop()
+    if not _finished(sc[-1]["narration"]):
+        sc[-1]["narration"] = sc[-1]["narration"].strip().rstrip(" .,…") + "."
+    if sc != script["scenes"]:
+        log.info("unfinished last line removed; now ends: %s", sc[-1]["narration"][-80:])
+    return {**script, "scenes": sc}
 
 
 DEEP = """You write ONE vertical YouTube Short of about {seconds} seconds for {name}.
@@ -159,14 +195,21 @@ Proof of demand:
 {proof}
 Study the KIND of question. Do not reuse these subjects, their wording or their examples.
 
-Questions we have not covered yet (choose one, or a better one on the theme):
-{questions}
+TODAY'S QUESTION AND ITS CHECKED FACTS. Build the whole script from these. Do not add any other number,
+part name, cause or claim, and do not change what they say:
+- Question: {question}
+- Opening fact: {opening_fact}
+- First answer: {first_answer}
+- Comparison from home: {home_comparison}
+- Second danger: {second_danger}
+- Final answer: {final_answer}
 
 Subjects already posted, do not repeat: {recent}
 Never cover: {avoid}
 
 STRUCTURE. Tag every scene with "beat". The beats come in exactly this order:
-1. hook (1-2 scenes): the impossible situation, mid-action, with a real NUMBER. No greeting.
+1. hook (1-2 scenes): the impossible situation, mid-action, with the NUMBER from the opening
+   fact. No greeting. Never say here that people are safe or how it ends.
 2. question (1 scene): the impossible question, ending in "?". It must land within the first {q_words} words.
 3. wrong_belief (2-3 scenes): what most people think, and the simple reason it cannot be right.
 4. villain (1-2 scenes): name the real enemy: a force, pressure, heat, friction, wind or weight.
@@ -180,11 +223,11 @@ STRUCTURE. Tag every scene with "beat". The beats come in exactly this order:
 RULES
 - {min_words}-{max_words} spoken words in {min_scenes}-{max_scenes} scenes. One sentence per scene, 10-22 words, so the
   picture changes every few seconds.
-- ACCURACY FIRST: only mechanisms and numbers you are sure of. Use "lagbhag" for rounded numbers. Give the
-  real name of a part once, then explain it simply. If a detail varies by country or model, say "aam taur par".
+- ACCURACY FIRST: explain the checked facts in more words, slowly and vividly; never invent. Write numbers as
+  digits. Use "lagbhag" for rounded ones. Give the real name of a part once, then explain it simply.
 - No deaths, accidents by name, politics, religion or brands.
 - Speak like a friend who is an engineer. No "Did you know", no lists read aloud, no recap.
-- Every sentence is complete. No scene ends mid-sentence.
+- Every sentence is complete. Every scene ends with a full stop or "?", never with "...".
 - visual_query: 1-3 plain English words for what is literally on screen, as a stock library would tag it
   ("elevator shaft", "bridge construction"). Scene 1 is the most dramatic real shot of the subject.
   alt_query: a different, simpler 1-2 word noun.
@@ -202,7 +245,10 @@ Return JSON only:
 "confidence_notes": "which claims you are least sure of"}}"""
 
 DEEP_CHECK = """You are a mechanical and civil engineer checking a script before it is published.
-1. Correct every claim that is wrong, overstated or true only in some countries. Remove what you cannot confirm.
+CHECKED FACTS (the only allowed source): {facts}
+
+1. Compare every line with the checked facts. Correct whatever contradicts them, and remove any claim or number
+   that is not in them. Speed, force and weight are different things: fix any mix-up.
 2. Check the logic: does the first answer really work, is the second danger real, does the ending solve it?
 3. Keep the language, the scene count, the order and every "beat" tag. Change only what is wrong.
 Return the full corrected JSON only.
@@ -259,9 +305,9 @@ def structure_problems(script: dict, d: dict) -> list[str]:
     lo_t, hi_t = d["twist_between_pct"]
     if not lo_t - 3 <= t <= hi_t + 3:
         p.append(f"twist at {t:.0f}%, must be {lo_t}-{hi_t}%")
-    last = sc[-1]["narration"].strip()
-    if not re.search(r"[.!?।]$", last):
-        p.append("last sentence is cut off")
+    cut = [i + 1 for i, s in enumerate(sc) if not _finished(s["narration"])]
+    if cut:
+        p.append(f"scene {cut[0]} is cut off mid-sentence")
     return p
 
 
@@ -270,32 +316,38 @@ def write_deep(cfg, llm, posted: list[dict], done: list[str]) -> dict:
     from . import writer
     d = settings(cfg)["deep_short"]["format"]
     data = load(cfg)
+    brief = next_brief(data, posted)
+    if not brief:
+        raise RuntimeError("no fact-checked question left for a deep Short (add more to data/research)")
+    facts = {k: v for k, v in brief.items() if k != "id"}
     lo, hi = d["words"]
     prompt = DEEP.format(
         seconds=int((lo + hi) / 2 / WPS), name=cfg.channel.name, language_rule=writer._lang_rule(cfg),
         proof=_proof(data, "deep_hi"),
-        questions="\n".join(f"- {q}" for q in open_questions(data, posted)) or "- (bank used up: find a new one)",
+        **facts,
         recent="; ".join(done[:80]) or "none", avoid="; ".join(cfg.safety.avoid_topics),
         q_words=d["question_by_words"], a_pct=d["answer_after_pct"],
         t_lo=d["twist_between_pct"][0], t_hi=d["twist_between_pct"][1],
         min_words=lo, max_words=hi, min_scenes=d["min_scenes"], max_scenes=d["max_scenes"])
+    def problems(sc: dict) -> list[str]:
+        extra = stray_numbers(sc, brief)
+        return structure_problems(sc, d) + ([f"numbers not in the checked facts: {', '.join(extra)}"] if extra else [])
+
     notes, last = "", None
     for attempt in range(4):
         try:
             script = writer._validate(writer._extract_json(llm.complete(writer.SYSTEM, prompt + notes, 8000, 0.8)))
             script["format"] = d["id"]
-            hit = repeat_of(script, posted)
-            if hit:
-                raise ValueError(f"repeats post {hit[0]['id']} ({hit[0]['topic']}); choose another question")
             if not writer.language_ok(cfg, script):
                 raise ValueError(f"not in {cfg.channel.language}")
-            bad = structure_problems(script, d)
+            bad = problems(script)
             if bad:
                 raise ValueError("; ".join(bad))
             checked = writer._validate(writer._extract_json(llm.complete(
-                writer.SYSTEM, DEEP_CHECK.format(script=json.dumps(script, ensure_ascii=False)), 8000, 0.2)))
-            checked["format"] = d["id"]
-            bad = structure_problems(checked, d)
+                writer.SYSTEM, DEEP_CHECK.format(
+                    facts=json.dumps(facts, ensure_ascii=False), script=json.dumps(script, ensure_ascii=False)), 8000, 0.2)))
+            checked["format"], checked["brief_id"] = d["id"], brief["id"]
+            bad = problems(checked)
             if bad or not writer.language_ok(cfg, checked):
                 raise ValueError("after the engineer check: " + ("; ".join(bad) or "language changed"))
             log.info("deep Short: '%s', %d words, %d scenes, attempt %d", checked["title"],

@@ -1,57 +1,241 @@
 {
-  "date": "2026-12-27",
-  "about": "What fast-growing channels in our niches do, measured on 27 Dec 2026 (public YouTube/Instagram pages + our own analytics). Titles are evidence of demand, never text to copy.",
-  "our_baseline": {
-    "youtube_shorts": {"measured": 44, "median_views": 1001, "median_percent_watched": 47.1, "median_seconds_watched": 15},
-    "instagram_reels": {"measured": 50, "median_views": 123.5, "median_skip_rate": 44.8, "shares_total": 3,
-                        "hinglish_median_views": 136, "english_median_views": 23,
-                        "hinglish_skip_rate": 40.3, "english_skip_rate": 61.9}
+ "date": "2026-12-27",
+ "about": "What fast-growing channels in our niches do, measured on 27 Dec 2026 (public YouTube/Instagram pages + our own analytics). Titles are evidence of demand, never text to copy.",
+ "our_baseline": {
+  "youtube_shorts": {
+   "measured": 44,
+   "median_views": 1001,
+   "median_percent_watched": 47.1,
+   "median_seconds_watched": 15
   },
-  "channels": [
-    {"name": "FACT RADAR", "lang": "hi", "started": "2026-09-05", "videos": 130, "views": 382932509, "median_views": 4100000, "median_seconds": 154, "theme": "trains, planes, ships, bridges"},
-    {"name": "Meanwhile Mayank", "lang": "hi", "started": "2026-10-16", "videos": 52, "views": 88277220, "median_views": 577206, "median_seconds": 128, "theme": "the body, illness, home beliefs"},
-    {"name": "Zack D. Films", "lang": "en", "median_views": 3713990, "median_seconds": 36, "theme": "odd true stories, objects, how it was done"}
+  "instagram_reels": {
+   "measured": 50,
+   "median_views": 123.5,
+   "median_skip_rate": 44.8,
+   "shares_total": 3,
+   "hinglish_median_views": 136,
+   "english_median_views": 23,
+   "hinglish_skip_rate": 40.3,
+   "english_skip_rate": 61.9
+  }
+ },
+ "channels": [
+  {
+   "name": "FACT RADAR",
+   "lang": "hi",
+   "started": "2026-09-05",
+   "videos": 130,
+   "views": 382932509,
+   "median_views": 4100000,
+   "median_seconds": 154,
+   "theme": "trains, planes, ships, bridges"
+  },
+  {
+   "name": "Meanwhile Mayank",
+   "lang": "hi",
+   "started": "2026-10-16",
+   "videos": 52,
+   "views": 88277220,
+   "median_views": 577206,
+   "median_seconds": 128,
+   "theme": "the body, illness, home beliefs"
+  },
+  {
+   "name": "Zack D. Films",
+   "lang": "en",
+   "median_views": 3713990,
+   "median_seconds": 36,
+   "theme": "odd true stories, objects, how it was done"
+  }
+ ],
+ "proof": {
+  "deep_hi": [
+   [
+    "How a bridge pillar is built in 50 ft of flowing river",
+    65057405,
+    146
+   ],
+   [
+    "Why 25,000 V open wires do not electrify a train in rain",
+    21438661,
+    167
+   ],
+   [
+    "How train tunnels are dug under deep rivers",
+    20925775,
+    149
+   ],
+   [
+    "Where cabin oxygen comes from at 35,000 ft",
+    11838635,
+    168
+   ]
   ],
-  "proof": {
-    "deep_hi": [
-      ["How a bridge pillar is built in 50 ft of flowing river", 65057405, 146],
-      ["Why 25,000 V open wires do not electrify a train in rain", 21438661, 167],
-      ["How train tunnels are dug under deep rivers", 20925775, 149],
-      ["Where cabin oxygen comes from at 35,000 ft", 11838635, 168]
-    ],
-    "short_en": [
-      ["Why airplane bathrooms still have ashtrays", 13942327, 30],
-      ["A Winter War sniper who kept snow in his mouth", 11604857, 33],
-      ["How a film's tray scene was really shot", 9594511, 32]
-    ],
-    "long_hi": [
-      ["Hotels of 1826: no chairs, no plates", 3245965, 1488],
-      ["How people survived the freezing winter of 1926", 4605496, 1267],
-      ["15 real wonders nobody can explain", 2486032, 926],
-      ["Kitchens 100 years ago, without gas or fridge", 474414, 1400]
-    ],
-    "long_en": [
-      ["Historical photos scientists cannot explain", 1596557, 1113],
-      ["A killer's cipher solved after 51 years", 823137, 1089],
-      ["A lost pirate treasure ship", 723951, 1643]
-    ]
-  },
-  "deep_questions": [
-    "Lift ki cable toot jaye toh lift neeche kyun nahi girti?",
-    "Metro nadi ke neeche se kaise nikalti hai?",
-    "Dam ki deewar seedhi nahi, curved kyun hoti hai?",
-    "Flyover ke bade tukde hawa mein kaise jodte hain?",
-    "Train ka brake fail ho jaye toh kya hota hai?",
-    "Metro ke darwaze mein haath aa jaye toh train chalti kyun nahi?",
-    "Oonchi building hawa mein hilti hai, phir bhi girti kyun nahi?",
-    "Tower crane khud ko itna ooncha kaise banati hai?",
-    "Suspension bridge ki rassi itna wazan kaise uthati hai?",
-    "Train patri badalti kaise hai, bina steering ke?",
-    "Escalator achanak ulta kyun nahi chalta?",
-    "Runway par itna bhaari plane utarta hai, zameen toot-ti kyun nahi?",
-    "Nayi sadak ke neeche kitni layers hoti hain, aur kyun?",
-    "Paani ki tanki itni oonchai par kyun banate hain?",
-    "Wind turbine itni dheere ghoomti hai, phir bijli kaise banati hai?",
-    "Railway bridge ke beech mein gap kyun chhodte hain?"
+  "short_en": [
+   [
+    "Why airplane bathrooms still have ashtrays",
+    13942327,
+    30
+   ],
+   [
+    "A Winter War sniper who kept snow in his mouth",
+    11604857,
+    33
+   ],
+   [
+    "How a film's tray scene was really shot",
+    9594511,
+    32
+   ]
+  ],
+  "long_hi": [
+   [
+    "Hotels of 1826: no chairs, no plates",
+    3245965,
+    1488
+   ],
+   [
+    "How people survived the freezing winter of 1926",
+    4605496,
+    1267
+   ],
+   [
+    "15 real wonders nobody can explain",
+    2486032,
+    926
+   ],
+   [
+    "Kitchens 100 years ago, without gas or fridge",
+    474414,
+    1400
+   ]
+  ],
+  "long_en": [
+   [
+    "Historical photos scientists cannot explain",
+    1596557,
+    1113
+   ],
+   [
+    "A killer's cipher solved after 51 years",
+    823137,
+    1089
+   ],
+   [
+    "A lost pirate treasure ship",
+    723951,
+    1643
+   ]
   ]
+ },
+ "deep_briefs": [
+  {
+   "id": "lift",
+   "question": "Lift ki rassi toot jaye toh lift girti kyun nahi?",
+   "opening_fact": "A lift hangs on 4 to 8 steel ropes, not 1. Each rope alone can hold the full car.",
+   "first_answer": "If every rope failed and the car ran about 15 to 25% faster than normal, a speed governor trips. It pulls metal wedges (safety gear, fitted under the car) that grip the steel guide rails. It is mechanical and needs no electricity.",
+   "home_comparison": "a door stopper wedge: the harder the push, the tighter it grips",
+   "second_danger": "The real surprise is a lift running UP. The counterweight weighs as much as the car plus about 45% of its full load, so it is heavier than a nearly empty car. If the machine brake failed, it would pull the car upwards, and the ordinary wedges under the car are made for going down.",
+   "final_answer": "The motor brake is held open by electricity, so springs clamp it shut the moment power goes. Modern lifts also have separate protection against upward overspeed, such as a rope brake. Buffers at the bottom of the shaft are the last cushion."
+  },
+  {
+   "id": "metro-river",
+   "question": "Metro nadi ke neeche se kaise nikalti hai?",
+   "opening_fact": "In Kolkata the metro crosses 520 metres under the Hooghly river in about 45 seconds, more than 10 metres below the river bed.",
+   "first_answer": "A tunnel boring machine as wide as the tunnel cuts the soil. Its steel shield holds the ground up while a ring of concrete segments is fitted behind it. In Kolkata 6 pieces make 1 ring.",
+   "home_comparison": "pushing a steel glass into wet mud: the wall of the glass keeps the hole open",
+   "second_danger": "The ring is made of separate pieces, so there are thousands of joints, and water under pressure looks for every gap.",
+   "final_answer": "Rubber gaskets run around each segment. Bolting the pieces together squeezes the gaskets shut. Cement grout is pumped into the space between the ring and the soil."
+  },
+  {
+   "id": "train-brake",
+   "question": "Train ka brake pipe phat jaye toh kya hoga?",
+   "opening_fact": "A brake pipe with air at about 5 kg/cm2 runs through the whole train.",
+   "first_answer": "In a train the air pressure keeps the brakes OFF. If the pipe breaks or a coach separates, pressure falls, a valve in every coach notices, and air stored under that coach pushes its brakes ON by itself.",
+   "home_comparison": "a clothes clip: it is shut by default and you press to open it",
+   "second_danger": "The brakes hold with stored air. If a train is left standing for a long time without an engine, that air slowly leaks away and the brakes can let go. On a slope the train could start rolling by itself.",
+   "final_answer": "That is why parked trains are also secured without air: hand brakes are tightened and wedges or chocks are put against the wheels."
+  },
+  {
+   "id": "dam",
+   "question": "Dam ki deewar curved kyun hoti hai?",
+   "opening_fact": "The Idukki arch dam in Kerala is about 169 metres high.",
+   "first_answer": "In an arch dam the curve faces the water. The push of the water squeezes the concrete and is carried sideways into the rock on both sides. Concrete is very strong when squeezed and weak when pulled. Straight gravity dams hold the water by their own weight instead.",
+   "home_comparison": "pressing an egg from its two ends: the curve spreads the force",
+   "second_danger": "The dangerous water is not only in front. Water under pressure seeps into the rock BELOW the dam and pushes it upwards.",
+   "final_answer": "Engineers drill deep holes in the rock and pump in cement to make a hidden curtain. Behind it, drain holes and a tunnel inside the dam collect the water that still gets through."
+  },
+  {
+   "id": "sway",
+   "question": "508 metre ki building hawa mein hilti hai, phir girti kyun nahi?",
+   "opening_fact": "Taipei 101 is 508 metres tall and carries a steel ball of about 660 tonnes near its top.",
+   "first_answer": "Tall buildings are made to bend a little, because a completely stiff one would have to take the whole force at once.",
+   "home_comparison": "a tree or bamboo in a storm bends and survives",
+   "second_danger": "Steady wind is not the worst. Wind breaks into swirls on the sides that push left, right, left, right. If that rhythm matches the building's own rhythm, the sway keeps growing, like pushing a swing at the right moment.",
+   "final_answer": "The hanging ball lags behind and moves against the sway, so it takes the energy out. The shape helps too: cut corners break up the swirls."
+  },
+  {
+   "id": "bridge-gap",
+   "question": "Railway bridge mein gap kyun chhodte hain?",
+   "opening_fact": "A 100 metre steel bridge can grow by nearly 5 centimetres when its temperature rises by 40 degrees.",
+   "first_answer": "Steel expands in heat. Bridges are built with gaps, called expansion joints, so the metal has room to grow.",
+   "home_comparison": "a tight steel lid that opens after hot water, because the metal grew",
+   "second_danger": "If the growing bridge cannot slide, it pushes its own pillars sideways with an enormous force. A gap at the top is useless when the bridge is jammed at the bottom.",
+   "final_answer": "So the bridge is not fixed to every pillar. One end is held, the other sits on bearings (rollers or thick rubber pads) that let it slide. These are inspected and kept clean."
+  },
+  {
+   "id": "runway",
+   "question": "390 ton ka plane utarta hai, runway toot-ta kyun nahi?",
+   "opening_fact": "An Airbus A380 can weigh about 390 tonnes when it lands.",
+   "first_answer": "Its main weight is shared by 20 main wheels, and at the moment of touchdown the wings still carry part of the weight. The runway is a stack of layers that spreads the load wider and wider into the soil.",
+   "home_comparison": "standing on a wooden plank in mud instead of on one heel",
+   "second_danger": "The more dangerous thing is a thin film of rain water. At high speed the tyres can climb onto the water and float, so the brakes stop working. It is called aquaplaning.",
+   "final_answer": "Many runways have thin grooves cut across them, about 6 millimetres deep, and are slightly higher in the middle, so water escapes. Tyres have grooves too."
+  },
+  {
+   "id": "metro-door",
+   "question": "Metro ke gate mein haath phas jaye toh?",
+   "opening_fact": "One side of an 8 coach Delhi Metro train has 32 doors.",
+   "first_answer": "The doors sense when something blocks them and open again. The train cannot take power to start until every door reports closed and locked.",
+   "home_comparison": "a washing machine that will not start until its door is locked",
+   "second_danger": "A very thin thing, like a dupatta or a bag strap, may not be felt by the door. The door then reports closed while the cloth is still outside.",
+   "final_answer": "That is why the driver also checks the platform before starting, and why many stations have a second wall of platform gates. For passengers the rule is simple: never put anything in a closing door, and use the emergency button."
+  },
+  {
+   "id": "crane",
+   "question": "Tower crane khud ko itna ooncha kaise banati hai?",
+   "opening_fact": "A tower crane can climb beyond 200 metres, adding its own tower piece by piece.",
+   "first_answer": "A climbing frame goes around the top of the tower. Hydraulic jacks lift the top part a little. The crane itself brings a new piece, which slides into the gap and is bolted.",
+   "home_comparison": "adding building blocks under the top block while someone holds it up",
+   "second_danger": "The biggest enemy is wind on the long arm when nobody is working. If the arm were locked in one direction, a storm could push it like a sail and topple the crane.",
+   "final_answer": "So when work stops the operator frees the arm. It turns with the wind by itself, like a weather vane, and shows the wind its thin side. The tower is also tied to the building as it grows."
+  },
+  {
+   "id": "water-tank",
+   "question": "Paani ki tanki itni oonchai par kyun hoti hai?",
+   "opening_fact": "Every 10 metres of height gives water about 1 kg/cm2 of pressure.",
+   "first_answer": "Gravity pushes the water down into the pipes, so the pressure comes from the height. Pumps can fill the tank slowly all day, and water still comes when the power is out.",
+   "home_comparison": "a drip bottle in a hospital hangs above the bed for the same reason",
+   "second_danger": "If a big valve is shut suddenly, the moving water has nowhere to go. A shock wave runs back through the pipe. It is called water hammer and it can burst pipes.",
+   "final_answer": "So large valves are closed slowly, and air valves and surge tanks take the shock."
+  },
+  {
+   "id": "suspension",
+   "question": "Pul ki rassi hazaaron gaadiyon ka wazan kaise uthati hai?",
+   "opening_fact": "Each main cable of the Golden Gate Bridge is made of more than 27,000 wires.",
+   "first_answer": "The road hangs from vertical ropes, those hang from the main cable, and the cable passes the pull to the towers and to huge concrete anchors in the ground.",
+   "home_comparison": "a clothes line: the clothes pull down, the two ends hold",
+   "second_danger": "Weight is not what destroyed the Tacoma Narrows Bridge in 1940. A wind of only about 65 km/h made its thin road twist more and more until it broke.",
+   "final_answer": "Since then bridge decks are made stiff, or shaped like a wing so the wind slips past, and models are tested in wind tunnels first."
+  },
+  {
+   "id": "turbine",
+   "question": "Pankha itna dheere ghoomta hai, phir bijli kaise banati hai?",
+   "opening_fact": "The blades of a big wind turbine turn only about 10 to 20 times a minute.",
+   "first_answer": "The blades are so long that their tips move very fast. In many turbines a gearbox turns the slow spin into about 1500 turns a minute for the generator. Others use a large generator that works at slow speed.",
+   "home_comparison": "a cycle gear: one slow push of the pedal turns the small wheel many times",
+   "second_danger": "Too much wind is worse than too little. In a storm the blades could spin faster and faster and tear the machine apart.",
+   "final_answer": "Above about 90 km/h the turbine shuts itself down. The blades twist edge-on, so the wind slips past, and a brake holds the shaft."
+  }
+ ]
 }

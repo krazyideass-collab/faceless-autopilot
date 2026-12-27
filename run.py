@@ -375,8 +375,10 @@ def make_short(ctx: Ctx, todays_trends: list[dict], slot: int, preset: dict | No
     """One Short. Once a day the Hindi engine makes a deep Short instead (autopilot/learnings.py)."""
     base = ctx.cfg
     deep = _deep_script(ctx, preset)
+    kind = getattr(ctx, "_kind", None)
     if deep:
         ctx.cfg = learnings.deep_config(base)
+        ctx._kind = "deep"                                 # goes live only after the owner approves it
     else:
         ctx.cfg = Config({**base, "publish": dict(base["publish"])})
         langs = learnings.settings(base).get("instagram_languages")
@@ -387,7 +389,7 @@ def make_short(ctx: Ctx, todays_trends: list[dict], slot: int, preset: dict | No
     try:
         _make_short(ctx, todays_trends, slot, preset, deep)
     finally:
-        ctx.cfg = base
+        ctx.cfg, ctx._kind = base, kind
 
 
 def _make_short(ctx: Ctx, todays_trends: list[dict], slot: int, preset: dict | None, deep: dict | None) -> None:
@@ -468,6 +470,7 @@ def _make_short(ctx: Ctx, todays_trends: list[dict], slot: int, preset: dict | N
             target = int(words * e.limit / e.seconds * 0.93)
             log.info("%s — cutting script %d → %d words and re-voicing", e, words, target)
             script = writer.enforce_length(ctx.llm(), script, target, cfg)
+            script = learnings.clean_ending(cfg, script)
             if deep and learnings.structure_problems(script, {**fmt, "words": [int(target * 0.8), int(target * 1.05)]}):
                 raise RuntimeError(f"deep Short too long ({e}) and could not be shortened cleanly")
             tr.update(post_id, title=script["title"], script_json=script)

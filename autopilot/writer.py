@@ -411,7 +411,11 @@ def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
                 script = polish(cfg, llm, script)
                 script = fact_check(cfg, llm, script)
             wps = 2.9 if str(cfg.channel.get('language', '')).lower().startswith(('hi', 'hinglish')) else 2.5
+            long_words = _words(script)
             script = enforce_length(llm, script, int(seconds * wps), cfg)
+            if learnings.enabled(cfg) and _words(script) < long_words:
+                script = fact_check(cfg, llm, script)     # shortening can bring a wrong claim back
+            script = learnings.clean_ending(cfg, script)
             no_repeat(script)                   # the rewrites may have changed the wording
             return script
         except Repeat as e:
@@ -493,7 +497,8 @@ def enforce_length(llm: "LLM", script: dict, max_words: int, cfg=None) -> dict:
             for k in ("series_part", "series_id"):
                 if k in script:
                     shorter[k] = script[k]
-            if _words(shorter) < n and (cfg is None or language_ok(cfg, shorter)):
+            floor = 0.75 * max_words if cfg is not None and learnings.enabled(cfg) else 0   # never gut the story
+            if floor <= _words(shorter) < n and (cfg is None or language_ok(cfg, shorter)):
                 script = shorter
         except Exception as e:  # noqa: BLE001
             log.warning("tightening failed (%s)", e)
@@ -574,7 +579,7 @@ def write_part2(cfg, llm: "LLM", fmt: dict, part1: dict) -> dict:
             if "(Part 2)" not in script["title"]:
                 script["title"] = script["title"].replace("(Part 1)", "").strip() + " (Part 2)"
             wps = 2.9 if str(cfg.channel.get('language', '')).lower().startswith(('hi', 'hinglish')) else 2.5
-            return enforce_length(llm, script, int(seconds * wps), cfg)
+            return learnings.clean_ending(cfg, enforce_length(llm, script, int(seconds * wps), cfg))
         except Exception as e:  # noqa: BLE001
             last_err = e
             log.warning("part 2 attempt %d failed: %s", attempt + 1, e)
