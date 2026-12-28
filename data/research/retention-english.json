@@ -5,9 +5,9 @@
   "hook_text": "Eyes the size of basketballs",
   "format": "myth_vs_fact",
   "seconds": 35.93,
-  "yt_views": 1022,
-  "yt_avg_seconds": 62,
-  "yt_view_pct": 172.35,
+  "yt_views": 1021,
+  "yt_avg_seconds": 61,
+  "yt_view_pct": 171.65,
   "ig_avg_seconds": 3.9,
   "ig_watch_pct": 10.9,
   "score": 150.0
@@ -34,25 +34,12 @@
   "score": 75.0
  },
  {
-  "title": "Why This Bird Boils Its Own Eggs",
-  "hook": "Most birds sit on eggs, but the maleo bird says absolutely not.",
-  "hook_text": "This bird abandons its giant eggs inside an active volcano.",
-  "format": "myth_vs_fact",
-  "seconds": 34.17,
-  "yt_views": 981,
-  "yt_avg_seconds": 20,
-  "yt_view_pct": 59.92000000000001,
-  "ig_avg_seconds": 5.4,
-  "ig_watch_pct": 15.8,
-  "score": 59.9
- },
- {
   "title": "What If Earth's Oxygen Doubled Overnight?",
   "hook": "Your lungs would feel amazing if Earth's oxygen doubled overnight, but humanity wouldn't last the month.",
   "hook_text": "YOUR LUNGS WOULD FEEL AMAZING",
   "format": "what_if",
   "seconds": 34.0,
-  "yt_views": 341,
+  "yt_views": 342,
   "yt_avg_seconds": 20,
   "yt_view_pct": 59.45,
   "ig_avg_seconds": 1.8,
@@ -60,17 +47,30 @@
   "score": 59.5
  },
  {
+  "title": "Why This Bird Boils Its Own Eggs",
+  "hook": "Most birds sit on eggs, but the maleo bird says absolutely not.",
+  "hook_text": "This bird abandons its giant eggs inside an active volcano.",
+  "format": "myth_vs_fact",
+  "seconds": 34.17,
+  "yt_views": 1065,
+  "yt_avg_seconds": 20,
+  "yt_view_pct": 58.46,
+  "ig_avg_seconds": 5.4,
+  "ig_watch_pct": 15.8,
+  "score": 58.5
+ },
+ {
   "title": "Why the Deep Sea Glows When You Touch It",
   "hook": "That glowing water? It is actually a panic attack.",
   "hook_text": "That pretty glowing water? It is actually a panic attack.",
   "format": "mini_story",
   "seconds": 30.47,
-  "yt_views": 911,
-  "yt_avg_seconds": 18,
-  "yt_view_pct": 59.24,
+  "yt_views": 1002,
+  "yt_avg_seconds": 17,
+  "yt_view_pct": 57.71000000000001,
   "ig_avg_seconds": 7.7,
   "ig_watch_pct": 25.3,
-  "score": 59.2
+  "score": 57.7
  },
  {
   "title": "Why the Colossal Squid Has Basketball-Sized Eyes",
@@ -104,12 +104,25 @@
   "hook_text": "Your lemon tree is hiding free fruit right inside its sharpest spikes.",
   "format": "myth_vs_fact",
   "seconds": 33.47,
-  "yt_views": 1020,
+  "yt_views": 1021,
   "yt_avg_seconds": 17,
   "yt_view_pct": 51.15,
   "ig_avg_seconds": 9.0,
   "ig_watch_pct": 27.0,
   "score": 51.1
+ },
+ {
+  "title": "Tardigrade survival facts: The animal that survives boiling water (Part 1)",
+  "hook": "Meet the tardigrade, a microscopic animal refusing to stay dead.",
+  "hook_text": "Boil them alive and they just walk it off.",
+  "format": "facts_list",
+  "seconds": 27.2,
+  "yt_views": 733,
+  "yt_avg_seconds": 13,
+  "yt_view_pct": 49.16,
+  "ig_avg_seconds": 5.6,
+  "ig_watch_pct": 20.5,
+  "score": 49.2
  },
  {
   "title": "Why Uranus rolls on its side like a bowling ball",
@@ -138,17 +151,43 @@
   "score": 47.6
  },
  {
+  "title": "Ants Invented Farming 60 Million Years Ago",
+  "hook": "Ants built underground farms sixty million years before us.",
+  "hook_text": "ANTS FARMED BEFORE HUMANS",
+  "format": "mini_story",
+  "seconds": 28.3,
+  "yt_views": 958,
+  "yt_avg_seconds": 13,
+  "yt_view_pct": 47.12,
+  "ig_avg_seconds": 11.7,
+  "ig_watch_pct": 41.4,
+  "score": 47.1
+ },
+ {
   "title": "Why Dragonfly Wings Never Snap",
   "hook": "A dragonfly wing can bend in half and snap right back like nothing happened.",
   "hook_text": "Your bones can heal, but can they bend in half?",
   "format": "how_it_works",
   "seconds": 34.43,
-  "yt_views": 1160,
+  "yt_views": 1158,
   "yt_avg_seconds": 16,
   "yt_view_pct": 46.08,
   "ig_avg_seconds": 7.6,
   "ig_watch_pct": 21.9,
   "score": 46.1
+ },
+ {
+  "title": "Why Barn Owls Make Zero Sound When Flying",
+  "hook": "Barn owls hunt in dead silence,",
+  "hook_text": "0 DECIBEL FLIGHT",
+  "format": "myth_vs_fact",
+  "seconds": 34.0,
+  "yt_views": 234,
+  "yt_avg_seconds": 15,
+  "yt_view_pct": 44.95,
+  "ig_avg_seconds": 5.3,
+  "ig_watch_pct": 15.4,
+  "score": 45.0
  },
  {
   "title": "The Chameleon Color Myth Everyone Believes",
@@ -179,22 +218,12 @@
   "hook_text": "Imagine sitting in a pitch black forest",
   "format": "mini_story",
   "seconds": 27.93,
-  "yt_views": 661,
+  "yt_views": 654,
   "yt_avg_seconds": 11,
   "yt_view_pct": 41.87,
   "ig_avg_seconds": 3.6,
   "ig_watch_pct": 13.0,
   "score": 41.9
- },
- {
-  "title": "Ants Invented Farming 60 Million Years Ago",
-  "hook": "Ants built underground farms sixty million years before us.",
-  "hook_text": "ANTS FARMED BEFORE HUMANS",
-  "format": "mini_story",
-  "seconds": 28.3,
-  "ig_avg_seconds": 11.8,
-  "ig_watch_pct": 41.7,
-  "score": 41.7
  },
  {
   "title": "Can your liver really grow back?",
@@ -226,9 +255,9 @@
   "hook_text": "400 YEARS OLD",
   "format": "facts_list",
   "seconds": 32.23,
-  "yt_views": 907,
+  "yt_views": 1132,
   "yt_avg_seconds": 12,
-  "yt_view_pct": 37.81,
+  "yt_view_pct": 37.75,
   "ig_avg_seconds": 7.2,
   "ig_watch_pct": 22.4,
   "score": 37.8
@@ -286,16 +315,6 @@
   "score": 25.7
  },
  {
-  "title": "Tardigrade survival facts: The animal that survives boiling water (Part 1)",
-  "hook": "Meet the tardigrade, a microscopic animal refusing to stay dead.",
-  "hook_text": "Boil them alive and they just walk it off.",
-  "format": "facts_list",
-  "seconds": 27.2,
-  "ig_avg_seconds": 5.6,
-  "ig_watch_pct": 20.5,
-  "score": 20.5
- },
- {
   "title": "Can silence actually drive you crazy?",
   "hook": "Inside Microsoft's anechoic chamber, you can hear your bones grinding and blood rushing.",
   "hook_text": "Your own heartbeat will drive you insane here",
@@ -311,9 +330,9 @@
   "hook_text": "SKELETON MADE OF PURE GLASS.",
   "format": "mini_story",
   "seconds": 25.63,
-  "ig_avg_seconds": 4.8,
-  "ig_watch_pct": 18.8,
-  "score": 18.8
+  "ig_avg_seconds": 4.7,
+  "ig_watch_pct": 18.5,
+  "score": 18.5
  },
  {
   "title": "What If Earth Stopped for 5 Seconds?",
@@ -325,16 +344,6 @@
   "yt_avg_seconds": 11,
   "yt_view_pct": 18.4,
   "score": 18.4
- },
- {
-  "title": "Why Barn Owls Make Zero Sound When Flying",
-  "hook": "Barn owls hunt in dead silence,",
-  "hook_text": "0 DECIBEL FLIGHT",
-  "format": "myth_vs_fact",
-  "seconds": 34.0,
-  "ig_avg_seconds": 5.3,
-  "ig_watch_pct": 15.4,
-  "score": 15.4
  },
  {
   "title": "We Sent Earth's Soundtrack to Deep Space",

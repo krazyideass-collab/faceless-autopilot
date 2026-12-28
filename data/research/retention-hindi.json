@@ -1,13 +1,16 @@
 [
  {
-  "title": "Billi ki moochein hawa kaise padhti hain?",
-  "hook": "Billi andhere mein hawa se raasta naap leti hai.",
-  "hook_text": "INVISIBLE AIR RADAR",
-  "format": "hi_kahani",
-  "seconds": 24.33,
-  "ig_avg_seconds": 14.0,
-  "ig_watch_pct": 57.6,
-  "score": 57.6
+  "title": "Ek akela lahsun ka tukda zameen ke andar 10 naye cloves kaise banata hai?",
+  "hook": "Ek akela lahsun ka tukda zameen ke andar jaate hi khud ko todne lagta hai, yaar.",
+  "hook_text": "1 CLOVE = 10 CLOVES",
+  "format": "hi_myth",
+  "seconds": 21.73,
+  "yt_views": 125,
+  "yt_avg_seconds": 12,
+  "yt_view_pct": 57.379999999999995,
+  "ig_avg_seconds": 6.2,
+  "ig_watch_pct": 28.4,
+  "score": 57.4
  },
  {
   "title": "Bamboo Itna Fast Kaise Badhta Hai?",
@@ -20,6 +23,19 @@
   "score": 46.0
  },
  {
+  "title": "Quicksand tumhe sach mein nahi duboti, yaar! (Part 2)",
+  "hook": "Socho, quicksand se bahar aane ke liye car jitna force kyun chahiye?",
+  "hook_text": "QUICKSAND KA ASLI SACH",
+  "format": "hi_kaise",
+  "seconds": 20.17,
+  "yt_views": 315,
+  "yt_avg_seconds": 9,
+  "yt_view_pct": 44.6,
+  "ig_avg_seconds": 8.8,
+  "ig_watch_pct": 43.9,
+  "score": 44.6
+ },
+ {
   "title": "Agar Sahara Desert Jungle Ban Jaye Toh?",
   "hook": "Sahara desert agar galti se bhi hara-bhara jungle ban gaya na, toh Amazon rainforest sookh ke khatam ho jayega.",
   "hook_text": "Sahara Green Hua Toh Amazon Khatam?",
@@ -28,16 +44,6 @@
   "ig_avg_seconds": 17.1,
   "ig_watch_pct": 44.1,
   "score": 44.1
- },
- {
-  "title": "Quicksand tumhe sach mein nahi duboti, yaar! (Part 2)",
-  "hook": "Socho, quicksand se bahar aane ke liye car jitna force kyun chahiye?",
-  "hook_text": "QUICKSAND KA ASLI SACH",
-  "format": "hi_kaise",
-  "seconds": 20.17,
-  "ig_avg_seconds": 8.8,
-  "ig_watch_pct": 43.9,
-  "score": 43.9
  },
  {
   "title": "Pineapple Tumhe Kha Raha Hai?",
@@ -80,6 +86,16 @@
   "score": 39.9
  },
  {
+  "title": "Billi ki moochein hawa kaise padhti hain?",
+  "hook": "Billi andhere mein hawa se raasta naap leti hai.",
+  "hook_text": "INVISIBLE AIR RADAR",
+  "format": "hi_kahani",
+  "seconds": 24.33,
+  "ig_avg_seconds": 9.5,
+  "ig_watch_pct": 39.1,
+  "score": 39.1
+ },
+ {
   "title": "Bats ulte latak kar so kaise jaate hain? Mind-blowing physics!",
   "hook": "Marne ke baad bhi chamakadad ulte latke rehte hain!",
   "hook_text": "BINA KISI MEHNAT KE",
@@ -110,14 +126,24 @@
   "score": 37.0
  },
  {
+  "title": "Muggar ki skin bulletproof nahi hoti, yaar.",
+  "hook": "Muggar ki peeth pe aisi armor hoti hai jo.",
+  "hook_text": "ARMOR SE BHI ZYADA STRONG",
+  "format": "hi_facts",
+  "seconds": 31.8,
+  "ig_avg_seconds": 11.5,
+  "ig_watch_pct": 36.2,
+  "score": 36.2
+ },
+ {
   "title": "Samandar ka namkin paani pi kar bhi seagulls kyun nahi marte?",
   "hook": "Seagulls samandar ka khara paani gatagat pee jaate hain!",
   "hook_text": "OCEAN WATER IS POISON",
   "format": "hi_kahani",
   "seconds": 27.47,
-  "ig_avg_seconds": 10.0,
-  "ig_watch_pct": 36.3,
-  "score": 36.3
+  "ig_avg_seconds": 9.9,
+  "ig_watch_pct": 36.1,
+  "score": 36.1
  },
  {
   "title": "Jab baap bana maa: The Seahorse truth!",
@@ -160,11 +186,27 @@
   "score": 35.0
  },
  {
+  "title": "Quicksand tumhe sach mein nahi duboti, yaar! (Part 1)",
+  "hook": "Tum kabhi quicksand mein doob hi nahi sakte.",
+  "hook_text": "QUICKSAND CAN'T DROWN YOU",
+  "format": "hi_kahani",
+  "seconds": 34.0,
+  "yt_views": 64,
+  "yt_avg_seconds": 12,
+  "yt_view_pct": 34.73,
+  "ig_avg_seconds": 11.1,
+  "ig_watch_pct": 32.7,
+  "score": 34.7
+ },
+ {
   "title": "Yeh salamander apna kata hua dil dobara uga leta hai!",
   "hook": "Yeh salamander apna kata hua dil dobara uga leta hai, yaar.",
   "hook_text": "KATA HUA DIL",
   "format": "hi_facts",
   "seconds": 30.37,
+  "yt_views": 1,
+  "yt_avg_seconds": 0,
+  "yt_view_pct": 0,
   "ig_avg_seconds": 10.5,
   "ig_watch_pct": 34.4,
   "score": 34.4
@@ -210,24 +252,14 @@
   "score": 32.8
  },
  {
-  "title": "Quicksand tumhe sach mein nahi duboti, yaar! (Part 1)",
-  "hook": "Tum kabhi quicksand mein doob hi nahi sakte.",
-  "hook_text": "QUICKSAND CAN'T DROWN YOU",
-  "format": "hi_kahani",
-  "seconds": 34.0,
-  "ig_avg_seconds": 11.1,
-  "ig_watch_pct": 32.7,
-  "score": 32.7
- },
- {
   "title": "Kitchen ka yeh chota cooker kisi bomb se kam nahi hai yaar!",
   "hook": "Kitchen ka yeh cooker sach mein ek chote bomb se kam nahi hai yaar.",
   "hook_text": "Cooker phatne se kaise bachta hai?",
   "format": "hi_kya_hoga",
   "seconds": 26.1,
   "ig_avg_seconds": 8.5,
-  "ig_watch_pct": 32.6,
-  "score": 32.6
+  "ig_watch_pct": 32.4,
+  "score": 32.4
  },
  {
   "title": "Samundar ke niche train kaise chalti hai? 🌊",
@@ -245,9 +277,9 @@
   "hook_text": "99% HAWA HAI",
   "format": "hi_kya_hoga",
   "seconds": 32.6,
-  "ig_avg_seconds": 9.4,
-  "ig_watch_pct": 28.7,
-  "score": 28.7
+  "ig_avg_seconds": 9.5,
+  "ig_watch_pct": 29.2,
+  "score": 29.2
  },
  {
   "title": "Quicksand mein phas gaye toh kya hoga?",
@@ -268,16 +300,6 @@
   "ig_avg_seconds": 8.5,
   "ig_watch_pct": 28.6,
   "score": 28.6
- },
- {
-  "title": "Ek akela lahsun ka tukda zameen ke andar 10 naye cloves kaise banata hai?",
-  "hook": "Ek akela lahsun ka tukda zameen ke andar jaate hi khud ko todne lagta hai, yaar.",
-  "hook_text": "1 CLOVE = 10 CLOVES",
-  "format": "hi_myth",
-  "seconds": 21.73,
-  "ig_avg_seconds": 6.2,
-  "ig_watch_pct": 28.4,
-  "score": 28.4
  },
  {
   "title": "5000 Feet Gehre Samandar Mein Oil Rig Kaise Tikta Hai?",
@@ -326,8 +348,8 @@
   "format": "hi_myth",
   "seconds": 31.83,
   "ig_avg_seconds": 7.3,
-  "ig_watch_pct": 23.0,
-  "score": 23.0
+  "ig_watch_pct": 22.9,
+  "score": 22.9
  },
  {
   "title": "Bathroom ki white line sirf mail nahi hai!",
