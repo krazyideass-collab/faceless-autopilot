@@ -62,8 +62,8 @@
   "format": "hi_kaise",
   "seconds": 22.97,
   "ig_avg_seconds": 9.4,
-  "ig_watch_pct": 41.1,
-  "score": 41.1
+  "ig_watch_pct": 40.7,
+  "score": 40.7
  },
  {
   "title": "10000 mAh Power Bank, Phone Ko Sirf 6000? 😳 #shorts",
@@ -247,9 +247,9 @@
   "hook_text": "PATTHAR KYUN NAHI?",
   "format": "hi_kya_hoga",
   "seconds": 29.0,
-  "ig_avg_seconds": 9.7,
-  "ig_watch_pct": 33.4,
-  "score": 33.4
+  "ig_avg_seconds": 9.6,
+  "ig_watch_pct": 33.2,
+  "score": 33.2
  },
  {
   "title": "Asli Honey kabhi kharab kyun nahi hota?",
@@ -352,6 +352,16 @@
   "score": 25.1
  },
  {
+  "title": "Tumhare pet mein acid razor ko dissolve kar sakta hai!",
+  "hook": "Tumhare pet ka acid ek steel razor dissolve kar sakta hai.",
+  "hook_text": "RAZOR MELTING ACID",
+  "format": "hi_facts",
+  "seconds": 29.03,
+  "ig_avg_seconds": 7.0,
+  "ig_watch_pct": 24.0,
+  "score": 24.0
+ },
+ {
   "title": "Cooker Itni Jaldi Khana Kaise Pakata Hai?",
   "hook": "Flame wahi hai, par cooker daal aadhi der mein kaise gala deta hai?",
   "hook_text": "Cooker itna fast kyun hai?",
@@ -380,16 +390,6 @@
   "ig_avg_seconds": 7.6,
   "ig_watch_pct": 22.7,
   "score": 22.7
- },
- {
-  "title": "Tumhare pet mein acid razor ko dissolve kar sakta hai!",
-  "hook": "Tumhare pet ka acid ek steel razor dissolve kar sakta hai.",
-  "hook_text": "RAZOR MELTING ACID",
-  "format": "hi_facts",
-  "seconds": 29.03,
-  "ig_avg_seconds": 6.5,
-  "ig_watch_pct": 22.3,
-  "score": 22.3
  },
  {
   "title": "Flight mein saans kahan se aati hai?",
