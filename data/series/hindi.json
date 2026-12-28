@@ -1,6 +1,6 @@
 {
  "last_date": "2026-12-28",
- "pending": true,
+ "pending": false,
  "part1_post": 117,
  "part1_title": "Ice cream freezer mein jam kyun nahi hoti? (Part 1)",
  "part2": {
@@ -82,5 +82,6 @@
   "confidence_notes": "Freezing point depression via sugars and air incorporation (overrun) are standard food science principles.",
   "format": "hi_kaise",
   "series_part": 2
- }
+ },
+ "part1_url": "https://www.youtube.com/watch?v=6uu_rHbo2NE"
 }

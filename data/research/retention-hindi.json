@@ -86,16 +86,6 @@
   "score": 39.9
  },
  {
-  "title": "Billi ki moochein hawa kaise padhti hain?",
-  "hook": "Billi andhere mein hawa se raasta naap leti hai.",
-  "hook_text": "INVISIBLE AIR RADAR",
-  "format": "hi_kahani",
-  "seconds": 24.33,
-  "ig_avg_seconds": 9.5,
-  "ig_watch_pct": 39.1,
-  "score": 39.1
- },
- {
   "title": "Bats ulte latak kar so kaise jaate hain? Mind-blowing physics!",
   "hook": "Marne ke baad bhi chamakadad ulte latke rehte hain!",
   "hook_text": "BINA KISI MEHNAT KE",
@@ -116,6 +106,16 @@
   "score": 38.2
  },
  {
+  "title": "Billi ki moochein hawa kaise padhti hain?",
+  "hook": "Billi andhere mein hawa se raasta naap leti hai.",
+  "hook_text": "INVISIBLE AIR RADAR",
+  "format": "hi_kahani",
+  "seconds": 24.33,
+  "ig_avg_seconds": 9.3,
+  "ig_watch_pct": 38.0,
+  "score": 38.0
+ },
+ {
   "title": "Ajinomoto Kaise Banta Hai? Sach Jankar Chonk Jaoge!",
   "hook": "Tum apne maggi ya momos mein MSG dabake dalte ho yaar.",
   "hook_text": "Ajinomoto asli mein kisse banta hai, kabhi socha hai?",
@@ -124,16 +124,6 @@
   "ig_avg_seconds": 8.8,
   "ig_watch_pct": 37.0,
   "score": 37.0
- },
- {
-  "title": "Muggar ki skin bulletproof nahi hoti, yaar.",
-  "hook": "Muggar ki peeth pe aisi armor hoti hai jo.",
-  "hook_text": "ARMOR SE BHI ZYADA STRONG",
-  "format": "hi_facts",
-  "seconds": 31.8,
-  "ig_avg_seconds": 11.5,
-  "ig_watch_pct": 36.1,
-  "score": 36.1
  },
  {
   "title": "Samandar ka namkin paani pi kar bhi seagulls kyun nahi marte?",
@@ -146,6 +136,26 @@
   "score": 36.1
  },
  {
+  "title": "Ice cream freezer mein jam kyun nahi hoti? (Part 1)",
+  "hook": "Minus 18 degree mein bhi ice cream patthar kyun nahi banti yaar?",
+  "hook_text": "PATTHAR KYUN NAHI?",
+  "format": "hi_kaise",
+  "seconds": 22.97,
+  "ig_avg_seconds": 8.3,
+  "ig_watch_pct": 36.0,
+  "score": 36.0
+ },
+ {
+  "title": "Muggar ki skin bulletproof nahi hoti, yaar.",
+  "hook": "Muggar ki peeth pe aisi armor hoti hai jo.",
+  "hook_text": "ARMOR SE BHI ZYADA STRONG",
+  "format": "hi_facts",
+  "seconds": 31.8,
+  "ig_avg_seconds": 11.4,
+  "ig_watch_pct": 35.8,
+  "score": 35.8
+ },
+ {
   "title": "Jab baap bana maa: The Seahorse truth!",
   "hook": "Yeh male seahorse abhi labour pain jhel raha hai,",
   "hook_text": "MALE GIVES BIRTH",
@@ -154,16 +164,6 @@
   "ig_avg_seconds": 10.3,
   "ig_watch_pct": 35.8,
   "score": 35.8
- },
- {
-  "title": "Ice cream freezer mein jam kyun nahi hoti? (Part 1)",
-  "hook": "Minus 18 degree mein bhi ice cream patthar kyun nahi banti yaar?",
-  "hook_text": "PATTHAR KYUN NAHI?",
-  "format": "hi_kaise",
-  "seconds": 22.97,
-  "ig_avg_seconds": 8.2,
-  "ig_watch_pct": 35.6,
-  "score": 35.6
  },
  {
   "title": "Makhana kaise banta hai? Paani ke andar ka raaz",
