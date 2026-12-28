@@ -1,22 +1,22 @@
 {
   "topics_that_win": [
-    "Unseen engineering marvels, hidden anatomical processes, and biological design challenges",
-    "Hypothetical absurd scenarios combining extreme environments with familiar objects or animals",
-    "Counter-intuitive historical facts, physics explanations, and bizarre animal survival adaptations",
+    "Unseen engineering marvels, hidden anatomical processes, and shocking medical modifications",
+    "Hypothetical absurd scenarios combining extreme environments with everyday objects",
+    "Counter-intuitive historical facts, physics explanations, and forgotten geniuses with emotional hooks",
     "Interactive physical body hacks, illusions, and universal health curiosities",
     "Massive scale comparisons and uncanny-valley visual spectacles",
-    "Time-sensitive cosmic events and mathematical paradoxes with shocking physical metaphors"
+    "Time-sensitive cosmic events and rare astronomical phenomena with clear viewing guides"
   ],
   "hooks": [
     "Start with an impossible-loading visual or bizarre scenario subverting expectations instantly",
     "Pose a direct physical dare or challenge to guarantee immediate engagement",
-    "Ask a provocative 'what if' question about a common everyday mystery or animal fact",
+    "Begin with a high-stakes FOMO statement or direct command (e.g., 'Don't make plans for...')",
+    "Contrast a mainstream pop-culture reference instantly with an unknown historical icon or mystery",
     "Pose a puzzling physics, material, or biological mystery immediately in the first 3 seconds",
-    "Use exact date and time hooks for instant real-world relevance and FOMO",
     "Present a high-stakes, counter-intuitive visual paradox or anatomical cutaway right out of the gate"
   ],
   "script_rules": [
-    "Keep the pacing fast with medium-fast delivery (~3 to 3.5 words per second) and dramatic pauses before key payoffs",
+    "Keep the pacing fast with medium-fast delivery (~3.2 to 3.5 words per second) and dramatic pauses before key payoffs",
     "Organize educational or listicle scripts chronologically into tight countdown structures, numbered records, or rules",
     "Place the most controversial opinion, quantifiable comment prompt, or interactive choice at the very end",
     "Keep justifications and individual items under 3 seconds to maintain high retention",
@@ -48,10 +48,10 @@
   ],
   "avoid": [
     "Dry textbook historical narration or scientific terminology without visual animations",
-    "Static or slow-moving frames, unedited introductions, and talking heads that kill retention",
+    "Static or slow-moving frames lasting longer than 3 seconds, unedited introductions, and talking heads that kill retention",
     "Insulting or assigning negative traits to any group, causing drop-off and dislikes",
     "Vague astronomical claims without dates or slow pacing and long cinematic intros"
   ],
-  "updated": "2026-12-27T04:29:38",
-  "based_on": 24
+  "updated": "2026-12-28T04:00:26",
+  "based_on": 27
 }

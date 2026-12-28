@@ -1,84 +1,81 @@
 {
- "last_date": "2026-12-27",
- "pending": false,
- "part1_post": 107,
- "part1_title": "The deep sea animal built with a skeleton of pure glass (Part 1)",
+ "last_date": "2026-12-28",
+ "pending": true,
+ "part1_post": 118,
+ "part1_title": "Your dog's nose splits time. (Part 1)",
  "part2": {
   "scores": {
    "hook_strength": 10,
    "curiosity_loops": 10,
    "escalation": 10,
-   "humour_personality": 9,
+   "humour_personality": 10,
    "payoff": 10,
    "loop_ending": 10,
    "accuracy": 10
   },
-  "topic": "Glass sponge skeleton architecture",
-  "trend_used": "Inspired by: Nature's Engineering",
-  "title": "The deep sea animal built with pure glass (Part 2)",
-  "visual_topic": "glass sponge",
-  "hook_text": "SEA SPONGES GROW GLASS",
+  "topic": "How a dog's nose works (Part 2)",
+  "trend_used": "inspired by: How A Mother Dog Carries 12 Puppies At Once",
+  "title": "Your dog smells yesterday. (Part 2)",
+  "visual_topic": "dog nose",
+  "hook_text": "DOGS SMELL TIME.",
   "scenes": [
    {
-    "narration": "Glass sponges build skeletons out of literal glass.",
+    "narration": "Your dog doesn't just smell you, they know when you left.",
     "delivery": "",
-    "visual_query": "intricate glass sponge skeleton",
-    "alt_query": "bioluminescent marine sponge"
+    "visual_query": "dog sniffing ground",
+    "alt_query": "hound tracking scent"
    },
    {
-    "narration": "Living in the freezing dark, how do they forge glass without heat?",
+    "narration": "Scents decay over time, meaning older footsteps smell weaker.",
     "delivery": "",
-    "visual_query": "deep sea trench dark",
-    "alt_query": "ocean abyss"
+    "visual_query": "dog running grass",
+    "alt_query": "dog outdoors"
    },
    {
-    "narration": "They use proteins that extract silica and weave it into complex lattices.",
+    "narration": "By comparing strength in each nostril, they map where you walked hours ago.",
     "delivery": "",
-    "visual_query": "glass needle structure",
-    "alt_query": "crystalline lattice structure"
+    "visual_query": "dog sniffing dirt",
+    "alt_query": "dog nose close up"
    },
    {
-    "narration": "Engineers now study this design for skyscrapers.",
+    "narration": "Guess: Are they tracking fading scent or leftover heat? Send this to a dog friend.",
     "delivery": "",
-    "visual_query": "modern skyscraper architecture",
-    "alt_query": "engineering blueprint"
+    "visual_query": "dog tilting head",
+    "alt_query": "curious puppy"
    },
    {
-    "narration": "Send this to a friend who loves weird engineering.",
+    "narration": "When they sniff an empty room, they read",
     "delivery": "",
-    "visual_query": "spider web vs glass sponge",
-    "alt_query": "nature comparison"
-   },
-   {
-    "narration": "The ocean floor hides brilliant materials, because",
-    "delivery": "",
-    "visual_query": "glowing deep sea glass sponge structure",
-    "alt_query": "marine sponge glowing"
+    "visual_query": "dog sniffing air",
+    "alt_query": "dog looking up"
    }
   ],
-  "share_text": "Send this to a friend who loves weird engineering",
-  "music_mood": "mysterious and rhythmic",
-  "description": "How glass sponges use cold water chemistry to build ultra-strong glass skeletons.",
+  "share_text": "Send this to your dog lover friend",
+  "music_mood": "curious",
+  "description": "Can dogs track hours-old footsteps? Discover the stereo-olfactory secrets of canine tracking and how their brains process smells in Part 2.",
   "tags": [
-   "glass sponge",
-   "deep sea",
-   "marine biology",
-   "engineering",
-   "science",
-   "nature"
+   "dog sense of smell",
+   "how dogs smell",
+   "dog nose science",
+   "canine olfaction",
+   "animal facts",
+   "dog behavior",
+   "science shorts",
+   "biology facts"
   ],
   "hashtags": [
-   "#ocean",
+   "#dogs",
    "#science",
-   "#engineering",
-   "#nature",
-   "#deepsea"
+   "#animals",
+   "#biology",
+   "#pets",
+   "#education",
+   "#facts"
   ],
-  "instagram_caption": "Nature's best architect isn't a human, it's a sponge. Here is how they build glass without heat.",
-  "pinned_comment": "Spider web or glass sponge? Guess below! 👇",
-  "confidence_notes": "Hexactinellid sponges utilize enzymatic silicification to form their skeletons at ambient temperatures.",
-  "format": "mini_story",
+  "instagram_caption": "Can your dog track hours-old footsteps? Part 2 reveals how stereo smelling and brain power make it possible. Guess: Hot or cold?",
+  "pinned_comment": "Guess: Hot or cold? 👇",
+  "confidence_notes": "Canine independent nostril movement and olfactory cortex proportions relative to humans are well-established scientific facts.",
+  "format": "how_it_works",
   "series_part": 2
- },
- "part1_url": "https://www.youtube.com/watch?v=l1FbEmxjrkg"
+ }
 }

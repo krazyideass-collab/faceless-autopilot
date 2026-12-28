@@ -132,8 +132,8 @@
   "format": "hi_facts",
   "seconds": 31.8,
   "ig_avg_seconds": 11.5,
-  "ig_watch_pct": 36.2,
-  "score": 36.2
+  "ig_watch_pct": 36.1,
+  "score": 36.1
  },
  {
   "title": "Samandar ka namkin paani pi kar bhi seagulls kyun nahi marte?",
@@ -154,6 +154,16 @@
   "ig_avg_seconds": 10.3,
   "ig_watch_pct": 35.8,
   "score": 35.8
+ },
+ {
+  "title": "Ice cream freezer mein jam kyun nahi hoti? (Part 1)",
+  "hook": "Minus 18 degree mein bhi ice cream patthar kyun nahi banti yaar?",
+  "hook_text": "PATTHAR KYUN NAHI?",
+  "format": "hi_kaise",
+  "seconds": 22.97,
+  "ig_avg_seconds": 8.2,
+  "ig_watch_pct": 35.6,
+  "score": 35.6
  },
  {
   "title": "Makhana kaise banta hai? Paani ke andar ka raaz",
@@ -332,6 +342,16 @@
   "score": 25.1
  },
  {
+  "title": "Plane ki khidki ka chhota chhed jaan leta hai jaan",
+  "hook": "Yeh chhota sa chhed plane ki khidki ko safe rakhta hai yaar.",
+  "hook_text": "35,000 FEET PAR CHHED!",
+  "format": "hi_myth",
+  "seconds": 31.83,
+  "ig_avg_seconds": 7.5,
+  "ig_watch_pct": 23.5,
+  "score": 23.5
+ },
+ {
   "title": "Cooker Itni Jaldi Khana Kaise Pakata Hai?",
   "hook": "Flame wahi hai, par cooker daal aadhi der mein kaise gala deta hai?",
   "hook_text": "Cooker itna fast kyun hai?",
@@ -340,16 +360,6 @@
   "ig_avg_seconds": 7.4,
   "ig_watch_pct": 23.5,
   "score": 23.5
- },
- {
-  "title": "Plane ki khidki ka chhota chhed jaan leta hai jaan",
-  "hook": "Yeh chhota sa chhed plane ki khidki ko safe rakhta hai yaar.",
-  "hook_text": "35,000 FEET PAR CHHED!",
-  "format": "hi_myth",
-  "seconds": 31.83,
-  "ig_avg_seconds": 7.3,
-  "ig_watch_pct": 22.9,
-  "score": 22.9
  },
  {
   "title": "Bathroom ki white line sirf mail nahi hai!",
