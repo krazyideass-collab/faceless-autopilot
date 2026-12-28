@@ -56,16 +56,6 @@
   "score": 43.2
  },
  {
-  "title": "Ice cream freezer mein jam kyun nahi hoti? (Part 1)",
-  "hook": "Minus 18 degree mein bhi ice cream patthar kyun nahi banti yaar?",
-  "hook_text": "PATTHAR KYUN NAHI?",
-  "format": "hi_kaise",
-  "seconds": 22.97,
-  "ig_avg_seconds": 9.4,
-  "ig_watch_pct": 40.7,
-  "score": 40.7
- },
- {
   "title": "10000 mAh Power Bank, Phone Ko Sirf 6000? 😳 #shorts",
   "hook": "",
   "hook_text": "",
@@ -74,6 +64,16 @@
   "ig_avg_seconds": 10.0,
   "ig_watch_pct": 40.5,
   "score": 40.5
+ },
+ {
+  "title": "Ice cream freezer mein jam kyun nahi hoti? (Part 1)",
+  "hook": "Minus 18 degree mein bhi ice cream patthar kyun nahi banti yaar?",
+  "hook_text": "PATTHAR KYUN NAHI?",
+  "format": "hi_kaise",
+  "seconds": 22.97,
+  "ig_avg_seconds": 9.3,
+  "ig_watch_pct": 40.4,
+  "score": 40.4
  },
  {
   "title": "Ganne me sugar mitti se nahi aati, yaar!",
@@ -131,9 +131,9 @@
   "hook_text": "INVISIBLE AIR RADAR",
   "format": "hi_kahani",
   "seconds": 24.33,
-  "ig_avg_seconds": 8.9,
-  "ig_watch_pct": 36.5,
-  "score": 36.5
+  "ig_avg_seconds": 8.8,
+  "ig_watch_pct": 36.4,
+  "score": 36.4
  },
  {
   "title": "Samandar ka namkin paani pi kar bhi seagulls kyun nahi marte?",
@@ -146,16 +146,6 @@
   "score": 36.1
  },
  {
-  "title": "Muggar ki skin bulletproof nahi hoti, yaar.",
-  "hook": "Muggar ki peeth pe aisi armor hoti hai jo.",
-  "hook_text": "ARMOR SE BHI ZYADA STRONG",
-  "format": "hi_facts",
-  "seconds": 31.8,
-  "ig_avg_seconds": 11.4,
-  "ig_watch_pct": 35.8,
-  "score": 35.8
- },
- {
   "title": "Jab baap bana maa: The Seahorse truth!",
   "hook": "Yeh male seahorse abhi labour pain jhel raha hai,",
   "hook_text": "MALE GIVES BIRTH",
@@ -164,6 +154,16 @@
   "ig_avg_seconds": 10.3,
   "ig_watch_pct": 35.8,
   "score": 35.8
+ },
+ {
+  "title": "Muggar ki skin bulletproof nahi hoti, yaar.",
+  "hook": "Muggar ki peeth pe aisi armor hoti hai jo.",
+  "hook_text": "ARMOR SE BHI ZYADA STRONG",
+  "format": "hi_facts",
+  "seconds": 31.8,
+  "ig_avg_seconds": 11.3,
+  "ig_watch_pct": 35.6,
+  "score": 35.6
  },
  {
   "title": "Makhana kaise banta hai? Paani ke andar ka raaz",
@@ -247,19 +247,9 @@
   "hook_text": "PATTHAR KYUN NAHI?",
   "format": "hi_kya_hoga",
   "seconds": 29.0,
-  "ig_avg_seconds": 9.6,
-  "ig_watch_pct": 33.2,
-  "score": 33.2
- },
- {
-  "title": "Asli Honey kabhi kharab kyun nahi hota?",
-  "hook": "Pyramid ke andar hazar saal purana shehad mila hai, jo aaj bhi bilkul theek hai yaar.",
-  "hook_text": "Pyramid ke andar hazar saal purana shehad mila hai, aur woh aaj bhi khane layak hai yaar!",
-  "format": "hi_myth",
-  "seconds": 21.0,
-  "ig_avg_seconds": 6.9,
-  "ig_watch_pct": 33.1,
-  "score": 33.1
+  "ig_avg_seconds": 9.9,
+  "ig_watch_pct": 34.2,
+  "score": 34.2
  },
  {
   "title": "Doobti Car Se Kaise Bachein? 🚗🌊",
@@ -280,6 +270,16 @@
   "ig_avg_seconds": 8.5,
   "ig_watch_pct": 32.4,
   "score": 32.4
+ },
+ {
+  "title": "Asli Honey kabhi kharab kyun nahi hota?",
+  "hook": "Pyramid ke andar hazar saal purana shehad mila hai, jo aaj bhi bilkul theek hai yaar.",
+  "hook_text": "Pyramid ke andar hazar saal purana shehad mila hai, aur woh aaj bhi khane layak hai yaar!",
+  "format": "hi_myth",
+  "seconds": 21.0,
+  "ig_avg_seconds": 6.8,
+  "ig_watch_pct": 32.3,
+  "score": 32.3
  },
  {
   "title": "Samundar ke niche train kaise chalti hai? 🌊",
@@ -357,9 +357,9 @@
   "hook_text": "RAZOR MELTING ACID",
   "format": "hi_facts",
   "seconds": 29.03,
-  "ig_avg_seconds": 7.0,
-  "ig_watch_pct": 24.1,
-  "score": 24.1
+  "ig_avg_seconds": 6.9,
+  "ig_watch_pct": 23.8,
+  "score": 23.8
  },
  {
   "title": "Cooker Itni Jaldi Khana Kaise Pakata Hai?",
@@ -378,8 +378,8 @@
   "format": "hi_myth",
   "seconds": 31.83,
   "ig_avg_seconds": 7.4,
-  "ig_watch_pct": 23.3,
-  "score": 23.3
+  "ig_watch_pct": 23.2,
+  "score": 23.2
  },
  {
   "title": "Bathroom ki white line sirf mail nahi hai!",
