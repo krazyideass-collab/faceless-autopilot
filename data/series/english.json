@@ -1,6 +1,6 @@
 {
  "last_date": "2026-12-28",
- "pending": true,
+ "pending": false,
  "part1_post": 118,
  "part1_title": "Your dog's nose splits time. (Part 1)",
  "part2": {
@@ -77,5 +77,6 @@
   "confidence_notes": "Canine independent nostril movement and olfactory cortex proportions relative to humans are well-established scientific facts.",
   "format": "how_it_works",
   "series_part": 2
- }
+ },
+ "part1_url": "https://www.youtube.com/watch?v=XZEvClLQFow"
 }
