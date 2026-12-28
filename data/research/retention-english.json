@@ -190,16 +190,6 @@
   "score": 45.0
  },
  {
-  "title": "Your dog's nose splits time. (Part 1)",
-  "hook": "Your dog smells the recent past in empty rooms.",
-  "hook_text": "YOUR DOG SMELLS TIME",
-  "format": "how_it_works",
-  "seconds": 23.73,
-  "ig_avg_seconds": 10.7,
-  "ig_watch_pct": 44.9,
-  "score": 44.9
- },
- {
   "title": "The Chameleon Color Myth Everyone Believes",
   "hook": "Put a chameleon on plaid, and it will not turn plaid. Cartoons lied to your face.",
   "hook_text": "Everything you know about chameleons is wrong",
@@ -325,6 +315,16 @@
   "score": 25.7
  },
  {
+  "title": "Your dog's nose splits time. (Part 1)",
+  "hook": "Your dog smells the recent past in empty rooms.",
+  "hook_text": "YOUR DOG SMELLS TIME",
+  "format": "how_it_works",
+  "seconds": 23.73,
+  "ig_avg_seconds": 5.7,
+  "ig_watch_pct": 24.1,
+  "score": 24.1
+ },
+ {
   "title": "Can silence actually drive you crazy?",
   "hook": "Inside Microsoft's anechoic chamber, you can hear your bones grinding and blood rushing.",
   "hook_text": "Your own heartbeat will drive you insane here",
@@ -341,8 +341,8 @@
   "format": "mini_story",
   "seconds": 25.63,
   "ig_avg_seconds": 4.7,
-  "ig_watch_pct": 18.5,
-  "score": 18.5
+  "ig_watch_pct": 18.4,
+  "score": 18.4
  },
  {
   "title": "What If Earth Stopped for 5 Seconds?",
