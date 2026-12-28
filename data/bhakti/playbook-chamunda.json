@@ -1,21 +1,23 @@
 {
   "formats_that_win": [
     "Animated deity advancing on a lion with majestic mountain background",
+    "Chotila hill temple folklore and mystery hooks blending regional pride",
     "Auspicious daily morning and evening darshan tied to calendar dates and weekdays",
     "Live temple aarti sequences with swaying diya flames and falling flower petals",
-    "Chotila hill temple entrance cut to close-up shringar of Maa Chamunda"
+    "Short cinematic blessings focusing on divine justice and motherly protection"
   ],
   "hooks": [
     "Visual of Chamunda Maa riding a lion towards the camera in the first 2 seconds",
+    "Curiosity-driven mystery question about Chotila or local folklore",
     "Immediate close-up of lit aarti thali, flickering diya flames, and temple bells",
     "Rapid zoom on Chamunda Maa's glowing crown, eyes, and trishul within 2 seconds",
-    "Bold date and day overlay ('આજે શુક્રવાર/બુધવાર') anchored at the top of radiant darshan"
+    "Bold date and day overlay ('આજે શુક્રવાર') anchored at the top of radiant darshan"
   ],
   "line_style": [
     "Short, punchy sentences using direct address ('Dikra') for intense personal weight",
-    "Short, rhythmic, and poetic Kathiyawadi phrasing invoking Mataji's grace",
+    "Short, rhythmic, and poetic Kathiyawadi phrasing invoking Mataji's grace and folklore",
     "Warm everyday spoken Gujarati blessing family well-being, peace, and protection",
-    "High-emotion devotional words like 'Poonam', 'Krupa', and 'Kuldevi' in bold text"
+    "High-emotion devotional words like 'Krupa', 'Kuldevi', and 'Nyay' in bold text"
   ],
   "voice_music": [
     "Deep, resonant baritone voice speaking with intense conviction and motherly protection",
@@ -31,9 +33,8 @@
   ],
   "engagement": [
     "Prompt viewers to comment 'જય ચામુંડા મા' (Jay Chamunda Maa) to receive blessings",
-    "Encourage sharing with family and friends for morning peace and welfare",
-    "Save trigger for daily morning darshan, prayer routine, and protection",
-    "Interactive call to comment personal prayers and Kuldevi names for family protection"
+    "Encourage sharing with family, friends, or Chotila partners for daily welfare",
+    "Save trigger for daily morning darshan, prayer routine, and divine protection"
   ],
   "best_length_seconds": 15,
   "avoid": [
@@ -43,6 +44,6 @@
     "Slow intro chatter delaying darshan beyond the first 2 seconds",
     "Harsh, abrupt audio cuts and copyright-dependent tracks"
   ],
-  "updated": "2026-12-27T23:45:25",
-  "based_on": 24
+  "updated": "2026-12-28T23:45:27",
+  "based_on": 27
 }
