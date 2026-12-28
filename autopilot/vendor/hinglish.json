@@ -1,0 +1,10 @@
+{
+  "_about": "Hinglish (Roman-script Hindi) words for hookscore.py. Data only. Each list mirrors an English list in hookscore.py. Words that are also common English words (do, teen, char, main, to, par, band, saath, loot, bees, tees) are left out on purpose, so English hooks score as before. One overlap is kept on purpose: 'mat' (Hindi for don't). Delete this file and hookscore.py goes back to English only.",
+  "address": ["tum","tu","aap","aapka","aapki","aapke","aapko","aapne","tumhara","tumhari","tumhare","tumhe","tumhein","tumko","tumne","tera","teri","tere","tujhe","tujhko","tune","apna","apni","apne"],
+  "first_person": ["maine","mera","meri","mere","mujhe","mujhko","hum","humne","hamne","hamara","hamari","hamare","humara","humari","humare","humein","hume"],
+  "stakes": ["nahi","nahin","nhi","mat","kabhi","galat","galti","galtiyan","ghalti","nuksaan","nuksan","khoya","khona","khoge","gawa","gawaya","gawaoge","barbaad","barbad","bekaar","bekar","dhokha","fraud","jhooth","jhoot","sach","sachai","raaz","chhupa","chupa","chhupi","chupi","chori","khatra","khatre","khatarnak","sirf","bina","lekin","magar","warna","varna","pehle","abhi","pachtaoge","pachtaogi","pachtana","mushkil","bachao","bachaye","bachaya","bachat","muft","mehenga","mehnga","mehngi","kharcha","kharch","katega","kat","phasoge","fasoge","ruko","chhodo","chodo","khatam"],
+  "spoken_numbers": ["paanch","panch","chhah","chhe","saat","aath","nau","das","gyarah","barah","chalis","pachas","pachaas","sattar","assi","nabbe","sau","aadha","dugna","dogna"],
+  "money": ["rupaye","rupaiye","rupay","rupees","rupee","rs","paisa","paise","paison","lakh","lakhs","crore","crores","karod","hazaar","hazar","hajar","kamai","munafa","kiraya","emi"],
+  "imperatives": ["ruko","socho","bachao","chhodo","chodo","karo","padho","likho","bhejo"],
+  "weak_openers": ["toh","acha","achha","accha","dosto","doston","namaste","namaskar","aaj","chalo","kya aap","kya tum","kya aapne","yeh hai","ye hai","dekho","suno","bhai log"]
+}
