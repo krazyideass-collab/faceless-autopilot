@@ -103,16 +103,6 @@
   "score": 40.1
  },
  {
-  "title": "Ice cream freezer mein jam kyun nahi hoti? (Part 1)",
-  "hook": "Minus 18 degree mein bhi ice cream patthar kyun nahi banti yaar?",
-  "hook_text": "PATTHAR KYUN NAHI?",
-  "format": "hi_kaise",
-  "seconds": 22.97,
-  "ig_avg_seconds": 9.2,
-  "ig_watch_pct": 40.0,
-  "score": 40.0
- },
- {
   "title": "Ganne me sugar mitti se nahi aati, yaar!",
   "hook": "Ganne mein mitti se ek gram sugar nahi aati!",
   "hook_text": "MITTI SE NAHI!",
@@ -131,6 +121,16 @@
   "ig_avg_seconds": 13.0,
   "ig_watch_pct": 39.9,
   "score": 39.9
+ },
+ {
+  "title": "Ice cream freezer mein jam kyun nahi hoti? (Part 1)",
+  "hook": "Minus 18 degree mein bhi ice cream patthar kyun nahi banti yaar?",
+  "hook_text": "PATTHAR KYUN NAHI?",
+  "format": "hi_kaise",
+  "seconds": 22.97,
+  "ig_avg_seconds": 9.1,
+  "ig_watch_pct": 39.8,
+  "score": 39.8
  },
  {
   "title": "Kaju Ka Zehreela Sach! 😱",
@@ -188,9 +188,9 @@
   "hook_text": "ARMOR SE BHI ZYADA STRONG",
   "format": "hi_facts",
   "seconds": 31.8,
-  "ig_avg_seconds": 11.3,
-  "ig_watch_pct": 35.6,
-  "score": 35.6
+  "ig_avg_seconds": 11.2,
+  "ig_watch_pct": 35.4,
+  "score": 35.4
  },
  {
   "title": "Makhana kaise banta hai? Paani ke andar ka raaz",
@@ -264,9 +264,9 @@
   "hook_text": "Adrak asal mein zameen ke andar kaise banta hai?",
   "format": "hi_kaise",
   "seconds": 34.0,
-  "ig_avg_seconds": 11.6,
-  "ig_watch_pct": 34.1,
-  "score": 34.1
+  "ig_avg_seconds": 11.5,
+  "ig_watch_pct": 34.0,
+  "score": 34.0
  },
  {
   "title": "Ice cream freezer mein patthar kyun nahi banti? (Part 2)",
@@ -462,16 +462,6 @@
   "score": 19.1
  },
  {
-  "title": "Maachis bina box ke jal sakti hai?",
-  "hook": "Ek ragad aur ye tili aag pakad leti hai, yaar.",
-  "hook_text": "EK RAGAD, SEEDHA EXPLOSION!",
-  "format": "hi_kaise",
-  "seconds": 25.47,
-  "ig_avg_seconds": 4.8,
-  "ig_watch_pct": 18.8,
-  "score": 18.8
- },
- {
   "title": "Aapki Gaadi Ka Airbag Asal Mein Ek Bomb Hai! 🚗💥",
   "hook": "Crash ke waqt hawa bharne ka time nahi hota, isliye andar ek chemical bomb phodna padta hai.",
   "hook_text": "Tumhara airbag ek controlled bomb hai!",
@@ -490,6 +480,16 @@
   "ig_avg_seconds": 5.8,
   "ig_watch_pct": 17.9,
   "score": 17.9
+ },
+ {
+  "title": "Maachis bina box ke jal sakti hai?",
+  "hook": "Ek ragad aur ye tili aag pakad leti hai, yaar.",
+  "hook_text": "EK RAGAD, SEEDHA EXPLOSION!",
+  "format": "hi_kaise",
+  "seconds": 25.47,
+  "ig_avg_seconds": 4.5,
+  "ig_watch_pct": 17.7,
+  "score": 17.7
  },
  {
   "title": "Samandar ke niche train tunnel kyun nahi doobti?",

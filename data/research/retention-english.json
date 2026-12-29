@@ -344,6 +344,16 @@
   "score": 23.7
  },
  {
+  "title": "Deadly mushrooms use built-in nightlights to trick bugs",
+  "hook": "These toxic mushrooms glow in the dark.",
+  "hook_text": "MUSHROOMS GLOW CONTINUOUSLY",
+  "format": "myth_vs_fact",
+  "seconds": 32.83,
+  "ig_avg_seconds": 6.7,
+  "ig_watch_pct": 20.4,
+  "score": 20.4
+ },
+ {
   "title": "Your dog's nose splits time. (Part 1)",
   "hook": "Your dog smells the recent past in empty rooms.",
   "hook_text": "YOUR DOG SMELLS TIME",
@@ -369,9 +379,9 @@
   "hook_text": "RAINDROPS COULD BE LETHAL",
   "format": "what_if",
   "seconds": 24.37,
-  "ig_avg_seconds": 4.7,
-  "ig_watch_pct": 19.4,
-  "score": 19.4
+  "ig_avg_seconds": 4.6,
+  "ig_watch_pct": 18.8,
+  "score": 18.8
  },
  {
   "title": "What If Earth Stopped for 5 Seconds?",
