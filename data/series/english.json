@@ -1,8 +1,8 @@
 {
- "last_date": "2026-12-28",
- "pending": false,
- "part1_post": 118,
- "part1_title": "Your dog's nose splits time. (Part 1)",
+ "last_date": "2026-12-29",
+ "pending": true,
+ "part1_post": 126,
+ "part1_title": "Your cat hears things you cannot (Part 1)",
  "part2": {
   "scores": {
    "hook_strength": 10,
@@ -13,70 +13,79 @@
    "loop_ending": 10,
    "accuracy": 10
   },
-  "topic": "How a dog's nose works (Part 2)",
-  "trend_used": "inspired by: How A Mother Dog Carries 12 Puppies At Once",
-  "title": "Your dog smells yesterday. (Part 2)",
-  "visual_topic": "dog nose",
-  "hook_text": "DOGS SMELL TIME.",
+  "topic": "Cats' superpower hearing mechanics",
+  "trend_used": "inspired by: SCARIEST ANIMAL VOICES",
+  "title": "Your cat hears things you cannot (Part 2)",
+  "visual_topic": "cat hunting dark",
+  "hook_text": "HEARING THE DEAD",
   "scenes": [
    {
-    "narration": "Your dog doesn't just smell you, they know when you left.",
+    "narration": "Your cat's skull literally doubles as an extra ear.",
     "delivery": "",
-    "visual_query": "dog sniffing ground",
-    "alt_query": "hound tracking scent"
+    "visual_query": "cat skull glowing",
+    "alt_query": "cat head anatomy"
    },
    {
-    "narration": "Scents decay over time, meaning older footsteps smell weaker.",
+    "narration": "picking up where part one left off on my profile,",
     "delivery": "",
-    "visual_query": "dog running grass",
-    "alt_query": "dog outdoors"
+    "visual_query": "smartphone screen",
+    "alt_query": "social media profile"
    },
    {
-    "narration": "By comparing strength in each nostril, they map where you walked hours ago.",
+    "narration": "they do not just hear that mouse inside the drywall,",
     "delivery": "",
-    "visual_query": "dog sniffing dirt",
-    "alt_query": "dog nose close up"
+    "visual_query": "mouse in wall",
+    "alt_query": "drywall cross section"
    },
    {
-    "narration": "Guess: Are they tracking fading scent or leftover heat? Send this to a dog friend.",
+    "narration": "sound waves bounce off the plaster and hit their lower jawbone,",
     "delivery": "",
-    "visual_query": "dog tilting head",
-    "alt_query": "curious puppy"
+    "visual_query": "sound waves rippling",
+    "alt_query": "cat jaw close up"
    },
    {
-    "narration": "When they sniff an empty room, they read",
+    "narration": "sending vibrations straight to their inner ear through bone conduction.",
     "delivery": "",
-    "visual_query": "dog sniffing air",
-    "alt_query": "dog looking up"
+    "visual_query": "bone conduction diagram",
+    "alt_query": "cat ear twitching"
+   },
+   {
+    "narration": "Guess: jawbone vibrations or paw pads finding the mouse? Send this to a cat owner who needs to know.",
+    "delivery": "",
+    "visual_query": "curious cat face",
+    "alt_query": "cat staring at camera"
+   },
+   {
+    "narration": "meaning your cat hears a mouse inside your wall,",
+    "delivery": "",
+    "visual_query": "cat ear rotating",
+    "alt_query": "cat hunting dark"
    }
   ],
-  "share_text": "Send this to your dog lover friend",
-  "music_mood": "curious",
-  "description": "Can dogs track hours-old footsteps? Discover the stereo-olfactory secrets of canine tracking and how their brains process smells in Part 2.",
+  "share_text": "Send this to your cat lover friend",
+  "music_mood": "mysterious",
+  "description": "Part 2 of the cat hearing series. Discover how house cats hunt in the dark using bone conduction.",
   "tags": [
-   "dog sense of smell",
-   "how dogs smell",
-   "dog nose science",
-   "canine olfaction",
-   "animal facts",
-   "dog behavior",
-   "science shorts",
-   "biology facts"
+   "cat hearing facts",
+   "how cats work",
+   "animal senses",
+   "pet science",
+   "cat superpower",
+   "feline biology",
+   "interesting facts",
+   "science shorts"
   ],
   "hashtags": [
-   "#dogs",
+   "#cats",
+   "#animalfacts",
    "#science",
-   "#animals",
-   "#biology",
    "#pets",
-   "#education",
-   "#facts"
+   "#biology"
   ],
-  "instagram_caption": "Can your dog track hours-old footsteps? Part 2 reveals how stereo smelling and brain power make it possible. Guess: Hot or cold?",
-  "pinned_comment": "Guess: Hot or cold? 👇",
-  "confidence_notes": "Canine independent nostril movement and olfactory cortex proportions relative to humans are well-established scientific facts.",
+  "instagram_caption": "Cat hearing facts part 2: How they hunt in the dark using bone conduction. Guess: jaw vibrations or paw pads?",
+  "pinned_comment": "Jaw vibrations or paw pads? 👇",
+  "confidence_notes": "Feline bone conduction and auditory spatial navigation in darkness are documented in veterinary science.",
   "format": "how_it_works",
   "series_part": 2
- },
- "part1_url": "https://www.youtube.com/watch?v=XZEvClLQFow"
+ }
 }

@@ -1,57 +1,68 @@
 {
   "topics_that_win": [
-    "Unseen engineering marvels, hidden anatomical processes, and shocking medical modifications",
-    "Hypothetical absurd scenarios combining extreme environments with everyday objects",
-    "Counter-intuitive historical facts, physics explanations, and forgotten geniuses with emotional hooks",
-    "Interactive physical body hacks, illusions, and universal health curiosities",
-    "Massive scale comparisons and uncanny-valley visual spectacles",
-    "Time-sensitive cosmic events and rare astronomical phenomena with clear viewing guides"
+    "Hidden anatomical processes of common pets or humans",
+    "Extreme natural phenomena harnessed by human engineering",
+    "Hypothetical absurd scenarios using everyday objects",
+    "Counter-intuitive physics and forgotten scientific geniuses",
+    "Massive scale comparisons and visual spectacles",
+    "Rare cosmic events with clear viewing guides"
   ],
   "hooks": [
-    "Start with an impossible-loading visual or bizarre scenario subverting expectations instantly",
-    "Pose a direct physical dare or challenge to guarantee immediate engagement",
-    "Begin with a high-stakes FOMO statement or direct command (e.g., 'Don't make plans for...')",
-    "Contrast a mainstream pop-culture reference instantly with an unknown historical icon or mystery",
-    "Pose a puzzling physics, material, or biological mystery immediately in the first 3 seconds",
-    "Present a high-stakes, counter-intuitive visual paradox or anatomical cutaway right out of the gate"
+    "Start with an explosive, high-adrenaline visual frame",
+    "Pose a mystery about a common, everyday object or pet",
+    "Subvert expectations with an impossible-loading scenario",
+    "Use a high-stakes FOMO statement or direct command",
+    "Present a puzzling biological or physical paradox",
+    "Pose a direct physical dare or challenge"
   ],
   "script_rules": [
-    "Keep the pacing fast with medium-fast delivery (~3.2 to 3.5 words per second) and dramatic pauses before key payoffs",
-    "Organize educational or listicle scripts chronologically into tight countdown structures, numbered records, or rules",
-    "Place the most controversial opinion, quantifiable comment prompt, or interactive choice at the very end",
-    "Keep justifications and individual items under 3 seconds to maintain high retention",
-    "Break down complex math, science, or biology into dead-simple physical metaphors"
+    "Keep delivery fast (3.0-3.5 words per second) with dramatic pauses",
+    "Organize content into tight, chronological countdowns or steps",
+    "Keep individual item explanations under 3 seconds",
+    "Break complex science into dead-simple physical metaphors",
+    "Place the most controversial prompt at the very end",
+    "Connect scientific mechanics to emotional or health benefits"
   ],
   "language_rules": [
-    "Use conversational, accessible language or a bilingual Hinglish mix with clear voiceover delivery",
-    "Avoid complex technical jargon or academic terminology unless immediately explained through visuals",
-    "Flatter the viewer's ego by assigning powerful animal qualities and flattering psychological traits",
-    "Use high energy, slightly provocative tones to encourage debate with minimal filler words"
+    "Use conversational, accessible language with high energy",
+    "Avoid academic jargon unless explained via visuals",
+    "Use short, punchy sentences for authority",
+    "Flatter the viewer's ego with positive traits",
+    "Maintain a consistent, authoritative tone",
+    "Use minimal filler words"
   ],
   "storytelling": [
-    "Build cognitive tension by introducing biological constraints, extreme environments, or scale paradoxes, then resolving them with ingenious mechanics",
-    "Interactive challenge arc: Setup -> Action -> Guaranteed Surprising Failure -> Clear Scientific Reason -> Humorous resolution",
-    "Ground bizarre fiction or hypothetical questions in real scientific papers, studies, and animal adaptations",
-    "Drive curiosity by challenging common perceptions and providing concrete visual or mathematical proof"
+    "Build tension with biological or environmental constraints",
+    "Use the Setup-Action-Failure-Resolution arc",
+    "Ground bizarre fiction in real scientific studies",
+    "Reveal hidden mechanisms step-by-step",
+    "Resolve high-stakes tension with engineering solutions",
+    "Challenge common perceptions with visual proof"
   ],
   "engagement": [
-    "Explicit open loop comment bait at the end (e.g., asking viewers to share in family groups or vote A vs B)",
-    "Embed polarizing moral or aesthetic choice prompts or interactive physical tests",
-    "Mid-roll subscribe prompts tied directly to emotional creator milestones",
-    "Provide clear, actionable instructions or viewing guides for local audiences (e.g., rooftop observation guides)"
+    "Use open-loop comment bait (e.g., vote A vs B)",
+    "Embed polarizing moral or aesthetic choice prompts",
+    "Trigger shares with rare or satisfying visual footage",
+    "Encourage saves for educational/engineering value",
+    "Provide clear, actionable instructions for viewers",
+    "Tie mid-roll prompts to emotional milestones"
   ],
   "visual_rules": [
-    "Use high-quality wildlife B-roll, 3D animated anatomical models, simulated X-rays, and photorealistic CGI",
-    "Maintain 3 to 7 cuts per 10 seconds with dynamic camera angles, continuous zooms, and rotations",
-    "Use bold yellow and white sans-serif center-bottom subtitles with key words highlighted",
-    "Incorporate simple graphic overlays, weight counters, arrows, timers, and animated numbered badge counters"
+    "Use 3D anatomical models and hyper-realistic CGI",
+    "Maintain 3 to 7 cuts per 10 seconds",
+    "Use bold, center-bottom subtitles with key words highlighted",
+    "Incorporate dynamic zooms, rotations, and overlays",
+    "Use glowing pulses or soundwave rings for clarity",
+    "Include simple graphic badges, timers, or counters"
   ],
   "avoid": [
-    "Dry textbook historical narration or scientific terminology without visual animations",
-    "Static or slow-moving frames lasting longer than 3 seconds, unedited introductions, and talking heads that kill retention",
-    "Insulting or assigning negative traits to any group, causing drop-off and dislikes",
-    "Vague astronomical claims without dates or slow pacing and long cinematic intros"
+    "Slow-paced or unedited introductions",
+    "Talking heads that kill retention",
+    "Dry narration without visual animation",
+    "Complex terminology without visual context",
+    "Insulting or negative traits toward any group",
+    "Low-energy delivery"
   ],
-  "updated": "2026-12-28T04:00:26",
-  "based_on": 27
+  "updated": "2026-12-29T03:07:26",
+  "based_on": 29
 }

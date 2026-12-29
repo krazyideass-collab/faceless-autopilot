@@ -52,12 +52,12 @@
   "hook_text": "This bird abandons its giant eggs inside an active volcano.",
   "format": "myth_vs_fact",
   "seconds": 34.17,
-  "yt_views": 1065,
+  "yt_views": 1072,
   "yt_avg_seconds": 20,
-  "yt_view_pct": 58.46,
+  "yt_view_pct": 58.32999999999999,
   "ig_avg_seconds": 5.4,
   "ig_watch_pct": 15.8,
-  "score": 58.5
+  "score": 58.3
  },
  {
   "title": "Why the Deep Sea Glows When You Touch It",
@@ -65,7 +65,7 @@
   "hook_text": "That pretty glowing water? It is actually a panic attack.",
   "format": "mini_story",
   "seconds": 30.47,
-  "yt_views": 1002,
+  "yt_views": 994,
   "yt_avg_seconds": 17,
   "yt_view_pct": 57.71000000000001,
   "ig_avg_seconds": 7.7,
@@ -73,12 +73,25 @@
   "score": 57.7
  },
  {
+  "title": "Tardigrade DNA shield: How they survive radiation (Part 2)",
+  "hook": "They survived getting shot out of a cannon, remember",
+  "hook_text": "DNA BULLETPROOF SHIELD",
+  "format": "mini_story",
+  "seconds": 26.53,
+  "yt_views": 1044,
+  "yt_avg_seconds": 15,
+  "yt_view_pct": 55.97,
+  "ig_avg_seconds": 7.5,
+  "ig_watch_pct": 28.1,
+  "score": 56.0
+ },
+ {
   "title": "Why the Colossal Squid Has Basketball-Sized Eyes",
   "hook": "Your skull would fit entirely inside one eyeball of a colossal squid,",
   "hook_text": "Your skull would fit entirely inside one of its eyeballs",
   "format": "mini_story",
   "seconds": 32.87,
-  "yt_views": 1133,
+  "yt_views": 1134,
   "yt_avg_seconds": 17,
   "yt_view_pct": 52.76,
   "ig_avg_seconds": 8.3,
@@ -117,12 +130,25 @@
   "hook_text": "Boil them alive and they just walk it off.",
   "format": "facts_list",
   "seconds": 27.2,
-  "yt_views": 733,
+  "yt_views": 750,
   "yt_avg_seconds": 13,
-  "yt_view_pct": 49.16,
+  "yt_view_pct": 49.56,
   "ig_avg_seconds": 5.6,
   "ig_watch_pct": 20.5,
-  "score": 49.2
+  "score": 49.6
+ },
+ {
+  "title": "Ants Invented Farming 60 Million Years Ago",
+  "hook": "Ants built underground farms sixty million years before us.",
+  "hook_text": "ANTS FARMED BEFORE HUMANS",
+  "format": "mini_story",
+  "seconds": 28.3,
+  "yt_views": 1028,
+  "yt_avg_seconds": 13,
+  "yt_view_pct": 47.8,
+  "ig_avg_seconds": 11.7,
+  "ig_watch_pct": 41.4,
+  "score": 47.8
  },
  {
   "title": "Why Uranus rolls on its side like a bowling ball",
@@ -151,19 +177,6 @@
   "score": 47.6
  },
  {
-  "title": "Ants Invented Farming 60 Million Years Ago",
-  "hook": "Ants built underground farms sixty million years before us.",
-  "hook_text": "ANTS FARMED BEFORE HUMANS",
-  "format": "mini_story",
-  "seconds": 28.3,
-  "yt_views": 958,
-  "yt_avg_seconds": 13,
-  "yt_view_pct": 47.12,
-  "ig_avg_seconds": 11.7,
-  "ig_watch_pct": 41.4,
-  "score": 47.1
- },
- {
   "title": "Why Dragonfly Wings Never Snap",
   "hook": "A dragonfly wing can bend in half and snap right back like nothing happened.",
   "hook_text": "Your bones can heal, but can they bend in half?",
@@ -171,10 +184,10 @@
   "seconds": 34.43,
   "yt_views": 1158,
   "yt_avg_seconds": 16,
-  "yt_view_pct": 46.2,
+  "yt_view_pct": 46.11,
   "ig_avg_seconds": 7.6,
   "ig_watch_pct": 21.9,
-  "score": 46.2
+  "score": 46.1
  },
  {
   "title": "Why Barn Owls Make Zero Sound When Flying",
@@ -182,12 +195,38 @@
   "hook_text": "0 DECIBEL FLIGHT",
   "format": "myth_vs_fact",
   "seconds": 34.0,
-  "yt_views": 234,
+  "yt_views": 242,
   "yt_avg_seconds": 15,
-  "yt_view_pct": 44.95,
+  "yt_view_pct": 44.41,
   "ig_avg_seconds": 5.3,
   "ig_watch_pct": 15.4,
-  "score": 45.0
+  "score": 44.4
+ },
+ {
+  "title": "Hummingbird tongues are tiny trapdoors",
+  "hook": "They can lick up to twenty times a second.",
+  "hook_text": "UP TO 20 LICKS A SECOND",
+  "format": "how_it_works",
+  "seconds": 27.93,
+  "yt_views": 904,
+  "yt_avg_seconds": 12,
+  "yt_view_pct": 44.33,
+  "ig_avg_seconds": 7.7,
+  "ig_watch_pct": 27.5,
+  "score": 44.3
+ },
+ {
+  "title": "Why do insects have antennae?",
+  "hook": "Your nose is stuck in the middle of your face like an amateur, but insects wear theirs on their forehead.",
+  "hook_text": "Your nose is stuck in the middle of your face like an amateur, but insects wear theirs on their forehead.",
+  "format": "what_if",
+  "seconds": 28.4,
+  "yt_views": 1009,
+  "yt_avg_seconds": 12,
+  "yt_view_pct": 42.68,
+  "ig_avg_seconds": 5.8,
+  "ig_watch_pct": 20.3,
+  "score": 42.7
  },
  {
   "title": "The Chameleon Color Myth Everyone Believes",
@@ -198,19 +237,6 @@
   "ig_avg_seconds": 10.4,
   "ig_watch_pct": 42.6,
   "score": 42.6
- },
- {
-  "title": "Why do insects have antennae?",
-  "hook": "Your nose is stuck in the middle of your face like an amateur, but insects wear theirs on their forehead.",
-  "hook_text": "Your nose is stuck in the middle of your face like an amateur, but insects wear theirs on their forehead.",
-  "format": "what_if",
-  "seconds": 28.4,
-  "yt_views": 1007,
-  "yt_avg_seconds": 12,
-  "yt_view_pct": 42.44,
-  "ig_avg_seconds": 5.8,
-  "ig_watch_pct": 20.3,
-  "score": 42.4
  },
  {
   "title": "Why Barn Owls Can Fly Completely Silently",
@@ -239,6 +265,19 @@
   "score": 39.4
  },
  {
+  "title": "The deep sea animal built with a skeleton of pure glass (Part 1)",
+  "hook": "This deep sea animal builds its skeleton from dissolved silica.",
+  "hook_text": "SKELETON MADE OF PURE GLASS.",
+  "format": "mini_story",
+  "seconds": 25.63,
+  "yt_views": 229,
+  "yt_avg_seconds": 10,
+  "yt_view_pct": 39.23,
+  "ig_avg_seconds": 4.7,
+  "ig_watch_pct": 18.4,
+  "score": 39.2
+ },
+ {
   "title": "What If Earth Had Rings Like Saturn?",
   "hook": "If Earth had giant rings like Saturn, looking up at night would break your brain,",
   "hook_text": "Earth with giant rings",
@@ -255,7 +294,7 @@
   "hook_text": "400 YEARS OLD",
   "format": "facts_list",
   "seconds": 32.23,
-  "yt_views": 1132,
+  "yt_views": 1115,
   "yt_avg_seconds": 12,
   "yt_view_pct": 37.75,
   "ig_avg_seconds": 7.2,
@@ -283,26 +322,6 @@
   "yt_avg_seconds": 20,
   "yt_view_pct": 35.49,
   "score": 35.5
- },
- {
-  "title": "Tardigrade DNA shield: How they survive radiation (Part 2)",
-  "hook": "They survived getting shot out of a cannon, remember",
-  "hook_text": "DNA BULLETPROOF SHIELD",
-  "format": "mini_story",
-  "seconds": 26.53,
-  "ig_avg_seconds": 7.5,
-  "ig_watch_pct": 28.3,
-  "score": 28.3
- },
- {
-  "title": "Hummingbird tongues are tiny trapdoors",
-  "hook": "They can lick up to twenty times a second.",
-  "hook_text": "UP TO 20 LICKS A SECOND",
-  "format": "how_it_works",
-  "seconds": 27.93,
-  "ig_avg_seconds": 7.7,
-  "ig_watch_pct": 27.5,
-  "score": 27.5
  },
  {
   "title": "The Loneliest Tree on Earth",
@@ -333,16 +352,6 @@
   "ig_avg_seconds": 6.6,
   "ig_watch_pct": 19.7,
   "score": 19.7
- },
- {
-  "title": "The deep sea animal built with a skeleton of pure glass (Part 1)",
-  "hook": "This deep sea animal builds its skeleton from dissolved silica.",
-  "hook_text": "SKELETON MADE OF PURE GLASS.",
-  "format": "mini_story",
-  "seconds": 25.63,
-  "ig_avg_seconds": 4.7,
-  "ig_watch_pct": 18.4,
-  "score": 18.4
  },
  {
   "title": "What If Earth Stopped for 5 Seconds?",
