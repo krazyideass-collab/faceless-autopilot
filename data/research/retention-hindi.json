@@ -249,16 +249,6 @@
   "score": 34.4
  },
  {
-  "title": "Adrak zameen ke andar kaise ugta hai?",
-  "hook": "Adrak ko dekhkar lagta hai na ki ye zameen se nikla koi patthar hai, par...",
-  "hook_text": "Adrak asal mein zameen ke andar kaise banta hai?",
-  "format": "hi_kaise",
-  "seconds": 34.0,
-  "ig_avg_seconds": 11.7,
-  "ig_watch_pct": 34.4,
-  "score": 34.4
- },
- {
   "title": "Highway Par AC Ya Khidki: Petrol Kaise Bachta Hai?",
   "hook": "Highway par petrol bachane ke liye khidki kholna mehengi galti hai,",
   "hook_text": "AC VS OPEN WINDOW",
@@ -267,6 +257,16 @@
   "ig_avg_seconds": 9.4,
   "ig_watch_pct": 34.3,
   "score": 34.3
+ },
+ {
+  "title": "Adrak zameen ke andar kaise ugta hai?",
+  "hook": "Adrak ko dekhkar lagta hai na ki ye zameen se nikla koi patthar hai, par...",
+  "hook_text": "Adrak asal mein zameen ke andar kaise banta hai?",
+  "format": "hi_kaise",
+  "seconds": 34.0,
+  "ig_avg_seconds": 11.6,
+  "ig_watch_pct": 34.1,
+  "score": 34.1
  },
  {
   "title": "Ice cream freezer mein patthar kyun nahi banti? (Part 2)",
@@ -430,6 +430,16 @@
   "ig_avg_seconds": 8.6,
   "ig_watch_pct": 21.6,
   "score": 21.6
+ },
+ {
+  "title": "Coffee beans ka asli raaz: fruit ya beej? (Part 2)",
+  "hook": "Coffee subah ki nahi, ek fermented fruit ka beej hai.",
+  "hook_text": "Coffee ek fruit hai!",
+  "format": "hi_kahani",
+  "seconds": 29.0,
+  "ig_avg_seconds": 6.1,
+  "ig_watch_pct": 20.9,
+  "score": 20.9
  },
  {
   "title": "Roz kitna plastic peete ho?",

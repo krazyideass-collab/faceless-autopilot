@@ -339,19 +339,9 @@
   "hook_text": "15-SECOND FLESH GLUE",
   "format": "mini_story",
   "seconds": 20.2,
-  "ig_avg_seconds": 5.1,
-  "ig_watch_pct": 25.1,
-  "score": 25.1
- },
- {
-  "title": "Raindrops could hit like bullets without air",
-  "hook": "Raindrops would be lethal in a vacuum.",
-  "hook_text": "RAINDROPS COULD BE LETHAL",
-  "format": "what_if",
-  "seconds": 24.37,
-  "ig_avg_seconds": 5.2,
-  "ig_watch_pct": 21.4,
-  "score": 21.4
+  "ig_avg_seconds": 4.8,
+  "ig_watch_pct": 23.7,
+  "score": 23.7
  },
  {
   "title": "Your dog's nose splits time. (Part 1)",
@@ -362,6 +352,16 @@
   "ig_avg_seconds": 4.8,
   "ig_watch_pct": 20.3,
   "score": 20.3
+ },
+ {
+  "title": "Raindrops could hit like bullets without air",
+  "hook": "Raindrops would be lethal in a vacuum.",
+  "hook_text": "RAINDROPS COULD BE LETHAL",
+  "format": "what_if",
+  "seconds": 24.37,
+  "ig_avg_seconds": 4.9,
+  "ig_watch_pct": 19.9,
+  "score": 19.9
  },
  {
   "title": "Can silence actually drive you crazy?",
