@@ -119,8 +119,8 @@
   "format": "hi_kya_hoga",
   "seconds": 27.27,
   "ig_avg_seconds": 10.9,
-  "ig_watch_pct": 40.1,
-  "score": 40.1
+  "ig_watch_pct": 39.9,
+  "score": 39.9
  },
  {
   "title": "Space mein body phategi?",
@@ -297,6 +297,16 @@
   "ig_avg_seconds": 6.8,
   "ig_watch_pct": 32.3,
   "score": 32.3
+ },
+ {
+  "title": "Coffee beans ka asli raaz: fruit ya beej? (Part 1)",
+  "hook": "Coffee subah ki nahi, ek fermented fruit ka beej hai.",
+  "hook_text": "FRUIT HAI BEEJ",
+  "format": "hi_kaise",
+  "seconds": 17.9,
+  "ig_avg_seconds": 5.6,
+  "ig_watch_pct": 31.4,
+  "score": 31.4
  },
  {
   "title": "Aag pe rakha phool zinda bach gaya! (Part 1)",

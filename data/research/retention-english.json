@@ -42,8 +42,8 @@
   "yt_views": 342,
   "yt_avg_seconds": 20,
   "yt_view_pct": 59.96,
-  "ig_avg_seconds": 1.8,
-  "ig_watch_pct": 5.2,
+  "ig_avg_seconds": 2.7,
+  "ig_watch_pct": 8.0,
   "score": 60.0
  },
  {
@@ -334,16 +334,6 @@
   "score": 25.7
  },
  {
-  "title": "Raindrops could hit like bullets without air",
-  "hook": "Raindrops would be lethal in a vacuum.",
-  "hook_text": "RAINDROPS COULD BE LETHAL",
-  "format": "what_if",
-  "seconds": 24.37,
-  "ig_avg_seconds": 5.6,
-  "ig_watch_pct": 23.1,
-  "score": 23.1
- },
- {
   "title": "Your dog's nose splits time. (Part 1)",
   "hook": "Your dog smells the recent past in empty rooms.",
   "hook_text": "YOUR DOG SMELLS TIME",
@@ -362,6 +352,16 @@
   "ig_avg_seconds": 6.6,
   "ig_watch_pct": 19.7,
   "score": 19.7
+ },
+ {
+  "title": "Raindrops could hit like bullets without air",
+  "hook": "Raindrops would be lethal in a vacuum.",
+  "hook_text": "RAINDROPS COULD BE LETHAL",
+  "format": "what_if",
+  "seconds": 24.37,
+  "ig_avg_seconds": 4.5,
+  "ig_watch_pct": 18.4,
+  "score": 18.4
  },
  {
   "title": "What If Earth Stopped for 5 Seconds?",
