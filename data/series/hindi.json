@@ -1,6 +1,6 @@
 {
  "last_date": "2026-12-29",
- "pending": true,
+ "pending": false,
  "part1_post": 128,
  "part1_title": "Coffee beans ka asli raaz: fruit ya beej? (Part 1)",
  "part2": {
@@ -84,5 +84,6 @@
   "confidence_notes": "Coffee fermentation involves yeast and bacteria breaking down the mucilage of the coffee cherry, impacting final acidity and flavor profile.",
   "format": "hi_kaise",
   "series_part": 2
- }
+ },
+ "part1_url": "https://www.youtube.com/watch?v=ApKHfFqTwwE"
 }
