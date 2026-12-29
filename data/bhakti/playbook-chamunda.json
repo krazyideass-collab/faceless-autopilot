@@ -1,49 +1,47 @@
 {
   "formats_that_win": [
-    "Animated deity advancing on a lion with majestic mountain background",
     "Chotila hill temple folklore and mystery hooks blending regional pride",
     "Auspicious daily morning and evening darshan tied to calendar dates and weekdays",
-    "Live temple aarti sequences with swaying diya flames and falling flower petals",
-    "Short cinematic blessings focusing on divine justice and motherly protection"
+    "Cinematic storytelling combining local mythology with high-contrast AI visuals",
+    "High-energy festival darshan with immediate date-stamp relevance and urgency"
   ],
   "hooks": [
     "Visual of Chamunda Maa riding a lion towards the camera in the first 2 seconds",
-    "Curiosity-driven mystery question about Chotila or local folklore",
-    "Immediate close-up of lit aarti thali, flickering diya flames, and temple bells",
-    "Rapid zoom on Chamunda Maa's glowing crown, eyes, and trishul within 2 seconds",
-    "Bold date and day overlay ('આજે શુક્રવાર') anchored at the top of radiant darshan"
+    "Curiosity-driven mystery question about Chotila or local folklore ('No one stays on the mountain at night')",
+    "Immediate close-up zoom on a detailed Chamunda Maa frame or glowing eyes right at 0:01",
+    "Bold date and day overlay anchored at the top of radiant darshan creating instant relevance"
   ],
   "line_style": [
-    "Short, punchy sentences using direct address ('Dikra') for intense personal weight",
-    "Short, rhythmic, and poetic Kathiyawadi phrasing invoking Mataji's grace and folklore",
-    "Warm everyday spoken Gujarati blessing family well-being, peace, and protection",
-    "High-emotion devotional words like 'Krupa', 'Kuldevi', and 'Nyay' in bold text"
+    "Punchy, rhythmic sentences mixing Kathiyawadi flavor with mythological storytelling",
+    "Direct emotional appeal to 'Chamunda bhakto' building local and regional pride",
+    "Short, poetic phrasing invoking Mataji's grace, family protection, and peace",
+    "High-emotion devotional words in bold, clean text overlays"
   ],
   "voice_music": [
-    "Deep, resonant baritone voice speaking with intense conviction and motherly protection",
-    "Reverent, warm Kathiyawadi voiceover delivered with authentic regional tone",
-    "Epic cinematic devotional background music with low drum beats and soft temple instrumentals",
-    "Original instrumentals blending flute, harmonium, sitar, and live bells"
+    "Authoritative, deep male voiceover narrating like a traditional storyteller (lok sahityakar)",
+    "Warm, respectful devotional voiceover spoken with authentic regional tone",
+    "Cinematic, suspenseful background music with low drum beats and soft temple instrumentals",
+    "Original instrumentals blending flute, harmonium, and live temple bells"
   ],
   "visual_rules": [
-    "Hyper-realistic animated deity imagery with divine lighting and moving clouds",
-    "Falling flower petals and soft diya light particle overlays",
-    "Bold, legible Gujarati text overlays with contrasting outlines positioned cleanly at the top",
-    "Smooth crossfades between deity close-ups, shrines, and sacred Chotila imagery"
+    "Cinematic AI-generated deity art blended with real Chotila hill and shrine imagery",
+    "Bold, legible Gujarati typography centered or cleanly positioned with high contrast",
+    "Warm lighting effects, falling flower petals, and soft particle overlays",
+    "Smooth panning and crossfades to retain viewer attention without rushing"
   ],
   "engagement": [
-    "Prompt viewers to comment 'જય ચામુંડા મા' (Jay Chamunda Maa) to receive blessings",
-    "Encourage sharing with family, friends, or Chotila partners for daily welfare",
-    "Save trigger for daily morning darshan, prayer routine, and divine protection"
+    "Prompt viewers to comment 'Jay Chamunda Maa' to receive blessings",
+    "Encourage sharing with family, friends, or Chotila visiting partners",
+    "Save trigger for daily prayer routine and divine protection"
   ],
   "best_length_seconds": 15,
   "avoid": [
     "Fear-mongering chain-letter threats or fake miracle claims",
-    "Low-resolution, blurry, or distorted AI deity generation",
-    "Cluttered or hard-to-read text overlays covering the deity's face",
-    "Slow intro chatter delaying darshan beyond the first 2 seconds",
-    "Harsh, abrupt audio cuts and copyright-dependent tracks"
+    "Overly fast transitions that make center text unreadable",
+    "Complex standard literary Gujarati that non-local speakers struggle with",
+    "Cluttered or unreadable text overlays covering the deity's face",
+    "Low-resolution or distorted AI deity generation and harsh audio cuts"
   ],
-  "updated": "2026-12-28T23:45:27",
-  "based_on": 27
+  "updated": "2026-12-29T23:42:42",
+  "based_on": 30
 }
