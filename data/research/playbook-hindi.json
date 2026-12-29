@@ -1,25 +1,25 @@
 {
   "topics_that_win": [
     "High-stakes survival science, megaprojects, and structural engineering puzzles explained with 3D animation",
-    "Unspoken taboo bodily or personal topics handled with scientific validation and relief (e.g., natural body chemistry)",
-    "Everyday household items, common Indian remedies, and food science mysteries with counter-intuitive paradoxes",
-    "Rare astronomical events or temporal anomalies framed with strict generational FOMO and exclusivity",
-    "Pop culture and blockbuster movie behind-the-scenes secrets, alternate scripts, and insider trivia",
-    "Everyday mechanical systems and technical misconceptions broken down through trial-and-error iterations"
+    "Unspoken taboo bodily or personal topics handled with scientific validation and relief",
+    "Massive Indian scale trivia (railways, transport) paired with interactive Q&A formats",
+    "Counter-intuitive nature shocks and biological paradoxes that challenge common knowledge",
+    "Everyday household items, common Indian remedies, and food science mysteries with paradoxes",
+    "Pop culture and blockbuster movie behind-the-scenes secrets and alternate scripts"
   ],
   "hooks": [
-    "Start with an immediate problem-solving question, household paradox, or direct challenge ('Nadi rokni hai? Bas ek deewar...')",
-    "Open with a universal, taboo personal secret or relatable hidden worry using a visual curiosity gap ('UNDERWEAR KA RANG...')",
-    "Present a familiar substance or household item doing something visually and chemically fascinating instantly",
+    "Start with an immediate problem-solving question, household paradox, or direct challenge ('Nadi rokni hai?')",
+    "Open with a universal, taboo personal secret or relatable hidden worry using a visual curiosity gap",
+    "Lead with a counter-intuitive statement or trivia question that challenges common beliefs ('Bharat ke kis station par...')",
     "Open with urgent negative framing and FOMO ('24 दिसंबर की शाम गलती से भी घर के अंदर मत रहना!')",
-    "Expose an everyday assumption or technical misconception that people live with ('Jis button ko aap roz dabate ho...')"
+    "Expose an everyday assumption or technical misconception that people live with ('Jis button को आप roz dabate ho...')"
   ],
   "script_rules": [
     "Maintain a fast pace of 3.2 to 4 words per second with short, punchy sentences",
-    "Structure: Hook -> Failed attempt/Common mistake -> Scientific reality/Data -> Actionable takeaway or emotional reassurance",
-    "Break down complex dangers, engineering, or weird body facts into numbered lists (1, 2, 3, 4)",
+    "Structure: Hook -> Failed attempt/Common mistake -> Scientific reality/Data -> Actionable takeaway",
+    "Break down complex dangers, engineering, or weird facts into numbered rapid-fire lists",
     "Use failure-and-fix iterations (Idea -> Flaw -> Upgrade) to explain complex concepts dynamically",
-    "End with a low-friction trivia question, comment prompt, photo challenge loop, or empowering emotional validation payoff"
+    "End with a low-friction trivia question, comment prompt, or photo challenge loop"
   ],
   "language_rules": [
     "Conversational Hinglish mixed with accessible English technical keywords",
@@ -28,30 +28,30 @@
     "Keep tone empathetic, urgent, energetic, and entirely free of dry lecturing"
   ],
   "storytelling": [
-    "Translate abstract physics, data, or body science into relatable everyday analogies, household debates, or personified animated elements",
-    "Demonstrate common intuitive mistakes, false shame myths, or flawed common-sense ideas first to validate the viewer before revealing the truth",
-    "Build tension by showing a catastrophic failure scenario or a fascinating scientific paradox early to raise stakes",
-    "Bridge theoretical concepts with practical real-world applications or scales (like Hoover Dam dimensions or gut health tips)"
+    "Translate abstract physics, data, or body science into relatable everyday analogies or personified elements",
+    "Demonstrate common intuitive mistakes or false shame myths first to validate the viewer before revealing the truth",
+    "Build tension by showing a catastrophic failure scenario or a fascinating scientific paradox early",
+    "Ratchets curiosity from familiar facts deeper into obscure, bizarre trivia to keep viewers hooked"
   ],
   "engagement": [
-    "Direct share triggers targeting specific peer groups (e.g., sharing health or body facts with female friend circles and family)",
-    "Incorporate on-screen counters, timers, warnings, and numbered fact milestone cards to track narrative progress",
+    "Direct share triggers targeting specific peer groups (e.g., sharing health or unusual nature facts)",
+    "Incorporate on-screen counters, timers, warnings, and numbered fact milestone cards",
     "Layer cinematic sound design, tactile foley effects, and slapstick visual humor for animations",
-    "Use zero-barrier interactive loops (e.g., photo-sharing comment prompts or asking if they use specific household items daily)"
+    "Use zero-barrier interactive loops like comment prompts asking which fact was completely new"
   ],
   "visual_rules": [
     "Fast cut rate of 2 to 5 dynamic cuts per 10 seconds blending live action, macro shots, and 3D simulations",
-    "Blend cinematic live-action re-enactments, realistic 3D CGI simulations, stock footage, and notepad stickies/graphics",
+    "Blend cinematic live-action re-enactments, realistic 3D CGI simulations, stock footage, and studio interview roleplay",
     "Use bold, glowing yellow or white typography with stroke outlines and drop shadows for keyword emphasis",
-    "Use animated arrows, dimensions, red cross/green check stamps, pressure meters, and cross-sections to reveal unseen elements"
+    "Use animated arrows, location map pins, red cross/green check stamps, and pressure meters"
   ],
   "avoid": [
     "Religious, political, or sensitive social topics",
     "Dry, academic textbook delivery or clinical medical jargon without visual metaphors",
     "Slow-paced openings or unedited talking head sequences that fail to hook the viewer in 3 seconds",
     "Shaming language around hygiene, personal secrets, or body science",
-    "Scaring the audience without offering a practical solution, fix, or emotional reassurance"
+    "Monotonous voiceover delivery or cluttered, low-contrast text on screen"
   ],
-  "updated": "2026-12-28T02:10:33",
-  "based_on": 34
+  "updated": "2026-12-29T06:31:59",
+  "based_on": 36
 }

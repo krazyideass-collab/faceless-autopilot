@@ -1,9 +1,14 @@
 {
- "last_date": "2026-12-28",
- "pending": false,
- "part1_post": 117,
- "part1_title": "Ice cream freezer mein jam kyun nahi hoti? (Part 1)",
+ "last_date": "2026-12-29",
+ "pending": true,
+ "part1_post": 128,
+ "part1_title": "Coffee beans ka asli raaz: fruit ya beej? (Part 1)",
  "part2": {
+  "topic": "Coffee beans fermentation science",
+  "trend_used": "inspired by: makhana kaise banta hai",
+  "title": "Coffee beans ka asli raaz: fruit ya beej? (Part 2)",
+  "visual_topic": "coffee beans",
+  "hook_text": "Coffee ek fruit hai!",
   "scores": {
    "hook_strength": 10,
    "curiosity_loops": 10,
@@ -13,75 +18,71 @@
    "loop_ending": 10,
    "accuracy": 10
   },
-  "topic": "how ice cream doesn't freeze solid in the freezer",
-  "trend_used": "inspired by: Makhana kaise banta hai",
-  "title": "Ice cream freezer mein patthar kyun nahi banti? (Part 2)",
-  "visual_topic": "smooth ice cream scoop",
-  "hook_text": "PATTHAR KYUN NAHI?",
   "scenes": [
    {
-    "narration": "Minus 18 mein bhi ice cream jamti kyun nahi hai yaar?",
+    "narration": "Coffee subah ki nahi, ek fermented fruit ka beej hai.",
     "delivery": "",
-    "visual_query": "smooth vanilla ice cream scoop",
-    "alt_query": "creamy dessert texture"
+    "visual_query": "red coffee cherries",
+    "alt_query": "coffee fruit branch"
    },
    {
-    "narration": "Freezer itna thanda hai, toh ise solid pathar bann jana chahiye tha na?",
+    "narration": "Part one mein dekha tha ki beans kaise bante hain, profile check karo agar miss kiya toh.",
     "delivery": "",
-    "visual_query": "frosty freezer opening steam",
-    "alt_query": "cold freezer interior"
+    "visual_query": "phone scrolling profile",
+    "alt_query": "social media feed"
    },
    {
-    "narration": "Asli khel sugar ka hai, jo paani ke crystals ko judne nahi deti.",
+    "narration": "Par yeh fruit andar se acid aur wild bacteria ke beech jung ban jata hai, yaar.",
     "delivery": "",
-    "visual_query": "liquid sugar mixing into cream",
-    "alt_query": "sugar syrup pouring"
+    "visual_query": "fermenting coffee tank",
+    "alt_query": "coffee beans bubbling"
    },
    {
-    "narration": "Aur upar se isme hawa hoti hai, matlab yeh frozen foam hai!",
+    "narration": "Socho, microorganisms na ho toh aapko wo expensive floral notes shayad hi taste ho paayein.",
     "delivery": "",
-    "visual_query": "whipping cream machine spinning",
-    "alt_query": "air bubbles in whipped cream macro"
+    "visual_query": "microscope yeast cells",
+    "alt_query": "bacteria animation"
    },
    {
-    "narration": "Batao, sugar hai ya fat? Us foodie dost ko bhejo jo yeh roz khata hai.",
+    "narration": "Kya tumhara coffee-obsessed dost ye jaanta hai, ya fir wo sirf caffeine ke liye pi raha hai?",
     "delivery": "",
-    "visual_query": "sugar grains falling on ice cream",
-    "alt_query": "sprinkling sugar on dessert"
+    "visual_query": "friends drinking coffee",
+    "alt_query": "people at cafe"
    },
    {
-    "narration": "Toh agli baar jab khaaoge, yaad rakhna, minus 18 mein bhi ice cream patthar isliye nahi banti...",
+    "narration": "Matlab ye beans roast hone se pehle microbe ki party se guzar chuke hote hain.",
     "delivery": "",
-    "visual_query": "freshly scooped ice cream bowl",
-    "alt_query": "delicious ice cream serving"
+    "visual_query": "roasted coffee beans pile",
+    "alt_query": "brown coffee beans"
+   },
+   {
+    "narration": "Isiliye har sip...",
+    "delivery": "",
+    "visual_query": "espresso pouring",
+    "alt_query": "coffee drip"
    }
   ],
-  "share_text": "Ice cream lover ko tag karo",
-  "music_mood": "playful",
-  "description": "Ice cream minus 18 degree par bhi patthar kyun nahi banti? Jaano iska scientific raaz part 2 mein!",
+  "share_text": "Coffee ka ye bizarre secret apne coffee-addict dost ko bhejo!",
+  "music_mood": "upbeat",
+  "description": "Coffee fermentation dahi ke process se milta-julta hai. Yahan wild yeast aur bacteria beans ke sugars ko breakdown karke unhe unique flavors dete hain.",
   "tags": [
-   "ice cream science",
-   "food facts",
-   "how it works",
-   "kitchen science",
-   "science experiments",
-   "hindi science",
-   "ice cream manufacturing",
-   "chemistry in food"
+   "coffee science",
+   "coffee beans facts",
+   "how coffee is made",
+   "food science hindi",
+   "coffee fermentation"
   ],
   "hashtags": [
-   "#icecream",
+   "#coffee",
    "#science",
    "#foodscience",
    "#facts",
-   "#hindifacts",
-   "#cooking"
+   "#coffeeaddict"
   ],
-  "instagram_caption": "Ice cream science part 2: The exact reason why sugar and air keep your favorite dessert soft at minus 18 degrees!",
-  "pinned_comment": "Sugar ya fat? Comments mein batao 👇",
-  "confidence_notes": "Freezing point depression via sugars and air incorporation (overrun) are standard food science principles.",
+  "instagram_caption": "Coffee fermentation ka asli sach! Part 2 dekho aur batao, kya aapko ye pata tha?",
+  "pinned_comment": "Microbes ka magic, kya kehte ho? Comment karo! 👇",
+  "confidence_notes": "Coffee fermentation involves yeast and bacteria breaking down the mucilage of the coffee cherry, impacting final acidity and flavor profile.",
   "format": "hi_kaise",
   "series_part": 2
- },
- "part1_url": "https://www.youtube.com/watch?v=6uu_rHbo2NE"
+ }
 }
