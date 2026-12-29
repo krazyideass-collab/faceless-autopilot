@@ -354,16 +354,6 @@
   "score": 20.3
  },
  {
-  "title": "Raindrops could hit like bullets without air",
-  "hook": "Raindrops would be lethal in a vacuum.",
-  "hook_text": "RAINDROPS COULD BE LETHAL",
-  "format": "what_if",
-  "seconds": 24.37,
-  "ig_avg_seconds": 4.9,
-  "ig_watch_pct": 19.9,
-  "score": 19.9
- },
- {
   "title": "Can silence actually drive you crazy?",
   "hook": "Inside Microsoft's anechoic chamber, you can hear your bones grinding and blood rushing.",
   "hook_text": "Your own heartbeat will drive you insane here",
@@ -372,6 +362,16 @@
   "ig_avg_seconds": 6.6,
   "ig_watch_pct": 19.7,
   "score": 19.7
+ },
+ {
+  "title": "Raindrops could hit like bullets without air",
+  "hook": "Raindrops would be lethal in a vacuum.",
+  "hook_text": "RAINDROPS COULD BE LETHAL",
+  "format": "what_if",
+  "seconds": 24.37,
+  "ig_avg_seconds": 4.7,
+  "ig_watch_pct": 19.4,
+  "score": 19.4
  },
  {
   "title": "What If Earth Stopped for 5 Seconds?",

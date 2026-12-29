@@ -90,16 +90,6 @@
   "score": 40.5
  },
  {
-  "title": "Ice cream freezer mein jam kyun nahi hoti? (Part 1)",
-  "hook": "Minus 18 degree mein bhi ice cream patthar kyun nahi banti yaar?",
-  "hook_text": "PATTHAR KYUN NAHI?",
-  "format": "hi_kaise",
-  "seconds": 22.97,
-  "ig_avg_seconds": 9.2,
-  "ig_watch_pct": 40.2,
-  "score": 40.2
- },
- {
   "title": "Samandar ka namkin paani pi kar bhi seagulls kyun nahi marte?",
   "hook": "Seagulls samandar ka khara paani gatagat pee jaate hain!",
   "hook_text": "OCEAN WATER IS POISON",
@@ -111,6 +101,16 @@
   "ig_avg_seconds": 9.9,
   "ig_watch_pct": 36.1,
   "score": 40.1
+ },
+ {
+  "title": "Ice cream freezer mein jam kyun nahi hoti? (Part 1)",
+  "hook": "Minus 18 degree mein bhi ice cream patthar kyun nahi banti yaar?",
+  "hook_text": "PATTHAR KYUN NAHI?",
+  "format": "hi_kaise",
+  "seconds": 22.97,
+  "ig_avg_seconds": 9.2,
+  "ig_watch_pct": 40.0,
+  "score": 40.0
  },
  {
   "title": "Ganne me sugar mitti se nahi aati, yaar!",
@@ -432,16 +432,6 @@
   "score": 21.6
  },
  {
-  "title": "Coffee beans ka asli raaz: fruit ya beej? (Part 2)",
-  "hook": "Coffee subah ki nahi, ek fermented fruit ka beej hai.",
-  "hook_text": "Coffee ek fruit hai!",
-  "format": "hi_kahani",
-  "seconds": 29.0,
-  "ig_avg_seconds": 6.1,
-  "ig_watch_pct": 20.9,
-  "score": 20.9
- },
- {
   "title": "Roz kitna plastic peete ho?",
   "hook": "Tum jo daily bottled paani pite ho, sach mein pata hai uske andar kya hai?",
   "hook_text": "Ek bottle paani mein lakhon plastic ke tukde!",
@@ -450,6 +440,16 @@
   "ig_avg_seconds": 6.6,
   "ig_watch_pct": 20.5,
   "score": 20.5
+ },
+ {
+  "title": "Coffee beans ka asli raaz: fruit ya beej? (Part 2)",
+  "hook": "Coffee subah ki nahi, ek fermented fruit ka beej hai.",
+  "hook_text": "Coffee ek fruit hai!",
+  "format": "hi_kahani",
+  "seconds": 29.0,
+  "ig_avg_seconds": 5.8,
+  "ig_watch_pct": 19.9,
+  "score": 19.9
  },
  {
   "title": "Ek Student Ne New York Ko Girne Se Kaise Bachaya?",
@@ -490,6 +490,16 @@
   "ig_avg_seconds": 6.8,
   "ig_watch_pct": 16.6,
   "score": 16.6
+ },
+ {
+  "title": "Maachis bina box ke jal sakti hai?",
+  "hook": "Ek ragad aur ye tili aag pakad leti hai, yaar.",
+  "hook_text": "EK RAGAD, SEEDHA EXPLOSION!",
+  "format": "hi_kaise",
+  "seconds": 25.47,
+  "ig_avg_seconds": 4.2,
+  "ig_watch_pct": 16.3,
+  "score": 16.3
  },
  {
   "title": "400°C par ubalta tel aag kyun nahi pakadta?",
