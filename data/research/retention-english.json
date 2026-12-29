@@ -247,8 +247,8 @@
   "yt_views": 654,
   "yt_avg_seconds": 11,
   "yt_view_pct": 41.61,
-  "ig_avg_seconds": 3.6,
-  "ig_watch_pct": 13.0,
+  "ig_avg_seconds": 3.5,
+  "ig_watch_pct": 12.4,
   "score": 41.6
  },
  {
@@ -354,16 +354,6 @@
   "score": 19.7
  },
  {
-  "title": "Raindrops could hit like bullets without air",
-  "hook": "Raindrops would be lethal in a vacuum.",
-  "hook_text": "RAINDROPS COULD BE LETHAL",
-  "format": "what_if",
-  "seconds": 24.37,
-  "ig_avg_seconds": 4.5,
-  "ig_watch_pct": 18.4,
-  "score": 18.4
- },
- {
   "title": "What If Earth Stopped for 5 Seconds?",
   "hook": "If Earth slammed on the brakes right now, your body would instantly launch sideways at over a thousand miles an hour.",
   "hook_text": "Earth Stops for 5 Seconds",
@@ -373,6 +363,16 @@
   "yt_avg_seconds": 11,
   "yt_view_pct": 18.4,
   "score": 18.4
+ },
+ {
+  "title": "Raindrops could hit like bullets without air",
+  "hook": "Raindrops would be lethal in a vacuum.",
+  "hook_text": "RAINDROPS COULD BE LETHAL",
+  "format": "what_if",
+  "seconds": 24.37,
+  "ig_avg_seconds": 3.9,
+  "ig_watch_pct": 16.1,
+  "score": 16.1
  },
  {
   "title": "We Sent Earth's Soundtrack to Deep Space",
