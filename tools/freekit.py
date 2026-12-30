@@ -112,21 +112,21 @@ def usual(cid, short, skip=None):
 
 def breakouts(j, out):
     since = (datetime.now(timezone.utc) - timedelta(days=j.get("days", 30))).strftime("%Y-%m-%dT%H:%M:%SZ"); short = j.get("shorts", True); ids = {}
-    for q in j["queries"][:4]:
-        for i in yt("search", part="snippet", q=q, type="video", order="viewCount", publishedAfter=since, regionCode=j.get("region", "IN"), relevanceLanguage=j.get("lang", "hi"), maxResults=50, safeSearch="strict", **({"videoDuration": "short"} if short else {})):
+    for q, order in [(q, o) for q in j["queries"][:4] for o in ("viewCount", "relevance")]:
+        for i in yt("search", part="snippet", q=q, type="video", order=order, publishedAfter=since, regionCode=j.get("region", "IN"), relevanceLanguage=j.get("lang", "hi"), maxResults=50, safeSearch="strict", **({"videoDuration": "short"} if short else {})):
             ids[i["id"]["videoId"]] = q
-    v = [x for x in vids(list(ids)) if (x["seconds"] <= 180) == short]; subs = {}
+    v = [x for x in vids(list(ids)) if (x["seconds"] <= 180) == short and x["views"] >= j.get("min_views", 5000)]; subs = {}
     c = list({x["cid"] for x in v})
     for i in range(0, len(c), 50):
         for x in yt("channels", part="statistics", id=",".join(c[i:i + 50])):
             subs[x["id"]] = int(x["statistics"].get("subscriberCount") or 0)
     v.sort(key=lambda x: -x["views"] / max(subs.get(x["cid"], 0), 1000)); done = {}
-    for x in v[:30]:
+    for x in v[:50]:
         if x["cid"] not in done:
             try: done[x["cid"]] = usual(x["cid"], short, x["id"])
             except RuntimeError: done[x["cid"]] = None
-        u = done[x["cid"]]; x.update(subscribers=subs.get(x["cid"]), usual_views=u, breakout=round(x["views"] / max(u, 1), 1) if u is not None else None, url="https://youtu.be/" + x["id"])
-    r = sorted((x for x in v[:30] if x["breakout"]), key=lambda x: -x["breakout"])
+        u = done[x["cid"]]; x.update(subscribers=subs.get(x["cid"]), usual_views=u, breakout=round(x["views"] / max(u, 100), 1) if u is not None else None, url="https://youtu.be/" + x["id"])
+    r = sorted((x for x in v[:50] if x["breakout"]), key=lambda x: -x["breakout"])
     return {"found": len(v), "results": r[:j.get("limit", 20)]}
 
 
