@@ -25,14 +25,17 @@ for _k in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "YT_CLIENT_ID", "YT_CLIENT_SECR
     os.environ[_k] = re.sub(r"\s+", "", os.getenv(_k, "")).strip("\"'")      # saved with stray spaces or line breaks, as run.py allows for
 KEYS = [k for k in (os.getenv("GEMINI_API_KEY"), os.getenv("GEMINI_API_KEY_2")) if k]
 TTS = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]
-WATCH = ["gemini-3.8-flash", "gemini-flash-latest"]
+WATCH = ["gemini-flash-latest", "gemini-3.8-flash", "gemini-flash-lite-latest"]
 
 
-def gem(models, body):
+def gem(models, body, wait=150):
     err = []
     for m in models:
         for k in KEYS:
-            r = requests.post(f"{GEM}/models/{m}:generateContent", headers={"x-goog-api-key": k}, json=body, timeout=300)
+            try:
+                r = requests.post(f"{GEM}/models/{m}:generateContent", headers={"x-goog-api-key": k}, json=body, timeout=wait)
+            except requests.exceptions.RequestException as e:      # a model that hangs: go on to the next key or model
+                err.append(f"{m} {type(e).__name__}"); continue
             if r.ok:
                 return m, r.json()["candidates"][0]["content"]["parts"]
             err.append(f"{m} {r.status_code} {r.text[:200]}")
