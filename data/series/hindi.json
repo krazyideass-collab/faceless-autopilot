@@ -1,14 +1,9 @@
 {
- "last_date": "2026-12-29",
- "pending": false,
- "part1_post": 128,
- "part1_title": "Coffee beans ka asli raaz: fruit ya beej? (Part 1)",
+ "last_date": "2026-12-30",
+ "pending": true,
+ "part1_post": 140,
+ "part1_title": "Tum jo kela khate ho, woh radioactive hai! (Part 1)",
  "part2": {
-  "topic": "Coffee beans fermentation science",
-  "trend_used": "inspired by: makhana kaise banta hai",
-  "title": "Coffee beans ka asli raaz: fruit ya beej? (Part 2)",
-  "visual_topic": "coffee beans",
-  "hook_text": "Coffee ek fruit hai!",
   "scores": {
    "hook_strength": 10,
    "curiosity_loops": 10,
@@ -18,72 +13,72 @@
    "loop_ending": 10,
    "accuracy": 10
   },
+  "topic": "Bananas radioactivity science",
+  "trend_used": "inspired by: Brown vs White Eggs: The Biological Truth!",
+  "title": "Ek hi baari mein 1 crore kele! (Part 2)",
+  "visual_topic": "bananas",
+  "hook_text": "1 Crore Kele!",
   "scenes": [
    {
-    "narration": "Coffee subah ki nahi, ek fermented fruit ka beej hai.",
+    "narration": "Pehle part mein dekha tha, toh ab socho, woh radioactive kela jaan kab lega?",
     "delivery": "",
-    "visual_query": "red coffee cherries",
-    "alt_query": "coffee fruit branch"
+    "visual_query": "glowing banana",
+    "alt_query": "yellow banana glowing"
    },
    {
-    "narration": "Part one mein dekha tha ki beans kaise bante hain, profile check karo agar miss kiya toh.",
+    "narration": "Matlab lethal dose ke liye, tumhe ek hi second mein 1 crore kele khane honge, yaar.",
     "delivery": "",
-    "visual_query": "phone scrolling profile",
-    "alt_query": "social media feed"
+    "visual_query": "mountain of bananas",
+    "alt_query": "huge banana pile"
    },
    {
-    "narration": "Par yeh fruit andar se acid aur wild bacteria ke beech jung ban jata hai, yaar.",
+    "narration": "Lekin sach yeh hai, ki radiation ke pehle tumhara pet phat jayega itna khane se.",
     "delivery": "",
-    "visual_query": "fermenting coffee tank",
-    "alt_query": "coffee beans bubbling"
+    "visual_query": "person holding stomach",
+    "alt_query": "stomach ache"
    },
    {
-    "narration": "Socho, microorganisms na ho toh aapko wo expensive floral notes shayad hi taste ho paayein.",
+    "narration": "Waise apna sharir khud potassium ki wajah se radioactive hai, toh hum sab thode glow karte hain.",
     "delivery": "",
-    "visual_query": "microscope yeast cells",
-    "alt_query": "bacteria animation"
+    "visual_query": "glowing human body",
+    "alt_query": "x-ray human scan"
    },
    {
-    "narration": "Kya tumhara coffee-obsessed dost ye jaanta hai, ya fir wo sirf caffeine ke liye pi raha hai?",
+    "narration": "Tumhara dost jo kele roz khata hai, usko ye video bhej do, aur Part 1 profile pe dekh lena.",
     "delivery": "",
-    "visual_query": "friends drinking coffee",
-    "alt_query": "people at cafe"
+    "visual_query": "phone showing video",
+    "alt_query": "person pointing at phone"
    },
    {
-    "narration": "Matlab ye beans roast hone se pehle microbe ki party se guzar chuke hote hain.",
+    "narration": "Socho, agar radioactive kela jaan",
     "delivery": "",
-    "visual_query": "roasted coffee beans pile",
-    "alt_query": "brown coffee beans"
-   },
-   {
-    "narration": "Isiliye har sip...",
-    "delivery": "",
-    "visual_query": "espresso pouring",
-    "alt_query": "coffee drip"
+    "visual_query": "close up banana",
+    "alt_query": "fresh banana peeled"
    }
   ],
-  "share_text": "Coffee ka ye bizarre secret apne coffee-addict dost ko bhejo!",
-  "music_mood": "upbeat",
-  "description": "Coffee fermentation dahi ke process se milta-julta hai. Yahan wild yeast aur bacteria beans ke sugars ko breakdown karke unhe unique flavors dete hain.",
+  "share_text": "Iske liye 1 crore kela khana padega!",
+  "music_mood": "upbeat curious",
+  "description": "Explaining the Banana Equivalent Dose: it would take 10 million bananas eaten at once to reach lethal radiation levels, making it biologically impossible before stomach rupture.",
   "tags": [
-   "coffee science",
-   "coffee beans facts",
-   "how coffee is made",
-   "food science hindi",
-   "coffee fermentation"
+   "banana radioactivity",
+   "science facts",
+   "potassium in bananas",
+   "banana equivalent dose",
+   "science experiments",
+   "hindi science facts",
+   "mind blowing facts"
   ],
   "hashtags": [
-   "#coffee",
    "#science",
-   "#foodscience",
    "#facts",
-   "#coffeeaddict"
+   "#banana",
+   "#hindi",
+   "#learning"
   ],
-  "instagram_caption": "Coffee fermentation ka asli sach! Part 2 dekho aur batao, kya aapko ye pata tha?",
-  "pinned_comment": "Microbes ka magic, kya kehte ho? Comment karo! 👇",
-  "confidence_notes": "Coffee fermentation involves yeast and bacteria breaking down the mucilage of the coffee cherry, impacting final acidity and flavor profile.",
-  "format": "hi_kaise",
+  "instagram_caption": "1 crore kele! 🍌 Part 1 profile pe check karo. #science #facts #banana",
+  "pinned_comment": "1 crore kele... kaun try karega? 👇",
+  "confidence_notes": "A lethal dose of radiation (around 7 sieverts) would require consuming roughly 10 million bananas, which is physically impossible to consume in one sitting due to volume.",
+  "format": "hi_myth",
   "series_part": 2
- },
- "part1_url": "https://www.youtube.com/watch?v=ApKHfFqTwwE"
+ }
 }

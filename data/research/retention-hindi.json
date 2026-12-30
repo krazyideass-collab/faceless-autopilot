@@ -1,16 +1,29 @@
 [
  {
+  "title": "Yeh salamander apna kata hua dil dobara uga leta hai!",
+  "hook": "Yeh salamander apna kata hua dil dobara uga leta hai, yaar.",
+  "hook_text": "KATA HUA DIL",
+  "format": "hi_facts",
+  "seconds": 30.37,
+  "yt_views": 4,
+  "yt_avg_seconds": 23,
+  "yt_view_pct": 76.61,
+  "ig_avg_seconds": 10.5,
+  "ig_watch_pct": 34.4,
+  "score": 76.6
+ },
+ {
   "title": "Ek akela lahsun ka tukda zameen ke andar 10 naye cloves kaise banata hai?",
   "hook": "Ek akela lahsun ka tukda zameen ke andar jaate hi khud ko todne lagta hai, yaar.",
   "hook_text": "1 CLOVE = 10 CLOVES",
   "format": "hi_myth",
   "seconds": 21.73,
-  "yt_views": 455,
-  "yt_avg_seconds": 14,
-  "yt_view_pct": 64.63,
+  "yt_views": 562,
+  "yt_avg_seconds": 13,
+  "yt_view_pct": 63.35999999999999,
   "ig_avg_seconds": 6.2,
   "ig_watch_pct": 28.4,
-  "score": 64.6
+  "score": 63.4
  },
  {
   "title": "ATM Mein 2 Note Chipak Jaayein Toh? 💸 #shorts",
@@ -18,10 +31,60 @@
   "hook_text": "",
   "format": "premium_xray",
   "seconds": 33.6,
-  "yt_views": 253,
-  "yt_avg_seconds": 19,
-  "yt_view_pct": 58.47,
-  "score": 58.5
+  "yt_views": 1234,
+  "yt_avg_seconds": 20,
+  "yt_view_pct": 60.34,
+  "score": 60.3
+ },
+ {
+  "title": "Mall Ka Tag Haath Se Kyun Nahi Khulta? 🧲 #shorts",
+  "hook": "",
+  "hook_text": "",
+  "format": "premium_xray",
+  "seconds": 32.6,
+  "yt_views": 1178,
+  "yt_avg_seconds": 17,
+  "yt_view_pct": 54.38000000000001,
+  "score": 54.4
+ },
+ {
+  "title": "Ice cream freezer mein jam kyun nahi hoti? (Part 1)",
+  "hook": "Minus 18 degree mein bhi ice cream patthar kyun nahi banti yaar?",
+  "hook_text": "PATTHAR KYUN NAHI?",
+  "format": "hi_kaise",
+  "seconds": 22.97,
+  "yt_views": 904,
+  "yt_avg_seconds": 12,
+  "yt_view_pct": 52.87,
+  "ig_avg_seconds": 9.1,
+  "ig_watch_pct": 39.8,
+  "score": 52.9
+ },
+ {
+  "title": "Samandar ka namkin paani pi kar bhi seagulls kyun nahi marte?",
+  "hook": "Seagulls samandar ka khara paani gatagat pee jaate hain!",
+  "hook_text": "OCEAN WATER IS POISON",
+  "format": "hi_kahani",
+  "seconds": 27.47,
+  "yt_views": 383,
+  "yt_avg_seconds": 14,
+  "yt_view_pct": 50.5,
+  "ig_avg_seconds": 9.9,
+  "ig_watch_pct": 36.1,
+  "score": 50.5
+ },
+ {
+  "title": "Muggar ki skin bulletproof nahi hoti, yaar.",
+  "hook": "Muggar ki peeth pe aisi armor hoti hai jo.",
+  "hook_text": "ARMOR SE BHI ZYADA STRONG",
+  "format": "hi_facts",
+  "seconds": 31.8,
+  "yt_views": 1148,
+  "yt_avg_seconds": 14,
+  "yt_view_pct": 46,
+  "ig_avg_seconds": 11.2,
+  "ig_watch_pct": 35.4,
+  "score": 46.0
  },
  {
   "title": "Bamboo Itna Fast Kaise Badhta Hai?",
@@ -34,17 +97,43 @@
   "score": 46.0
  },
  {
+  "title": "Bats ulte latak kar so kaise jaate hain? Mind-blowing physics!",
+  "hook": "Marne ke baad bhi chamakadad ulte latke rehte hain!",
+  "hook_text": "BINA KISI MEHNAT KE",
+  "format": "hi_kahani",
+  "seconds": 27.5,
+  "yt_views": 1217,
+  "yt_avg_seconds": 12,
+  "yt_view_pct": 45.53,
+  "ig_avg_seconds": 10.7,
+  "ig_watch_pct": 38.8,
+  "score": 45.5
+ },
+ {
   "title": "Quicksand tumhe sach mein nahi duboti, yaar! (Part 2)",
   "hook": "Socho, quicksand se bahar aane ke liye car jitna force kyun chahiye?",
   "hook_text": "QUICKSAND KA ASLI SACH",
   "format": "hi_kaise",
   "seconds": 20.17,
-  "yt_views": 586,
+  "yt_views": 754,
   "yt_avg_seconds": 9,
-  "yt_view_pct": 44.98,
+  "yt_view_pct": 45.28,
   "ig_avg_seconds": 8.8,
   "ig_watch_pct": 43.9,
-  "score": 45.0
+  "score": 45.3
+ },
+ {
+  "title": "Billi ki moochein hawa kaise padhti hain?",
+  "hook": "Billi andhere mein hawa se raasta naap leti hai.",
+  "hook_text": "INVISIBLE AIR RADAR",
+  "format": "hi_kahani",
+  "seconds": 24.33,
+  "yt_views": 760,
+  "yt_avg_seconds": 11,
+  "yt_view_pct": 44.17,
+  "ig_avg_seconds": 8.8,
+  "ig_watch_pct": 36.4,
+  "score": 44.2
  },
  {
   "title": "Agar Sahara Desert Jungle Ban Jaye Toh?",
@@ -67,17 +156,17 @@
   "score": 43.2
  },
  {
-  "title": "Bats ulte latak kar so kaise jaate hain? Mind-blowing physics!",
-  "hook": "Marne ke baad bhi chamakadad ulte latke rehte hain!",
-  "hook_text": "BINA KISI MEHNAT KE",
-  "format": "hi_kahani",
-  "seconds": 27.5,
-  "yt_views": 431,
+  "title": "Ice cream freezer mein patthar kyun nahi banti? (Part 2)",
+  "hook": "Minus 18 mein bhi ice cream jamti kyun nahi hai yaar?",
+  "hook_text": "PATTHAR KYUN NAHI?",
+  "format": "hi_kya_hoga",
+  "seconds": 29.0,
+  "yt_views": 445,
   "yt_avg_seconds": 12,
-  "yt_view_pct": 43.12,
-  "ig_avg_seconds": 10.7,
-  "ig_watch_pct": 38.8,
-  "score": 43.1
+  "yt_view_pct": 41.91,
+  "ig_avg_seconds": 9.8,
+  "ig_watch_pct": 33.7,
+  "score": 41.9
  },
  {
   "title": "10000 mAh Power Bank, Phone Ko Sirf 6000? 😳 #shorts",
@@ -88,19 +177,6 @@
   "ig_avg_seconds": 10.0,
   "ig_watch_pct": 40.5,
   "score": 40.5
- },
- {
-  "title": "Samandar ka namkin paani pi kar bhi seagulls kyun nahi marte?",
-  "hook": "Seagulls samandar ka khara paani gatagat pee jaate hain!",
-  "hook_text": "OCEAN WATER IS POISON",
-  "format": "hi_kahani",
-  "seconds": 27.47,
-  "yt_views": 78,
-  "yt_avg_seconds": 11,
-  "yt_view_pct": 40.1,
-  "ig_avg_seconds": 9.9,
-  "ig_watch_pct": 36.1,
-  "score": 40.1
  },
  {
   "title": "Ganne me sugar mitti se nahi aati, yaar!",
@@ -123,14 +199,17 @@
   "score": 39.9
  },
  {
-  "title": "Ice cream freezer mein jam kyun nahi hoti? (Part 1)",
-  "hook": "Minus 18 degree mein bhi ice cream patthar kyun nahi banti yaar?",
-  "hook_text": "PATTHAR KYUN NAHI?",
-  "format": "hi_kaise",
-  "seconds": 22.97,
-  "ig_avg_seconds": 9.1,
-  "ig_watch_pct": 39.8,
-  "score": 39.8
+  "title": "Aag pe rakha phool zinda bach gaya! (Part 1)",
+  "hook": "Yeh glass jaisa tukda aag ko seedha mooh pe chidhata hai, yaar.",
+  "hook_text": "99% HAWA HAI",
+  "format": "hi_kya_hoga",
+  "seconds": 32.6,
+  "yt_views": 335,
+  "yt_avg_seconds": 12,
+  "yt_view_pct": 38.43,
+  "ig_avg_seconds": 9.5,
+  "ig_watch_pct": 29.2,
+  "score": 38.4
  },
  {
   "title": "Kaju Ka Zehreela Sach! 😱",
@@ -141,6 +220,19 @@
   "ig_avg_seconds": 10.7,
   "ig_watch_pct": 38.2,
   "score": 38.2
+ },
+ {
+  "title": "Plane ki khidki ka chhota chhed jaan leta hai jaan",
+  "hook": "Yeh chhota sa chhed plane ki khidki ko safe rakhta hai yaar.",
+  "hook_text": "35,000 FEET PAR CHHED!",
+  "format": "hi_myth",
+  "seconds": 31.83,
+  "yt_views": 853,
+  "yt_avg_seconds": 12,
+  "yt_view_pct": 37.73,
+  "ig_avg_seconds": 7.3,
+  "ig_watch_pct": 23.0,
+  "score": 37.7
  },
  {
   "title": "Coffee beans ka asli raaz: fruit ya beej? (Part 1)",
@@ -163,16 +255,6 @@
   "score": 37.0
  },
  {
-  "title": "Billi ki moochein hawa kaise padhti hain?",
-  "hook": "Billi andhere mein hawa se raasta naap leti hai.",
-  "hook_text": "INVISIBLE AIR RADAR",
-  "format": "hi_kahani",
-  "seconds": 24.33,
-  "ig_avg_seconds": 8.8,
-  "ig_watch_pct": 36.4,
-  "score": 36.4
- },
- {
   "title": "Jab baap bana maa: The Seahorse truth!",
   "hook": "Yeh male seahorse abhi labour pain jhel raha hai,",
   "hook_text": "MALE GIVES BIRTH",
@@ -181,16 +263,6 @@
   "ig_avg_seconds": 10.3,
   "ig_watch_pct": 35.8,
   "score": 35.8
- },
- {
-  "title": "Muggar ki skin bulletproof nahi hoti, yaar.",
-  "hook": "Muggar ki peeth pe aisi armor hoti hai jo.",
-  "hook_text": "ARMOR SE BHI ZYADA STRONG",
-  "format": "hi_facts",
-  "seconds": 31.8,
-  "ig_avg_seconds": 11.2,
-  "ig_watch_pct": 35.4,
-  "score": 35.4
  },
  {
   "title": "Makhana kaise banta hai? Paani ke andar ka raaz",
@@ -213,19 +285,6 @@
   "score": 35.3
  },
  {
-  "title": "Quicksand tumhe sach mein nahi duboti, yaar! (Part 1)",
-  "hook": "Tum kabhi quicksand mein doob hi nahi sakte.",
-  "hook_text": "QUICKSAND CAN'T DROWN YOU",
-  "format": "hi_kahani",
-  "seconds": 34.0,
-  "yt_views": 75,
-  "yt_avg_seconds": 12,
-  "yt_view_pct": 35.07,
-  "ig_avg_seconds": 11.1,
-  "ig_watch_pct": 32.7,
-  "score": 35.1
- },
- {
   "title": "Chintiyan tumhare ghar ki nahi, duniya ki malik hain",
   "hook": "Socho, agar saari chintiyon ko ek side rakhein aur saare humans ko dusri side, toh weight almost barabar hoga.",
   "hook_text": "Chintiyon ka total weight hum sab humans ke barabar ho sakta hai",
@@ -234,19 +293,6 @@
   "ig_avg_seconds": 11.7,
   "ig_watch_pct": 35.0,
   "score": 35.0
- },
- {
-  "title": "Yeh salamander apna kata hua dil dobara uga leta hai!",
-  "hook": "Yeh salamander apna kata hua dil dobara uga leta hai, yaar.",
-  "hook_text": "KATA HUA DIL",
-  "format": "hi_facts",
-  "seconds": 30.37,
-  "yt_views": 1,
-  "yt_avg_seconds": 0,
-  "yt_view_pct": 0,
-  "ig_avg_seconds": 10.5,
-  "ig_watch_pct": 34.4,
-  "score": 34.4
  },
  {
   "title": "Highway Par AC Ya Khidki: Petrol Kaise Bachta Hai?",
@@ -267,16 +313,6 @@
   "ig_avg_seconds": 11.5,
   "ig_watch_pct": 34.0,
   "score": 34.0
- },
- {
-  "title": "Ice cream freezer mein patthar kyun nahi banti? (Part 2)",
-  "hook": "Minus 18 mein bhi ice cream jamti kyun nahi hai yaar?",
-  "hook_text": "PATTHAR KYUN NAHI?",
-  "format": "hi_kya_hoga",
-  "seconds": 29.0,
-  "ig_avg_seconds": 9.8,
-  "ig_watch_pct": 33.7,
-  "score": 33.7
  },
  {
   "title": "Doobti Car Se Kaise Bachein? 🚗🌊",
@@ -309,17 +345,17 @@
   "score": 32.3
  },
  {
-  "title": "Aag pe rakha phool zinda bach gaya! (Part 1)",
-  "hook": "Yeh glass jaisa tukda aag ko seedha mooh pe chidhata hai, yaar.",
-  "hook_text": "99% HAWA HAI",
-  "format": "hi_kya_hoga",
-  "seconds": 32.6,
-  "yt_views": 85,
-  "yt_avg_seconds": 9,
-  "yt_view_pct": 30.28,
-  "ig_avg_seconds": 9.5,
-  "ig_watch_pct": 29.2,
-  "score": 30.3
+  "title": "Quicksand tumhe sach mein nahi duboti, yaar! (Part 1)",
+  "hook": "Tum kabhi quicksand mein doob hi nahi sakte.",
+  "hook_text": "QUICKSAND CAN'T DROWN YOU",
+  "format": "hi_kahani",
+  "seconds": 34.0,
+  "yt_views": 83,
+  "yt_avg_seconds": 11,
+  "yt_view_pct": 32.17,
+  "ig_avg_seconds": 11.1,
+  "ig_watch_pct": 32.7,
+  "score": 32.2
  },
  {
   "title": "Samundar ke niche train kaise chalti hai? 🌊",
@@ -400,16 +436,6 @@
   "ig_avg_seconds": 7.4,
   "ig_watch_pct": 23.5,
   "score": 23.5
- },
- {
-  "title": "Plane ki khidki ka chhota chhed jaan leta hai jaan",
-  "hook": "Yeh chhota sa chhed plane ki khidki ko safe rakhta hai yaar.",
-  "hook_text": "35,000 FEET PAR CHHED!",
-  "format": "hi_myth",
-  "seconds": 31.83,
-  "ig_avg_seconds": 7.3,
-  "ig_watch_pct": 23.0,
-  "score": 23.0
  },
  {
   "title": "Bathroom ki white line sirf mail nahi hai!",

@@ -130,9 +130,9 @@
   "hook_text": "Boil them alive and they just walk it off.",
   "format": "facts_list",
   "seconds": 27.2,
-  "yt_views": 750,
+  "yt_views": 745,
   "yt_avg_seconds": 13,
-  "yt_view_pct": 49.56,
+  "yt_view_pct": 49.6,
   "ig_avg_seconds": 5.6,
   "ig_watch_pct": 20.5,
   "score": 49.6
@@ -143,12 +143,12 @@
   "hook_text": "ANTS FARMED BEFORE HUMANS",
   "format": "mini_story",
   "seconds": 28.3,
-  "yt_views": 1028,
+  "yt_views": 1027,
   "yt_avg_seconds": 13,
-  "yt_view_pct": 47.8,
+  "yt_view_pct": 48.03,
   "ig_avg_seconds": 11.7,
   "ig_watch_pct": 41.4,
-  "score": 47.8
+  "score": 48.0
  },
  {
   "title": "Why Uranus rolls on its side like a bowling ball",
@@ -182,7 +182,7 @@
   "hook_text": "Your bones can heal, but can they bend in half?",
   "format": "how_it_works",
   "seconds": 34.43,
-  "yt_views": 1158,
+  "yt_views": 1159,
   "yt_avg_seconds": 16,
   "yt_view_pct": 46.11,
   "ig_avg_seconds": 7.6,
@@ -195,7 +195,7 @@
   "hook_text": "0 DECIBEL FLIGHT",
   "format": "myth_vs_fact",
   "seconds": 34.0,
-  "yt_views": 242,
+  "yt_views": 241,
   "yt_avg_seconds": 15,
   "yt_view_pct": 44.41,
   "ig_avg_seconds": 5.3,
@@ -208,12 +208,12 @@
   "hook_text": "UP TO 20 LICKS A SECOND",
   "format": "how_it_works",
   "seconds": 27.93,
-  "yt_views": 904,
+  "yt_views": 1002,
   "yt_avg_seconds": 12,
-  "yt_view_pct": 44.33,
+  "yt_view_pct": 43.96,
   "ig_avg_seconds": 7.7,
   "ig_watch_pct": 27.5,
-  "score": 44.3
+  "score": 44.0
  },
  {
   "title": "Why do insects have antennae?",
@@ -252,6 +252,19 @@
   "score": 41.6
  },
  {
+  "title": "The deep sea animal built with a skeleton of pure glass (Part 1)",
+  "hook": "This deep sea animal builds its skeleton from dissolved silica.",
+  "hook_text": "SKELETON MADE OF PURE GLASS.",
+  "format": "mini_story",
+  "seconds": 25.63,
+  "yt_views": 231,
+  "yt_avg_seconds": 10,
+  "yt_view_pct": 40.45,
+  "ig_avg_seconds": 4.7,
+  "ig_watch_pct": 18.4,
+  "score": 40.5
+ },
+ {
   "title": "Can your liver really grow back?",
   "hook": "Doctors can slice out seventy percent of your liver, and it just grows back.",
   "hook_text": "Doctors can cut out most of your liver",
@@ -263,19 +276,6 @@
   "ig_avg_seconds": 2.3,
   "ig_watch_pct": 8.0,
   "score": 39.4
- },
- {
-  "title": "The deep sea animal built with a skeleton of pure glass (Part 1)",
-  "hook": "This deep sea animal builds its skeleton from dissolved silica.",
-  "hook_text": "SKELETON MADE OF PURE GLASS.",
-  "format": "mini_story",
-  "seconds": 25.63,
-  "yt_views": 229,
-  "yt_avg_seconds": 10,
-  "yt_view_pct": 39.23,
-  "ig_avg_seconds": 4.7,
-  "ig_watch_pct": 18.4,
-  "score": 39.2
  },
  {
   "title": "What If Earth Had Rings Like Saturn?",
@@ -294,9 +294,9 @@
   "hook_text": "400 YEARS OLD",
   "format": "facts_list",
   "seconds": 32.23,
-  "yt_views": 1115,
+  "yt_views": 1113,
   "yt_avg_seconds": 12,
-  "yt_view_pct": 37.65,
+  "yt_view_pct": 37.64,
   "ig_avg_seconds": 7.2,
   "ig_watch_pct": 22.4,
   "score": 37.6
@@ -311,6 +311,19 @@
   "yt_avg_seconds": 14,
   "yt_view_pct": 37.04,
   "score": 37.0
+ },
+ {
+  "title": "Your dog's nose splits time. (Part 1)",
+  "hook": "Your dog smells the recent past in empty rooms.",
+  "hook_text": "YOUR DOG SMELLS TIME",
+  "format": "how_it_works",
+  "seconds": 23.73,
+  "yt_views": 917,
+  "yt_avg_seconds": 8,
+  "yt_view_pct": 36,
+  "ig_avg_seconds": 4.8,
+  "ig_watch_pct": 20.3,
+  "score": 36.0
  },
  {
   "title": "How Touchscreens ACTUALLY Detect Your Finger",
@@ -349,29 +362,9 @@
   "hook_text": "MUSHROOMS GLOW CONTINUOUSLY",
   "format": "myth_vs_fact",
   "seconds": 32.83,
-  "ig_avg_seconds": 6.7,
-  "ig_watch_pct": 20.4,
-  "score": 20.4
- },
- {
-  "title": "Your dog's nose splits time. (Part 1)",
-  "hook": "Your dog smells the recent past in empty rooms.",
-  "hook_text": "YOUR DOG SMELLS TIME",
-  "format": "how_it_works",
-  "seconds": 23.73,
-  "ig_avg_seconds": 4.8,
-  "ig_watch_pct": 20.3,
-  "score": 20.3
- },
- {
-  "title": "Raindrops could hit like bullets without air",
-  "hook": "Raindrops would be lethal in a vacuum.",
-  "hook_text": "RAINDROPS COULD BE LETHAL",
-  "format": "what_if",
-  "seconds": 24.37,
-  "ig_avg_seconds": 4.8,
-  "ig_watch_pct": 19.7,
-  "score": 19.7
+  "ig_avg_seconds": 7.1,
+  "ig_watch_pct": 21.5,
+  "score": 21.5
  },
  {
   "title": "Can silence actually drive you crazy?",
@@ -382,6 +375,16 @@
   "ig_avg_seconds": 6.6,
   "ig_watch_pct": 19.7,
   "score": 19.7
+ },
+ {
+  "title": "Raindrops could hit like bullets without air",
+  "hook": "Raindrops would be lethal in a vacuum.",
+  "hook_text": "RAINDROPS COULD BE LETHAL",
+  "format": "what_if",
+  "seconds": 24.37,
+  "ig_avg_seconds": 4.8,
+  "ig_watch_pct": 19.5,
+  "score": 19.5
  },
  {
   "title": "What If Earth Stopped for 5 Seconds?",
