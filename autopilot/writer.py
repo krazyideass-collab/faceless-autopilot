@@ -70,7 +70,8 @@ Write a {seconds}-second vertical short — {min_words}-{max_words} spoken words
 5. PAYOFF = THE LAST LINE. The single most satisfying reveal, answering both the hook and the
    guess, comes at the very end. No summary, no recap, no goodbye, no "so that's why...": the video
    ends within a second of the reveal, and the reveal is phrased so it flows back into the first
-   sentence when the video loops (Shorts and Reels auto-loop; rewatches are gold).
+   sentence when the video loops (Shorts and Reels auto-loop; rewatches are gold). It must still be a
+   COMPLETE sentence ending in . ! or ?: never stop halfway ("because", "kyunki", "toh", "and").
 
 FIRST FRAME = BEST SHOT: scene 1's visual_query must be the single most striking, dramatic image
 of the whole topic (the payoff visual — the giant thing, the explosion, the impossible view),
@@ -409,7 +410,7 @@ def write_script(cfg, llm: "LLM", fmt: dict, trends: list[dict],
                 script = polish(cfg, llm, script)
                 script = fact_check(cfg, llm, script)
             wps = 2.9 if str(cfg.channel.get('language', '')).lower().startswith(('hi', 'hinglish')) else 2.5
-            script = enforce_length(llm, script, int(seconds * wps), cfg)
+            script = finish_last_line(cfg, llm, enforce_length(llm, script, int(seconds * wps), cfg))
             no_repeat(script)                   # the rewrites may have changed the wording
             return script
         except Repeat as e:
@@ -435,7 +436,7 @@ payoff, loop ending, accuracy. Then REWRITE it so every score is 9+:
 - Keep the GUESS line (topic-specific either/or + send-to-a-specific-friend nudge) around 70-80%
   through, and keep the PAYOFF as the very last line (no recap or goodbye after it).
 - Make it sound spoken: commas over periods for flowing thoughts, a natural aside or two, varied
-  rhythm. Keep each scene's "delivery" tag (or "") and the "share_text" field. Then the final line must loop smoothly into the first line.
+  rhythm. Keep each scene's "delivery" tag (or "") and the "share_text" field. Then the final line must loop smoothly into the first line, and still be a complete sentence that ends in . ! or ?
 - Remove or soften any claim that is not certainly true.
 - visual_query/alt_query: 1-3 word concrete nouns a stock library would tag (what is literally on
   screen), always on this video's subject; keep visual_topic.
@@ -467,6 +468,39 @@ def _lang_rule(cfg) -> str:
 
 def _words(script: dict) -> int:
     return sum(len(sc["narration"].split()) for sc in script["scenes"])
+
+
+ENDS = re.compile(r"[.!?।…][\"'”’)]*\s*$")          # what the pre-upload checker (qa.py) accepts
+
+
+def finish_last_line(cfg, llm: "LLM", script: dict) -> dict:
+    """A last line that stops halfway gets the whole reel blocked by the pre-upload checker, after the
+    slow voice and render steps. Complete it here; if the AI can't, cut back to the last full sentence."""
+    last = script["scenes"][-1]
+    text = last["narration"].strip()
+    if ENDS.search(text):
+        return script
+    for _ in range(2):
+        try:
+            raw = llm.complete(SYSTEM, (
+                "The last line of this short-video script stops halfway. Rewrite ONLY that line as one complete, "
+                "natural sentence ending in . ! or ? Use only facts already in the script, add no new claim, keep "
+                f"the same language and style ({_lang_rule(cfg)}) and at most {len(text.split()) + 8} words. "
+                'Return only JSON: {"line": "..."}\n\nSCRIPT:\n'
+                + "\n".join(s["narration"] for s in script["scenes"])), 400, 0.3)
+            line = re.sub(r"\[[^\]]{1,30}\]", "", str(_extract_json(raw).get("line", ""))).strip()
+            if re.search(r"[.!?।][\"'”’)]*$", line) and not line.endswith("...") and 3 <= len(line.split()) <= len(text.split()) + 12:
+                log.info("last line completed: %s  →  %s", text[-70:], line[-90:])
+                last["narration"] = line
+                return script
+        except Exception as e:  # noqa: BLE001
+            log.warning("completing the last line failed: %s", e)
+    whole = re.match(r"(.*[.!?।])\s", text + " ", re.S)
+    if whole and len(whole.group(1).split()) >= 3:
+        last["narration"] = whole.group(1).strip()
+    elif len(script["scenes"]) > 4 and ENDS.search(script["scenes"][-2]["narration"].strip()):
+        script["scenes"].pop()
+    return script
 
 
 def enforce_length(llm: "LLM", script: dict, max_words: int, cfg=None) -> dict:
@@ -572,7 +606,7 @@ def write_part2(cfg, llm: "LLM", fmt: dict, part1: dict) -> dict:
             if "(Part 2)" not in script["title"]:
                 script["title"] = script["title"].replace("(Part 1)", "").strip() + " (Part 2)"
             wps = 2.9 if str(cfg.channel.get('language', '')).lower().startswith(('hi', 'hinglish')) else 2.5
-            return enforce_length(llm, script, int(seconds * wps), cfg)
+            return finish_last_line(cfg, llm, enforce_length(llm, script, int(seconds * wps), cfg))
         except Exception as e:  # noqa: BLE001
             last_err = e
             log.warning("part 2 attempt %d failed: %s", attempt + 1, e)
