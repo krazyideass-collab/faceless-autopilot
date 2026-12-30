@@ -21,6 +21,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 GEM = "https://generativelanguage.googleapis.com/v1beta"
 YT = "https://www.googleapis.com/youtube/v3"
 OUT = Path("kit-out"); OUT.mkdir(exist_ok=True)
+for _k in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "IG_USER_ID", "IG_ACCESS_TOKEN"):
+    os.environ[_k] = re.sub(r"\s+", "", os.getenv(_k, "")).strip("\"'")      # saved with stray spaces or line breaks, as run.py allows for
 KEYS = [k for k in (os.getenv("GEMINI_API_KEY"), os.getenv("GEMINI_API_KEY_2")) if k]
 TTS = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]
 WATCH = ["gemini-3.8-flash", "gemini-flash-latest"]
@@ -59,7 +61,9 @@ def hear(path, said=None):
     global _w
     from faster_whisper import WhisperModel
     _w = _w or WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
-    segs, info = _w.transcribe(str(path), language="hi", word_timestamps=True)
+    import subprocess, numpy as np
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    segs, info = _w.transcribe(np.frombuffer(pcm, np.int16).astype(np.float32) / 32768, language="hi", word_timestamps=True)
     words = [[round(w.start, 2), round(w.end, 2), w.word.strip()] for s in segs for w in s.words]
     return {"seconds": round(info.duration, 2), "heard": " ".join(w[2] for w in words), "words": words, **({"script": said} if said else {})}
 
@@ -74,7 +78,10 @@ def yt(path, **q):
     global _t
     if not _t:
         from autopilot.youtube import access_token
-        _t = access_token(os.environ["YT_CLIENT_ID"], os.environ["YT_CLIENT_SECRET"], os.environ["YT_REFRESH_TOKEN"])
+        from autopilot.sealed import unseal
+        sealed, sec = Path("data/yt_refresh.sealed"), os.environ["YT_CLIENT_SECRET"]
+        token = unseal(sealed.read_text(), sec) if sealed.exists() else os.environ["YT_REFRESH_TOKEN"]
+        _t = access_token(os.environ["YT_CLIENT_ID"], sec, token)
     r = requests.get(f"{YT}/{path}", headers={"Authorization": f"Bearer {_t}"}, params=q, timeout=30)
     if not r.ok:
         raise RuntimeError(f"YouTube {path} {r.status_code}: {r.text[:200]}")
