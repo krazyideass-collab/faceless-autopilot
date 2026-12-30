@@ -18,7 +18,7 @@ def _kaggle(*args: str) -> str:
     return r.stdout
 
 
-def run_gpu_script(code: str, slug: str, out_dir: Path, timeout_min: int = 70) -> list[Path]:
+def run_gpu_script(code: str, slug: str, out_dir: Path, timeout_min: int = 150) -> list[Path]:
     user = os.environ.get("KAGGLE_USERNAME")
     if not user or not os.environ.get("KAGGLE_KEY"):
         raise SystemExit("KAGGLE_USERNAME / KAGGLE_KEY secrets are missing")
