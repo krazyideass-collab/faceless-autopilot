@@ -56,8 +56,8 @@
   "yt_views": 904,
   "yt_avg_seconds": 12,
   "yt_view_pct": 52.87,
-  "ig_avg_seconds": 9.1,
-  "ig_watch_pct": 39.6,
+  "ig_avg_seconds": 9.0,
+  "ig_watch_pct": 39.3,
   "score": 52.9
  },
  {
@@ -311,8 +311,8 @@
   "format": "hi_kaise",
   "seconds": 34.0,
   "ig_avg_seconds": 11.5,
-  "ig_watch_pct": 34.0,
-  "score": 34.0
+  "ig_watch_pct": 33.8,
+  "score": 33.8
  },
  {
   "title": "Doobti Car Se Kaise Bachein? 🚗🌊",
@@ -356,6 +356,16 @@
   "ig_avg_seconds": 11.1,
   "ig_watch_pct": 32.7,
   "score": 32.2
+ },
+ {
+  "title": "Yeh glass drop bulletproof kaise banti hai?",
+  "hook": "Yeh glass ka tukda bullet ko bhi rok sakta hai, yaar!",
+  "hook_text": "BULLETPROOF GLASS TEARDROP",
+  "format": "hi_kaise",
+  "seconds": 23.7,
+  "ig_avg_seconds": 7.4,
+  "ig_watch_pct": 31.2,
+  "score": 31.2
  },
  {
   "title": "Samundar ke niche train kaise chalti hai? 🌊",
@@ -454,8 +464,8 @@
   "format": "hi_myth",
   "seconds": 34.0,
   "ig_avg_seconds": 7.4,
-  "ig_watch_pct": 21.8,
-  "score": 21.8
+  "ig_watch_pct": 21.7,
+  "score": 21.7
  },
  {
   "title": "Flight mein saans kahan se aati hai?",
@@ -533,9 +543,9 @@
   "hook_text": "EK RAGAD, SEEDHA EXPLOSION!",
   "format": "hi_kaise",
   "seconds": 25.47,
-  "ig_avg_seconds": 4.1,
-  "ig_watch_pct": 16.0,
-  "score": 16.0
+  "ig_avg_seconds": 4.0,
+  "ig_watch_pct": 15.8,
+  "score": 15.8
  },
  {
   "title": "400°C par ubalta tel aag kyun nahi pakadta?",
