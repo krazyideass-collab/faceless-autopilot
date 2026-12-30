@@ -1,6 +1,6 @@
 {
  "last_date": "2026-12-30",
- "pending": true,
+ "pending": false,
  "part1_post": 140,
  "part1_title": "Tum jo kela khate ho, woh radioactive hai! (Part 1)",
  "part2": {
@@ -80,5 +80,6 @@
   "confidence_notes": "A lethal dose of radiation (around 7 sieverts) would require consuming roughly 10 million bananas, which is physically impossible to consume in one sitting due to volume.",
   "format": "hi_myth",
   "series_part": 2
- }
+ },
+ "part1_url": "https://www.youtube.com/watch?v=1r9snGi7Mzw"
 }
