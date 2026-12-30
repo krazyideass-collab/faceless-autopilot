@@ -115,7 +115,13 @@ def usual(cid, short, skip=None):
 
 def breakouts(j, out):
     since = (datetime.now(timezone.utc) - timedelta(days=j.get("days", 30))).strftime("%Y-%m-%dT%H:%M:%SZ"); short = j.get("shorts", True); ids = {}
-    for q, order in [(q, o) for q in j["queries"][:4] for o in ("viewCount", "relevance")]:
+    qs = list(j["queries"][:4])
+    if j.get("expand"):              # what people really type around the topic (free, uses no YouTube allowance)
+        from autopilot.seo import youtube_suggest
+        for q in list(qs):
+            qs += [x for x in youtube_suggest(q, j.get("region", "IN"), 8) if x.lower() not in {y.lower() for y in qs}]
+        qs = qs[:6]
+    for q, order in [(q, o) for q in qs for o in (("viewCount",) if j.get("expand") else ("viewCount", "relevance"))]:
         for i in yt("search", part="snippet", q=q, type="video", order=order, publishedAfter=since, regionCode=j.get("region", "IN"), relevanceLanguage=j.get("lang", "hi"), maxResults=50, safeSearch="strict", **({"videoDuration": "short"} if short else {})):
             ids[i["id"]["videoId"]] = q
     v = [x for x in vids(list(ids)) if (x["seconds"] <= 180) == short and x["views"] >= j.get("min_views", 5000)]; subs = {}
@@ -130,7 +136,7 @@ def breakouts(j, out):
             except RuntimeError: done[x["cid"]] = None
         u = done[x["cid"]]; x.update(subscribers=subs.get(x["cid"]), usual_views=u, breakout=round(x["views"] / max(u, 100), 1) if u is not None else None, url="https://youtu.be/" + x["id"])
     r = sorted((x for x in v[:50] if x["breakout"]), key=lambda x: -x["breakout"])
-    return {"found": len(v), "results": r[:j.get("limit", 20)]}
+    return {"searched": qs, "found": len(v), "results": r[:j.get("limit", 20)]}
 
 
 def channel(j, out):
