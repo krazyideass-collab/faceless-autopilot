@@ -160,8 +160,8 @@ def instagram(j, out):
 
 
 def mine(j, out):
-    from autopilot.instagram import Instagram
-    g = Instagram(os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"])
+    from autopilot.instagram import IG
+    g = IG(os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"])
     d = ig(os.environ["IG_USER_ID"] + "/media", fields="id,caption,permalink,timestamp,media_product_type", limit=j.get("limit", 10))["data"]
     return [{"caption": (x.get("caption") or "")[:80], "url": x["permalink"], "posted": x["timestamp"], **g.insights(x["id"])} for x in d]
 
