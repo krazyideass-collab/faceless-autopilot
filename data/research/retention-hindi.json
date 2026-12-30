@@ -458,16 +458,6 @@
   "score": 21.6
  },
  {
-  "title": "Tum jo kela khate ho, woh radioactive hai! (Part 1)",
-  "hook": "Tum roz jo kela khate ho, woh andar se thoda radioactive hota hai, yaar.",
-  "hook_text": "KELE RADIOACTIVE HAIN",
-  "format": "hi_myth",
-  "seconds": 34.0,
-  "ig_avg_seconds": 7.3,
-  "ig_watch_pct": 21.5,
-  "score": 21.5
- },
- {
   "title": "Roz kitna plastic peete ho?",
   "hook": "Tum jo daily bottled paani pite ho, sach mein pata hai uske andar kya hai?",
   "hook_text": "Ek bottle paani mein lakhon plastic ke tukde!",
@@ -476,6 +466,16 @@
   "ig_avg_seconds": 6.6,
   "ig_watch_pct": 20.5,
   "score": 20.5
+ },
+ {
+  "title": "Tum jo kela khate ho, woh radioactive hai! (Part 1)",
+  "hook": "Tum roz jo kela khate ho, woh andar se thoda radioactive hota hai, yaar.",
+  "hook_text": "KELE RADIOACTIVE HAIN",
+  "format": "hi_myth",
+  "seconds": 34.0,
+  "ig_avg_seconds": 6.8,
+  "ig_watch_pct": 20.0,
+  "score": 20.0
  },
  {
   "title": "Coffee beans ka asli raaz: fruit ya beej? (Part 2)",
