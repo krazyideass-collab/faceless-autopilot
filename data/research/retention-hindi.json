@@ -458,6 +458,16 @@
   "score": 21.6
  },
  {
+  "title": "Tum jo kela khate ho, woh radioactive hai! (Part 1)",
+  "hook": "Tum roz jo kela khate ho, woh andar se thoda radioactive hota hai, yaar.",
+  "hook_text": "KELE RADIOACTIVE HAIN",
+  "format": "hi_myth",
+  "seconds": 34.0,
+  "ig_avg_seconds": 7.3,
+  "ig_watch_pct": 21.5,
+  "score": 21.5
+ },
+ {
   "title": "Roz kitna plastic peete ho?",
   "hook": "Tum jo daily bottled paani pite ho, sach mein pata hai uske andar kya hai?",
   "hook_text": "Ek bottle paani mein lakhon plastic ke tukde!",
@@ -536,15 +546,5 @@
   "ig_avg_seconds": 4.2,
   "ig_watch_pct": 14.0,
   "score": 14.0
- },
- {
-  "title": "Tum jo kela khate ho, woh radioactive hai! (Part 1)",
-  "hook": "Tum roz jo kela khate ho, woh andar se thoda radioactive hota hai, yaar.",
-  "hook_text": "KELE RADIOACTIVE HAIN",
-  "format": "hi_myth",
-  "seconds": 34.0,
-  "ig_avg_seconds": 4.7,
-  "ig_watch_pct": 13.7,
-  "score": 13.7
  }
 ]
