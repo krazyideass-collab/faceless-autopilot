@@ -357,16 +357,6 @@
   "score": 23.7
  },
  {
-  "title": "Deadly mushrooms use built-in nightlights to trick bugs",
-  "hook": "These toxic mushrooms glow in the dark.",
-  "hook_text": "MUSHROOMS GLOW CONTINUOUSLY",
-  "format": "myth_vs_fact",
-  "seconds": 32.83,
-  "ig_avg_seconds": 7.1,
-  "ig_watch_pct": 21.5,
-  "score": 21.5
- },
- {
   "title": "Can silence actually drive you crazy?",
   "hook": "Inside Microsoft's anechoic chamber, you can hear your bones grinding and blood rushing.",
   "hook_text": "Your own heartbeat will drive you insane here",
@@ -385,6 +375,16 @@
   "ig_avg_seconds": 4.8,
   "ig_watch_pct": 19.5,
   "score": 19.5
+ },
+ {
+  "title": "Deadly mushrooms use built-in nightlights to trick bugs",
+  "hook": "These toxic mushrooms glow in the dark.",
+  "hook_text": "MUSHROOMS GLOW CONTINUOUSLY",
+  "format": "myth_vs_fact",
+  "seconds": 32.83,
+  "ig_avg_seconds": 6.4,
+  "ig_watch_pct": 19.4,
+  "score": 19.4
  },
  {
   "title": "What If Earth Stopped for 5 Seconds?",

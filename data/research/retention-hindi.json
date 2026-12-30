@@ -453,9 +453,9 @@
   "hook_text": "KELE RADIOACTIVE HAIN",
   "format": "hi_myth",
   "seconds": 34.0,
-  "ig_avg_seconds": 7.5,
-  "ig_watch_pct": 22.0,
-  "score": 22.0
+  "ig_avg_seconds": 7.4,
+  "ig_watch_pct": 21.8,
+  "score": 21.8
  },
  {
   "title": "Flight mein saans kahan se aati hai?",
@@ -518,16 +518,6 @@
   "score": 17.9
  },
  {
-  "title": "Maachis bina box ke jal sakti hai?",
-  "hook": "Ek ragad aur ye tili aag pakad leti hai, yaar.",
-  "hook_text": "EK RAGAD, SEEDHA EXPLOSION!",
-  "format": "hi_kaise",
-  "seconds": 25.47,
-  "ig_avg_seconds": 4.2,
-  "ig_watch_pct": 16.6,
-  "score": 16.6
- },
- {
   "title": "Samandar ke niche train tunnel kyun nahi doobti?",
   "hook": "Socho, agar 100 feet gehre paani ke niche train chalani ho, toh woh tunnel dabkar pichak kyun nahi jaati?",
   "hook_text": "Samandar ke niche train chal rahi hai, par paani andar kyun nahi aata yaar?",
@@ -536,6 +526,16 @@
   "ig_avg_seconds": 6.8,
   "ig_watch_pct": 16.6,
   "score": 16.6
+ },
+ {
+  "title": "Maachis bina box ke jal sakti hai?",
+  "hook": "Ek ragad aur ye tili aag pakad leti hai, yaar.",
+  "hook_text": "EK RAGAD, SEEDHA EXPLOSION!",
+  "format": "hi_kaise",
+  "seconds": 25.47,
+  "ig_avg_seconds": 4.1,
+  "ig_watch_pct": 16.0,
+  "score": 16.0
  },
  {
   "title": "400°C par ubalta tel aag kyun nahi pakadta?",
