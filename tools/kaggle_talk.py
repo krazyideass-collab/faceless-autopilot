@@ -29,7 +29,17 @@ del pipe; torch.cuda.empty_cache()
 
 # 2) SadTalker (installed once)
 sh("git clone -q --depth 1 https://github.com/OpenTalker/SadTalker /tmp/st")
-sh("pip install -q face_alignment==1.3.5 imageio-ffmpeg yacs kornia gfpgan basicsr facexlib safetensors pydub resampy av 'numpy<2'")
+# Kaggle moved to Python 3.13: basicsr must build against the installed torch (no build isolation),
+# and numpy<2 has no wheel there, so SadTalker's old numpy aliases are patched instead.
+sh("pip install -q face_alignment==1.3.5 imageio-ffmpeg yacs kornia safetensors pydub resampy av lmdb tb-nightly addict future scikit-image yapf")
+sh("pip install -q --no-build-isolation basicsr")
+sh("pip install -q --no-build-isolation --no-deps facexlib gfpgan filterpy")
+for f in glob.glob("/tmp/st/src/**/*.py", recursive=True):
+    s = open(f).read()
+    t = (s.replace("np.float)", "float)").replace("np.float,", "float,").replace("np.float ", "float ")
+          .replace("np.int)", "int)").replace("np.int,", "int,").replace("np.bool)", "bool)"))
+    if t != s:
+        open(f, "w").write(t)
 # newer torchvision dropped functional_tensor; basicsr still imports it
 for f in glob.glob(sys.prefix + "/lib/python3*/site-packages/basicsr/data/degradations.py") + \
          glob.glob("/usr/local/lib/python3*/*-packages/basicsr/data/degradations.py"):
