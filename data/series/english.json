@@ -1,8 +1,8 @@
 {
- "last_date": "2026-12-29",
- "pending": false,
- "part1_post": 126,
- "part1_title": "Your cat hears things you cannot (Part 1)",
+ "last_date": "2026-12-30",
+ "pending": true,
+ "part1_post": 141,
+ "part1_title": "Shrimp Snaps Hotter Than The Sun (Part 1)",
  "part2": {
   "scores": {
    "hook_strength": 10,
@@ -13,79 +13,68 @@
    "loop_ending": 10,
    "accuracy": 10
   },
-  "topic": "Cats' superpower hearing mechanics",
-  "trend_used": "inspired by: SCARIEST ANIMAL VOICES",
-  "title": "Your cat hears things you cannot (Part 2)",
-  "visual_topic": "cat hunting dark",
-  "hook_text": "HEARING THE DEAD",
+  "topic": "Pistol Shrimp Claw Physics",
+  "title": "Shrimp Snaps Hotter Than The Sun (Part 2)",
+  "visual_topic": "pistol shrimp",
+  "hook_text": "SUN-HOT SHRIMP BUBBLE",
   "scenes": [
    {
-    "narration": "Your cat's skull literally doubles as an extra ear.",
+    "narration": "That tiny shrimp bubble actually flashes blinding light.",
     "delivery": "",
-    "visual_query": "cat skull glowing",
-    "alt_query": "cat head anatomy"
+    "visual_query": "underwater bubble flash",
+    "alt_query": "glowing water bubble"
    },
    {
-    "narration": "picking up where part one left off on my profile,",
+    "narration": "If you missed part one, grab it on my profile first.",
     "delivery": "",
-    "visual_query": "smartphone screen",
+    "visual_query": "phone screen tap",
     "alt_query": "social media profile"
    },
    {
-    "narration": "they do not just hear that mouse inside the drywall,",
+    "narration": "The collapse reaches about four thousand Kelvin, comparable to a star's surface.",
     "delivery": "",
-    "visual_query": "mouse in wall",
-    "alt_query": "drywall cross section"
+    "visual_query": "plasma discharge",
+    "alt_query": "heat wave physics"
    },
    {
-    "narration": "sound waves bounce off the plaster and hit their lower jawbone,",
+    "narration": "It can ionize water vapor, and studies show it occasionally emits high-energy photons.",
     "delivery": "",
-    "visual_query": "sound waves rippling",
-    "alt_query": "cat jaw close up"
+    "visual_query": "energy burst animation",
+    "alt_query": "radiation glow"
    },
    {
-    "narration": "sending vibrations straight to their inner ear through bone conduction.",
+    "narration": "Would you survive this snap or get hurt, send this to your bravest friend.",
     "delivery": "",
-    "visual_query": "bone conduction diagram",
-    "alt_query": "cat ear twitching"
+    "visual_query": "scared face friend",
+    "alt_query": "social media comments"
    },
    {
-    "narration": "Guess: jawbone vibrations or paw pads finding the mouse? Send this to a cat owner who needs to know.",
+    "narration": "Because that little pistol shrimp snaps its claw...",
     "delivery": "",
-    "visual_query": "curious cat face",
-    "alt_query": "cat staring at camera"
-   },
-   {
-    "narration": "meaning your cat hears a mouse inside your wall,",
-    "delivery": "",
-    "visual_query": "cat ear rotating",
-    "alt_query": "cat hunting dark"
+    "visual_query": "pistol shrimp macro",
+    "alt_query": "crustacean strike"
    }
   ],
-  "share_text": "Send this to your cat lover friend",
-  "music_mood": "mysterious",
-  "description": "Part 2 of the cat hearing series. Discover how house cats hunt in the dark using bone conduction.",
+  "share_text": "Did you know shrimp create high-energy flashes?",
+  "music_mood": "energetic, mysterious",
+  "description": "Part 2 of the pistol shrimp claw physics explanation, revealing sonoluminescence and high-energy emission.",
   "tags": [
-   "cat hearing facts",
-   "how cats work",
-   "animal senses",
-   "pet science",
-   "cat superpower",
-   "feline biology",
-   "interesting facts",
-   "science shorts"
+   "pistol shrimp",
+   "physics",
+   "ocean",
+   "science",
+   "sonoluminescence"
   ],
   "hashtags": [
-   "#cats",
-   "#animalfacts",
    "#science",
-   "#pets",
-   "#biology"
+   "#ocean",
+   "#physics",
+   "#nature"
   ],
-  "instagram_caption": "Cat hearing facts part 2: How they hunt in the dark using bone conduction. Guess: jaw vibrations or paw pads?",
-  "pinned_comment": "Jaw vibrations or paw pads? 👇",
-  "confidence_notes": "Feline bone conduction and auditory spatial navigation in darkness are documented in veterinary science.",
-  "format": "how_it_works",
+  "instagram_caption": "The pistol shrimp bubble gets extremely hot, creating sonoluminescence. This shrimp snaps its claw to reach temperatures comparable to the Sun's surface.",
+  "pinned_comment": "Survive or step back? 👇",
+  "confidence_notes": "Sonoluminescence and high-energy photon emission from pistol shrimp cavitation bubbles are documented in scientific literature.",
+  "format": "mini_story",
   "series_part": 2
  }
 }

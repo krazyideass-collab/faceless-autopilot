@@ -1,68 +1,68 @@
 {
   "topics_that_win": [
     "Hidden anatomical processes of common pets or humans",
-    "Extreme natural phenomena harnessed by human engineering",
+    "Extreme natural phenomena and bizarre animal behaviors/sounds",
     "Hypothetical absurd scenarios using everyday objects",
     "Counter-intuitive physics and forgotten scientific geniuses",
-    "Massive scale comparisons and visual spectacles",
-    "Rare cosmic events with clear viewing guides"
+    "Satisfying DIY gardening and agricultural grafting techniques",
+    "Massive scale comparisons and visual spectacles"
   ],
   "hooks": [
-    "Start with an explosive, high-adrenaline visual frame",
-    "Pose a mystery about a common, everyday object or pet",
-    "Subvert expectations with an impossible-loading scenario",
+    "Start with an explosive, high-adrenaline visual frame or shocking creature",
+    "Pose a visceral fear-based or curiosity-driven hook about common entities",
+    "Subvert expectations with an impossible-loading or unsettling scenario",
     "Use a high-stakes FOMO statement or direct command",
     "Present a puzzling biological or physical paradox",
-    "Pose a direct physical dare or challenge"
+    "Show the final successful result or payoff in the first 2 seconds"
   ],
   "script_rules": [
     "Keep delivery fast (3.0-3.5 words per second) with dramatic pauses",
-    "Organize content into tight, chronological countdowns or steps",
+    "Organize content into tight, chronological countdowns or clear steps",
     "Keep individual item explanations under 3 seconds",
-    "Break complex science into dead-simple physical metaphors",
-    "Place the most controversial prompt at the very end",
-    "Connect scientific mechanics to emotional or health benefits"
+    "Break complex science or mechanics into dead-simple physical metaphors",
+    "Place the most controversial prompt or choice at the very end",
+    "Incorporate ASMR audio and real sound effects (sirens, mechanical noises)"
   ],
   "language_rules": [
     "Use conversational, accessible language with high energy",
     "Avoid academic jargon unless explained via visuals",
     "Use short, punchy sentences for authority",
-    "Flatter the viewer's ego with positive traits",
-    "Maintain a consistent, authoritative tone",
-    "Use minimal filler words"
+    "Maintain a consistent, suspenseful, and authoritative tone",
+    "Use minimal filler words",
+    "Flatter the viewer's ego with positive traits"
   ],
   "storytelling": [
-    "Build tension with biological or environmental constraints",
+    "Build tension using countdown structures and dramatic stingers",
     "Use the Setup-Action-Failure-Resolution arc",
-    "Ground bizarre fiction in real scientific studies",
-    "Reveal hidden mechanisms step-by-step",
-    "Resolve high-stakes tension with engineering solutions",
+    "Ground bizarre fiction or audio in real-world proofs",
+    "Reveal hidden mechanisms or intricate steps step-by-step",
+    "Resolve high-stakes tension with clear payoffs",
     "Challenge common perceptions with visual proof"
   ],
   "engagement": [
-    "Use open-loop comment bait (e.g., vote A vs B)",
-    "Embed polarizing moral or aesthetic choice prompts",
+    "Use binary choice engagement bait (e.g., option A vs B) near the climax",
+    "Incorporate on-screen reaction face or split-screen inset bubbles",
     "Trigger shares with rare or satisfying visual footage",
-    "Encourage saves for educational/engineering value",
+    "Encourage saves for educational or DIY value",
     "Provide clear, actionable instructions for viewers",
-    "Tie mid-roll prompts to emotional milestones"
+    "Encourage comments via specific emoji or voting prompts"
   ],
   "visual_rules": [
-    "Use 3D anatomical models and hyper-realistic CGI",
     "Maintain 3 to 7 cuts per 10 seconds",
-    "Use bold, center-bottom subtitles with key words highlighted",
-    "Incorporate dynamic zooms, rotations, and overlays",
-    "Use glowing pulses or soundwave rings for clarity",
-    "Include simple graphic badges, timers, or counters"
+    "Use bold, center-bottom subtitles with key words highlighted in yellow or green",
+    "Incorporate dynamic zooms, rotations, and reaction overlays",
+    "Use macro close-ups for technical or manual demonstrations",
+    "Include simple graphic badges, timers, or countdown numbers",
+    "Use glowing pulses or soundwave rings for clarity"
   ],
   "avoid": [
     "Slow-paced or unedited introductions",
-    "Talking heads that kill retention",
-    "Dry narration without visual animation",
+    "Static audio or silence without sound effects",
+    "Dry narration without visual animation or macro shots",
     "Complex terminology without visual context",
     "Insulting or negative traits toward any group",
     "Low-energy delivery"
   ],
-  "updated": "2026-12-29T03:07:26",
-  "based_on": 29
+  "updated": "2026-12-30T03:57:26",
+  "based_on": 32
 }
