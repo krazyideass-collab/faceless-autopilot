@@ -363,9 +363,9 @@
   "hook_text": "BULLETPROOF GLASS TEARDROP",
   "format": "hi_kaise",
   "seconds": 23.7,
-  "ig_avg_seconds": 7.4,
-  "ig_watch_pct": 31.1,
-  "score": 31.1
+  "ig_avg_seconds": 7.5,
+  "ig_watch_pct": 31.5,
+  "score": 31.5
  },
  {
   "title": "Samundar ke niche train kaise chalti hai? 🌊",
@@ -518,6 +518,16 @@
   "score": 18.8
  },
  {
+  "title": "Train high speed par chalti hai, jab visibility bahut kam hoti hai! 🚂",
+  "hook": "Bahut kam visibility mein train high speed se kaise bhagti hai, yaar?",
+  "hook_text": "LOW VISIBILITY HIGH SPEED",
+  "format": "hi_kaise",
+  "seconds": 30.87,
+  "ig_avg_seconds": 5.6,
+  "ig_watch_pct": 18.2,
+  "score": 18.2
+ },
+ {
   "title": "Chai ki patti cup mein jaate hi 5 guna kyun phool jaati hai?",
   "hook": "Tumne kabhi notice kiya hai ki woh sukdi si chai ki patti, garam paani milte hi achanak 5 guna kaise phool jaati hai?",
   "hook_text": "Woh sookhi patti cup mein jaate hi itni badi kaise ho jati hai?",
@@ -546,16 +556,6 @@
   "ig_avg_seconds": 4.0,
   "ig_watch_pct": 15.8,
   "score": 15.8
- },
- {
-  "title": "Train high speed par chalti hai, jab visibility bahut kam hoti hai! 🚂",
-  "hook": "Bahut kam visibility mein train high speed se kaise bhagti hai, yaar?",
-  "hook_text": "LOW VISIBILITY HIGH SPEED",
-  "format": "hi_kaise",
-  "seconds": 30.87,
-  "ig_avg_seconds": 4.8,
-  "ig_watch_pct": 15.5,
-  "score": 15.5
  },
  {
   "title": "400°C par ubalta tel aag kyun nahi pakadta?",
