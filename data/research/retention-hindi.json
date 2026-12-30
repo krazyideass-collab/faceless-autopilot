@@ -57,7 +57,7 @@
   "yt_avg_seconds": 12,
   "yt_view_pct": 52.87,
   "ig_avg_seconds": 9.1,
-  "ig_watch_pct": 39.8,
+  "ig_watch_pct": 39.6,
   "score": 52.9
  },
  {
@@ -240,9 +240,9 @@
   "hook_text": "FRUIT HAI BEEJ",
   "format": "hi_kaise",
   "seconds": 17.9,
-  "ig_avg_seconds": 6.7,
-  "ig_watch_pct": 37.3,
-  "score": 37.3
+  "ig_avg_seconds": 6.6,
+  "ig_watch_pct": 37.0,
+  "score": 37.0
  },
  {
   "title": "Ajinomoto Kaise Banta Hai? Sach Jankar Chonk Jaoge!",
@@ -448,6 +448,16 @@
   "score": 22.7
  },
  {
+  "title": "Tum jo kela khate ho, woh radioactive hai! (Part 1)",
+  "hook": "Tum roz jo kela khate ho, woh andar se thoda radioactive hota hai, yaar.",
+  "hook_text": "KELE RADIOACTIVE HAIN",
+  "format": "hi_myth",
+  "seconds": 34.0,
+  "ig_avg_seconds": 7.5,
+  "ig_watch_pct": 22.0,
+  "score": 22.0
+ },
+ {
   "title": "Flight mein saans kahan se aati hai?",
   "hook": "Socho, agar 35,000 feet upar plane ka darwaza khul jaye toh behosh ho jaoge, par ye andar wali saans wali hawa aati kahan se hai, yaar?",
   "hook_text": "35,000 feet upar saans kahan se milti hai?",
@@ -466,16 +476,6 @@
   "ig_avg_seconds": 6.6,
   "ig_watch_pct": 20.5,
   "score": 20.5
- },
- {
-  "title": "Tum jo kela khate ho, woh radioactive hai! (Part 1)",
-  "hook": "Tum roz jo kela khate ho, woh andar se thoda radioactive hota hai, yaar.",
-  "hook_text": "KELE RADIOACTIVE HAIN",
-  "format": "hi_myth",
-  "seconds": 34.0,
-  "ig_avg_seconds": 6.8,
-  "ig_watch_pct": 20.0,
-  "score": 20.0
  },
  {
   "title": "Coffee beans ka asli raaz: fruit ya beej? (Part 2)",
@@ -523,9 +523,9 @@
   "hook_text": "EK RAGAD, SEEDHA EXPLOSION!",
   "format": "hi_kaise",
   "seconds": 25.47,
-  "ig_avg_seconds": 4.4,
-  "ig_watch_pct": 17.4,
-  "score": 17.4
+  "ig_avg_seconds": 4.2,
+  "ig_watch_pct": 16.6,
+  "score": 16.6
  },
  {
   "title": "Samandar ke niche train tunnel kyun nahi doobti?",
