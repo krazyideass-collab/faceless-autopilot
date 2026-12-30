@@ -1,0 +1,45 @@
+name: Free kit (voices and research)
+
+on:
+  workflow_dispatch:
+    inputs:
+      jobs:
+        description: "JSON list of jobs, see tools/freekit.py"
+        required: true
+
+permissions:
+  contents: write   # results go to the kit-out branch
+
+concurrency:
+  group: freekit
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the jobs
+        env:
+          JOBS: ${{ github.event.inputs.jobs }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN || secrets.G_ACCESS_TOKEN }}
+        run: |
+          pip install -q requests pyyaml faster-whisper
+          python tools/freekit.py "$JOBS"
+      - name: Save results (kit-out branch)
+        if: always()
+        run: |
+          cd kit-out && [ -n "$(ls)" ] || exit 0
+          git init -q && git checkout -q -b kit-out && git add .
+          git -c user.name=autopilot-bot -c user.email=autopilot-bot@users.noreply.github.com commit -qm "kit ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" kit-out
