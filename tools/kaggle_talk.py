@@ -29,27 +29,24 @@ del pipe; torch.cuda.empty_cache()
 
 # 2) SadTalker (installed once)
 sh("git clone -q --depth 1 https://github.com/OpenTalker/SadTalker /tmp/st")
-# Kaggle moved to Python 3.13: basicsr must build against the installed torch (no build isolation),
-# and numpy<2 has no wheel there, so SadTalker's old numpy aliases are patched instead.
-sh("pip install -q face_alignment==1.3.5 imageio-ffmpeg yacs kornia safetensors pydub resampy av lmdb tb-nightly addict future scikit-image yapf")
-sh("pip install -q --no-build-isolation basicsr")
-sh("pip install -q --no-build-isolation --no-deps facexlib gfpgan filterpy")
+# Kaggle moved to Python 3.13, where basicsr (used only by the optional GFPGAN face sharpener) no
+# longer builds. We skip the sharpener: install the lip-sync needs only, make SadTalker's sharpener
+# import optional, and patch its old numpy aliases (numpy<2 has no wheel there).
+sh("pip install -q face_alignment==1.3.5 imageio-ffmpeg yacs kornia safetensors pydub resampy av scikit-image")
+sh("pip install -q --no-deps facexlib==0.3.0 filterpy")
 for f in glob.glob("/tmp/st/src/**/*.py", recursive=True):
     s = open(f).read()
     t = (s.replace("np.float)", "float)").replace("np.float,", "float,").replace("np.float ", "float ")
           .replace("np.int)", "int)").replace("np.int,", "int,").replace("np.bool)", "bool)"))
+    if f.endswith("utils/face_enhancer.py"):
+        t = t.replace("from gfpgan import GFPGANer", "try:\n    from gfpgan import GFPGANer\nexcept Exception:\n    GFPGANer = None")
     if t != s:
         open(f, "w").write(t)
-# newer torchvision dropped functional_tensor; basicsr still imports it
-for f in glob.glob(sys.prefix + "/lib/python3*/site-packages/basicsr/data/degradations.py") + \
-         glob.glob("/usr/local/lib/python3*/*-packages/basicsr/data/degradations.py"):
-    s = open(f).read().replace("torchvision.transforms.functional_tensor", "torchvision.transforms.functional")
-    open(f, "w").write(s)
 sh("cd /tmp/st && bash scripts/download_models.sh")
 for it in ITEMS:
     n = it["name"]
     sh(f"cd /tmp/st && python inference.py --driven_audio {W}/in/{n}.wav --source_image {W}/face_{n}.png "
-       f"--result_dir {W}/res_{n} --still --preprocess full --enhancer gfpgan --size 512")
+       f"--result_dir {W}/res_{n} --still --preprocess full --size 512")
     out = sorted(glob.glob(f"{W}/res_{n}/**/*.mp4", recursive=True))
     shutil.copy(out[-1], f"{W}/talk_{n}.mp4")
     shutil.rmtree(f"{W}/res_{n}", ignore_errors=True)
