@@ -1,22 +1,7 @@
 {
-  "read": "2026-12-26T08:33:18Z",
+  "read": "2026-12-30T14:59:56Z",
   "linked": true,
   "plan": [
-    {
-      "date": "2026-12-26",
-      "id": "attachment-filer",
-      "title": "Gmail bills that file themselves"
-    },
-    {
-      "date": "2026-12-27",
-      "id": "payment-reminders",
-      "title": "Unpaid bill reminders that send themselves"
-    },
-    {
-      "date": "2026-12-28",
-      "id": "appointment-reminders",
-      "title": "Appointment reminders on autopilot"
-    },
     {
       "date": "2026-12-29",
       "id": "card-to-sheet",
@@ -36,6 +21,16 @@
       "date": "2027-01-01",
       "id": "job-tracker",
       "title": "Job application tracker from Gmail"
+    },
+    {
+      "date": "2027-01-02",
+      "id": "expiry-reminders",
+      "title": "Expiry date reminders from a photo"
+    },
+    {
+      "date": "2027-01-03",
+      "id": "review-requests",
+      "title": "Google review requests after every job"
     }
   ]
 }
