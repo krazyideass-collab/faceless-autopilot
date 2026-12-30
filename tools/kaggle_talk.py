@@ -1,11 +1,10 @@
-# Runs on a free Kaggle GPU (T4). Makes one talking close-up:
+# Runs on a free Kaggle GPU (T4). Makes talking close-ups, one per item, in one session:
 #   1) a realistic face from SDXL-Turbo (open-source)
 #   2) head, eye and lip movement matched to our voiceover with SadTalker (open-source)
-# Output: /kaggle/working/talk.mp4  (+ face.png, log)
-import base64, os, subprocess, sys, shutil, glob
+# Output: /kaggle/working/talk_<name>.mp4 and face_<name>.png for every item (+ log)
+import base64, json, os, subprocess, sys, shutil, glob
 W = "/kaggle/working"
-AUDIO_B64 = "__AUDIO_B64__"
-FACE_PROMPT = "__FACE_PROMPT__"
+ITEMS = json.loads(base64.b64decode("__ITEMS_B64__").decode())   # [{name, audio_b64, prompt, seed}]
 
 def sh(cmd):
     print("+", cmd, flush=True)
@@ -15,18 +14,20 @@ def sh(cmd):
         raise SystemExit(f"failed: {cmd}")
 
 os.makedirs(f"{W}/in", exist_ok=True)
-open(f"{W}/in/line.wav", "wb").write(base64.b64decode(AUDIO_B64))
+for it in ITEMS:
+    open(f"{W}/in/{it['name']}.wav", "wb").write(base64.b64decode(it["audio_b64"]))
 
-# 1) face
+# 1) faces
 import torch
 from diffusers import AutoPipelineForText2Image
 pipe = AutoPipelineForText2Image.from_pretrained("stabilityai/sdxl-turbo", torch_dtype=torch.float16, variant="fp16").to("cuda")
-img = pipe(prompt=FACE_PROMPT, num_inference_steps=4, guidance_scale=0.0, width=768, height=768,
-           generator=torch.Generator("cuda").manual_seed(7)).images[0]
-img.save(f"{W}/face.png")
+for it in ITEMS:
+    img = pipe(prompt=it["prompt"], num_inference_steps=4, guidance_scale=0.0, width=768, height=768,
+               generator=torch.Generator("cuda").manual_seed(int(it.get("seed", 7)))).images[0]
+    img.save(f"{W}/face_{it['name']}.png")
 del pipe; torch.cuda.empty_cache()
 
-# 2) SadTalker
+# 2) SadTalker (installed once)
 sh("git clone -q --depth 1 https://github.com/OpenTalker/SadTalker /tmp/st")
 sh("pip install -q face_alignment==1.3.5 imageio-ffmpeg yacs kornia gfpgan basicsr facexlib safetensors pydub resampy av 'numpy<2'")
 # newer torchvision dropped functional_tensor; basicsr still imports it
@@ -35,9 +36,12 @@ for f in glob.glob(sys.prefix + "/lib/python3*/site-packages/basicsr/data/degrad
     s = open(f).read().replace("torchvision.transforms.functional_tensor", "torchvision.transforms.functional")
     open(f, "w").write(s)
 sh("cd /tmp/st && bash scripts/download_models.sh")
-sh(f"cd /tmp/st && python inference.py --driven_audio {W}/in/line.wav --source_image {W}/face.png "
-   f"--result_dir {W}/res --still --preprocess full --enhancer gfpgan --size 512")
-out = sorted(glob.glob(f"{W}/res/**/*.mp4", recursive=True))
-shutil.copy(out[-1], f"{W}/talk.mp4")
-shutil.rmtree(f"{W}/res", ignore_errors=True)
-print("DONE talk.mp4", flush=True)
+for it in ITEMS:
+    n = it["name"]
+    sh(f"cd /tmp/st && python inference.py --driven_audio {W}/in/{n}.wav --source_image {W}/face_{n}.png "
+       f"--result_dir {W}/res_{n} --still --preprocess full --enhancer gfpgan --size 512")
+    out = sorted(glob.glob(f"{W}/res_{n}/**/*.mp4", recursive=True))
+    shutil.copy(out[-1], f"{W}/talk_{n}.mp4")
+    shutil.rmtree(f"{W}/res_{n}", ignore_errors=True)
+    print(f"DONE talk_{n}.mp4", flush=True)
+shutil.rmtree(f"{W}/in", ignore_errors=True)
