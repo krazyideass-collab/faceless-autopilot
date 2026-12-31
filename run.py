@@ -1278,7 +1278,7 @@ def cmd_illustrated_demo(ctx: Ctx) -> None:
     log.info("illustrated demo rendered: %.1fs", meta["duration"])
 
 
-def cmd_talking_demo(ctx: Ctx) -> None:
+def cmd_talking_demo(ctx: Ctx, engine: str = "sadtalker") -> None:
     """Demo: talking close-ups (face + lip/eye/head movement) on a free Kaggle GPU, English and Hindi,
     each as 16:9 (long YouTube videos) and 9:16 (Reels and Shorts), logo top right. Never posts."""
     import base64
@@ -1313,9 +1313,12 @@ def cmd_talking_demo(ctx: Ctx) -> None:
         it["raw"] = raw
         payload.append({"name": it["name"], "prompt": it["prompt"], "seed": it["seed"],
                         "audio_b64": base64.b64encode(wav.read_bytes()).decode()})
-    code = Path("tools/kaggle_talk.py").read_text().replace(
+    echo = engine == "echomimic"
+    script, slug, tag = (("tools/kaggle_echo.py", "iron-agora-echo", "talking_echo") if echo
+                         else ("tools/kaggle_talk.py", "iron-agora-talk", "talking"))
+    code = Path(script).read_text().replace(
         "__ITEMS_B64__", base64.b64encode(_json.dumps(payload).encode()).decode())
-    files = {f.name: f for f in kaggle_gpu.run_gpu_script(code, "iron-agora-talk", ctx.out)}
+    files = {f.name: f for f in kaggle_gpu.run_gpu_script(code, slug, ctx.out)}
     logo = ctx.logo()
     font = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
     grade = "colorbalance=rs=-0.06:bs=0.08:rh=0.06:bh=-0.04,eq=contrast=1.08:saturation=0.85,noise=alls=6:allf=t,vignette=PI/5"
@@ -1324,12 +1327,14 @@ def cmd_talking_demo(ctx: Ctx) -> None:
         # 16:9 cinematic (long YouTube videos): letterboxed, logo top right
         w, h = 1920, 1080
         bar = int((h - w / 2.39) / 2)
-        fc = (f"[0:v]scale=-2:{h - 2 * bar},pad={w}:{h}:(ow-iw)/2:(oh-ih)/2:black,{grade},"
+        fill = ("[0:v]split[a][b];[a]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,"
+                "boxblur=30:2,eq=brightness=-0.18[bg];[b]scale=-2:" + str(h - 2 * bar) + "[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,")
+        fc = ((fill + grade + "," if echo else f"[0:v]scale=-2:{h - 2 * bar},pad={w}:{h}:(ow-iw)/2:(oh-ih)/2:black,{grade},") +
               f"drawbox=0:0:{w}:{bar}:black:t=fill,drawbox=0:{h - bar}:{w}:{bar}:black:t=fill[v];"
               f"[2:v]scale=150:-1[lg];[v][lg]overlay=W-w-36:{bar + 24}[o]")
         ffmpeg("-i", str(talk), "-i", str(it["raw"]), "-i", str(logo), "-filter_complex", fc, "-map", "[o]", "-map", "1:a",
                "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest",
-               str(ctx.out / f"talking_{it['name']}_16x9.mp4"))
+               str(ctx.out / f"{tag}_{it['name']}_16x9.mp4"))
         # 9:16 (Instagram Reels, YouTube Shorts): face over a blurred copy, caption, logo top right
         import textwrap
         capf = work / f"cap_{it['name']}.txt"
@@ -1341,9 +1346,9 @@ def cmd_talking_demo(ctx: Ctx) -> None:
               "[2:v]scale=170:-1[lg];[v][lg]overlay=W-w-40:60[o]")
         ffmpeg("-i", str(talk), "-i", str(it["raw"]), "-i", str(logo), "-filter_complex", fc, "-map", "[o]", "-map", "1:a",
                "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest",
-               str(ctx.out / f"talking_{it['name']}_9x16.mp4"))
+               str(ctx.out / f"{tag}_{it['name']}_9x16.mp4"))
         if f"face_{it['name']}.png" in files:
-            shutil.copy(files[f"face_{it['name']}.png"], ctx.out / f"talking_face_{it['name']}.png")
+            shutil.copy(files[f"face_{it['name']}.png"], ctx.out / f"{tag}_face_{it['name']}.png")
     log.info("talking demo rendered: %s", sorted(p.name for p in ctx.out.glob("talking_*.mp4")))
 
 
@@ -1496,6 +1501,8 @@ def main() -> int:
             cmd_approvals_watch(ctx)
         elif a.command == "talking-demo":
             cmd_talking_demo(ctx)
+        elif a.command == "talking-demo-echo":
+            cmd_talking_demo(ctx, engine="echomimic")
         elif a.command == "illustrated-demo":
             cmd_illustrated_demo(ctx)
         elif a.command == "cinematic-demo":
