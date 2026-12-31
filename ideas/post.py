@@ -49,27 +49,41 @@ def publish(ig, post: dict, http=requests) -> dict:
     return {"id": out["id"], "url": out.get("url", "")}
 
 
-def main(dry: bool) -> None:
+def teaser(posts: list[dict], state: dict, slug: str) -> dict:
+    """One named "Part 1" reel, posted once, only by hand and only with the owner's yes for it ("approved")."""
+    p = next((p for p in posts if p["slug"] == slug and re.fullmatch(r"[a-z0-9-]{3,60}", slug)), None)
+    if not p or not re.fullmatch(r"\d{4}-\d\d-\d\d", str(p.get("approved") or "")):
+        raise SystemExit(f"{slug}: not listed, or not approved. Nothing posted.")
+    if slug in state:
+        raise SystemExit(f"{slug}: already posted, {state[slug]['url']}")
+    return p
+
+
+def main(dry: bool, name_it: str = "") -> None:
     logging.basicConfig(level=logging.WARNING)
     from autopilot.instagram import IG
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
-    r = requests.get(f"{SITE}/posts.json", timeout=30)
+    r = requests.get(f"{SITE}/{'teasers' if name_it else 'posts'}.json", timeout=30)
     r.raise_for_status()
     today = dt.datetime.now(IST).date()
     ig = IG(os.environ["IG_USER_ID"].strip(), os.environ["IG_ACCESS_TOKEN"].strip())   # the saved key has stray whitespace
     name = ig._check(requests.get(f"{ig.base}/{ig.uid}", params={"fields": "username", "access_token": ig.token}, timeout=30), "account")["username"]
     if name != ACCOUNT:
         raise SystemExit(f"The key belongs to @{name}, not @{ACCOUNT}. Nothing posted.")
-    if dry:
+    if dry and not name_it:
         for p in r.json():
             if p.get("reel"):
                 h = requests.head(f"{SITE}/{p['slug']}/reel.mp4", timeout=30)
                 assert h.status_code == 200 and h.headers["content-type"] == "video/mp4", (p["slug"], h.status_code)
         print(f"Dry run: signed in as @{name}. Waiting: {[(p['slug'], p['date']) for p in r.json() if p.get('reel') and p['slug'] not in state]}. All reels load. Nothing posted.")
         return
-    post = pick(r.json(), state, today)
+    post = teaser(r.json(), state, name_it) if name_it else pick(r.json(), state, today)
     if not post:
         print("Nothing to post today.")
+        return
+    if dry:
+        h = requests.head(f"{SITE}/{post['slug']}/reel.mp4", timeout=30)
+        print("Dry run:", post["slug"], h.status_code, h.headers.get("content-type"), h.headers.get("content-length"), "\n" + post["caption"])
         return
     out = publish(ig, post)
     state[post["slug"]] = {**out, "date": today.isoformat()}
@@ -78,4 +92,4 @@ def main(dry: bool) -> None:
 
 
 if __name__ == "__main__":
-    main("--dry" in sys.argv)
+    main("--dry" in sys.argv, os.getenv("TEASER", "").strip())
