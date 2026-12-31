@@ -18,7 +18,7 @@
   "hook_text": "1 CLOVE = 10 CLOVES",
   "format": "hi_myth",
   "seconds": 21.73,
-  "yt_views": 562,
+  "yt_views": 565,
   "yt_avg_seconds": 13,
   "yt_view_pct": 63.35999999999999,
   "ig_avg_seconds": 6.2,
@@ -31,10 +31,21 @@
   "hook_text": "",
   "format": "premium_xray",
   "seconds": 33.6,
-  "yt_views": 1234,
+  "yt_views": 1233,
   "yt_avg_seconds": 20,
   "yt_view_pct": 60.34,
   "score": 60.3
+ },
+ {
+  "title": "Claw Machine Teddy Kyun Chhod Deti Hai? 🧸 #shorts",
+  "hook": "",
+  "hook_text": "",
+  "format": "premium_xray",
+  "seconds": 36.8,
+  "yt_views": 1273,
+  "yt_avg_seconds": 21,
+  "yt_view_pct": 57.70000000000001,
+  "score": 57.7
  },
  {
   "title": "Mall Ka Tag Haath Se Kyun Nahi Khulta? 🧲 #shorts",
@@ -42,10 +53,10 @@
   "hook_text": "",
   "format": "premium_xray",
   "seconds": 32.6,
-  "yt_views": 1178,
-  "yt_avg_seconds": 17,
-  "yt_view_pct": 54.38000000000001,
-  "score": 54.4
+  "yt_views": 1233,
+  "yt_avg_seconds": 18,
+  "yt_view_pct": 55.15,
+  "score": 55.1
  },
  {
   "title": "Ice cream freezer mein jam kyun nahi hoti? (Part 1)",
@@ -53,12 +64,25 @@
   "hook_text": "PATTHAR KYUN NAHI?",
   "format": "hi_kaise",
   "seconds": 22.97,
-  "yt_views": 904,
-  "yt_avg_seconds": 12,
-  "yt_view_pct": 52.87,
+  "yt_views": 1058,
+  "yt_avg_seconds": 11,
+  "yt_view_pct": 51.35000000000001,
   "ig_avg_seconds": 9.0,
   "ig_watch_pct": 39.2,
-  "score": 52.9
+  "score": 51.4
+ },
+ {
+  "title": "Tumhare pet mein acid razor ko dissolve kar sakta hai!",
+  "hook": "Tumhare pet ka acid ek steel razor dissolve kar sakta hai.",
+  "hook_text": "RAZOR MELTING ACID",
+  "format": "hi_facts",
+  "seconds": 29.03,
+  "yt_views": 856,
+  "yt_avg_seconds": 15,
+  "yt_view_pct": 51.15,
+  "ig_avg_seconds": 6.9,
+  "ig_watch_pct": 23.7,
+  "score": 51.1
  },
  {
   "title": "Samandar ka namkin paani pi kar bhi seagulls kyun nahi marte?",
@@ -66,7 +90,7 @@
   "hook_text": "OCEAN WATER IS POISON",
   "format": "hi_kahani",
   "seconds": 27.47,
-  "yt_views": 383,
+  "yt_views": 412,
   "yt_avg_seconds": 14,
   "yt_view_pct": 50.5,
   "ig_avg_seconds": 9.9,
@@ -79,7 +103,7 @@
   "hook_text": "ARMOR SE BHI ZYADA STRONG",
   "format": "hi_facts",
   "seconds": 31.8,
-  "yt_views": 1148,
+  "yt_views": 1215,
   "yt_avg_seconds": 14,
   "yt_view_pct": 46,
   "ig_avg_seconds": 11.2,
@@ -102,9 +126,9 @@
   "hook_text": "BINA KISI MEHNAT KE",
   "format": "hi_kahani",
   "seconds": 27.5,
-  "yt_views": 1217,
+  "yt_views": 1223,
   "yt_avg_seconds": 12,
-  "yt_view_pct": 45.53,
+  "yt_view_pct": 45.45,
   "ig_avg_seconds": 10.7,
   "ig_watch_pct": 38.8,
   "score": 45.5
@@ -123,19 +147,6 @@
   "score": 45.3
  },
  {
-  "title": "Billi ki moochein hawa kaise padhti hain?",
-  "hook": "Billi andhere mein hawa se raasta naap leti hai.",
-  "hook_text": "INVISIBLE AIR RADAR",
-  "format": "hi_kahani",
-  "seconds": 24.33,
-  "yt_views": 760,
-  "yt_avg_seconds": 11,
-  "yt_view_pct": 44.17,
-  "ig_avg_seconds": 8.8,
-  "ig_watch_pct": 36.4,
-  "score": 44.2
- },
- {
   "title": "Agar Sahara Desert Jungle Ban Jaye Toh?",
   "hook": "Sahara desert agar galti se bhi hara-bhara jungle ban gaya na, toh Amazon rainforest sookh ke khatam ho jayega.",
   "hook_text": "Sahara Green Hua Toh Amazon Khatam?",
@@ -144,6 +155,19 @@
   "ig_avg_seconds": 17.1,
   "ig_watch_pct": 44.1,
   "score": 44.1
+ },
+ {
+  "title": "Billi ki moochein hawa kaise padhti hain?",
+  "hook": "Billi andhere mein hawa se raasta naap leti hai.",
+  "hook_text": "INVISIBLE AIR RADAR",
+  "format": "hi_kahani",
+  "seconds": 24.33,
+  "yt_views": 922,
+  "yt_avg_seconds": 10,
+  "yt_view_pct": 43.64,
+  "ig_avg_seconds": 8.8,
+  "ig_watch_pct": 36.4,
+  "score": 43.6
  },
  {
   "title": "Pineapple Tumhe Kha Raha Hai?",
@@ -161,12 +185,12 @@
   "hook_text": "PATTHAR KYUN NAHI?",
   "format": "hi_kya_hoga",
   "seconds": 29.0,
-  "yt_views": 445,
+  "yt_views": 997,
   "yt_avg_seconds": 12,
-  "yt_view_pct": 41.91,
+  "yt_view_pct": 42.52,
   "ig_avg_seconds": 9.8,
   "ig_watch_pct": 33.7,
-  "score": 41.9
+  "score": 42.5
  },
  {
   "title": "10000 mAh Power Bank, Phone Ko Sirf 6000? 😳 #shorts",
@@ -204,12 +228,12 @@
   "hook_text": "99% HAWA HAI",
   "format": "hi_kya_hoga",
   "seconds": 32.6,
-  "yt_views": 335,
+  "yt_views": 543,
   "yt_avg_seconds": 12,
-  "yt_view_pct": 38.43,
+  "yt_view_pct": 39.36,
   "ig_avg_seconds": 9.5,
   "ig_watch_pct": 29.2,
-  "score": 38.4
+  "score": 39.4
  },
  {
   "title": "Kaju Ka Zehreela Sach! 😱",
@@ -227,22 +251,12 @@
   "hook_text": "35,000 FEET PAR CHHED!",
   "format": "hi_myth",
   "seconds": 31.83,
-  "yt_views": 853,
+  "yt_views": 942,
   "yt_avg_seconds": 12,
-  "yt_view_pct": 37.73,
+  "yt_view_pct": 37.91,
   "ig_avg_seconds": 7.3,
   "ig_watch_pct": 23.0,
-  "score": 37.7
- },
- {
-  "title": "Coffee beans ka asli raaz: fruit ya beej? (Part 1)",
-  "hook": "Coffee subah ki nahi, ek fermented fruit ka beej hai.",
-  "hook_text": "FRUIT HAI BEEJ",
-  "format": "hi_kaise",
-  "seconds": 17.9,
-  "ig_avg_seconds": 6.6,
-  "ig_watch_pct": 37.0,
-  "score": 37.0
+  "score": 37.9
  },
  {
   "title": "Ajinomoto Kaise Banta Hai? Sach Jankar Chonk Jaoge!",
@@ -295,14 +309,27 @@
   "score": 35.0
  },
  {
+  "title": "Coffee beans ka asli raaz: fruit ya beej? (Part 1)",
+  "hook": "Coffee subah ki nahi, ek fermented fruit ka beej hai.",
+  "hook_text": "FRUIT HAI BEEJ",
+  "format": "hi_kaise",
+  "seconds": 17.9,
+  "yt_views": 29,
+  "yt_avg_seconds": 6,
+  "yt_view_pct": 34.13,
+  "ig_avg_seconds": 6.6,
+  "ig_watch_pct": 37.0,
+  "score": 34.1
+ },
+ {
   "title": "Highway Par AC Ya Khidki: Petrol Kaise Bachta Hai?",
   "hook": "Highway par petrol bachane ke liye khidki kholna mehengi galti hai,",
   "hook_text": "AC VS OPEN WINDOW",
   "format": "hi_myth",
   "seconds": 27.4,
-  "ig_avg_seconds": 9.4,
-  "ig_watch_pct": 34.3,
-  "score": 34.3
+  "ig_avg_seconds": 9.3,
+  "ig_watch_pct": 34.1,
+  "score": 34.1
  },
  {
   "title": "Adrak zameen ke andar kaise ugta hai?",
@@ -363,9 +390,9 @@
   "hook_text": "BULLETPROOF GLASS TEARDROP",
   "format": "hi_kaise",
   "seconds": 23.7,
-  "ig_avg_seconds": 7.3,
-  "ig_watch_pct": 30.8,
-  "score": 30.8
+  "ig_avg_seconds": 7.4,
+  "ig_watch_pct": 31.0,
+  "score": 31.0
  },
  {
   "title": "Samundar ke niche train kaise chalti hai? 🌊",
@@ -426,16 +453,6 @@
   "ig_avg_seconds": 7.2,
   "ig_watch_pct": 25.1,
   "score": 25.1
- },
- {
-  "title": "Tumhare pet mein acid razor ko dissolve kar sakta hai!",
-  "hook": "Tumhare pet ka acid ek steel razor dissolve kar sakta hai.",
-  "hook_text": "RAZOR MELTING ACID",
-  "format": "hi_facts",
-  "seconds": 29.03,
-  "ig_avg_seconds": 6.9,
-  "ig_watch_pct": 23.7,
-  "score": 23.7
  },
  {
   "title": "Cooker Itni Jaldi Khana Kaise Pakata Hai?",
@@ -523,9 +540,9 @@
   "hook_text": "LOW VISIBILITY HIGH SPEED",
   "format": "hi_kaise",
   "seconds": 30.87,
-  "ig_avg_seconds": 5.6,
-  "ig_watch_pct": 18.0,
-  "score": 18.0
+  "ig_avg_seconds": 5.7,
+  "ig_watch_pct": 18.3,
+  "score": 18.3
  },
  {
   "title": "Chai ki patti cup mein jaate hi 5 guna kyun phool jaati hai?",

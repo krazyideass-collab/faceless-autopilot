@@ -78,7 +78,7 @@
   "hook_text": "DNA BULLETPROOF SHIELD",
   "format": "mini_story",
   "seconds": 26.53,
-  "yt_views": 1044,
+  "yt_views": 1039,
   "yt_avg_seconds": 15,
   "yt_view_pct": 55.97,
   "ig_avg_seconds": 7.5,
@@ -177,12 +177,25 @@
   "score": 47.6
  },
  {
+  "title": "Raindrops could hit like bullets without air",
+  "hook": "Raindrops would be lethal in a vacuum.",
+  "hook_text": "RAINDROPS COULD BE LETHAL",
+  "format": "what_if",
+  "seconds": 24.37,
+  "yt_views": 826,
+  "yt_avg_seconds": 11,
+  "yt_view_pct": 47.49,
+  "ig_avg_seconds": 4.8,
+  "ig_watch_pct": 19.5,
+  "score": 47.5
+ },
+ {
   "title": "Why Dragonfly Wings Never Snap",
   "hook": "A dragonfly wing can bend in half and snap right back like nothing happened.",
   "hook_text": "Your bones can heal, but can they bend in half?",
   "format": "how_it_works",
   "seconds": 34.43,
-  "yt_views": 1159,
+  "yt_views": 1158,
   "yt_avg_seconds": 16,
   "yt_view_pct": 46.11,
   "ig_avg_seconds": 7.6,
@@ -208,7 +221,7 @@
   "hook_text": "UP TO 20 LICKS A SECOND",
   "format": "how_it_works",
   "seconds": 27.93,
-  "yt_views": 1002,
+  "yt_views": 995,
   "yt_avg_seconds": 12,
   "yt_view_pct": 43.96,
   "ig_avg_seconds": 7.7,
@@ -257,7 +270,7 @@
   "hook_text": "SKELETON MADE OF PURE GLASS.",
   "format": "mini_story",
   "seconds": 25.63,
-  "yt_views": 231,
+  "yt_views": 224,
   "yt_avg_seconds": 10,
   "yt_view_pct": 40.45,
   "ig_avg_seconds": 4.7,
@@ -302,6 +315,19 @@
   "score": 37.6
  },
  {
+  "title": "Your dog's nose splits time. (Part 1)",
+  "hook": "Your dog smells the recent past in empty rooms.",
+  "hook_text": "YOUR DOG SMELLS TIME",
+  "format": "how_it_works",
+  "seconds": 23.73,
+  "yt_views": 1109,
+  "yt_avg_seconds": 8,
+  "yt_view_pct": 37.49,
+  "ig_avg_seconds": 4.8,
+  "ig_watch_pct": 20.3,
+  "score": 37.5
+ },
+ {
   "title": "How Do Noise-Cancelling Headphones Actually Work?",
   "hook": "Your headphones aren't actually blocking the noise around you.",
   "hook_text": "Sound destroys sound.",
@@ -311,19 +337,6 @@
   "yt_avg_seconds": 14,
   "yt_view_pct": 37.04,
   "score": 37.0
- },
- {
-  "title": "Your dog's nose splits time. (Part 1)",
-  "hook": "Your dog smells the recent past in empty rooms.",
-  "hook_text": "YOUR DOG SMELLS TIME",
-  "format": "how_it_works",
-  "seconds": 23.73,
-  "yt_views": 917,
-  "yt_avg_seconds": 8,
-  "yt_view_pct": 36,
-  "ig_avg_seconds": 4.8,
-  "ig_watch_pct": 20.3,
-  "score": 36.0
  },
  {
   "title": "How Touchscreens ACTUALLY Detect Your Finger",
@@ -352,9 +365,9 @@
   "hook_text": "15-SECOND FLESH GLUE",
   "format": "mini_story",
   "seconds": 20.2,
-  "ig_avg_seconds": 4.9,
-  "ig_watch_pct": 24.4,
-  "score": 24.4
+  "ig_avg_seconds": 5.0,
+  "ig_watch_pct": 24.8,
+  "score": 24.8
  },
  {
   "title": "Can silence actually drive you crazy?",
@@ -365,16 +378,6 @@
   "ig_avg_seconds": 6.6,
   "ig_watch_pct": 19.7,
   "score": 19.7
- },
- {
-  "title": "Raindrops could hit like bullets without air",
-  "hook": "Raindrops would be lethal in a vacuum.",
-  "hook_text": "RAINDROPS COULD BE LETHAL",
-  "format": "what_if",
-  "seconds": 24.37,
-  "ig_avg_seconds": 4.8,
-  "ig_watch_pct": 19.5,
-  "score": 19.5
  },
  {
   "title": "What If Earth Stopped for 5 Seconds?",
