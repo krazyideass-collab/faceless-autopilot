@@ -3,6 +3,9 @@
 python tools/freekit.py '<json list of jobs>'   → files in kit-out/
 Jobs (each has "job" and optionally "name"):
   voice       {"turns":[["Sia","text","style"]], "voices":{"Sia":"Leda","Raju":"Puck"}}  two speakers, one take + word times
+              one name in "voices" = a single narrator (one style for the take)
+  footage     {"queries":["mountain lake snow"], "each":2}   free vertical stock clips (Pexels or Pixabay), 1080x1920, no sound
+  commons     {"queries":["Roopkund"], "each":3}             freely licensed Wikimedia Commons photos, with the credit each needs
   words       {"url":"https://...mp4"}            what is spoken, with word times
   breakouts   {"queries":["..."], "lang":"hi", "region":"IN", "days":30, "shorts":true}  views against that channel's usual views
   channel     {"handle":"@name"}                  subscribers, uploads, usual views
@@ -44,6 +47,15 @@ def gem(models, body, wait=150):
 
 
 def voice(j, out):
+    if len(j["voices"]) == 1:
+        from autopilot.voice import _gemini_tts
+        wav = out.with_suffix(".wav"); text = " ".join(t[1] for t in j["turns"]); err = []
+        for k in KEYS:
+            try:
+                m = _gemini_tts("\n\n".join(t[1] for t in j["turns"]), next(iter(j["voices"].values())), j.get("style", ""), k, j.get("models", TTS), wav)
+                return {"model": m, "file": wav.name, **hear(wav, text)}
+            except RuntimeError as e: err.append(str(e))
+        raise RuntimeError(" | ".join(err))
     parts = [{"text": t[1], "speech_metadata": {"speaker": t[0], **({"style": t[2]} if len(t) > 2 and t[2] else {})}} for t in j["turns"]]
     t0 = time.time()
     m, p = gem(j.get("models", TTS), {"contents": [{"role": "user", "parts": parts}], "generationConfig": {
@@ -57,6 +69,36 @@ def voice(j, out):
         _pcm_to_wav(raw, wav)
     took = round(time.time() - t0, 1)
     return {"model": m, "made_in_seconds": took, "file": wav.name, **hear(wav, " ".join(t[1] for t in j["turns"]))}
+
+
+def footage(j, out):
+    import subprocess
+    from autopilot.visuals import _download, find_video
+    src = next((f"{n}:{v}" for n in ("pexels", "pixabay") if (v := os.getenv(n.upper() + "_API_KEY", "").strip())), None)
+    if not src: raise RuntimeError("no Pexels or Pixabay key")
+    used, got = set(), []
+    for n, q in enumerate(j["queries"][:14]):
+        for i in range(min(j.get("each", 1), 3)):
+            h = find_video(q, src, 5, used, "portrait")
+            if not h: continue
+            raw, f = _download(h["url"], OUT / "raw.mp4"), OUT / f"{out.name}-{n}{'abc'[i]}.mp4"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-t", "8", "-an", "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "fast", "-crf", "23", str(f)], check=True)
+            raw.unlink(); got.append({"query": q, "file": f.name, "page": h["page"], "author": h["author"], "source": h.get("source", "Pexels")})
+    return got
+
+
+def commons(j, out):
+    from autopilot.visuals import _download
+    got = []
+    for n, q in enumerate(j["queries"][:6]):
+        r = requests.get("https://commons.wikimedia.org/w/api.php", headers={"User-Agent": "IronAgoraAutopilot/1.0"}, timeout=30, params={"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": 20, "gsrsearch": q + " filetype:bitmap", "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": 1920})
+        r.raise_for_status(); k = 0
+        for p in sorted(r.json().get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99)):
+            i = p["imageinfo"][0]; m = i.get("extmetadata", {}); lic = m.get("LicenseShortName", {}).get("value", "")
+            if i["width"] < 1000 or not re.match(r"(CC0|Public domain|CC BY(-SA)? \d)", lic, re.I) or k >= j.get("each", 3): continue
+            f = _download(i.get("thumburl") or i["url"], OUT / f"{out.name}-{n}{k}{Path(i['url']).suffix.lower()}"); k += 1
+            got.append({"query": q, "file": f.name, "title": p["title"], "license": lic, "author": re.sub(r"<[^>]+>", "", m.get("Artist", {}).get("value", "")).strip()[:120], "page": i["descriptionurl"]})
+    return got
 
 
 _w = None
@@ -187,7 +229,7 @@ if __name__ == "__main__":
     for n, j in enumerate(json.loads(sys.argv[1])):
         name = re.sub(r"[^\w-]", "", j.get("name") or f"{n}-{j['job']}"); t0 = time.time()
         try:
-            r = {"voice": voice, "words": words, "breakouts": breakouts, "channel": channel, "transcript": transcript, "watch": watch, "instagram": instagram, "mine": mine}[j["job"]](j, OUT / name)
+            r = {"voice": voice, "footage": footage, "commons": commons, "words": words, "breakouts": breakouts, "channel": channel, "transcript": transcript, "watch": watch, "instagram": instagram, "mine": mine}[j["job"]](j, OUT / name)
         except Exception as e:  # noqa: BLE001  one failed job must not lose the others
             r, bad = {"error": re.sub(r"(key|access_token)=[^&\s]+", r"\1=…", str(e))[:900]}, bad + 1
         (OUT / f"{name}.json").write_text(json.dumps({"job": j["job"], "took": round(time.time() - t0, 1), "result": r}, ensure_ascii=False, indent=1))
