@@ -203,16 +203,6 @@
   "score": 40.5
  },
  {
-  "title": "Ganne me sugar mitti se nahi aati, yaar!",
-  "hook": "Ganne mein mitti se ek gram sugar nahi aati!",
-  "hook_text": "MITTI SE NAHI!",
-  "format": "hi_kya_hoga",
-  "seconds": 27.27,
-  "ig_avg_seconds": 10.9,
-  "ig_watch_pct": 39.9,
-  "score": 39.9
- },
- {
   "title": "Space mein body phategi?",
   "hook": "Socho, agar tum bina spacesuit ke space mein fek diye gaye, toh tumhari body ka kya hoga?",
   "hook_text": "Space mein body phategi?",
@@ -221,6 +211,16 @@
   "ig_avg_seconds": 13.0,
   "ig_watch_pct": 39.9,
   "score": 39.9
+ },
+ {
+  "title": "Ganne me sugar mitti se nahi aati, yaar!",
+  "hook": "Ganne mein mitti se ek gram sugar nahi aati!",
+  "hook_text": "MITTI SE NAHI!",
+  "format": "hi_kya_hoga",
+  "seconds": 27.27,
+  "ig_avg_seconds": 10.8,
+  "ig_watch_pct": 39.7,
+  "score": 39.7
  },
  {
   "title": "Aag pe rakha phool zinda bach gaya! (Part 1)",
@@ -540,7 +540,7 @@
   "hook_text": "LOW VISIBILITY HIGH SPEED",
   "format": "hi_kaise",
   "seconds": 30.87,
-  "ig_avg_seconds": 5.7,
+  "ig_avg_seconds": 5.6,
   "ig_watch_pct": 18.3,
   "score": 18.3
  },
