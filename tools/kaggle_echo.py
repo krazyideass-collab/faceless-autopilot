@@ -35,7 +35,7 @@ sh("uv venv -q -p 3.10 /tmp/ev")
 PIP = "uv pip install -q -p /tmp/ev/bin/python"
 sh(f"{PIP} torch==2.2.2 torchvision==0.17.2 torchaudio==2.2.2 --index-url https://download.pytorch.org/whl/cu121")
 sh(f"{PIP} numpy==1.26.4 diffusers==0.24.0 transformers==4.38.2 huggingface_hub==0.25.2 accelerate==0.27.2 "
-   "mediapipe==0.10.14 torchmetrics torchtyping tqdm ffmpeg-python==0.2.0 moviepy==1.0.3 einops==0.4.1 "
+   "torchmetrics torchtyping tqdm ffmpeg-python==0.2.0 moviepy==1.0.3 einops==0.4.1 "
    "omegaconf==2.3.0 opencv-python-headless==4.9.0.80 av==11.0.0 imageio-ffmpeg requests pillow")
 sh(f"{PIP} --no-deps facenet_pytorch==2.5.0")
 sh("/tmp/ev/bin/python -c \"from huggingface_hub import snapshot_download as s; s('BadToBest/EchoMimic', "
