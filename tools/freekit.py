@@ -96,7 +96,7 @@ def commons(j, out):
         for p in sorted(r.json().get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99)):
             i = p["imageinfo"][0]; m = i.get("extmetadata", {}); lic = m.get("LicenseShortName", {}).get("value", "")
             if i["width"] < 1000 or not re.match(r"(CC0|Public domain|CC BY(-SA)? \d)", lic, re.I) or k >= j.get("each", 3): continue
-            f = _download(i.get("thumburl") or i["url"], OUT / f"{out.name}-{n}{k}{Path(i['url']).suffix.lower()}"); k += 1
+            f = _download(i.get("thumburl") or i["url"], OUT / f"{out.name}-{n}{k}{Path(i['url'].split('?')[0]).suffix.lower()}"); k += 1
             got.append({"query": q, "file": f.name, "title": p["title"], "license": lic, "author": re.sub(r"<[^>]+>", "", m.get("Artist", {}).get("value", "")).strip()[:120], "page": i["descriptionurl"]})
     return got
 
