@@ -80,10 +80,10 @@
   "seconds": 26.53,
   "yt_views": 1039,
   "yt_avg_seconds": 15,
-  "yt_view_pct": 55.97,
+  "yt_view_pct": 56.41,
   "ig_avg_seconds": 7.5,
   "ig_watch_pct": 28.1,
-  "score": 56.0
+  "score": 56.4
  },
  {
   "title": "Why the Colossal Squid Has Basketball-Sized Eyes",
@@ -177,17 +177,30 @@
   "score": 47.6
  },
  {
+  "title": "Barnacle glue: one of the strongest natural adhesives on Earth",
+  "hook": "Barnacles make superglue that cures inside raging water.",
+  "hook_text": "15-SECOND FLESH GLUE",
+  "format": "mini_story",
+  "seconds": 20.2,
+  "yt_views": 986,
+  "yt_avg_seconds": 9,
+  "yt_view_pct": 46.9,
+  "ig_avg_seconds": 4.9,
+  "ig_watch_pct": 24.5,
+  "score": 46.9
+ },
+ {
   "title": "Raindrops could hit like bullets without air",
   "hook": "Raindrops would be lethal in a vacuum.",
   "hook_text": "RAINDROPS COULD BE LETHAL",
   "format": "what_if",
   "seconds": 24.37,
-  "yt_views": 826,
+  "yt_views": 1011,
   "yt_avg_seconds": 11,
-  "yt_view_pct": 47.49,
+  "yt_view_pct": 46.53,
   "ig_avg_seconds": 4.7,
   "ig_watch_pct": 19.4,
-  "score": 47.5
+  "score": 46.5
  },
  {
   "title": "Why Dragonfly Wings Never Snap",
@@ -197,10 +210,10 @@
   "seconds": 34.43,
   "yt_views": 1158,
   "yt_avg_seconds": 16,
-  "yt_view_pct": 46.11,
+  "yt_view_pct": 46.2,
   "ig_avg_seconds": 7.6,
   "ig_watch_pct": 21.9,
-  "score": 46.1
+  "score": 46.2
  },
  {
   "title": "Why Barn Owls Make Zero Sound When Flying",
@@ -223,7 +236,7 @@
   "seconds": 27.93,
   "yt_views": 995,
   "yt_avg_seconds": 12,
-  "yt_view_pct": 43.96,
+  "yt_view_pct": 44.03,
   "ig_avg_seconds": 7.7,
   "ig_watch_pct": 27.5,
   "score": 44.0
@@ -234,12 +247,12 @@
   "hook_text": "Your nose is stuck in the middle of your face like an amateur, but insects wear theirs on their forehead.",
   "format": "what_if",
   "seconds": 28.4,
-  "yt_views": 1009,
+  "yt_views": 1012,
   "yt_avg_seconds": 12,
-  "yt_view_pct": 42.68,
+  "yt_view_pct": 42.57,
   "ig_avg_seconds": 5.8,
   "ig_watch_pct": 20.3,
-  "score": 42.7
+  "score": 42.6
  },
  {
   "title": "The Chameleon Color Myth Everyone Believes",
@@ -272,7 +285,7 @@
   "seconds": 25.63,
   "yt_views": 224,
   "yt_avg_seconds": 10,
-  "yt_view_pct": 40.45,
+  "yt_view_pct": 40.53,
   "ig_avg_seconds": 4.7,
   "ig_watch_pct": 18.4,
   "score": 40.5
@@ -320,9 +333,9 @@
   "hook_text": "YOUR DOG SMELLS TIME",
   "format": "how_it_works",
   "seconds": 23.73,
-  "yt_views": 1109,
-  "yt_avg_seconds": 8,
-  "yt_view_pct": 37.49,
+  "yt_views": 1088,
+  "yt_avg_seconds": 9,
+  "yt_view_pct": 37.51,
   "ig_avg_seconds": 4.8,
   "ig_watch_pct": 20.3,
   "score": 37.5
@@ -350,6 +363,19 @@
   "score": 35.5
  },
  {
+  "title": "Deadly mushrooms use built-in nightlights to trick bugs",
+  "hook": "These toxic mushrooms glow in the dark.",
+  "hook_text": "MUSHROOMS GLOW CONTINUOUSLY",
+  "format": "myth_vs_fact",
+  "seconds": 32.83,
+  "yt_views": 267,
+  "yt_avg_seconds": 11,
+  "yt_view_pct": 33.41,
+  "ig_avg_seconds": 5.7,
+  "ig_watch_pct": 17.5,
+  "score": 33.4
+ },
+ {
   "title": "The Loneliest Tree on Earth",
   "hook": "This acacia was the only living thing for four hundred kilometers in the Sahara.",
   "hook_text": "Imagine a single tree standing completely alone in the Sahara desert for hundreds of miles.",
@@ -360,24 +386,14 @@
   "score": 25.7
  },
  {
-  "title": "Barnacle glue: one of the strongest natural adhesives on Earth",
-  "hook": "Barnacles make superglue that cures inside raging water.",
-  "hook_text": "15-SECOND FLESH GLUE",
-  "format": "mini_story",
-  "seconds": 20.2,
-  "ig_avg_seconds": 5.0,
-  "ig_watch_pct": 24.8,
-  "score": 24.8
- },
- {
   "title": "Can silence actually drive you crazy?",
   "hook": "Inside Microsoft's anechoic chamber, you can hear your bones grinding and blood rushing.",
   "hook_text": "Your own heartbeat will drive you insane here",
   "format": "quick_hits",
   "seconds": 33.33,
   "ig_avg_seconds": 6.6,
-  "ig_watch_pct": 19.7,
-  "score": 19.7
+  "ig_watch_pct": 19.9,
+  "score": 19.9
  },
  {
   "title": "What If Earth Stopped for 5 Seconds?",
@@ -389,16 +405,6 @@
   "yt_avg_seconds": 11,
   "yt_view_pct": 18.4,
   "score": 18.4
- },
- {
-  "title": "Deadly mushrooms use built-in nightlights to trick bugs",
-  "hook": "These toxic mushrooms glow in the dark.",
-  "hook_text": "MUSHROOMS GLOW CONTINUOUSLY",
-  "format": "myth_vs_fact",
-  "seconds": 32.83,
-  "ig_avg_seconds": 5.7,
-  "ig_watch_pct": 17.5,
-  "score": 17.5
  },
  {
   "title": "We Sent Earth's Soundtrack to Deep Space",

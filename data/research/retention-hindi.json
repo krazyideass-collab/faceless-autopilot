@@ -18,12 +18,12 @@
   "hook_text": "1 CLOVE = 10 CLOVES",
   "format": "hi_myth",
   "seconds": 21.73,
-  "yt_views": 565,
+  "yt_views": 567,
   "yt_avg_seconds": 13,
-  "yt_view_pct": 63.35999999999999,
+  "yt_view_pct": 63.21,
   "ig_avg_seconds": 6.2,
   "ig_watch_pct": 28.4,
-  "score": 63.4
+  "score": 63.2
  },
  {
   "title": "ATM Mein 2 Note Chipak Jaayein Toh? 💸 #shorts",
@@ -31,10 +31,23 @@
   "hook_text": "",
   "format": "premium_xray",
   "seconds": 33.6,
-  "yt_views": 1233,
+  "yt_views": 1234,
   "yt_avg_seconds": 20,
-  "yt_view_pct": 60.34,
-  "score": 60.3
+  "yt_view_pct": 60.370000000000005,
+  "score": 60.4
+ },
+ {
+  "title": "Coffee beans ka asli raaz: fruit ya beej? (Part 1)",
+  "hook": "Coffee subah ki nahi, ek fermented fruit ka beej hai.",
+  "hook_text": "FRUIT HAI BEEJ",
+  "format": "hi_kaise",
+  "seconds": 17.9,
+  "yt_views": 1035,
+  "yt_avg_seconds": 10,
+  "yt_view_pct": 58.84,
+  "ig_avg_seconds": 6.6,
+  "ig_watch_pct": 37.0,
+  "score": 58.8
  },
  {
   "title": "Claw Machine Teddy Kyun Chhod Deti Hai? 🧸 #shorts",
@@ -64,11 +77,11 @@
   "hook_text": "PATTHAR KYUN NAHI?",
   "format": "hi_kaise",
   "seconds": 22.97,
-  "yt_views": 1058,
+  "yt_views": 1057,
   "yt_avg_seconds": 11,
   "yt_view_pct": 51.35000000000001,
-  "ig_avg_seconds": 9.0,
-  "ig_watch_pct": 39.2,
+  "ig_avg_seconds": 8.9,
+  "ig_watch_pct": 39.0,
   "score": 51.4
  },
  {
@@ -77,12 +90,12 @@
   "hook_text": "RAZOR MELTING ACID",
   "format": "hi_facts",
   "seconds": 29.03,
-  "yt_views": 856,
+  "yt_views": 901,
   "yt_avg_seconds": 15,
-  "yt_view_pct": 51.15,
-  "ig_avg_seconds": 6.9,
-  "ig_watch_pct": 23.7,
-  "score": 51.1
+  "yt_view_pct": 51.17,
+  "ig_avg_seconds": 6.8,
+  "ig_watch_pct": 23.6,
+  "score": 51.2
  },
  {
   "title": "Samandar ka namkin paani pi kar bhi seagulls kyun nahi marte?",
@@ -96,6 +109,19 @@
   "ig_avg_seconds": 9.9,
   "ig_watch_pct": 36.1,
   "score": 50.5
+ },
+ {
+  "title": "Maachis bina box ke jal sakti hai?",
+  "hook": "Ek ragad aur ye tili aag pakad leti hai, yaar.",
+  "hook_text": "EK RAGAD, SEEDHA EXPLOSION!",
+  "format": "hi_kaise",
+  "seconds": 25.47,
+  "yt_views": 982,
+  "yt_avg_seconds": 12,
+  "yt_view_pct": 47.21,
+  "ig_avg_seconds": 4.0,
+  "ig_watch_pct": 15.8,
+  "score": 47.2
  },
  {
   "title": "Muggar ki skin bulletproof nahi hoti, yaar.",
@@ -126,12 +152,12 @@
   "hook_text": "BINA KISI MEHNAT KE",
   "format": "hi_kahani",
   "seconds": 27.5,
-  "yt_views": 1223,
+  "yt_views": 1226,
   "yt_avg_seconds": 12,
-  "yt_view_pct": 45.45,
+  "yt_view_pct": 45.58,
   "ig_avg_seconds": 10.7,
   "ig_watch_pct": 38.8,
-  "score": 45.5
+  "score": 45.6
  },
  {
   "title": "Quicksand tumhe sach mein nahi duboti, yaar! (Part 2)",
@@ -162,12 +188,23 @@
   "hook_text": "INVISIBLE AIR RADAR",
   "format": "hi_kahani",
   "seconds": 24.33,
-  "yt_views": 922,
+  "yt_views": 950,
   "yt_avg_seconds": 10,
-  "yt_view_pct": 43.64,
+  "yt_view_pct": 43.7,
   "ig_avg_seconds": 8.8,
   "ig_watch_pct": 36.4,
-  "score": 43.6
+  "score": 43.7
+ },
+ {
+  "title": "Bina Aag Ke Microwave Khana Kaise Pakata Hai? 🍲 #shorts",
+  "hook": "",
+  "hook_text": "",
+  "format": "premium_xray",
+  "seconds": 36.0,
+  "yt_views": 801,
+  "yt_avg_seconds": 16,
+  "yt_view_pct": 43.46,
+  "score": 43.5
  },
  {
   "title": "Pineapple Tumhe Kha Raha Hai?",
@@ -185,12 +222,25 @@
   "hook_text": "PATTHAR KYUN NAHI?",
   "format": "hi_kya_hoga",
   "seconds": 29.0,
-  "yt_views": 997,
+  "yt_views": 1010,
   "yt_avg_seconds": 12,
-  "yt_view_pct": 42.52,
+  "yt_view_pct": 42.49,
   "ig_avg_seconds": 9.8,
   "ig_watch_pct": 33.7,
   "score": 42.5
+ },
+ {
+  "title": "Tum jo kela khate ho, woh radioactive hai! (Part 1)",
+  "hook": "Tum roz jo kela khate ho, woh andar se thoda radioactive hota hai, yaar.",
+  "hook_text": "KELE RADIOACTIVE HAIN",
+  "format": "hi_myth",
+  "seconds": 34.0,
+  "yt_views": 340,
+  "yt_avg_seconds": 14,
+  "yt_view_pct": 41.85,
+  "ig_avg_seconds": 7.4,
+  "ig_watch_pct": 21.7,
+  "score": 41.9
  },
  {
   "title": "10000 mAh Power Bank, Phone Ko Sirf 6000? 😳 #shorts",
@@ -201,6 +251,19 @@
   "ig_avg_seconds": 10.0,
   "ig_watch_pct": 40.5,
   "score": 40.5
+ },
+ {
+  "title": "Coffee beans ka asli raaz: fruit ya beej? (Part 2)",
+  "hook": "Coffee subah ki nahi, ek fermented fruit ka beej hai.",
+  "hook_text": "Coffee ek fruit hai!",
+  "format": "hi_kahani",
+  "seconds": 29.0,
+  "yt_views": 908,
+  "yt_avg_seconds": 12,
+  "yt_view_pct": 40.26,
+  "ig_avg_seconds": 5.7,
+  "ig_watch_pct": 19.7,
+  "score": 40.3
  },
  {
   "title": "Space mein body phategi?",
@@ -228,12 +291,12 @@
   "hook_text": "99% HAWA HAI",
   "format": "hi_kya_hoga",
   "seconds": 32.6,
-  "yt_views": 543,
-  "yt_avg_seconds": 12,
-  "yt_view_pct": 39.36,
+  "yt_views": 542,
+  "yt_avg_seconds": 13,
+  "yt_view_pct": 39.51,
   "ig_avg_seconds": 9.5,
   "ig_watch_pct": 29.3,
-  "score": 39.4
+  "score": 39.5
  },
  {
   "title": "Kaju Ka Zehreela Sach! 😱",
@@ -251,12 +314,12 @@
   "hook_text": "35,000 FEET PAR CHHED!",
   "format": "hi_myth",
   "seconds": 31.83,
-  "yt_views": 942,
+  "yt_views": 985,
   "yt_avg_seconds": 12,
-  "yt_view_pct": 37.91,
+  "yt_view_pct": 37.66,
   "ig_avg_seconds": 7.3,
   "ig_watch_pct": 23.0,
-  "score": 37.9
+  "score": 37.7
  },
  {
   "title": "Ajinomoto Kaise Banta Hai? Sach Jankar Chonk Jaoge!",
@@ -307,19 +370,6 @@
   "ig_avg_seconds": 11.7,
   "ig_watch_pct": 35.0,
   "score": 35.0
- },
- {
-  "title": "Coffee beans ka asli raaz: fruit ya beej? (Part 1)",
-  "hook": "Coffee subah ki nahi, ek fermented fruit ka beej hai.",
-  "hook_text": "FRUIT HAI BEEJ",
-  "format": "hi_kaise",
-  "seconds": 17.9,
-  "yt_views": 29,
-  "yt_avg_seconds": 6,
-  "yt_view_pct": 34.13,
-  "ig_avg_seconds": 6.6,
-  "ig_watch_pct": 37.0,
-  "score": 34.1
  },
  {
   "title": "Highway Par AC Ya Khidki: Petrol Kaise Bachta Hai?",
@@ -475,16 +525,6 @@
   "score": 22.7
  },
  {
-  "title": "Tum jo kela khate ho, woh radioactive hai! (Part 1)",
-  "hook": "Tum roz jo kela khate ho, woh andar se thoda radioactive hota hai, yaar.",
-  "hook_text": "KELE RADIOACTIVE HAIN",
-  "format": "hi_myth",
-  "seconds": 34.0,
-  "ig_avg_seconds": 7.4,
-  "ig_watch_pct": 21.7,
-  "score": 21.7
- },
- {
   "title": "Flight mein saans kahan se aati hai?",
   "hook": "Socho, agar 35,000 feet upar plane ka darwaza khul jaye toh behosh ho jaoge, par ye andar wali saans wali hawa aati kahan se hai, yaar?",
   "hook_text": "35,000 feet upar saans kahan se milti hai?",
@@ -505,14 +545,14 @@
   "score": 20.5
  },
  {
-  "title": "Coffee beans ka asli raaz: fruit ya beej? (Part 2)",
-  "hook": "Coffee subah ki nahi, ek fermented fruit ka beej hai.",
-  "hook_text": "Coffee ek fruit hai!",
-  "format": "hi_kahani",
-  "seconds": 29.0,
-  "ig_avg_seconds": 5.7,
-  "ig_watch_pct": 19.7,
-  "score": 19.7
+  "title": "Aapki Gaadi Ka Airbag Asal Mein Ek Bomb Hai! 🚗💥",
+  "hook": "Crash ke waqt hawa bharne ka time nahi hota, isliye andar ek chemical bomb phodna padta hai.",
+  "hook_text": "Tumhara airbag ek controlled bomb hai!",
+  "format": "hi_kaise",
+  "seconds": 26.4,
+  "ig_avg_seconds": 5.2,
+  "ig_watch_pct": 19.5,
+  "score": 19.5
  },
  {
   "title": "Ek Student Ne New York Ko Girne Se Kaise Bachaya?",
@@ -525,24 +565,14 @@
   "score": 19.1
  },
  {
-  "title": "Aapki Gaadi Ka Airbag Asal Mein Ek Bomb Hai! 🚗💥",
-  "hook": "Crash ke waqt hawa bharne ka time nahi hota, isliye andar ek chemical bomb phodna padta hai.",
-  "hook_text": "Tumhara airbag ek controlled bomb hai!",
-  "format": "hi_kaise",
-  "seconds": 26.4,
-  "ig_avg_seconds": 5.0,
-  "ig_watch_pct": 18.8,
-  "score": 18.8
- },
- {
   "title": "Train high speed par chalti hai, jab visibility bahut kam hoti hai! 🚂",
   "hook": "Bahut kam visibility mein train high speed se kaise bhagti hai, yaar?",
   "hook_text": "LOW VISIBILITY HIGH SPEED",
   "format": "hi_kaise",
   "seconds": 30.87,
   "ig_avg_seconds": 5.6,
-  "ig_watch_pct": 18.3,
-  "score": 18.3
+  "ig_watch_pct": 18.2,
+  "score": 18.2
  },
  {
   "title": "Chai ki patti cup mein jaate hi 5 guna kyun phool jaati hai?",
@@ -563,16 +593,6 @@
   "ig_avg_seconds": 6.8,
   "ig_watch_pct": 16.6,
   "score": 16.6
- },
- {
-  "title": "Maachis bina box ke jal sakti hai?",
-  "hook": "Ek ragad aur ye tili aag pakad leti hai, yaar.",
-  "hook_text": "EK RAGAD, SEEDHA EXPLOSION!",
-  "format": "hi_kaise",
-  "seconds": 25.47,
-  "ig_avg_seconds": 4.0,
-  "ig_watch_pct": 15.8,
-  "score": 15.8
  },
  {
   "title": "400°C par ubalta tel aag kyun nahi pakadta?",
